@@ -1,0 +1,413 @@
+{
+  "unit": 15,
+  "title": "Unit 15",
+  "book_range": [
+    351,
+    375
+  ],
+  "shuffle_seed": 15,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "engine",
+      "korean": "엔진",
+      "test_korean": "엔진",
+      "pos": "n.",
+      "no": 365
+    },
+    {
+      "number": 2,
+      "english": "flatten",
+      "korean": "납작하게 하다, 평평하게 하다",
+      "test_korean": "납작하게 하다, 평평하게 하다",
+      "pos": "v.",
+      "no": 369
+    },
+    {
+      "number": 3,
+      "english": "memory",
+      "korean": "기억(력)",
+      "test_korean": "기억(력)",
+      "pos": "n.",
+      "no": 366
+    },
+    {
+      "number": 4,
+      "english": "homeland",
+      "korean": "고국, 조국",
+      "test_korean": "고국, 조국",
+      "pos": "n.",
+      "no": 359
+    },
+    {
+      "number": 5,
+      "english": "elementary",
+      "korean": "초등의, 초급의",
+      "test_korean": "초등의, 초급의",
+      "pos": "adj.",
+      "no": 361
+    },
+    {
+      "number": 6,
+      "english": "interest",
+      "korean": "관심, 흥미 / 이자",
+      "test_korean": "관심, 흥미; 이자",
+      "pos": "n.",
+      "no": 364
+    },
+    {
+      "number": 7,
+      "english": "flesh",
+      "korean": "(사람·동물의) 살, 고기",
+      "test_korean": "살, 고기",
+      "pos": "n.",
+      "no": 353
+    },
+    {
+      "number": 8,
+      "english": "stand",
+      "korean": "참다, 견디다 / 가판대, 좌판",
+      "test_korean": "참다, 견디다; 가판대",
+      "pos": "v./n.",
+      "no": 360
+    },
+    {
+      "number": 9,
+      "english": "university",
+      "korean": "대학",
+      "test_korean": "대학",
+      "pos": "n.",
+      "no": 375
+    },
+    {
+      "number": 10,
+      "english": "grade",
+      "korean": "성적, 점수 / 학년",
+      "test_korean": "성적, 점수; 학년",
+      "pos": "n.",
+      "no": 373
+    },
+    {
+      "number": 11,
+      "english": "protect",
+      "korean": "보호하다",
+      "test_korean": "보호하다",
+      "pos": "v.",
+      "no": 363
+    },
+    {
+      "number": 12,
+      "english": "nation",
+      "korean": "국가",
+      "test_korean": "국가",
+      "pos": "n.",
+      "no": 370
+    },
+    {
+      "number": 13,
+      "english": "hidden",
+      "korean": "숨겨진, 비밀의",
+      "test_korean": "숨겨진, 비밀의",
+      "pos": "adj.",
+      "no": 371
+    },
+    {
+      "number": 14,
+      "english": "handy",
+      "korean": "편리한, 유용한",
+      "test_korean": "편리한, 유용한",
+      "pos": "adj.",
+      "no": 368
+    },
+    {
+      "number": 15,
+      "english": "vehicle",
+      "korean": "탈것, 운송 수단",
+      "test_korean": "탈것, 운송 수단",
+      "pos": "n.",
+      "no": 354
+    },
+    {
+      "number": 16,
+      "english": "activity",
+      "korean": "활동, 운동",
+      "test_korean": "활동, 운동",
+      "pos": "n.",
+      "no": 362
+    },
+    {
+      "number": 17,
+      "english": "countless",
+      "korean": "셀 수 없는",
+      "test_korean": "셀 수 없는",
+      "pos": "adj.",
+      "no": 355
+    },
+    {
+      "number": 18,
+      "english": "depress",
+      "korean": "우울하게 하다",
+      "test_korean": "우울하게 하다",
+      "pos": "v.",
+      "no": 372
+    },
+    {
+      "number": 19,
+      "english": "grassy",
+      "korean": "풀로 덮인, 풀이 우거진",
+      "test_korean": "풀로 덮인, 풀이 우거진",
+      "pos": "adj.",
+      "no": 374
+    },
+    {
+      "number": 20,
+      "english": "agree",
+      "korean": "동의하다",
+      "test_korean": "동의하다",
+      "pos": "v.",
+      "no": 358
+    },
+    {
+      "number": 21,
+      "english": "brief",
+      "korean": "짧은",
+      "test_korean": "짧은",
+      "pos": "adj.",
+      "no": 356
+    },
+    {
+      "number": 22,
+      "english": "smooth",
+      "korean": "부드러운, 매끄한",
+      "test_korean": "부드러운, 매끄한",
+      "pos": "adj.",
+      "no": 352
+    },
+    {
+      "number": 23,
+      "english": "instead",
+      "korean": "대신에",
+      "test_korean": "대신에",
+      "pos": "adv.",
+      "no": 367
+    },
+    {
+      "number": 24,
+      "english": "attack",
+      "korean": "공격 / 공격하다",
+      "test_korean": "공격; 공격하다",
+      "pos": "n./v.",
+      "no": 351
+    },
+    {
+      "number": 25,
+      "english": "hunger",
+      "korean": "배고픔, 굶주림",
+      "test_korean": "배고픔, 굶주림",
+      "pos": "n.",
+      "no": 357
+    }
+  ],
+  "words": [
+    {
+      "no": 351,
+      "english": "attack",
+      "korean": "공격 / 공격하다",
+      "card_korean": "공격, 공격하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🥊"
+    },
+    {
+      "no": 352,
+      "english": "smooth",
+      "korean": "부드러운, 매끄한",
+      "card_korean": "부드러운, 매끄한",
+      "part-of-speech": "adj.",
+      "emoji": "✨"
+    },
+    {
+      "no": 353,
+      "english": "flesh",
+      "korean": "(사람·동물의) 살, 고기",
+      "card_korean": "(사람·동물의) 살, 고기",
+      "part-of-speech": "n.",
+      "emoji": "🍗"
+    },
+    {
+      "no": 354,
+      "english": "vehicle",
+      "korean": "탈것, 운송 수단",
+      "card_korean": "탈것, 운송 수단",
+      "part-of-speech": "n.",
+      "emoji": "🚗"
+    },
+    {
+      "no": 355,
+      "english": "countless",
+      "korean": "셀 수 없는",
+      "card_korean": "셀 수 없는",
+      "part-of-speech": "adj.",
+      "emoji": "♾️"
+    },
+    {
+      "no": 356,
+      "english": "brief",
+      "korean": "짧은",
+      "card_korean": "짧은",
+      "part-of-speech": "adj.",
+      "emoji": "⏱️"
+    },
+    {
+      "no": 357,
+      "english": "hunger",
+      "korean": "배고픔, 굶주림",
+      "card_korean": "배고픔, 굶주림",
+      "part-of-speech": "n.",
+      "emoji": "🍞"
+    },
+    {
+      "no": 358,
+      "english": "agree",
+      "korean": "동의하다",
+      "card_korean": "동의하다",
+      "part-of-speech": "v.",
+      "emoji": "🤝"
+    },
+    {
+      "no": 359,
+      "english": "homeland",
+      "korean": "고국, 조국",
+      "card_korean": "고국, 조국",
+      "part-of-speech": "n.",
+      "emoji": "🏡"
+    },
+    {
+      "no": 360,
+      "english": "stand",
+      "korean": "참다, 견디다 / 가판대, 좌판",
+      "card_korean": "참다, 견디다; 가판대, 좌판",
+      "part-of-speech": "v./n.",
+      "emoji": "💪"
+    },
+    {
+      "no": 361,
+      "english": "elementary",
+      "korean": "초등의, 초급의",
+      "card_korean": "초등의, 초급의",
+      "part-of-speech": "adj.",
+      "emoji": "🏫"
+    },
+    {
+      "no": 362,
+      "english": "activity",
+      "korean": "활동, 운동",
+      "card_korean": "활동, 운동",
+      "part-of-speech": "n.",
+      "emoji": "🤸"
+    },
+    {
+      "no": 363,
+      "english": "protect",
+      "korean": "보호하다",
+      "card_korean": "보호하다",
+      "part-of-speech": "v.",
+      "emoji": "🛡️"
+    },
+    {
+      "no": 364,
+      "english": "interest",
+      "korean": "관심, 흥미 / 이자",
+      "card_korean": "관심, 흥미; 이자",
+      "part-of-speech": "n.",
+      "emoji": "💡"
+    },
+    {
+      "no": 365,
+      "english": "engine",
+      "korean": "엔진",
+      "card_korean": "엔진",
+      "part-of-speech": "n.",
+      "emoji": "⚙️"
+    },
+    {
+      "no": 366,
+      "english": "memory",
+      "korean": "기억(력)",
+      "card_korean": "기억(력)",
+      "part-of-speech": "n.",
+      "emoji": "🧠"
+    },
+    {
+      "no": 367,
+      "english": "instead",
+      "korean": "대신에",
+      "card_korean": "대신에",
+      "part-of-speech": "adv.",
+      "emoji": "🔄"
+    },
+    {
+      "no": 368,
+      "english": "handy",
+      "korean": "편리한, 유용한",
+      "card_korean": "편리한, 유용한",
+      "part-of-speech": "adj.",
+      "emoji": "🛠️"
+    },
+    {
+      "no": 369,
+      "english": "flatten",
+      "korean": "납작하게 하다, 평평하게 하다",
+      "card_korean": "납작하게 하다, 평평하게 하다",
+      "part-of-speech": "v.",
+      "emoji": "🥞"
+    },
+    {
+      "no": 370,
+      "english": "nation",
+      "korean": "국가",
+      "card_korean": "국가",
+      "part-of-speech": "n.",
+      "emoji": "🌍"
+    },
+    {
+      "no": 371,
+      "english": "hidden",
+      "korean": "숨겨진, 비밀의",
+      "card_korean": "숨겨진, 비밀의",
+      "part-of-speech": "adj.",
+      "emoji": "🫣"
+    },
+    {
+      "no": 372,
+      "english": "depress",
+      "korean": "우울하게 하다",
+      "card_korean": "우울하게 하다",
+      "part-of-speech": "v.",
+      "emoji": "🌧️"
+    },
+    {
+      "no": 373,
+      "english": "grade",
+      "korean": "성적, 점수 / 학년",
+      "card_korean": "성적, 점수; 학년",
+      "part-of-speech": "n.",
+      "emoji": "📝"
+    },
+    {
+      "no": 374,
+      "english": "grassy",
+      "korean": "풀로 덮인, 풀이 우거진",
+      "card_korean": "풀로 덮인, 풀이 우거진",
+      "part-of-speech": "adj.",
+      "emoji": "🌿"
+    },
+    {
+      "no": 375,
+      "english": "university",
+      "korean": "대학",
+      "card_korean": "대학",
+      "part-of-speech": "n.",
+      "emoji": "🎓"
+    }
+  ]
+}

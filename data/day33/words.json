@@ -1,0 +1,429 @@
+{
+  "day": 33,
+  "title": "Politics",
+  "shuffle_seed": 33,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "command",
+      "korean": "명령 / 명령하다, 지휘하다, 통솔하다",
+      "test_korean": "명령; 지휘하다",
+      "pos": "n./v."
+    },
+    {
+      "number": 2,
+      "english": "policy",
+      "korean": "정책, 방침",
+      "test_korean": "정책, 방침",
+      "pos": "n."
+    },
+    {
+      "number": 3,
+      "english": "appeal",
+      "korean": "애원하다, 상소하다 / 애원, 상소",
+      "test_korean": "애원하다; 상소하다",
+      "pos": "v./n."
+    },
+    {
+      "number": 4,
+      "english": "assume",
+      "korean": "추측하다, 가정하다",
+      "test_korean": "추측하다, 가정하다",
+      "pos": "v."
+    },
+    {
+      "number": 5,
+      "english": "mayor",
+      "korean": "시장",
+      "test_korean": "시장",
+      "pos": "n."
+    },
+    {
+      "number": 6,
+      "english": "minister",
+      "korean": "장관; 성직자, 목사",
+      "test_korean": "장관; 성직자, 목사",
+      "pos": "n."
+    },
+    {
+      "number": 7,
+      "english": "deed",
+      "korean": "업적, 위업; 행위",
+      "test_korean": "업적, 위업; 행위",
+      "pos": "n."
+    },
+    {
+      "number": 8,
+      "english": "candidate",
+      "korean": "후보자, 지원자",
+      "test_korean": "후보자, 지원자",
+      "pos": "n."
+    },
+    {
+      "number": 9,
+      "english": "union",
+      "korean": "연합, 연방; 조합, 협회",
+      "test_korean": "연합, 연방; 조합",
+      "pos": "n."
+    },
+    {
+      "number": 10,
+      "english": "declare",
+      "korean": "선언하다, 표명하다",
+      "test_korean": "선언하다, 표명하다",
+      "pos": "v."
+    },
+    {
+      "number": 11,
+      "english": "official",
+      "korean": "공무원, 임원 / 공식적인, 공무상의",
+      "test_korean": "공무원, 임원; 공식적인",
+      "pos": "n./adj."
+    },
+    {
+      "number": 12,
+      "english": "unify",
+      "korean": "통합하다, 통일하다",
+      "test_korean": "통합하다, 통일하다",
+      "pos": "v."
+    },
+    {
+      "number": 13,
+      "english": "approve",
+      "korean": "승인하다, 찬성하다",
+      "test_korean": "승인하다, 찬성하다",
+      "pos": "v."
+    },
+    {
+      "number": 14,
+      "english": "election",
+      "korean": "선거, 당선",
+      "test_korean": "선거, 당선",
+      "pos": "n."
+    },
+    {
+      "number": 15,
+      "english": "conservative",
+      "korean": "보수의, 보수적인 / 보수주의자",
+      "test_korean": "보수적인; 보수주의자",
+      "pos": "adj./n."
+    },
+    {
+      "number": 16,
+      "english": "convince",
+      "korean": "설득하다, 납득시키다",
+      "test_korean": "설득하다, 납득시키다",
+      "pos": "v."
+    },
+    {
+      "number": 17,
+      "english": "make a decision",
+      "korean": "결정하다",
+      "test_korean": "결정하다",
+      "pos": "phr."
+    },
+    {
+      "number": 18,
+      "english": "committee",
+      "korean": "위원회",
+      "test_korean": "위원회",
+      "pos": "n."
+    },
+    {
+      "number": 19,
+      "english": "permit",
+      "korean": "허가하다, 허용하다",
+      "test_korean": "허가하다, 허용하다",
+      "pos": "v."
+    },
+    {
+      "number": 20,
+      "english": "result in",
+      "korean": "~을 초래하다, 야기하다",
+      "test_korean": "~을 초래하다, 야기하다",
+      "pos": "phr.v."
+    },
+    {
+      "number": 21,
+      "english": "be known as",
+      "korean": "~으로 알려져 있다",
+      "test_korean": "~으로 알려져 있다",
+      "pos": "phr."
+    },
+    {
+      "number": 22,
+      "english": "authority",
+      "korean": "권한, 권위; 당국",
+      "test_korean": "권한, 권위; 당국",
+      "pos": "n."
+    },
+    {
+      "number": 23,
+      "english": "insist",
+      "korean": "주장하다, 고집하다; 강요하다",
+      "test_korean": "주장하다, 고집하다",
+      "pos": "v."
+    },
+    {
+      "number": 24,
+      "english": "postpone",
+      "korean": "미루다, 연기하다",
+      "test_korean": "미루다, 연기하다",
+      "pos": "v."
+    },
+    {
+      "number": 25,
+      "english": "oppose",
+      "korean": "반대하다, 대항하다",
+      "test_korean": "반대하다, 대항하다",
+      "pos": "v."
+    },
+    {
+      "number": 26,
+      "english": "council",
+      "korean": "(지방) 의회; 회의, 협의",
+      "test_korean": "(지방) 의회; 회의",
+      "pos": "n."
+    },
+    {
+      "number": 27,
+      "english": "republic",
+      "korean": "공화국",
+      "test_korean": "공화국",
+      "pos": "n."
+    },
+    {
+      "number": 28,
+      "english": "democracy",
+      "korean": "민주주의; 민주 국가",
+      "test_korean": "민주주의; 민주 국가",
+      "pos": "n."
+    },
+    {
+      "number": 29,
+      "english": "government",
+      "korean": "정부, 정권; 통치, 행정",
+      "test_korean": "정부, 정권; 통치, 행정",
+      "pos": "n."
+    },
+    {
+      "number": 30,
+      "english": "civil",
+      "korean": "시민의, 국내의",
+      "test_korean": "시민의, 국내의",
+      "pos": "adj."
+    }
+  ],
+  "words": [
+    {
+      "english": "mayor",
+      "korean": "시장",
+      "card_korean": "시장",
+      "part-of-speech": "n.",
+      "emoji": "🏙️"
+    },
+    {
+      "english": "official",
+      "korean": "공무원, 임원 / 공식적인, 공무상의",
+      "card_korean": "공무원, 임원; 공식적인",
+      "part-of-speech": "n./adj.",
+      "emoji": "👔"
+    },
+    {
+      "english": "policy",
+      "korean": "정책, 방침",
+      "card_korean": "정책, 방침",
+      "part-of-speech": "n.",
+      "emoji": "📜"
+    },
+    {
+      "english": "minister",
+      "korean": "장관; 성직자, 목사",
+      "card_korean": "장관; 성직자, 목사",
+      "part-of-speech": "n.",
+      "emoji": "⛪"
+    },
+    {
+      "english": "election",
+      "korean": "선거, 당선",
+      "card_korean": "선거, 당선",
+      "part-of-speech": "n.",
+      "emoji": "🗳️"
+    },
+    {
+      "english": "government",
+      "korean": "정부, 정권; 통치, 행정",
+      "card_korean": "정부, 정권; 통치, 행정",
+      "part-of-speech": "n.",
+      "emoji": "🏛️"
+    },
+    {
+      "english": "union",
+      "korean": "연합, 연방; 조합, 협회",
+      "card_korean": "연합, 연방; 조합, 협회",
+      "part-of-speech": "n.",
+      "emoji": "🔗"
+    },
+    {
+      "english": "republic",
+      "korean": "공화국",
+      "card_korean": "공화국",
+      "part-of-speech": "n.",
+      "emoji": "🗽"
+    },
+    {
+      "english": "council",
+      "korean": "(지방) 의회; 회의, 협의",
+      "card_korean": "(지방) 의회; 회의, 협의",
+      "part-of-speech": "n.",
+      "emoji": "👥"
+    },
+    {
+      "english": "candidate",
+      "korean": "후보자, 지원자",
+      "card_korean": "후보자, 지원자",
+      "part-of-speech": "n.",
+      "emoji": "🙋"
+    },
+    {
+      "english": "committee",
+      "korean": "위원회",
+      "card_korean": "위원회",
+      "part-of-speech": "n.",
+      "emoji": "📋"
+    },
+    {
+      "english": "appeal",
+      "korean": "애원하다, 상소하다 / 애원, 상소",
+      "card_korean": "애원하다, 상소하다; 애원, 상소",
+      "part-of-speech": "v./n.",
+      "emoji": "🙏"
+    },
+    {
+      "english": "unify",
+      "korean": "통합하다, 통일하다",
+      "card_korean": "통합하다, 통일하다",
+      "part-of-speech": "v.",
+      "emoji": "🧩"
+    },
+    {
+      "english": "declare",
+      "korean": "선언하다, 표명하다",
+      "card_korean": "선언하다, 표명하다",
+      "part-of-speech": "v.",
+      "emoji": "📢"
+    },
+    {
+      "english": "deed",
+      "korean": "업적, 위업; 행위",
+      "card_korean": "업적, 위업; 행위",
+      "part-of-speech": "n.",
+      "emoji": "🏅"
+    },
+    {
+      "english": "oppose",
+      "korean": "반대하다, 대항하다",
+      "card_korean": "반대하다, 대항하다",
+      "part-of-speech": "v.",
+      "emoji": "🙅"
+    },
+    {
+      "english": "authority",
+      "korean": "권한, 권위; 당국",
+      "card_korean": "권한, 권위; 당국",
+      "part-of-speech": "n.",
+      "emoji": "🔑"
+    },
+    {
+      "english": "insist",
+      "korean": "주장하다, 고집하다; 강요하다",
+      "card_korean": "주장하다, 고집하다; 강요하다",
+      "part-of-speech": "v.",
+      "emoji": "🗯️"
+    },
+    {
+      "english": "civil",
+      "korean": "시민의, 국내의",
+      "card_korean": "시민의, 국내의",
+      "part-of-speech": "adj.",
+      "emoji": "🧑‍🤝‍🧑"
+    },
+    {
+      "english": "result in",
+      "korean": "~을 초래하다, 야기하다",
+      "card_korean": "~을 초래하다, 야기하다",
+      "part-of-speech": "phr.v.",
+      "emoji": "➡️"
+    },
+    {
+      "english": "democracy",
+      "korean": "민주주의; 민주 국가",
+      "card_korean": "민주주의; 민주 국가",
+      "part-of-speech": "n.",
+      "emoji": "🕊️"
+    },
+    {
+      "english": "permit",
+      "korean": "허가하다, 허용하다",
+      "card_korean": "허가하다, 허용하다",
+      "part-of-speech": "v.",
+      "emoji": "✅"
+    },
+    {
+      "english": "approve",
+      "korean": "승인하다, 찬성하다",
+      "card_korean": "승인하다, 찬성하다",
+      "part-of-speech": "v.",
+      "emoji": "👍"
+    },
+    {
+      "english": "assume",
+      "korean": "추측하다, 가정하다",
+      "card_korean": "추측하다, 가정하다",
+      "part-of-speech": "v.",
+      "emoji": "🤔"
+    },
+    {
+      "english": "convince",
+      "korean": "설득하다, 납득시키다",
+      "card_korean": "설득하다, 납득시키다",
+      "part-of-speech": "v.",
+      "emoji": "🗣️"
+    },
+    {
+      "english": "command",
+      "korean": "명령 / 명령하다, 지휘하다, 통솔하다",
+      "card_korean": "명령; 명령하다, 지휘하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🎖️"
+    },
+    {
+      "english": "conservative",
+      "korean": "보수의, 보수적인 / 보수주의자",
+      "card_korean": "보수적인; 보수주의자",
+      "part-of-speech": "adj./n.",
+      "emoji": "📘"
+    },
+    {
+      "english": "postpone",
+      "korean": "미루다, 연기하다",
+      "card_korean": "미루다, 연기하다",
+      "part-of-speech": "v.",
+      "emoji": "⏳"
+    },
+    {
+      "english": "be known as",
+      "korean": "~으로 알려져 있다",
+      "card_korean": "~으로 알려져 있다",
+      "part-of-speech": "phr.",
+      "emoji": "🌟"
+    },
+    {
+      "english": "make a decision",
+      "korean": "결정하다",
+      "card_korean": "결정하다",
+      "part-of-speech": "phr.",
+      "emoji": "☑️"
+    }
+  ]
+}

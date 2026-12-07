@@ -1,0 +1,30 @@
+{
+  "email": "asherjee@gmail.com",
+  "formsubmit": "https://formsubmit.co/ajax/asherjee@gmail.com",
+  "rounds": [
+    {
+      "slug": "day33",
+      "heading": "DAY 33 Politics",
+      "shortLabel": "DAY 33",
+      "topic": "Politics",
+      "name_mode": "select",
+      "names": ["Joy"]
+    },
+    {
+      "slug": "day34",
+      "heading": "DAY 34 Law & Order",
+      "shortLabel": "DAY 34",
+      "topic": "Law & Order",
+      "name_mode": "select",
+      "names": ["Joy"]
+    },
+    {
+      "slug": "unit15",
+      "heading": "Unit 15",
+      "shortLabel": "Unit 15",
+      "topic": "Unit 15",
+      "name_mode": "text",
+      "names": []
+    }
+  ]
+}

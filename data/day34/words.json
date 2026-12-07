@@ -1,0 +1,369 @@
+{
+  "day": 34,
+  "title": "Law & Order",
+  "shuffle_seed": 34,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "restrict",
+      "korean": "통제하다, 제한하다",
+      "test_korean": "제한하다, 통제하다",
+      "pos": "v."
+    },
+    {
+      "number": 2,
+      "english": "deceive",
+      "korean": "속이다, 기만하다",
+      "test_korean": "속이다, 기만하다",
+      "pos": "v."
+    },
+    {
+      "number": 3,
+      "english": "suspect",
+      "korean": "의심하다 / 용의자, 혐의자",
+      "test_korean": "의심하다; 용의자",
+      "pos": "v./n."
+    },
+    {
+      "number": 4,
+      "english": "identify",
+      "korean": "식별하다·확인하다, 동일시하다",
+      "test_korean": "식별하다, 확인하다; 동일시하다",
+      "pos": "v."
+    },
+    {
+      "number": 5,
+      "english": "sue",
+      "korean": "고소하다, 소송을 제기하다",
+      "test_korean": "고소하다, 소송을 제기하다",
+      "pos": "v."
+    },
+    {
+      "number": 6,
+      "english": "forbid",
+      "korean": "금지하다, 금하다",
+      "test_korean": "금지하다, 금하다",
+      "pos": "v."
+    },
+    {
+      "number": 7,
+      "english": "guilty",
+      "korean": "유죄의, 죄책감을 느끼는",
+      "test_korean": "유죄의; 죄책감을 느끼는",
+      "pos": "adj."
+    },
+    {
+      "number": 8,
+      "english": "jury",
+      "korean": "배심원단, 심사위원단",
+      "test_korean": "배심원단, 심사위원단",
+      "pos": "n."
+    },
+    {
+      "number": 9,
+      "english": "clue",
+      "korean": "단서, 실마리",
+      "test_korean": "단서, 실마리",
+      "pos": "n."
+    },
+    {
+      "number": 10,
+      "english": "violate",
+      "korean": "위반하다·어기다, 침해하다",
+      "test_korean": "위반하다, 어기다; 침해하다",
+      "pos": "v."
+    },
+    {
+      "number": 11,
+      "english": "confess",
+      "korean": "자백하다·고백하다, 인정하다",
+      "test_korean": "자백하다, 고백하다",
+      "pos": "v."
+    },
+    {
+      "number": 12,
+      "english": "stand for",
+      "korean": "~을 나타내다, 상징하다",
+      "test_korean": "~을 나타내다, 상징하다",
+      "pos": "phr.v."
+    },
+    {
+      "number": 13,
+      "english": "apologize",
+      "korean": "사과하다",
+      "test_korean": "사과하다",
+      "pos": "v."
+    },
+    {
+      "number": 14,
+      "english": "robbery",
+      "korean": "강도 (사건), 강탈",
+      "test_korean": "강도(사건), 강탈",
+      "pos": "n."
+    },
+    {
+      "number": 15,
+      "english": "trial",
+      "korean": "재판, 시도·시험",
+      "test_korean": "재판; 시도, 시험",
+      "pos": "n."
+    },
+    {
+      "number": 16,
+      "english": "commit",
+      "korean": "(죄를) 범하다, 위임하다·맡기다",
+      "test_korean": "(죄를) 범하다; 위임하다, 맡기다",
+      "pos": "v."
+    },
+    {
+      "number": 17,
+      "english": "look up",
+      "korean": "(정보를) 찾아보다, 올려다보다",
+      "test_korean": "(정보를) 찾아보다; 올려다보다",
+      "pos": "phr.v."
+    },
+    {
+      "number": 18,
+      "english": "obey",
+      "korean": "(명령·법 등을) 지키다, 복종하다",
+      "test_korean": "(명령·법 등을) 지키다, 복종하다",
+      "pos": "v."
+    },
+    {
+      "number": 19,
+      "english": "accuse",
+      "korean": "고발하다·기소하다, 비난하다",
+      "test_korean": "고발하다, 기소하다; 비난하다",
+      "pos": "v."
+    },
+    {
+      "number": 20,
+      "english": "illegal",
+      "korean": "불법의, 비합법적인",
+      "test_korean": "불법의, 비합법적인",
+      "pos": "adj."
+    },
+    {
+      "number": 21,
+      "english": "victim",
+      "korean": "피해자, 희생자",
+      "test_korean": "피해자, 희생자",
+      "pos": "n."
+    },
+    {
+      "number": 22,
+      "english": "murder",
+      "korean": "살인, 살해 / 살해하다",
+      "test_korean": "살인, 살해하다",
+      "pos": "n./v."
+    },
+    {
+      "number": 23,
+      "english": "sooner or later",
+      "korean": "조만간, 머지않아",
+      "test_korean": "조만간, 머지않아",
+      "pos": "idiom"
+    },
+    {
+      "number": 24,
+      "english": "witness",
+      "korean": "증인, 목격자 / 목격하다",
+      "test_korean": "증인, 목격자; 목격하다",
+      "pos": "n./v."
+    },
+    {
+      "number": 25,
+      "english": "regulate",
+      "korean": "규제하다·통제하다, (기계를) 조절하다",
+      "test_korean": "규제하다; (기계를) 조절하다",
+      "pos": "v."
+    },
+    {
+      "number": 26,
+      "english": "innocent",
+      "korean": "결백한·죄 없는, 순진한",
+      "test_korean": "결백한, 죄 없는; 순진한",
+      "pos": "adj."
+    },
+    {
+      "number": 27,
+      "english": "law",
+      "korean": "법, 법률",
+      "test_korean": "법, 법률",
+      "pos": "n."
+    },
+    {
+      "number": 28,
+      "english": "sentence",
+      "korean": "형·형벌·선고, 문장 / 선고하다",
+      "test_korean": "형, 선고; 문장",
+      "pos": "n./v."
+    },
+    {
+      "number": 29,
+      "english": "evidence",
+      "korean": "증거, 흔적",
+      "test_korean": "증거, 흔적",
+      "pos": "n."
+    },
+    {
+      "number": 30,
+      "english": "prevent",
+      "korean": "막다, 방해하다",
+      "test_korean": "막다, 방해하다",
+      "pos": "v."
+    }
+  ],
+  "words": [
+    {
+      "english": "law",
+      "korean": "법, 법률",
+      "part-of-speech": "n."
+    },
+    {
+      "english": "trial",
+      "korean": "재판, 시도·시험",
+      "part-of-speech": "n."
+    },
+    {
+      "english": "murder",
+      "korean": "살인, 살해 / 살해하다",
+      "part-of-speech": "n./v."
+    },
+    {
+      "english": "obey",
+      "korean": "(명령·법 등을) 지키다, 복종하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "commit",
+      "korean": "(죄를) 범하다, 위임하다·맡기다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "apologize",
+      "korean": "사과하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "guilty",
+      "korean": "유죄의, 죄책감을 느끼는",
+      "part-of-speech": "adj."
+    },
+    {
+      "english": "innocent",
+      "korean": "결백한·죄 없는, 순진한",
+      "part-of-speech": "adj."
+    },
+    {
+      "english": "clue",
+      "korean": "단서, 실마리",
+      "part-of-speech": "n."
+    },
+    {
+      "english": "illegal",
+      "korean": "불법의, 비합법적인",
+      "part-of-speech": "adj."
+    },
+    {
+      "english": "accuse",
+      "korean": "고발하다·기소하다, 비난하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "evidence",
+      "korean": "증거, 흔적",
+      "part-of-speech": "n."
+    },
+    {
+      "english": "witness",
+      "korean": "증인, 목격자 / 목격하다",
+      "part-of-speech": "n./v."
+    },
+    {
+      "english": "victim",
+      "korean": "피해자, 희생자",
+      "part-of-speech": "n."
+    },
+    {
+      "english": "jury",
+      "korean": "배심원단, 심사위원단",
+      "part-of-speech": "n."
+    },
+    {
+      "english": "robbery",
+      "korean": "강도 (사건), 강탈",
+      "part-of-speech": "n."
+    },
+    {
+      "english": "prevent",
+      "korean": "막다, 방해하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "suspect",
+      "korean": "의심하다 / 용의자, 혐의자",
+      "part-of-speech": "v./n."
+    },
+    {
+      "english": "sentence",
+      "korean": "형·형벌·선고, 문장 / 선고하다",
+      "part-of-speech": "n./v."
+    },
+    {
+      "english": "stand for",
+      "korean": "~을 나타내다, 상징하다",
+      "part-of-speech": "phr.v."
+    },
+    {
+      "english": "identify",
+      "korean": "식별하다·확인하다, 동일시하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "violate",
+      "korean": "위반하다·어기다, 침해하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "sue",
+      "korean": "고소하다, 소송을 제기하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "deceive",
+      "korean": "속이다, 기만하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "confess",
+      "korean": "자백하다·고백하다, 인정하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "restrict",
+      "korean": "통제하다, 제한하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "regulate",
+      "korean": "규제하다·통제하다, (기계를) 조절하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "forbid",
+      "korean": "금지하다, 금하다",
+      "part-of-speech": "v."
+    },
+    {
+      "english": "sooner or later",
+      "korean": "조만간, 머지않아",
+      "part-of-speech": "idiom"
+    },
+    {
+      "english": "look up",
+      "korean": "(정보를) 찾아보다, 올려다보다",
+      "part-of-speech": "phr.v."
+    }
+  ]
+}
