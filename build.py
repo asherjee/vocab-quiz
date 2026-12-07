@@ -760,7 +760,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   }
 
   async function sendResult(finished) {
-    if (!DATA.formsubmit) return { ok: false, reason: "no-endpoint" };
+    if (!DATA.web3forms || !DATA.accessKey) return { ok: false, reason: "no-endpoint" };
     if (finished && state.sentFinish) return { ok: true, skipped: true };
     if (!finished && state.sentFirst) return { ok: true, skipped: true };
     setMailStatus("wait", "결과를 보내는 중이에요…");
@@ -772,10 +772,14 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     const round = DATA.shortLabel;
     const line = resultLine(when);
     state.copyText = line;
+    const subject = finished
+      ? "[단어시험] " + round + " " + name + " 완료"
+      : "[단어시험] " + round + " " + name + " 1차 " + first_score;
     const payload = {
-      _subject: "[단어시험] " + round + " " + name + " " + first_score,
-      _template: "table",
-      _captcha: "false",
+      access_key: DATA.accessKey,
+      subject: subject,
+      from_name: "단어시험",
+      botcheck: "",
       round: round,
       name: name,
       date: when.stamp,
@@ -787,7 +791,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       result_line: line
     };
     try {
-      const res = await fetch(DATA.formsubmit, {
+      const res = await fetch(DATA.web3forms, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
@@ -1012,14 +1016,15 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
 '''
 
 
-def render_quiz(round_meta: dict, items: list[dict], formsubmit: str) -> str:
+def render_quiz(round_meta: dict, items: list[dict], endpoint: str, access_key: str) -> str:
     data = {
         "heading": round_meta["heading"],
         "shortLabel": round_meta["shortLabel"],
         "topic": round_meta.get("topic") or round_meta["heading"],
         "nameMode": round_meta.get("name_mode") or "text",
         "names": round_meta.get("names") or [],
-        "formsubmit": formsubmit,
+        "web3forms": endpoint,
+        "accessKey": access_key,
         "words": items,
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
@@ -1056,7 +1061,8 @@ def copy_icons(slug: str) -> Path:
 
 def build_all() -> None:
     cfg = load_rounds()
-    formsubmit = cfg.get("formsubmit") or ""
+    endpoint = cfg.get("web3forms") or "https://api.web3forms.com/submit"
+    access_key = cfg.get("access_key") or ""
     (ROOT / "quizzes").mkdir(exist_ok=True)
     (ROOT / "icons").mkdir(exist_ok=True)
     counts: dict[str, int] = {}
@@ -1070,7 +1076,7 @@ def build_all() -> None:
         copy_icons(slug)
         items = load_items(data, f"../icons/{slug}", icons_dir)
         counts[slug] = len(items)
-        html = render_quiz(r, items, formsubmit)
+        html = render_quiz(r, items, endpoint, access_key)
         out = ROOT / "quizzes" / f"{slug}.html"
         out.write_text(html, encoding="utf-8")
         print(f"Wrote {out} ({len(items)} words)")

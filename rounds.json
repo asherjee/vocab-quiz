@@ -1,6 +1,7 @@
 {
   "email": "asherjee@gmail.com",
-  "formsubmit": "https://formsubmit.co/ajax/asherjee@gmail.com",
+  "web3forms": "https://api.web3forms.com/submit",
+  "access_key": "5c5dcc3d-d185-41d1-a7a7-2a798219f18c",
   "rounds": [
     {
       "slug": "day33",
@@ -8,7 +9,9 @@
       "shortLabel": "DAY 33",
       "topic": "Politics",
       "name_mode": "select",
-      "names": ["Joy"]
+      "names": [
+        "Joy"
+      ]
     },
     {
       "slug": "day34",
@@ -16,7 +19,9 @@
       "shortLabel": "DAY 34",
       "topic": "Law & Order",
       "name_mode": "select",
-      "names": ["Joy"]
+      "names": [
+        "Joy"
+      ]
     },
     {
       "slug": "unit15",
