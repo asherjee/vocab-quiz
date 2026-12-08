@@ -538,6 +538,41 @@
       return {ok:true,balance:x.balance,today:x.day===date?x.today:null,
         canEarn:eligibility,submitted:submitted};
     }
+    // Keep the existing fallback intact: it may be updated asynchronously by the index.
+    var oldHomeCredit = hasIndex ? document.getElementById("creditBox") : null;
+    var homeCredit = null;
+    if (oldHomeCredit) {
+      var section = document.createElement("div");
+      section.className = "credit";
+      section.id = "vocab-home-credit-display";
+      section.hidden = true;
+      section.style.display = "none";
+      section.setAttribute("aria-live","polite");
+      var title = document.createElement("div");
+      title.className = "label";
+      title.textContent = "내 크레딧";
+      var number = document.createElement("div");
+      number.className = "big";
+      var increased = document.createElement("strong");
+      increased.className = "eq";
+      increased.style.cssText = "display:inline-block;padding:.28em .7em;border-radius:999px;background:#edfaf2;color:#115c39;font-size:1.08rem";
+      section.append(title,number,increased);
+      oldHomeCredit.after(section);
+      homeCredit = {section:section,number:number,increased:increased};
+    }
+    function showHomeCredit(data) {
+      if (!homeCredit) return;
+      var visible = data && data.ok === true;
+      if (visible) {
+        var balanceText = data.balance.toLocaleString("ko-KR") + "개";
+        var todayText = data.today === null ? "오늘 크레딧 집계 중" : "오늘 +" + data.today.toLocaleString("ko-KR") + "개";
+        if (homeCredit.number.textContent !== balanceText) homeCredit.number.textContent = balanceText;
+        if (homeCredit.increased.textContent !== todayText) homeCredit.increased.textContent = todayText;
+      }
+      oldHomeCredit.style.display = visible ? "none" : "";
+      homeCredit.section.hidden = !visible;
+      homeCredit.section.style.display = visible ? "" : "none";
+    }
     var mounts = (hasExam ? [start, quiz, summary] : []).map(function (anchor, index) {
       var card = document.createElement("div");
       card.hidden = true;
@@ -598,6 +633,7 @@
       }
       window[callbackName] = function (response) {
         var data = readDisplay(response);
+        showHomeCredit(data);
         if (data && data.ok === true) {
           mounts.forEach(function(m) {
             var a = "크레딧 " + data.balance.toLocaleString("ko-KR") + "개";
