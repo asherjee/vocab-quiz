@@ -253,4 +253,213 @@ CREDIT_JS = r"""
     fmt.formatToParts(new Date()).forEach((p) => { if (p.type !== "literal") parts[p.type] = p.value; });
     return parts.year + "-" + parts.month + "-" + parts.day;
   }
+
+  var CREDIT_PENDING_KEY = "vocab-quiz-pending-credits";
+  var CREDIT_PENDING_MAX_MS = 45 * 60 * 1000;
+
+  function creditRewardedCountToday(entries, name, day) {
+    const seen = {};
+    let n = 0;
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.date !== day || e.type !== "earn") return;
+      if (Number(e.credits || 0) > 0 && !seen[e.round]) {
+        seen[e.round] = true;
+        n += 1;
+      }
+    });
+    return n;
+  }
+
+  function creditRoundLockedToday(entries, name, roundLabel, day) {
+    return (entries || []).some((e) => {
+      if (e.name !== name || e.date !== day) return false;
+      if (e.type !== "earn" && e.type !== "bonus") return false;
+      if (creditIsTodayReview(roundLabel) && creditIsTodayReview(e.round)) return true;
+      if (creditIsMix(roundLabel) && creditIsMix(e.round)) return true;
+      return e.round === roundLabel;
+    });
+  }
+
+  function creditEstimateAward(entries, name, roundLabel, firstScore, total, day, labels, ledgerLoaded) {
+    name = String(name || "").trim();
+    roundLabel = String(roundLabel || "").trim();
+    firstScore = Number(firstScore);
+    total = Number(total);
+    const out = { credits: null, unsure: false, reason: "" };
+    if (!name || String(name).toUpperCase() === "TEST") {
+      out.credits = 0;
+      out.reason = "ignored";
+      return out;
+    }
+    if (!roundLabel || !(total > 0) || !Number.isFinite(firstScore)) {
+      out.unsure = true;
+      out.reason = "incomplete";
+      return out;
+    }
+    if (ledgerLoaded === false) {
+      out.unsure = true;
+      out.reason = "no-ledger";
+      return out;
+    }
+    entries = entries || [];
+    if (creditIsMix(roundLabel)) {
+      out.credits = 0;
+      out.reason = "mix";
+      return out;
+    }
+    const isReview = creditIsTodayReview(roundLabel);
+    if (isReview) roundLabel = "오늘의 복습";
+    if (creditRoundLockedToday(entries, name, roundLabel, day)) {
+      out.credits = 0;
+      out.reason = "already-today";
+      return out;
+    }
+    if (isReview) {
+      if (!Array.isArray(labels)) {
+        out.unsure = true;
+        out.reason = "no-labels";
+        return out;
+      }
+      const assigned = creditAssignedReview(entries, name, day, labels);
+      if (!assigned) {
+        out.credits = 0;
+        out.reason = "no-review";
+        return out;
+      }
+      if (firstScore < creditReviewNeeded(total)) {
+        out.credits = 0;
+        out.reason = "below";
+        return out;
+      }
+      if (creditRewardedCountToday(entries, name, day) >= 2) {
+        out.credits = 0;
+        out.reason = "cap";
+        return out;
+      }
+      out.credits = 5 + (firstScore === total ? 3 : 0);
+      out.reason = "review";
+      return out;
+    }
+    const att = creditAttempts(entries, name, day);
+    if (roundLabel && att[roundLabel]) {
+      out.credits = 0;
+      out.reason = "practice";
+      return out;
+    }
+    if (firstScore < creditNewNeeded(total)) {
+      out.credits = 0;
+      out.reason = "below";
+      return out;
+    }
+    if (creditRewardedCountToday(entries, name, day) >= 2) {
+      out.credits = 0;
+      out.reason = "cap";
+      return out;
+    }
+    out.credits = 5 + (firstScore === total ? 3 : 0);
+    out.reason = "new";
+    return out;
+  }
+
+  function creditPendingStorage() {
+    try { return globalThis.localStorage; } catch (err) { return null; }
+  }
+  function creditLoadPending() {
+    try {
+      const raw = creditPendingStorage() && creditPendingStorage().getItem(CREDIT_PENDING_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (err) {
+      return [];
+    }
+  }
+  function creditSavePending(list) {
+    try {
+      const store = creditPendingStorage();
+      if (store) store.setItem(CREDIT_PENDING_KEY, JSON.stringify(list || []));
+    } catch (err) {}
+  }
+  function creditUpsertPending(rec) {
+    if (!rec || !rec.session_id) return rec;
+    const list = creditLoadPending().filter((p) => p.session_id !== rec.session_id);
+    list.push(rec);
+    creditSavePending(list);
+    return rec;
+  }
+  function creditMakePending(opts) {
+    opts = opts || {};
+    const est = creditEstimateAward(
+      opts.entries || [],
+      opts.name,
+      opts.round,
+      opts.firstScore,
+      opts.total,
+      opts.day,
+      opts.labels,
+      opts.ledgerLoaded
+    );
+    return creditUpsertPending({
+      name: String(opts.name || "").trim(),
+      round: String(opts.round || "").trim(),
+      session_id: String(opts.session_id || "").trim(),
+      first_score: Number(opts.firstScore),
+      total: Number(opts.total),
+      expected: est.unsure ? null : Number(est.credits || 0),
+      date: opts.day || "",
+      created_at: opts.created_at || Date.now()
+    });
+  }
+  function creditPendingHasSession(entries, sessionId) {
+    if (!sessionId) return false;
+    return (entries || []).some((e) => e && e.session_id === sessionId);
+  }
+  function creditPendingMatched(entries, rec) {
+    if (!rec) return false;
+    if (creditPendingHasSession(entries, rec.session_id)) return true;
+    const score = rec.first_score + "/" + rec.total;
+    return (entries || []).some((e) => (
+      e && (e.type === "earn" || e.type === "bonus")
+      && e.name === rec.name
+      && e.round === rec.round
+      && e.date === rec.date
+      && e.first_score === score
+    ));
+  }
+  function creditReconcilePending(entries, now) {
+    now = now || Date.now();
+    const list = creditLoadPending();
+    const kept = list.filter((p) => {
+      if (p.created_at && (now - Number(p.created_at)) > CREDIT_PENDING_MAX_MS) return false;
+      if (creditPendingMatched(entries, p)) return false;
+      return true;
+    });
+    if (kept.length !== list.length) creditSavePending(kept);
+    return kept;
+  }
+  function creditPendingForName(name, entries, now) {
+    const list = (entries != null) ? creditReconcilePending(entries, now) : creditLoadPending();
+    name = String(name || "");
+    return list.filter((p) => p.name === name);
+  }
+  function creditPendingStatusText(p) {
+    if (!p || p.expected == null) {
+      return "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
+    }
+    const n = Number(p.expected || 0);
+    if (n > 0) {
+      return "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (예상 +" + n + ")";
+    }
+    return "이번 시험은 크레딧이 없을 거예요. 기록이 되면 확인돼요.";
+  }
+  function creditPendingListText(p) {
+    const round = (p && p.round) ? p.round : "시험";
+    if (!p || p.expected == null) {
+      return "기록 중 ⏳ " + round + " · 확인 중 · 보통 15분 안에 들어와요";
+    }
+    const n = Number(p.expected || 0);
+    if (n > 0) {
+      return "기록 중 ⏳ " + round + " · 예상 +" + n + " · 보통 15분 안에 들어와요";
+    }
+    return "기록 중 ⏳ " + round + " · 크레딧 없음 예정";
+  }
 """

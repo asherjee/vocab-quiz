@@ -56,6 +56,141 @@ def rec(data, **kw):
     return L.record_result(data, **defaults)
 
 
+
+def _run_node(script: str) -> str:
+    node = shutil.which("node")
+    if not node:
+        return ""
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / "t.js"
+        f.write_text(script, encoding="utf-8")
+        out = subprocess.check_output([node, str(f)], text=True)
+    return out.strip()
+
+
+def test_pending_credits_js() -> None:
+    node = shutil.which("node")
+    if not node:
+        print("        (node not found, skipping)")
+        return
+    import credit_js
+
+    labels = ["DAY 33", "DAY 34", "DAY 35"]
+    cases = []
+    # new 80% floor
+    cases.append(("new-17/22", fresh(), "Joy", "DAY 33", 17, 22, "2026-12-07", labels, 5))
+    cases.append(("new-16/22", fresh(), "Joy", "DAY 33", 16, 22, "2026-12-07", labels, 0))
+    cases.append(("new-25/25", fresh(), "Joy", "DAY 33", 25, 25, "2026-12-07", labels, 8))
+    # review 90% floor after past rounds
+    drev = fresh()
+    _two_rounds_done(drev)
+    cases.append(("rev-22/25", drev, "Joy", "오늘의 복습", 22, 25, "2026-12-03", labels, 5))
+    drev2 = fresh()
+    _two_rounds_done(drev2)
+    cases.append(("rev-21/25", drev2, "Joy", "오늘의 복습", 21, 25, "2026-12-03", labels, 0))
+    drev3 = fresh()
+    _two_rounds_done(drev3)
+    cases.append(("rev-20/20", drev3, "Joy", "오늘의 복습", 20, 20, "2026-12-03", labels, 8))
+    # practice: named past round
+    dpr = fresh()
+    _two_rounds_done(dpr)
+    cases.append(("practice", dpr, "Joy", "DAY 33", 30, 30, "2026-12-03", labels, 0))
+    # already used today
+    dal = fresh()
+    rec(dal, round_label="DAY 33", first_score=24, total=30, session_id="al1", day="2026-12-07")
+    cases.append(("already", dal, "Joy", "DAY 33", 30, 30, "2026-12-07", labels, 0))
+    # daily cap
+    dcap = fresh()
+    rec(dcap, round_label="DAY 33", first_score=24, total=30, session_id="c1", day="2026-12-07")
+    rec(dcap, round_label="DAY 34", first_score=30, total=30, session_id="c2", day="2026-12-07")
+    cases.append(("cap", dcap, "Joy", "DAY 35", 30, 30, "2026-12-07", labels, 0))
+    # no review history
+    cases.append(("no-rev", fresh(), "Ian", "오늘의 복습", 20, 20, "2026-12-07", ["Unit 15"], 0))
+
+    payload = []
+    expected = []
+    for key, data, name, rnd, score, total, day, labs, _exp in cases:
+        # python record on a copy
+        d2 = json.loads(json.dumps(data))
+        r = L.record_result(
+            d2, name=name, round_label=rnd, first_score=score, total=total,
+            attempts=1, day=day, time="12:00", session_id="est-" + key, kid_rounds=labs,
+        )
+        expected.append({"key": key, "credits": int(r.get("total_awarded") or 0)})
+        payload.append({
+            "key": key,
+            "entries": data["entries"],
+            "name": name,
+            "round": rnd,
+            "score": score,
+            "total": total,
+            "day": day,
+            "labels": labs,
+        })
+
+    script = (
+        "const mem = {};\n"
+        "global.localStorage = { getItem: (k) => (k in mem ? mem[k] : null),\n"
+        "  setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };\n"
+        + credit_js.CREDIT_JS + "\n"
+        "const cases = " + json.dumps(payload, ensure_ascii=False) + ";\n"
+        "const out = cases.map((c) => {\n"
+        "  const est = creditEstimateAward(c.entries, c.name, c.round, c.score, c.total, c.day, c.labels, true);\n"
+        "  return {key: c.key, credits: est.unsure ? null : Number(est.credits || 0), reason: est.reason};\n"
+        "});\n"
+        "console.log(JSON.stringify(out));\n"
+    )
+    raw = _run_node(script)
+    check(bool(raw), "node produced no output")
+    got = {row["key"]: row for row in json.loads(raw)}
+    for row in expected:
+        g = got[row["key"]]
+        check(g["credits"] == row["credits"], f"{row['key']}: js={g} py={row}")
+
+    # no ledger -> unsure / 확인 중
+    script2 = (
+        "const mem = {};\n"
+        "global.localStorage = { getItem: (k) => (k in mem ? mem[k] : null),\n"
+        "  setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };\n"
+        + credit_js.CREDIT_JS + "\n"
+        "const est = creditEstimateAward([], 'Joy', 'DAY 33', 30, 30, '2026-12-07', ['DAY 33'], false);\n"
+        "const rec = creditMakePending({entries: [], ledgerLoaded: false, name: 'Joy', round: 'DAY 33',\n"
+        "  firstScore: 30, total: 30, day: '2026-12-07', labels: ['DAY 33'], session_id: 's-unsure'});\n"
+        "const msg = creditPendingStatusText(rec);\n"
+        "const yes = creditPendingStatusText({expected: 8, round: 'DAY 33'});\n"
+        "const zero = creditPendingStatusText({expected: 0, round: 'DAY 33'});\n"
+        "creditSavePending([]);\n"
+        "creditUpsertPending({name:'Joy', round:'DAY 33', session_id:'keep', first_score:30, total:30, expected:8, date:'2026-12-07', created_at: Date.now()});\n"
+        "creditUpsertPending({name:'Joy', round:'DAY 34', session_id:'gone-sid', first_score:30, total:30, expected:8, date:'2026-12-07', created_at: Date.now()});\n"
+        "creditUpsertPending({name:'Ian', round:'Unit 15', session_id:'old', first_score:25, total:25, expected:8, date:'2026-12-07', created_at: Date.now() - 46*60*1000});\n"
+        "const entries = [{type:'earn', name:'Joy', round:'DAY 34', session_id:'gone-sid', first_score:'30/30', date:'2026-12-07', credits:8}];\n"
+        "const left = creditReconcilePending(entries, Date.now());\n"
+        "const joy = creditPendingForName('Joy', entries);\n"
+        "console.log(JSON.stringify({unsure: est.unsure, recExpected: rec.expected, msg, yes, zero,\n"
+        "  left: left.map(p => p.session_id), joy: joy.map(p => p.session_id)}));\n"
+    )
+    raw2 = _run_node(script2)
+    info = json.loads(raw2)
+    check(info["unsure"] is True and info["recExpected"] is None, info)
+    check("확인 중" in info["msg"], info["msg"])
+    check("예상 +8" in info["yes"], info["yes"])
+    check("크레딧이 없을" in info["zero"], info["zero"])
+    check(info["left"] == ["keep"] and info["joy"] == ["keep"], info)
+
+    site = Path(__file__).resolve().parent
+    unit = (site / "quizzes" / "unit15.html").read_text(encoding="utf-8")
+    check("creditMakePending" in unit, "quiz missing pending helper")
+    check("크레딧 기록 중 ⏳ 보통 15분 안에 들어와요" in unit, "quiz pending copy")
+    check("id=\"creditPendingQuiz\"" in unit, "pending slot")
+    joy = (site / "joy" / "index.html").read_text(encoding="utf-8")
+    check("기록 중" in joy and "pendingCredits" in joy, "kid pending UI")
+    cred = (site / "credits.html").read_text(encoding="utf-8")
+    check("credit-helpers.js" in cred and "pending-lines" in cred, "credits pending UI")
+    helpers = site / "credit-helpers.js"
+    check(helpers.is_file() and "creditReconcilePending" in helpers.read_text(encoding="utf-8"), "helpers file")
+    check("api.web3forms.com" not in script and "api.web3forms.com" not in script2, "tests must not hit mail")
+
+
 def run_tests() -> int:
     tests = [
         test_threshold_and_bonus,
@@ -94,6 +229,7 @@ def run_tests() -> int:
         test_void_clears_lifetime_and_daily_slot,
         test_credit_wording_is_either_or,
         test_box_given_and_unclaimed,
+        test_pending_credits_js,
     ] + run_study_tests()
     passed = 0
     failed = 0

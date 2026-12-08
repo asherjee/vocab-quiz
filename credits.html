@@ -83,6 +83,19 @@
       font-weight: 700;
       text-decoration: none;
     }
+    .pending-lines {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #FFF8E8;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    .pending-lines.show { display: block; }
+    .pending-line + .pending-line { margin-top: 6px; }
     .err { color: #B42318; font-weight: 600; }
     footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 20px; }
     .nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
@@ -126,6 +139,7 @@
   </div>
   <script src="boxes-config.js"></script>
   <script src="gem.js"></script>
+  <script src="credit-helpers.js"></script>
   <script>
   const TYPES = { earn: "받음", bonus: "보너스", spend: "사용", adjust: "조정", box_given: "보석 상자" };
   const params = new URLSearchParams(location.search);
@@ -159,6 +173,19 @@
     </div>`;
   }
 
+  let pendingTimer = null;
+  function schedulePendingPoll(data) {
+    if (typeof creditReconcilePending !== "function") return;
+    let list = creditReconcilePending((data && data.entries) || []);
+    if (filterName) list = list.filter((p) => p.name === filterName);
+    if (list.length && !pendingTimer) {
+      pendingTimer = setInterval(() => { load(); }, 60000);
+    }
+    if (!list.length && pendingTimer) {
+      clearInterval(pendingTimer);
+      pendingTimer = null;
+    }
+  }
   async function load() {
     const box = document.getElementById("balances");
     const log = document.getElementById("log");
@@ -181,9 +208,25 @@
         const bal = (children[n] && children[n].balance) || 0;
         const earned = gemLifetimeEarned(data.entries || [], n);
         const given = (typeof gemGivenBoxes === "function") ? gemGivenBoxes(data.entries || [], n) : [];
-        box.appendChild(renderBalanceCard(n, bal, earned, given));
+        const card = renderBalanceCard(n, bal, earned, given);
+        if (typeof creditPendingForName === "function") {
+          const list = creditPendingForName(n, data.entries || []);
+          if (list.length) {
+            const wrap = document.createElement("div");
+            wrap.className = "pending-lines show";
+            list.forEach((p) => {
+              const row = document.createElement("div");
+              row.className = "pending-line";
+              row.textContent = creditPendingListText(p);
+              wrap.appendChild(row);
+            });
+            card.appendChild(wrap);
+          }
+        }
+        box.appendChild(card);
         gemRevealMilestones(n, earned);
       });
+      schedulePendingPoll(data);
       let entries = data.entries || [];
       entries = entries.filter((e) => e.type !== "skip" && e.type !== "void" && e.name !== "system");
       if (filterName) entries = entries.filter((e) => e.name === filterName);
@@ -194,6 +237,10 @@
       log.innerHTML = '<p class="err">크레딧을 불러오지 못했어요. 조금 있다가 다시 열어 보세요.</p>';
     }
   }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") load();
+  });
+  window.addEventListener("pageshow", () => { load(); });
   load();
   </script>
 </body>

@@ -292,6 +292,17 @@
     .mail-status.ok { background: var(--ok-bg); color: var(--ok); }
     .mail-status.bad { background: var(--bad-bg); color: var(--bad); }
     .mail-status.wait { background: var(--card); color: var(--navy); }
+    .credit-pending {
+      display: none;
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FFF8E8;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+    }
+    .credit-pending.show { display: block; }
     .summary-list { margin: 0; padding: 0; list-style: none; }
     .summary-list li {
       display: flex;
@@ -375,6 +386,7 @@
         <p>정말 잘했어요. 수고했어요!</p>
       </div>
       <div class="mail-status" id="mailStatusQuiz"></div>
+      <div class="credit-pending" id="creditPendingQuiz"></div>
       <div id="creditTeaserQuiz"></div>
       <div class="btn-row after-grade" id="afterActions" style="display:none;">
         <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
@@ -392,6 +404,7 @@
         <h2 style="margin:0 0 12px;color:var(--navy);">시험 결과</h2>
         <ul class="summary-list" id="summaryList"></ul>
         <div class="mail-status" id="mailStatusSummary"></div>
+        <div class="credit-pending" id="creditPendingSummary"></div>
         <div id="creditTeaserSummary"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
@@ -481,7 +494,10 @@
     finished: false,
     copyText: "",
     sentFirst: false,
-    sentFinish: false
+    sentFinish: false,
+    pendingStored: false,
+    ledgerEntries: [],
+    ledgerLoaded: false
   };
 
   function assignedName() {
@@ -777,6 +793,48 @@
     };
   }
 
+  function showPendingCreditNote(rec) {
+    const text = (typeof creditPendingStatusText === "function")
+      ? creditPendingStatusText(rec)
+      : "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
+    ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.className = "credit-pending show";
+      el.textContent = text;
+    });
+  }
+
+  function clearPendingCreditNote() {
+    ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.className = "credit-pending";
+      el.textContent = "";
+    });
+  }
+
+  let resultPendingTimer = null;
+  async function pollPendingOnResult() {
+    if (typeof creditReconcilePending !== "function" || !state.sessionId) return;
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const left = creditReconcilePending(data.entries || []);
+      const still = left.some((p) => p.session_id === state.sessionId);
+      if (!still && creditPendingHasSession(data.entries || [], state.sessionId)) {
+        ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.className = "credit-pending show";
+          el.textContent = "크레딧 기록이 반영됐어요 ✅ 잔액은 크레딧 페이지에서 볼 수 있어요.";
+        });
+        if (resultPendingTimer) { clearInterval(resultPendingTimer); resultPendingTimer = null; }
+      }
+    } catch (err) {}
+  }
+
   async function sendResult(finished) {
     if (!DATA.web3forms || !DATA.accessKey) return { ok: false, reason: "no-endpoint" };
     if (finished && state.sentFinish) return { ok: true, skipped: true };
@@ -807,6 +865,21 @@
     };
     // Persist first so a closed tab or failed network can resend on the next page load.
     if (typeof gemQueueMail === "function") gemQueueMail(kind, payload);
+    if (typeof creditMakePending === "function" && state.firstScore != null && state.firstTotal && !state.pendingStored) {
+      const rec = creditMakePending({
+        entries: state.ledgerEntries || [],
+        ledgerLoaded: !!state.ledgerLoaded,
+        name: assignedName() || state.name,
+        round: DATA.shortLabel,
+        firstScore: state.firstScore,
+        total: state.firstTotal,
+        day: (typeof creditTodaySeoul === "function") ? creditTodaySeoul() : "",
+        labels: DATA.labels || [],
+        session_id: payload.session_id
+      });
+      state.pendingStored = true;
+      showPendingCreditNote(rec);
+    }
     const markBad = () => {
       setMailStatus("bad", "결과를 바로 보내지 못했어요. 다시 시도하고 있어요. ‘결과 복사’로도 보낼 수 있어요.");
     };
@@ -839,8 +912,18 @@
       }
     } catch (err) {}
     let pending = 0;
-    if (state.firstTotal && state.firstScore != null && state.firstScore * 10 >= state.firstTotal * 8) {
-      pending = 5 + (state.firstScore === state.firstTotal ? 3 : 0);
+    if (typeof creditEstimateAward === "function" && state.firstTotal && state.firstScore != null) {
+      const est = creditEstimateAward(
+        state.ledgerEntries || [],
+        state.name || (DATA.kid || ""),
+        DATA.shortLabel,
+        state.firstScore,
+        state.firstTotal,
+        creditTodaySeoul(),
+        DATA.labels || [],
+        state.ledgerLoaded !== false
+      );
+      if (!est.unsure && Number(est.credits || 0) > 0) pending = Number(est.credits);
     }
     const opts = { name: state.name || (DATA.kid || ""), earned: earned, pending: pending };
     gemMountTeaser($("creditTeaserQuiz"), opts);
@@ -880,7 +963,12 @@
     $("scoreBanner").scrollIntoView({ behavior: "smooth", block: "start" });
 
     if (state.round === 1) {
-      sendResult(allCorrect);
+      sendResult(allCorrect).then(() => {
+        if (state.pendingStored && !resultPendingTimer) {
+          resultPendingTimer = setInterval(pollPendingOnResult, 60000);
+          pollPendingOnResult();
+        }
+      });
       showCreditTeaser();
     } else if (allCorrect) {
       sendResult(true);
@@ -1299,6 +1387,215 @@
     return parts.year + "-" + parts.month + "-" + parts.day;
   }
 
+  var CREDIT_PENDING_KEY = "vocab-quiz-pending-credits";
+  var CREDIT_PENDING_MAX_MS = 45 * 60 * 1000;
+
+  function creditRewardedCountToday(entries, name, day) {
+    const seen = {};
+    let n = 0;
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.date !== day || e.type !== "earn") return;
+      if (Number(e.credits || 0) > 0 && !seen[e.round]) {
+        seen[e.round] = true;
+        n += 1;
+      }
+    });
+    return n;
+  }
+
+  function creditRoundLockedToday(entries, name, roundLabel, day) {
+    return (entries || []).some((e) => {
+      if (e.name !== name || e.date !== day) return false;
+      if (e.type !== "earn" && e.type !== "bonus") return false;
+      if (creditIsTodayReview(roundLabel) && creditIsTodayReview(e.round)) return true;
+      if (creditIsMix(roundLabel) && creditIsMix(e.round)) return true;
+      return e.round === roundLabel;
+    });
+  }
+
+  function creditEstimateAward(entries, name, roundLabel, firstScore, total, day, labels, ledgerLoaded) {
+    name = String(name || "").trim();
+    roundLabel = String(roundLabel || "").trim();
+    firstScore = Number(firstScore);
+    total = Number(total);
+    const out = { credits: null, unsure: false, reason: "" };
+    if (!name || String(name).toUpperCase() === "TEST") {
+      out.credits = 0;
+      out.reason = "ignored";
+      return out;
+    }
+    if (!roundLabel || !(total > 0) || !Number.isFinite(firstScore)) {
+      out.unsure = true;
+      out.reason = "incomplete";
+      return out;
+    }
+    if (ledgerLoaded === false) {
+      out.unsure = true;
+      out.reason = "no-ledger";
+      return out;
+    }
+    entries = entries || [];
+    if (creditIsMix(roundLabel)) {
+      out.credits = 0;
+      out.reason = "mix";
+      return out;
+    }
+    const isReview = creditIsTodayReview(roundLabel);
+    if (isReview) roundLabel = "오늘의 복습";
+    if (creditRoundLockedToday(entries, name, roundLabel, day)) {
+      out.credits = 0;
+      out.reason = "already-today";
+      return out;
+    }
+    if (isReview) {
+      if (!Array.isArray(labels)) {
+        out.unsure = true;
+        out.reason = "no-labels";
+        return out;
+      }
+      const assigned = creditAssignedReview(entries, name, day, labels);
+      if (!assigned) {
+        out.credits = 0;
+        out.reason = "no-review";
+        return out;
+      }
+      if (firstScore < creditReviewNeeded(total)) {
+        out.credits = 0;
+        out.reason = "below";
+        return out;
+      }
+      if (creditRewardedCountToday(entries, name, day) >= 2) {
+        out.credits = 0;
+        out.reason = "cap";
+        return out;
+      }
+      out.credits = 5 + (firstScore === total ? 3 : 0);
+      out.reason = "review";
+      return out;
+    }
+    const att = creditAttempts(entries, name, day);
+    if (roundLabel && att[roundLabel]) {
+      out.credits = 0;
+      out.reason = "practice";
+      return out;
+    }
+    if (firstScore < creditNewNeeded(total)) {
+      out.credits = 0;
+      out.reason = "below";
+      return out;
+    }
+    if (creditRewardedCountToday(entries, name, day) >= 2) {
+      out.credits = 0;
+      out.reason = "cap";
+      return out;
+    }
+    out.credits = 5 + (firstScore === total ? 3 : 0);
+    out.reason = "new";
+    return out;
+  }
+
+  function creditPendingStorage() {
+    try { return globalThis.localStorage; } catch (err) { return null; }
+  }
+  function creditLoadPending() {
+    try {
+      const raw = creditPendingStorage() && creditPendingStorage().getItem(CREDIT_PENDING_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (err) {
+      return [];
+    }
+  }
+  function creditSavePending(list) {
+    try {
+      const store = creditPendingStorage();
+      if (store) store.setItem(CREDIT_PENDING_KEY, JSON.stringify(list || []));
+    } catch (err) {}
+  }
+  function creditUpsertPending(rec) {
+    if (!rec || !rec.session_id) return rec;
+    const list = creditLoadPending().filter((p) => p.session_id !== rec.session_id);
+    list.push(rec);
+    creditSavePending(list);
+    return rec;
+  }
+  function creditMakePending(opts) {
+    opts = opts || {};
+    const est = creditEstimateAward(
+      opts.entries || [],
+      opts.name,
+      opts.round,
+      opts.firstScore,
+      opts.total,
+      opts.day,
+      opts.labels,
+      opts.ledgerLoaded
+    );
+    return creditUpsertPending({
+      name: String(opts.name || "").trim(),
+      round: String(opts.round || "").trim(),
+      session_id: String(opts.session_id || "").trim(),
+      first_score: Number(opts.firstScore),
+      total: Number(opts.total),
+      expected: est.unsure ? null : Number(est.credits || 0),
+      date: opts.day || "",
+      created_at: opts.created_at || Date.now()
+    });
+  }
+  function creditPendingHasSession(entries, sessionId) {
+    if (!sessionId) return false;
+    return (entries || []).some((e) => e && e.session_id === sessionId);
+  }
+  function creditPendingMatched(entries, rec) {
+    if (!rec) return false;
+    if (creditPendingHasSession(entries, rec.session_id)) return true;
+    const score = rec.first_score + "/" + rec.total;
+    return (entries || []).some((e) => (
+      e && (e.type === "earn" || e.type === "bonus")
+      && e.name === rec.name
+      && e.round === rec.round
+      && e.date === rec.date
+      && e.first_score === score
+    ));
+  }
+  function creditReconcilePending(entries, now) {
+    now = now || Date.now();
+    const list = creditLoadPending();
+    const kept = list.filter((p) => {
+      if (p.created_at && (now - Number(p.created_at)) > CREDIT_PENDING_MAX_MS) return false;
+      if (creditPendingMatched(entries, p)) return false;
+      return true;
+    });
+    if (kept.length !== list.length) creditSavePending(kept);
+    return kept;
+  }
+  function creditPendingForName(name, entries, now) {
+    const list = (entries != null) ? creditReconcilePending(entries, now) : creditLoadPending();
+    name = String(name || "");
+    return list.filter((p) => p.name === name);
+  }
+  function creditPendingStatusText(p) {
+    if (!p || p.expected == null) {
+      return "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
+    }
+    const n = Number(p.expected || 0);
+    if (n > 0) {
+      return "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (예상 +" + n + ")";
+    }
+    return "이번 시험은 크레딧이 없을 거예요. 기록이 되면 확인돼요.";
+  }
+  function creditPendingListText(p) {
+    const round = (p && p.round) ? p.round : "시험";
+    if (!p || p.expected == null) {
+      return "기록 중 ⏳ " + round + " · 확인 중 · 보통 15분 안에 들어와요";
+    }
+    const n = Number(p.expected || 0);
+    if (n > 0) {
+      return "기록 중 ⏳ " + round + " · 예상 +" + n + " · 보통 15분 안에 들어와요";
+    }
+    return "기록 중 ⏳ " + round + " · 크레딧 없음 예정";
+  }
+
 
   function neededCorrect(n, review) {
     if (review) {
@@ -1340,13 +1637,17 @@
       : "시험을 준비하고 있어요…";
     const name = queryName() || DATA.kid || "";
     let entries = [];
+    let ledgerLoaded = false;
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
         const ledger = await res.json();
         entries = ledger.entries || [];
+        ledgerLoaded = true;
       }
     } catch (err) {}
+    state.ledgerEntries = entries;
+    state.ledgerLoaded = ledgerLoaded;
     const day = creditTodaySeoul();
     if (DATA.review) {
       try {

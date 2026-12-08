@@ -240,6 +240,19 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
     .credit .big { font-size: 2.4rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
     .credit .eq { margin-top: 4px; font-weight: 700; color: var(--navy-deep); }
     .credit a { display: inline-block; margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    .pending-lines {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #FFF8E8;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    .pending-lines.show { display: block; }
+    .pending-line + .pending-line { margin-top: 6px; }
     .today-note {
       background: var(--ok-bg);
       color: var(--ok);
@@ -415,6 +428,44 @@ __CREDIT_JS__
     return '<a class="card featured" href="' + href + '"><div class="label">오늘의 복습<span class="badge reward">크레딧 받아요</span></div>'
       + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go gold">복습 시작</span></a>';
   }
+  let pendingTimer = null;
+  function renderPendingLines(entries) {
+    const credit = document.getElementById("creditBox");
+    if (!credit || typeof creditPendingForName !== "function") return 0;
+    let el = document.getElementById("pendingCredits");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "pendingCredits";
+      el.className = "pending-lines";
+      const more = credit.querySelector("a");
+      if (more) credit.insertBefore(el, more);
+      else credit.appendChild(el);
+    }
+    const list = creditPendingForName(NAME, entries || []);
+    if (!list.length) {
+      el.classList.remove("show");
+      el.replaceChildren();
+      return 0;
+    }
+    el.classList.add("show");
+    el.replaceChildren();
+    list.forEach((p) => {
+      const row = document.createElement("div");
+      row.className = "pending-line";
+      row.textContent = creditPendingListText(p);
+      el.appendChild(row);
+    });
+    return list.length;
+  }
+  function schedulePendingPoll(count) {
+    if (count > 0 && !pendingTimer) {
+      pendingTimer = setInterval(() => { load(); }, 60000);
+    }
+    if (count <= 0 && pendingTimer) {
+      clearInterval(pendingTimer);
+      pendingTimer = null;
+    }
+  }
   async function load() {
     const credit = document.getElementById("creditBox");
     let data;
@@ -424,6 +475,7 @@ __CREDIT_JS__
       data = await res.json();
     } catch (err) {
       credit.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+      renderPendingLines([]);
       return;
     }
     const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
@@ -444,6 +496,7 @@ __CREDIT_JS__
     more.textContent = "자세히 보기";
     credit.appendChild(more);
     if (typeof gemRevealMilestones === "function") gemRevealMilestones(NAME, earned);
+    schedulePendingPoll(renderPendingLines(data.entries || []));
 
     const today = creditTodaySeoul();
     const entries = data.entries || [];
@@ -491,6 +544,10 @@ __CREDIT_JS__
     }
     document.getElementById("plan").innerHTML = html;
   }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") load();
+  });
+  window.addEventListener("pageshow", () => { load(); });
   load();
   </script>
 </body>
@@ -1300,6 +1357,17 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     .mail-status.ok { background: var(--ok-bg); color: var(--ok); }
     .mail-status.bad { background: var(--bad-bg); color: var(--bad); }
     .mail-status.wait { background: var(--card); color: var(--navy); }
+    .credit-pending {
+      display: none;
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FFF8E8;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+    }
+    .credit-pending.show { display: block; }
     .summary-list { margin: 0; padding: 0; list-style: none; }
     .summary-list li {
       display: flex;
@@ -1383,6 +1451,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
         <p>정말 잘했어요. 수고했어요!</p>
       </div>
       <div class="mail-status" id="mailStatusQuiz"></div>
+      <div class="credit-pending" id="creditPendingQuiz"></div>
       <div id="creditTeaserQuiz"></div>
       <div class="btn-row after-grade" id="afterActions" style="display:none;">
         <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
@@ -1400,6 +1469,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
         <h2 style="margin:0 0 12px;color:var(--navy);">시험 결과</h2>
         <ul class="summary-list" id="summaryList"></ul>
         <div class="mail-status" id="mailStatusSummary"></div>
+        <div class="credit-pending" id="creditPendingSummary"></div>
         <div id="creditTeaserSummary"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
@@ -1489,7 +1559,10 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     finished: false,
     copyText: "",
     sentFirst: false,
-    sentFinish: false
+    sentFinish: false,
+    pendingStored: false,
+    ledgerEntries: [],
+    ledgerLoaded: false
   };
 
   function assignedName() {
@@ -1785,6 +1858,48 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     };
   }
 
+  function showPendingCreditNote(rec) {
+    const text = (typeof creditPendingStatusText === "function")
+      ? creditPendingStatusText(rec)
+      : "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
+    ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.className = "credit-pending show";
+      el.textContent = text;
+    });
+  }
+
+  function clearPendingCreditNote() {
+    ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.className = "credit-pending";
+      el.textContent = "";
+    });
+  }
+
+  let resultPendingTimer = null;
+  async function pollPendingOnResult() {
+    if (typeof creditReconcilePending !== "function" || !state.sessionId) return;
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const left = creditReconcilePending(data.entries || []);
+      const still = left.some((p) => p.session_id === state.sessionId);
+      if (!still && creditPendingHasSession(data.entries || [], state.sessionId)) {
+        ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.className = "credit-pending show";
+          el.textContent = "크레딧 기록이 반영됐어요 ✅ 잔액은 크레딧 페이지에서 볼 수 있어요.";
+        });
+        if (resultPendingTimer) { clearInterval(resultPendingTimer); resultPendingTimer = null; }
+      }
+    } catch (err) {}
+  }
+
   async function sendResult(finished) {
     if (!DATA.web3forms || !DATA.accessKey) return { ok: false, reason: "no-endpoint" };
     if (finished && state.sentFinish) return { ok: true, skipped: true };
@@ -1815,6 +1930,21 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     };
     // Persist first so a closed tab or failed network can resend on the next page load.
     if (typeof gemQueueMail === "function") gemQueueMail(kind, payload);
+    if (typeof creditMakePending === "function" && state.firstScore != null && state.firstTotal && !state.pendingStored) {
+      const rec = creditMakePending({
+        entries: state.ledgerEntries || [],
+        ledgerLoaded: !!state.ledgerLoaded,
+        name: assignedName() || state.name,
+        round: DATA.shortLabel,
+        firstScore: state.firstScore,
+        total: state.firstTotal,
+        day: (typeof creditTodaySeoul === "function") ? creditTodaySeoul() : "",
+        labels: DATA.labels || [],
+        session_id: payload.session_id
+      });
+      state.pendingStored = true;
+      showPendingCreditNote(rec);
+    }
     const markBad = () => {
       setMailStatus("bad", "결과를 바로 보내지 못했어요. 다시 시도하고 있어요. ‘결과 복사’로도 보낼 수 있어요.");
     };
@@ -1847,8 +1977,18 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       }
     } catch (err) {}
     let pending = 0;
-    if (state.firstTotal && state.firstScore != null && state.firstScore * 10 >= state.firstTotal * 8) {
-      pending = 5 + (state.firstScore === state.firstTotal ? 3 : 0);
+    if (typeof creditEstimateAward === "function" && state.firstTotal && state.firstScore != null) {
+      const est = creditEstimateAward(
+        state.ledgerEntries || [],
+        state.name || (DATA.kid || ""),
+        DATA.shortLabel,
+        state.firstScore,
+        state.firstTotal,
+        creditTodaySeoul(),
+        DATA.labels || [],
+        state.ledgerLoaded !== false
+      );
+      if (!est.unsure && Number(est.credits || 0) > 0) pending = Number(est.credits);
     }
     const opts = { name: state.name || (DATA.kid || ""), earned: earned, pending: pending };
     gemMountTeaser($("creditTeaserQuiz"), opts);
@@ -1888,7 +2028,12 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     $("scoreBanner").scrollIntoView({ behavior: "smooth", block: "start" });
 
     if (state.round === 1) {
-      sendResult(allCorrect);
+      sendResult(allCorrect).then(() => {
+        if (state.pendingStored && !resultPendingTimer) {
+          resultPendingTimer = setInterval(pollPendingOnResult, 60000);
+          pollPendingOnResult();
+        }
+      });
       showCreditTeaser();
     } else if (allCorrect) {
       sendResult(true);
@@ -2099,13 +2244,17 @@ __CREDIT_JS__
       : "시험을 준비하고 있어요…";
     const name = queryName() || DATA.kid || "";
     let entries = [];
+    let ledgerLoaded = false;
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
         const ledger = await res.json();
         entries = ledger.entries || [];
+        ledgerLoaded = true;
       }
     } catch (err) {}
+    state.ledgerEntries = entries;
+    state.ledgerLoaded = ledgerLoaded;
     const day = creditTodaySeoul();
     if (DATA.review) {
       try {
@@ -2374,9 +2523,19 @@ def copy_icons(slug: str) -> Path:
     return dst
 
 
+def write_credit_helpers() -> None:
+    path = ROOT / "credit-helpers.js"
+    path.write_text(
+        "/* Shared credit helpers generated from credit_js.py. */\n" + CREDIT_JS + "\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote {path}")
+
+
 def build_all() -> None:
     cfg = load_rounds()
     write_boxes_config(cfg)
+    write_credit_helpers()
     endpoint = cfg.get("web3forms") or "https://api.web3forms.com/submit"
     access_key = cfg.get("access_key") or ""
     (ROOT / "quizzes").mkdir(exist_ok=True)
