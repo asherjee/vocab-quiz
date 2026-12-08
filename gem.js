@@ -490,33 +490,54 @@
 // The official exam may show two public aggregates. It does not read the private ledger.
 (function () {
   "use strict";
-  var callbackName = "vocabPublicCreditBadgeV1";
+  var callbackName = "vocabSheetStatusV1";
   document.addEventListener("DOMContentLoaded", async function () {
     var hasExam = typeof DATA !== "undefined" && !DATA.practice && ["ian","joy"].includes(DATA.kidSlug);
     var hasIndex = !hasExam && typeof NAME !== "undefined" &&
       ["Ian","Joy"].includes(NAME) && typeof ROUNDS !== "undefined" && Array.isArray(ROUNDS);
     if (!hasExam && !hasIndex) return;
-    var configUrl, slug = hasExam ? DATA.kidSlug : NAME.toLowerCase();
-    try {
-      if (hasExam) configUrl = DATA.appsScriptUrl;
-      else {
-        var res = await fetch("../rounds.json", {cache:"no-cache"});
-        if (!res.ok) return;
-        configUrl = (await res.json()).apps_script_url;
-      }
-    } catch (_) { return; }
+    var slot = (hasExam ? DATA.kidSlug : NAME.toLowerCase()) === "ian" ? "p1" : "p2";
     var start = document.getElementById("screen-start");
     var quiz = document.getElementById("creditTeaserQuiz");
     var summary = document.getElementById("creditTeaserSummary");
     if (hasExam && (!start || !quiz || !summary)) return;
-    var endpoint;
-    try { endpoint = new URL(configUrl); } catch (_) { return; }
-    if (endpoint.origin !== "https://script.google.com" || !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint.pathname)) return;
-    endpoint.search = "";
-    endpoint.hash = "";
-    endpoint.searchParams.set("view", "credit-badge-v1");
-    endpoint.searchParams.set("kid", slug);
-    endpoint.searchParams.set("format", "script");
+    var endpoint = new URL("https://docs.google.com/spreadsheets/d/10L62YBOfrNYTYfRLszga_5fbTgEmPfQQDiSIQV24OAo/gviz/tq");
+    endpoint.searchParams.set("gid", "2017303256");
+    endpoint.searchParams.set("headers", "1");
+    endpoint.searchParams.set("range", "A1:A3");
+    endpoint.searchParams.set("tqx", "out:json;responseHandler:" + callbackName);
+    function readDisplay(response) {
+      if (!response || response.status !== "ok" || !response.table ||
+          !Array.isArray(response.table.rows)) return null;
+      var raw = response.table.rows.map(function(row) {
+        try { return JSON.parse(row.c[0].v); } catch (_) { return null; }
+      }).filter(function(x) { return x && x.slot === slot; });
+      if (raw.length !== 1) return null;
+      var x = raw[0];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.day) ||
+          !Number.isSafeInteger(x.balance) || !Number.isSafeInteger(x.today) || x.today < 0 ||
+          !x.canEarn || !x.submitted || typeof x.canEarn !== "object" ||
+          typeof x.submitted !== "object") return null;
+      var keys = Object.keys(x.submitted);
+      var eligibility = Object.create(null), submitted = Object.create(null);
+      var dateParts = new Intl.DateTimeFormat("en-CA",{
+        timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"
+      }).formatToParts(new Date());
+      var date = ["year","month","day"].map(function(k){
+        return dateParts.find(function(p){return p.type===k;}).value;
+      }).join("-");
+      if (x.day > date) return null;
+      for (var i=0;i<keys.length;i++) {
+        var label=keys[i];
+        if (!/^(?:Unit|DAY) [0-9]{1,4}$/i.test(label) ||
+            typeof x.submitted[label] !== "boolean" || typeof x.canEarn[label] !== "boolean" ||
+            (x.submitted[label] && x.canEarn[label])) return null;
+        submitted[label] = x.submitted[label];
+        if (x.day === date) eligibility[label]=x.canEarn[label];
+      }
+      return {ok:true,balance:x.balance,today:x.day===date?x.today:null,
+        canEarn:eligibility,submitted:submitted};
+    }
     var mounts = (hasExam ? [start, quiz, summary] : []).map(function (anchor, index) {
       var card = document.createElement("div");
       card.hidden = true;
@@ -575,12 +596,12 @@
         delete window[callbackName];
         inFlight = false;
       }
-      window[callbackName] = function (data) {
-        if (data && data.ok === true && Number.isSafeInteger(data.balance) &&
-            Number.isSafeInteger(data.today) && data.today >= 0) {
+      window[callbackName] = function (response) {
+        var data = readDisplay(response);
+        if (data && data.ok === true) {
           mounts.forEach(function(m) {
             var a = "크레딧 " + data.balance.toLocaleString("ko-KR") + "개";
-            var b = "오늘 +" + data.today.toLocaleString("ko-KR") + "개";
+            var b = data.today === null ? "오늘 크레딧 집계 중" : "오늘 +" + data.today.toLocaleString("ko-KR") + "개";
             if (m.balance.textContent !== a) m.balance.textContent = a;
             if (m.today.textContent !== b) m.today.textContent = b;
             m.status.textContent = textFor(statusValue(data, DATA.shortLabel));
