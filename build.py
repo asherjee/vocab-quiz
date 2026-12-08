@@ -2643,6 +2643,8 @@ def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> st
     )
     html = KID_TEMPLATE.replace("__NAME__", kid["name"])
     html = html.replace("__SLUG__", kid["slug"])
+    if kid["name"] == "Ian":
+        html = html.replace('../gem.js"', '../gem.js?v=ian25"')
     sections = []
     if cards:
         sections.append(

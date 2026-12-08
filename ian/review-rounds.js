@@ -18,6 +18,22 @@
     if(!chosen.length)throw Error("no review rounds");
     return chosen;
   }
+  // Each Unit is split once by stable vocabulary order. The halves swap
+  // every KST day, giving 12+13 today and the other 13+12 tomorrow.
+  function select(day, grouped) {
+    if (grouped.length===1) return grouped[0].slice();
+    if (grouped.length!==2 || grouped.some(x=>x.length!==25)) throw Error("invalid Ian review pool");
+    var parity=Math.floor(Date.parse(day+"T00:00:00Z")/86400000)%2;
+    if (parity!==0 && parity!==1) throw Error("invalid date");
+    return grouped.flatMap(function(words,i) {
+      var sorted=words.slice().sort(function(a,b){
+        return a.english<b.english?-1:a.english>b.english?1:0;
+      });
+      var cut=12+i;
+      return parity===0?sorted.slice(0,cut):sorted.slice(cut);
+    });
+  }
+  window.ianReviewSelection=select;
   window.joyReviewDate=kstDay;
   window.joyReviewRounds=load;
 })();

@@ -417,7 +417,7 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="./review-rounds.js"></script>
+  <script src="./review-rounds.js?v=ian25"></script>
   <script>
   const DATA = {"heading":"오늘의 복습 연습","shortLabel":"오늘의 복습","subjectLabel":"오늘의 복습","topic":"오늘의 복습","nameMode":"select","names":["Ian"],"kid":"Ian","kidSlug":"ian","review":true,"reviewSize":20,"labels":["Unit 14","Unit 15"],"pool":[],"words":[],"practice":true};
 
@@ -1859,7 +1859,7 @@
         return book.test_order.map(x=>({english:x.english,korean:x.test_korean||x.korean,round:d.label}));
       }));
       DATA.selectedLabels=chosen.map(x=>x.label);
-      DATA.pool=words.flat();
+      DATA.pool=window.ianReviewSelection(day,words);
       DATA.words=creditAssignReviewFormat(DATA.pool,DATA.pool,DATA.kid,day,"오늘의 복습");
       DATA.isReview=true;
       DATA.quizState={kind:DATA.practice?"practice":"review",mixed:true,reason:DATA.practice?"practice":"review"};

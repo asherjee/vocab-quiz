@@ -418,8 +418,8 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="../boxes-config.js"></script>
-  <script src="../gem.js?v=ianreview1"></script>
-  <script src="./review-rounds.js"></script>
+  <script src="../gem.js?v=ian25"></script>
+  <script src="./review-rounds.js?v=ian25"></script>
   <script>
   const DATA = {"heading":"오늘의 복습","shortLabel":"오늘의 복습","subjectLabel":"오늘의 복습","topic":"오늘의 복습","nameMode":"select","names":["Ian"],"kid":"Ian","kidSlug":"ian","review":true,"reviewSize":20,"labels":["Unit 14","Unit 15"],"pool":[],"web3forms":"https://api.web3forms.com/submit","accessKey":"54b35d3b-4e52-4630-808e-f6dc9e3220b0","appsScriptUrl":"https://script.google.com/macros/s/AKfycbxmopTO98qql2KP3VQNxBT6oMrhBdw-Hr8bm7H1KlNtbTedJpTJ8QUs3s0QH-CDFUsf/exec","words":[]};
 
@@ -1861,7 +1861,7 @@
         return book.test_order.map(x=>({english:x.english,korean:x.test_korean||x.korean,round:d.label}));
       }));
       DATA.selectedLabels=chosen.map(x=>x.label);
-      DATA.pool=words.flat();
+      DATA.pool=window.ianReviewSelection(day,words);
       DATA.words=creditAssignReviewFormat(DATA.pool,DATA.pool,DATA.kid,day,"오늘의 복습");
       DATA.isReview=true;
       DATA.quizState={kind:DATA.practice?"practice":"review",mixed:true,reason:DATA.practice?"practice":"review"};

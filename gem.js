@@ -543,8 +543,10 @@
       if (x.day === date && r && typeof r.done === "boolean" &&
           typeof r.canEarn === "boolean" && !(r.done && r.canEarn) && Array.isArray(r.rounds) &&
           r.rounds.length >= 1 && r.rounds.length <= 2 && r.rounds.every(function(k){return slot === "p2" ? /^DAY [0-9]{1,4}$/.test(k) : /^Unit [0-9]{1,4}$/.test(k);}) &&
-          r.total === r.rounds.length * (slot === "p2" ? 30 : 25)) {
-        reviewState = {day:x.day,done:r.done,canEarn:r.canEarn,rounds:r.rounds,total:r.total};
+          (slot === "p2" ? r.total === r.rounds.length * 30 :
+            (r.total === 25 || (r.total === 50 && r.rounds.length === 2)))) {
+        // Accept the previous feed for a same-day status during the transition.
+        reviewState = {day:x.day,done:r.done,canEarn:r.canEarn,rounds:r.rounds,total:slot === "p1" ? 25 : r.total};
       }
       return {ok:true,balance:x.balance,today:x.day===date?x.today:null,review:reviewState,
         canEarn:eligibility,submitted:submitted,boxEarned:validGoal?x.boxTarget-x.boxLeft:null,

@@ -189,7 +189,7 @@
     </div>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
-  <script src="./review-rounds.js"></script>
+  <script src="./review-rounds.js?v=ian25"></script>
   <script>
   const DATA = {kid:"Ian",slug:"daily-review",quiz:"./today-review.html",words:[]};
 
@@ -471,7 +471,8 @@
   }
 
   async function loadReviewCards() {
-    const plan=await window.joyReviewRounds(window.joyReviewDate());
+    const day=window.joyReviewDate();
+    const plan=await window.joyReviewRounds(day);
     const grouped=await Promise.all(plan.map(async d=>{
       const page=new URL(d.slug+"/study.html",location.href);
       const r=await fetch(page);
@@ -489,8 +490,8 @@
           icon:icon&&icon.origin===location.origin&&icon.pathname.includes("/icons/"+d.slug+"/")?icon.href:""};
       });
     }));
-    DATA.slug="daily-review-"+window.joyReviewDate()+"-"+plan.map(x=>x.slug).join("-");
-    DATA.words=grouped.flat();
+    DATA.slug="daily-review-25-"+day+"-"+plan.map(x=>x.slug).join("-");
+    DATA.words=window.ianReviewSelection(day,grouped);
     document.getElementById("title").textContent="오늘의 복습 · "+plan.map(x=>x.label).join(" + ");
   }
 
