@@ -76,10 +76,12 @@ def run_tests() -> int:
         test_tiebreak_lower_score_then_older_round,
         test_assignment_frozen_within_day,
         test_review_uses_round_slot_not_reward_slot,
-        test_mix_earns_once_per_day_and_counts_toward_cap,
-        test_mix_needs_two_rounds,
+        test_today_review_earns_once_per_day_and_counts_toward_cap,
+        test_today_review_needs_past_round,
+        test_today_review_threshold_90,
+        test_historical_mix_is_harmless,
         test_wrong_words_stored,
-        test_mix_plan_deterministic_and_weighted,
+        test_review_plan_deterministic_and_weighted,
         test_js_parity_with_node,
         test_wrong_words_strips_choice_marker,
         test_review_format_ratio_and_distractors,
@@ -173,9 +175,11 @@ def test_same_round_once_per_day() -> None:
     r = rec(d, first_score=30, total=30, session_id="a2")
     check(r["total_awarded"] == 0, f"second open of same round: {r}")
     check(d["children"]["Joy"]["balance"] == 5, "stays at first-submission award")
-    # next day is allowed
+    # next day, retaking the named round is practice; 오늘의 복습 can earn
     r2 = rec(d, first_score=30, total=30, session_id="a3", day="2026-12-08")
-    check(r2["total_awarded"] == 8, f"next day should pay: {r2}")
+    check(r2["kind"] == "practice" and r2["total_awarded"] == 0, f"named retake is practice: {r2}")
+    r3 = rec(d, round_label="오늘의 복습", first_score=20, total=20, session_id="a4", day="2026-12-08")
+    check(r3["kind"] == "review" and r3["total_awarded"] == 8, f"next-day review should pay: {r3}")
     check(d["children"]["Joy"]["balance"] == 13, "5+8")
 
 
@@ -365,25 +369,33 @@ def test_non_assigned_review_earns_zero() -> None:
     check(L.assigned_review(d, "Joy", "2026-12-03", KID_ROUNDS["Joy"]) == "DAY 33", "assigned DAY 33")
     before = d["children"]["Joy"]["balance"]
     r = rec(d, round_label="DAY 34", first_score=30, total=30, session_id="r34", day="2026-12-03")
-    check(r["kind"] == "review" and r["total_awarded"] == 0, f"non-assigned review: {r}")
+    check(r["kind"] == "practice" and r["total_awarded"] == 0, f"past-round practice: {r}")
     check(r["assigned_review"] == "DAY 33", r)
     check(d["children"]["Joy"]["balance"] == before, "balance unchanged")
     check(r["used_round_slot"] is True and r["used_reward_slot"] is False, r)
-    check("복습 보상 없음" in d["entries"][-1]["note"], d["entries"][-1]["note"])
+    check("연습" in d["entries"][-1]["note"], d["entries"][-1]["note"])
+    # even the assigned *named* round is practice if taken on its own quiz page
+    r2 = rec(d, round_label="DAY 33", first_score=30, total=30, session_id="r33", day="2026-12-03")
+    check(r2["kind"] == "practice" and r2["total_awarded"] == 0, r2)
 
 
 def test_assigned_review_earns() -> None:
     d = fresh()
     _two_rounds_done(d)
     before = d["children"]["Joy"]["balance"]
-    r = rec(d, round_label="DAY 33", first_score=30, total=30, session_id="a33", day="2026-12-03")
-    check(r["kind"] == "review" and r["total_awarded"] == 8, f"assigned perfect review: {r}")
+    r = rec(d, round_label="오늘의 복습", first_score=20, total=20, session_id="a33", day="2026-12-03")
+    check(r["kind"] == "review" and r["total_awarded"] == 8, f"perfect today review: {r}")
+    check(r["assigned_review"] == "DAY 33", r)
     check(d["children"]["Joy"]["balance"] == before + 8, "balance +8")
-    # below 80% on the assigned review: 0, but it still counts as that round's day slot
+    check(any(e.get("assigned") == "DAY 33" and e["type"] == "earn" for e in d["entries"]), "stores assigned")
+    # below 90% on today's review: 0, but it still counts as that label's day slot
     d2 = fresh()
     _two_rounds_done(d2)
-    r = rec(d2, round_label="DAY 33", first_score=20, total=30, session_id="a33b", day="2026-12-03")
+    r = rec(d2, round_label="오늘의 복습", first_score=17, total=20, session_id="a33b", day="2026-12-03")
     check(r["total_awarded"] == 0 and r["used_reward_slot"] is False, r)
+    check("90%" in (r["reason"] or ""), r["reason"])
+    r2 = rec(d2, round_label="오늘의 복습", first_score=20, total=20, session_id="a33c", day="2026-12-03")
+    check(r2["total_awarded"] == 0, "locked after a fail")
 
 
 def test_rotation_advances() -> None:
@@ -393,12 +405,12 @@ def test_rotation_advances() -> None:
     rec(d, round_label="DAY 34", first_score=27, total=30, session_id="s2", day="2026-12-02")
     rec(d, round_label="DAY 35", first_score=27, total=30, session_id="s3", day="2026-12-03")
     check(L.assigned_review(d, "Joy", "2026-12-04", labels) == "DAY 33", "d4 -> DAY 33")
-    r = rec(d, round_label="DAY 33", first_score=27, total=30, session_id="s4", day="2026-12-04")
-    check(r["total_awarded"] == 5, r)
+    r = rec(d, round_label="오늘의 복습", first_score=18, total=20, session_id="s4", day="2026-12-04")
+    check(r["kind"] == "review" and r["total_awarded"] == 5 and r["assigned_review"] == "DAY 33", r)
     check(L.assigned_review(d, "Joy", "2026-12-05", labels) == "DAY 34", "d5 -> DAY 34")
-    rec(d, round_label="DAY 34", first_score=27, total=30, session_id="s5", day="2026-12-05")
+    rec(d, round_label="오늘의 복습", first_score=18, total=20, session_id="s5", day="2026-12-05")
     check(L.assigned_review(d, "Joy", "2026-12-06", labels) == "DAY 35", "d6 -> DAY 35")
-    rec(d, round_label="DAY 35", first_score=27, total=30, session_id="s6", day="2026-12-06")
+    rec(d, round_label="오늘의 복습", first_score=20, total=20, session_id="s6", day="2026-12-06")
     check(L.assigned_review(d, "Joy", "2026-12-07", labels) == "DAY 33", "d7 wraps to DAY 33")
     # a round first taken today is never the assigned review
     d2 = fresh()
@@ -424,52 +436,85 @@ def test_assignment_frozen_within_day() -> None:
     d = fresh()
     _two_rounds_done(d)
     # today: do the assigned DAY 33 first, then DAY 34 (not assigned today)
-    rec(d, round_label="DAY 33", first_score=27, total=30, session_id="f1", day="2026-12-03")
+    rec(d, round_label="오늘의 복습", first_score=18, total=20, session_id="f1", day="2026-12-03")
     check(L.assigned_review(d, "Joy", "2026-12-03", KID_ROUNDS["Joy"]) == "DAY 33", "still DAY 33 all day")
     r = rec(d, round_label="DAY 34", first_score=30, total=30, session_id="f2", day="2026-12-03")
-    check(r["total_awarded"] == 0 and r["kind"] == "review", r)
+    check(r["total_awarded"] == 0 and r["kind"] == "practice", r)
 
 
 def test_review_uses_round_slot_not_reward_slot() -> None:
     d = fresh()
     _two_rounds_done(d)
     rec(d, round_label="DAY 34", first_score=30, total=30, session_id="p1", day="2026-12-03")  # practice, 0
-    # both reward slots are still free: assigned review + mix
-    r1 = rec(d, round_label="DAY 33", first_score=27, total=30, session_id="p2", day="2026-12-03")
-    r2 = rec(d, round_label="섞어 풀기", first_score=18, total=20, session_id="p3", day="2026-12-03")
+    # both reward slots are still free: 오늘의 복습 + a new round
+    r1 = rec(d, round_label="오늘의 복습", first_score=18, total=20, session_id="p2", day="2026-12-03")
+    r2 = rec(d, round_label="DAY 35", first_score=24, total=30, session_id="p3", day="2026-12-03")
     check(r1["total_awarded"] == 5 and r2["total_awarded"] == 5, (r1, r2))
 
 
-def test_mix_earns_once_per_day_and_counts_toward_cap() -> None:
+def test_today_review_earns_once_per_day_and_counts_toward_cap() -> None:
     d = fresh()
     _two_rounds_done(d)
-    m1 = rec(d, round_label="섞어 풀기", first_score=20, total=20, session_id="m1", day="2026-12-03")
-    check(m1["kind"] == "mix" and m1["total_awarded"] == 8, m1)
-    m2 = rec(d, round_label="섞어풀기", first_score=20, total=20, session_id="m2", day="2026-12-03")
-    check(m2["total_awarded"] == 0, f"mix twice same day: {m2}")
-    # mix + assigned review = two rewards; a third rewarded test is blocked
-    r = rec(d, round_label="DAY 33", first_score=27, total=30, session_id="m3", day="2026-12-03")
-    check(r["total_awarded"] == 5, r)
+    m1 = rec(d, round_label="오늘의 복습", first_score=20, total=20, session_id="m1", day="2026-12-03")
+    check(m1["kind"] == "review" and m1["total_awarded"] == 8, m1)
+    m2 = rec(d, round_label="오늘의복습", first_score=20, total=20, session_id="m2", day="2026-12-03")
+    check(m2["total_awarded"] == 0, f"review twice same day: {m2}")
+    # review + new round = two rewards; a third is blocked
     new = rec(d, round_label="DAY 35", first_score=30, total=30, session_id="m4", day="2026-12-03")
-    check(new["total_awarded"] == 0 and "2회" in new["reason"], new)
-    # next day mix earns again
-    m3 = rec(d, round_label="섞어 풀기", first_score=18, total=20, session_id="m5", day="2026-12-04")
+    check(new["total_awarded"] == 8, new)
+    extra = rec(d, round_label="DAY 36", first_score=30, total=30, session_id="m5x", day="2026-12-03",
+                kid_rounds=KID_ROUNDS["Joy"] + ["DAY 36"])
+    check(extra["total_awarded"] == 0 and "2회" in extra["reason"], extra)
+    # next day review earns again
+    m3 = rec(d, round_label="오늘의 복습", first_score=18, total=20, session_id="m6", day="2026-12-04")
     check(m3["total_awarded"] == 5, m3)
-    # failing mix locks mix for the day without using a reward slot
+    # failing review locks the label for the day without using a reward slot
     d2 = fresh()
     _two_rounds_done(d2)
-    f = rec(d2, round_label="섞어 풀기", first_score=10, total=20, session_id="mf1", day="2026-12-03")
+    f = rec(d2, round_label="오늘의 복습", first_score=10, total=20, session_id="mf1", day="2026-12-03")
     check(f["total_awarded"] == 0 and f["used_reward_slot"] is False, f)
-    f2 = rec(d2, round_label="섞어 풀기", first_score=20, total=20, session_id="mf2", day="2026-12-03")
+    f2 = rec(d2, round_label="오늘의 복습", first_score=20, total=20, session_id="mf2", day="2026-12-03")
     check(f2["total_awarded"] == 0, f2)
 
 
-def test_mix_needs_two_rounds() -> None:
+def test_today_review_needs_past_round() -> None:
     d = fresh()
-    r = rec(d, name="Ian", round_label="섞어 풀기", first_score=20, total=20, session_id="i1",
+    r = rec(d, name="Ian", round_label="오늘의 복습", first_score=20, total=20, session_id="i0",
             day="2026-12-03", kid_rounds=["Unit 15"])
     check(r["total_awarded"] == 0 and d["entries"] == [], r)
-    check("2개 이상" in r["reason"], r["reason"])
+    check("이전에 본 시험" in r["reason"], r["reason"])
+    # After Unit 15 is taken, 오늘의 복습 opens even with only one past round
+    rec(d, name="Ian", round_label="Unit 15", first_score=25, total=25, session_id="i1",
+        day="2026-12-02", kid_rounds=["Unit 15"])
+    r2 = rec(d, name="Ian", round_label="오늘의 복습", first_score=25, total=25, session_id="i2",
+             day="2026-12-03", kid_rounds=["Unit 15"])
+    check(r2["kind"] == "review" and r2["total_awarded"] == 8, r2)
+    check(r2["assigned_review"] == "Unit 15", r2)
+
+
+def test_today_review_threshold_90() -> None:
+    check(L.qualifies(24, 30) is True and L.qualifies(23, 30) is False, "new 80%")
+    check(L.qualifies(18, 20, review=True) is True and L.qualifies(17, 20, review=True) is False, "review 90% of 20")
+    check(L.qualifies(27, 30, review=True) is True and L.qualifies(26, 30, review=True) is False, "review 90% of 30")
+    d = fresh()
+    _two_rounds_done(d)
+    mid = rec(d, round_label="오늘의 복습", first_score=18, total=20, session_id="t90", day="2026-12-03")
+    check(mid["total_awarded"] == 5 and mid["bonus"] == 0, mid)
+    # a new round still uses 80%
+    d2 = fresh()
+    r = rec(d2, round_label="DAY 33", first_score=24, total=30, session_id="n80")
+    check(r["kind"] == "new" and r["total_awarded"] == 5, r)
+
+
+def test_historical_mix_is_harmless() -> None:
+    d = fresh()
+    _two_rounds_done(d)
+    r = rec(d, round_label="섞어 풀기", first_score=20, total=20, session_id="hx", day="2026-12-03")
+    check(r["kind"] == "mix" and r["total_awarded"] == 0, r)
+    check(d["children"]["Joy"]["balance"] == 10, "no mix credits")  # 5+5 from the two new rounds
+    # today's review can still earn the same day
+    r2 = rec(d, round_label="오늘의 복습", first_score=20, total=20, session_id="hx2", day="2026-12-03")
+    check(r2["total_awarded"] == 8, r2)
 
 
 def test_wrong_words_stored() -> None:
@@ -495,35 +540,58 @@ def _pool():
     return pool
 
 
-def test_mix_plan_deterministic_and_weighted() -> None:
+def test_review_plan_deterministic_and_weighted() -> None:
     labels = ["DAY 33", "DAY 34"]
-    pool = _pool()
+    pool = _pool()  # 15 + 15; assigned DAY 33 has 15 (<20) so all 15 + 5 others
     d = fresh()
     rec(d, round_label="DAY 33", first_score=20, total=30, session_id="p1", day="2026-12-01",
         wrong_words="a1,a2,a3,a4,a5", kid_rounds=labels)
     rec(d, round_label="DAY 34", first_score=27, total=30, session_id="p2", day="2026-12-02",
-        wrong_words="b1", kid_rounds=labels)
+        wrong_words="b1,b2,b3,b4,b5", kid_rounds=labels)
     day = "2026-12-03"
-    a = L.mix_plan(d, "Joy", day, labels, pool)
-    b = L.mix_plan(d, "Joy", day, labels, pool)
+    check(L.assigned_review(d, "Joy", day, labels) == "DAY 33", "core is DAY 33")
+    a = L.review_plan(d, "Joy", day, labels, pool)
+    b = L.review_plan(d, "Joy", day, labels, pool)
     check([w["english"] for w in a] == [w["english"] for w in b], "same day -> same set")
     check(len(a) == 20 and len({w["english"] for w in a}) == 20, "20 unique words")
-    other = L.mix_plan(d, "Joy", "2026-12-04", labels, pool)
-    check([w["english"] for w in a] != [w["english"] for w in other], "different day -> different set")
-    # weighting: wrong words show up far more often than chance across many days
+    from_assigned = [w for w in a if w["round"] == "DAY 33"]
+    from_other = [w for w in a if w["round"] == "DAY 34"]
+    check(len(from_assigned) == 15 and len(from_other) == 5, (len(from_assigned), len(from_other)))
+    # one past round: all of that round, no mix-in
+    d1 = fresh()
+    rec(d1, name="Ian", round_label="Unit 15", first_score=25, total=25, session_id="u1",
+        day="2026-12-01", kid_rounds=["Unit 15"])
+    ian_pool = [{"english": f"u{i}", "korean": "뜻", "round": "Unit 15"} for i in range(25)]
+    only = L.review_plan(d1, "Ian", "2026-12-02", ["Unit 15"], ian_pool)
+    check(len(only) == 25 and all(w["round"] == "Unit 15" for w in only), len(only))
+    # 70/30 when assigned has >= 20
+    big = []
+    for label, prefix, n in (("DAY 33", "a", 25), ("DAY 34", "b", 25)):
+        for i in range(1, n + 1):
+            big.append({"english": f"{prefix}{i}", "korean": f"{prefix}{i}뜻", "round": label})
+    plan70 = L.review_plan(d, "Joy", day, labels, big)
+    n33 = sum(1 for w in plan70 if w["round"] == "DAY 33")
+    n34 = sum(1 for w in plan70 if w["round"] == "DAY 34")
+    check(len(plan70) == 20 and n33 == 14 and n34 == 6, (len(plan70), n33, n34))
+    other = L.review_plan(d, "Joy", "2026-12-04", labels, big)
+    check([w["english"] for w in plan70] != [w["english"] for w in other], "different day")
+    # wrong words from the *other* round are preferred in the mix-in slots
     hits = 0
     runs = 60
     for i in range(runs):
-        plan = L.mix_plan(d, "Joy", f"2027-01-{(i % 28) + 1:02d}-{i}", labels, pool)
-        hits += sum(1 for w in plan if w["english"] in {"a1", "a2", "a3", "a4", "a5"})
-    # chance would be 5/30*20 = 3.33 per run; weighting should clearly exceed that
-    check(hits / runs > 4.5, f"wrong words weighted: {hits / runs:.2f} per run")
+        plan = L.review_plan(d, "Joy", f"2027-01-{(i % 28) + 1:02d}-{i}", labels, big)
+        others = [w["english"] for w in plan if w["round"] == "DAY 34"]
+        hits += sum(1 for w in others if w in {"b1", "b2", "b3", "b4", "b5"})
+    # 5 of 25 others, 6 slots -> chance 1.2 per run; weighting should beat that clearly
+    check(hits / runs > 2.0, f"wrong others weighted: {hits / runs:.2f} per run")
     # entries from the test day itself must not change the day's set (frozen)
     d2 = json.loads(json.dumps(d))
     L.record_result(d2, name="Joy", round_label="DAY 34", first_score=30, total=30, attempts=1,
-                    day=day, time="09:00", session_id="later", wrong_words="b2,b3", kid_rounds=labels)
-    c = L.mix_plan(d2, "Joy", day, labels, pool)
+                    day=day, time="09:00", session_id="later", wrong_words="b6,b7", kid_rounds=labels)
+    c = L.review_plan(d2, "Joy", day, labels, pool)
     check([w["english"] for w in a] == [w["english"] for w in c], "frozen during the day")
+    # no assignment -> empty plan
+    check(L.review_plan(fresh(), "Joy", day, labels, pool) == [], "no past rounds")
 
 
 def test_js_parity_with_node() -> None:
@@ -543,7 +611,7 @@ def test_js_parity_with_node() -> None:
         wrong_words="b4", kid_rounds=labels)
     rec(d, round_label="DAY 35", first_score=24, total=30, session_id="j3", day="2026-12-02",
         wrong_words="c1,c2", kid_rounds=labels)
-    rec(d, round_label="섞어 풀기", first_score=15, total=20, session_id="j4", day="2026-12-03",
+    rec(d, round_label="오늘의 복습", first_score=15, total=20, session_id="j4", day="2026-12-03",
         wrong_words="a1,c3", kid_rounds=labels)
     days = ["2026-12-02", "2026-12-03", "2026-12-04", "2026-12-09", "2027-02-28"]
     script = (
@@ -554,7 +622,7 @@ def test_js_parity_with_node() -> None:
         "const out = [];\n"
         "for (const day of " + json.dumps(days) + ") {\n"
         "  out.push({day, review: creditAssignedReview(entries, 'Joy', day, labels),\n"
-        "    mix: creditMixPlan(pool, labels, entries, 'Joy', day, 20).map(w => w.english)});\n"
+        "    plan: creditReviewPlan(pool, labels, entries, 'Joy', day, 20).map(w => w.english)});\n"
         "}\n"
         "console.log(JSON.stringify(out));\n"
     )
@@ -567,9 +635,9 @@ def test_js_parity_with_node() -> None:
     for row in js:
         day = row["day"]
         py_review = L.assigned_review(d, "Joy", day, labels)
-        py_mix = [w["english"] for w in L.mix_plan(d, "Joy", day, labels, pool)]
+        py_plan = [w["english"] for w in L.review_plan(d, "Joy", day, labels, pool)]
         check(row["review"] == py_review, f"{day}: review js={row['review']} py={py_review}")
-        check(row["mix"] == py_mix, f"{day}: mix differs\n js={row['mix']}\n py={py_mix}")
+        check(row["plan"] == py_plan, f"{day}: plan differs\n js={row['plan']}\n py={py_plan}")
 
 
 
@@ -601,7 +669,7 @@ def test_review_format_ratio_and_distractors() -> None:
     # over one seed it might bunch; check several days and require most are interleaved
     bunched_days = 0
     for i in range(12):
-        plan = L.assign_review_format(pool[:], pool, "Joy", f"2026-12-{10+i:02d}", "섞어 풀기")
+        plan = L.assign_review_format(pool[:], pool, "Joy", f"2026-12-{10+i:02d}", "오늘의 복습")
         fl = [1 if w["qtype"] == "choice" else 0 for w in plan]
         nc = sum(fl)
         if fl[:nc] == [1] * nc or fl[-nc:] == [1] * nc:
@@ -638,7 +706,7 @@ def test_review_format_js_parity() -> None:
     days = ["2026-12-10", "2026-12-11", "2026-12-25"]
     py = {}
     for day in days:
-        plan = L.assign_review_format(pool[:], pool, "Joy", day, "섞어 풀기")
+        plan = L.assign_review_format(pool[:], pool, "Joy", day, "오늘의 복습")
         py[day] = [{"english": w["english"], "qtype": w["qtype"], "choices": w.get("choices"), "korean": w["korean"]} for w in plan]
     script = (
         "const pool = " + _json.dumps(pool, ensure_ascii=False) + ";\n"
@@ -646,7 +714,7 @@ def test_review_format_js_parity() -> None:
         "const days = " + _json.dumps(days) + ";\n"
         "const out = {};\n"
         "for (const day of days) {\n"
-        "  const plan = creditAssignReviewFormat(pool, pool, 'Joy', day, '섞어 풀기');\n"
+        "  const plan = creditAssignReviewFormat(pool, pool, 'Joy', day, '오늘의 복습');\n"
         "  out[day] = plan.map(w => ({english: w.english, qtype: w.qtype, choices: w.choices || null, korean: w.korean}));\n"
         "}\n"
         "console.log(JSON.stringify(out));\n"
@@ -673,11 +741,12 @@ def test_lifetime_earned_and_milestones() -> None:
     check(L.milestones_crossed(596, 604) == [600], "596+8")
     check(L.milestones_crossed(295, 605) == [300, 600], "jump two")
     d = fresh()
-    # 12 perfect new rounds on different days = 8*12 = 96
+    # 12 perfect *new* rounds on different days = 8*12 = 96
     labels = ["DAY 33", "DAY 34", "DAY 35"]
+    extra = [f"DAY {i+1:02d}" for i in range(12)]
     for i in range(12):
-        rec(d, name="Joy", round_label="DAY 33", first_score=30, total=30,
-            session_id=f"ms-{i}", day=f"2026-11-{i+1:02d}", kid_rounds=labels)
+        rec(d, name="Joy", round_label=extra[i], first_score=30, total=30,
+            session_id=f"ms-{i}", day=f"2026-11-{i+1:02d}", kid_rounds=labels + extra)
     check(L.lifetime_earned(d, "Joy") == 96, L.lifetime_earned(d, "Joy"))
     # spend should not reduce lifetime earned
     L.spend_credits(d, name="Joy", game_min=10, day="2026-12-01", time="12:00")

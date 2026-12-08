@@ -2,28 +2,27 @@
 """Family vocab-quiz credit ledger (Asia/Seoul).
 
 Earning is based only on a result's FIRST attempt:
-  - first-attempt score >= 80% of total -> 5 credits
-  - first-attempt perfect -> +3 bonus (8 total)
-  - any round counts, including reviews of earlier rounds
-  - per child per Seoul day: at most 2 rewarded tests
-  - the same round counts only once per day, and only the FIRST submission
-    of that round that day counts (later re-opens earn 0 even if better)
-  - a first submission below 80% still uses up that round for the day, but
-    does not use one of the 2 daily reward slots
+  - a NEW round (never taken before that day): first-attempt >= 80% -> 5
+    credits; perfect -> +3 bonus (8 total)
+  - "오늘의 복습" (the daily composite review): first-attempt >= 90% -> 5;
+    perfect -> +3 bonus. Open when the child has at least one past round.
+    The word list is the assigned review round plus a mix from other past
+    rounds (~20 questions, or all words if only one past round). Assignment
+    uses only entries dated BEFORE that Seoul day (oldest last attempt;
+    tie: lower last first-attempt ratio, then older round).
+  - retaking any other already-taken named round is practice (0 credits)
+  - per child per Seoul day: at most 2 rewarded tests (typically a new
+    round + 오늘의 복습)
+  - the same round label counts only once per day, and only the FIRST
+    submission of that label that day counts (later re-opens earn 0)
+  - a first submission below the threshold still uses up that round for
+    the day, but does not use one of the 2 daily reward slots
   - name TEST is ignored entirely
   - 1차 and 완료 emails of one session are deduped by session_id, message_id,
     or (round, name, first_score, date)
-  - a round the child has already taken before that day is a REVIEW. A review
-    earns only if it is that child's assigned "오늘의 복습" for that date
-    (oldest last attempt among the child's rounds that were taken before
-    that day; tie: lower last first-attempt ratio, then older round).
-    A round never taken before that day is NEW and earns normally.
-  - "섞어 풀기" (mixed review) earns like any test (80% / perfect bonus),
-    once per day, counts toward the daily 2; only open when the child has
-    at least 2 rounds.
-  - the assignment is frozen at the start of the day: it only looks at
-    ledger entries dated BEFORE the test date, so the page and the ledger
-    always agree.
+  - historical "섞어 풀기" entries are kept harmless and no longer earn
+  - the assignment and the day's review word list are frozen at the start
+    of the day, so the page and the ledger always agree.
 
 Spending (dad / bot only):
   - 1 credit is 100원 or 2 minutes of game time (either/or, not both)
@@ -70,8 +69,11 @@ def format_credit_or(credits: int) -> str:
 def format_credit_balance(credits: int) -> str:
     return f"{int(credits)} 크레딧 ({format_credit_or(credits)})"
 MILESTONE = 300  # fallback; actual step comes from rounds.json boxes.step
-MIX_LABEL = "섞어 풀기"
+MIX_LABEL = "섞어 풀기"  # historical only; no longer awarded
 MIX_SIZE = 20
+REVIEW_LABEL = "오늘의 복습"
+REVIEW_SIZE = 20
+REVIEW_ASSIGNED_RATIO = 0.7
 ROUNDS_PATH = ROOT / "rounds.json"
 
 
@@ -132,6 +134,10 @@ def is_test_name(name: str) -> bool:
 
 def is_mix_label(label: str) -> bool:
     return re.sub(r"\s+", "", label or "") == "섞어풀기"
+
+
+def is_today_review_label(label: str) -> bool:
+    return re.sub(r"\s+", "", label or "") == "오늘의복습"
 
 
 def parse_wrong_words(value: Any) -> list[str]:
@@ -241,10 +247,16 @@ def attempts_before(data: dict[str, Any], name: str, day: str) -> dict[str, dict
             continue
         if not (e.get("date", "") < day):
             continue
+        if is_today_review_label(e["round"]):
+            label = (e.get("assigned") or e.get("review_of") or "").strip()
+            if not label:
+                continue
+        else:
+            label = e["round"]
         dt = e.get("datetime") or e.get("date", "")
-        cur = out.get(e["round"])
+        cur = out.get(label)
         if cur is None or dt >= cur["dt"]:
-            out[e["round"]] = {
+            out[label] = {
                 "dt": dt,
                 "date": e.get("date", ""),
                 "ratio": ratio_of(e.get("first_score")),
@@ -356,6 +368,90 @@ def mix_plan(
     return picked
 
 
+def wrong_word_counts(data: dict[str, Any], name: str, day: str) -> dict[str, int]:
+    wrong_count: dict[str, int] = {}
+    for e in data.get("entries", []):
+        if e.get("name") != name or e.get("type") != "earn":
+            continue
+        if not (e.get("date", "") < day):
+            continue
+        for w in e.get("wrong_words") or []:
+            k = bare_word(w).lower()
+            if k:
+                wrong_count[k] = wrong_count.get(k, 0) + 1
+    return wrong_count
+
+
+def _weighted_sample(items: list[dict[str, Any]], k: int, weights: list[int], rnd) -> list[dict[str, Any]]:
+    picked: list[dict[str, Any]] = []
+    remaining = list(range(len(items)))
+    for _ in range(min(k, len(remaining))):
+        total = sum(weights[i] for i in remaining)
+        if total <= 0:
+            break
+        t = rnd() * total
+        acc = 0.0
+        chosen = remaining[-1]
+        for i in remaining:
+            acc += weights[i]
+            if t < acc:
+                chosen = i
+                break
+        picked.append(items[chosen])
+        remaining.remove(chosen)
+    return picked
+
+
+def review_plan(
+    data: dict[str, Any],
+    name: str,
+    day: str,
+    labels: list[str],
+    pool: list[dict[str, Any]],
+    size: int = REVIEW_SIZE,
+) -> list[dict[str, Any]]:
+    """Build today's 오늘의 복습 word list (deterministic for name+day).
+
+    One past round: all of that round's words.
+    Two or more: all (or ~70% if the assigned round has >= size words) of the
+    assigned review round, plus mix-ins from other past rounds to reach
+    about `size`, preferring words previously missed.
+    """
+    assigned = assigned_review(data, name, day, labels)
+    if not assigned:
+        return []
+    att = attempts_before(data, name, day)
+    past = [lab for lab in labels if lab in att]
+    assigned_words = [dict(w) for w in pool if (w.get("round") or "") == assigned]
+    other_words = [
+        dict(w)
+        for w in pool
+        if (w.get("round") or "") in att and (w.get("round") or "") != assigned
+    ]
+    rnd = mulberry32(fnv1a32(f"{name}|{day}|review"))
+    if len(past) < 2 or not other_words:
+        return _shuffle(assigned_words, rnd)
+    counts = wrong_word_counts(data, name, day)
+
+    def weights_for(items: list[dict[str, Any]]) -> list[int]:
+        out = []
+        for w in items:
+            key = bare_word(w.get("english") or "").lower()
+            out.append(1 + 8 * min(counts.get(key, 0), 3))
+        return out
+
+    if len(assigned_words) >= size:
+        n_other_target = size - int(round(size * REVIEW_ASSIGNED_RATIO))
+        n_other = min(len(other_words), max(1, n_other_target))
+        n_assigned = min(len(assigned_words), size - n_other)
+    else:
+        n_assigned = len(assigned_words)
+        n_other = min(len(other_words), max(0, size - n_assigned))
+    picked_a = _weighted_sample(assigned_words, n_assigned, weights_for(assigned_words), rnd)
+    picked_o = _weighted_sample(other_words, n_other, weights_for(other_words), rnd)
+    return _shuffle(picked_a + picked_o, rnd)
+
+
 def choice_count(n: int) -> int:
     return int(round(n * 0.3))
 
@@ -431,7 +527,7 @@ def assign_review_format(
 
 
 def is_review_round(data: dict, name: str, round_label: str, day: str) -> bool:
-    if is_mix_label(round_label):
+    if is_today_review_label(round_label) or is_mix_label(round_label):
         return True
     return round_taken_before(data, name, round_label, day)
 
@@ -497,6 +593,7 @@ def add_entry(
     kind: str | None = None,
     milestone: int | None = None,
     reward: str | None = None,
+    assigned: str | None = None,
 ) -> dict[str, Any]:
     if typ == "skip":
         entry = {
@@ -542,6 +639,8 @@ def add_entry(
         entry["milestone"] = int(milestone)
     if reward:
         entry["reward"] = reward
+    if assigned:
+        entry["assigned"] = assigned
     data.setdefault("entries", []).append(entry)
     return entry
 
@@ -601,8 +700,12 @@ def rewarded_rounds_today(data: dict[str, Any], name: str, day: str) -> list[str
     return seen
 
 
-def qualifies(score: int, total: int) -> bool:
-    return score * 10 >= total * 8
+def qualifies(score: int, total: int, *, review: bool = False) -> bool:
+    """80% for a new round, 90% for 오늘의 복습. Integer compare, no floats."""
+    if total <= 0:
+        return False
+    need = 9 if review else 8
+    return score * 10 >= total * need
 
 
 def is_perfect(score: int, total: int) -> bool:
@@ -668,6 +771,8 @@ def record_result(
     round_label = round_label.strip()
     if is_mix_label(round_label):
         round_label = MIX_LABEL
+    elif is_today_review_label(round_label):
+        round_label = REVIEW_LABEL
     session_id = (session_id or "").strip()
     message_id = (message_id or "").strip()
     score_label = f"{first_score}/{total}"
@@ -742,58 +847,18 @@ def record_result(
     ensure_child(data, name)
 
     extra = dict(total=total, wrong_words=wrongs)
-    is_mix = round_label == MIX_LABEL
-    if is_mix:
+    assigned = None
+    if round_label == MIX_LABEL:
         kind = "mix"
-        if kid_rounds is not None and len(kid_rounds) < 2:
-            result["reason"] = (
-                "섞어 풀기는 시험이 2개 이상일 때 열려요. 이번 결과는 기록하지 않았어요."
-            )
-            result["kind"] = kind
-            result["balance"] = int(data["children"][name]["balance"])
-            return attach_milestones(result, data, name, before)
-    elif round_taken_before(data, name, round_label, day):
-        kind = "review"
-    else:
-        kind = "new"
-    result["kind"] = kind
-    result["used_round_slot"] = True
-    extra["kind"] = kind
-
-    if kind == "review" and kid_rounds is not None:
-        assigned = assigned_review(data, name, day, kid_rounds)
-        result["assigned_review"] = assigned
-        if assigned != round_label:
-            add_entry(
-                data,
-                name=name,
-                typ="earn",
-                credits=0,
-                note=note + " (복습 보상 없음)",
-                day=day,
-                time=time,
-                round_label=round_label,
-                first_score=score_label,
-                attempts=attempts,
-                session_id=session_id,
-                message_id=message_id,
-                **extra,
-            )
-            result["reason"] = (
-                f"{round_label}은 이미 본 시험이라 복습이에요. 오늘의 복습은 "
-                f"{assigned or '없음'}이라서 크레딧은 0이에요 (연습으로만 기록). "
-                "하루 보상 횟수(2회)는 쓰지 않았어요."
-            )
-            result["balance"] = int(data["children"][name]["balance"])
-            return attach_milestones(result, data, name, before)
-
-    if not qualifies(first_score, total):
+        result["kind"] = kind
+        result["used_round_slot"] = True
+        extra["kind"] = kind
         add_entry(
             data,
             name=name,
             typ="earn",
             credits=0,
-            note=note + " (80% 미만, 크레딧 없음)",
+            note=note + " (섞어 풀기는 오늘의 복습으로 합쳐짐)",
             day=day,
             time=time,
             round_label=round_label,
@@ -804,7 +869,78 @@ def record_result(
             **extra,
         )
         result["reason"] = (
-            f"1차 {score_label}는 80% 미만이라 크레딧이 없어요. "
+            "섞어 풀기는 오늘의 복습으로 합쳐졌어요. 크레딧은 0이고, 연습으로만 기록했어요."
+        )
+        result["balance"] = int(data["children"][name]["balance"])
+        return attach_milestones(result, data, name, before)
+    if round_label == REVIEW_LABEL:
+        kind = "review"
+        if kid_rounds is not None:
+            assigned = assigned_review(data, name, day, kid_rounds)
+            result["assigned_review"] = assigned
+            if not assigned:
+                result["reason"] = (
+                    "오늘의 복습은 이전에 본 시험이 있을 때 열려요. "
+                    "이번 결과는 기록하지 않았어요."
+                )
+                result["kind"] = kind
+                result["balance"] = int(ensure_child(data, name)["balance"])
+                return attach_milestones(result, data, name, before)
+            extra["assigned"] = assigned
+    elif round_taken_before(data, name, round_label, day):
+        kind = "practice"
+        result["kind"] = kind
+        result["used_round_slot"] = True
+        extra["kind"] = kind
+        if kid_rounds is not None:
+            result["assigned_review"] = assigned_review(data, name, day, kid_rounds)
+        add_entry(
+            data,
+            name=name,
+            typ="earn",
+            credits=0,
+            note=note + " (연습)",
+            day=day,
+            time=time,
+            round_label=round_label,
+            first_score=score_label,
+            attempts=attempts,
+            session_id=session_id,
+            message_id=message_id,
+            **extra,
+        )
+        result["reason"] = (
+            f"{round_label}은 이미 본 시험이라 연습이에요. 크레딧은 오늘의 복습과 "
+            "처음 보는 시험에서만 받아요. 하루 보상 횟수(2회)는 쓰지 않았어요."
+        )
+        result["balance"] = int(data["children"][name]["balance"])
+        return attach_milestones(result, data, name, before)
+    else:
+        kind = "new"
+    result["kind"] = kind
+    result["used_round_slot"] = True
+    extra["kind"] = kind
+
+    is_review = kind == "review"
+    threshold_pct = 90 if is_review else 80
+    if not qualifies(first_score, total, review=is_review):
+        add_entry(
+            data,
+            name=name,
+            typ="earn",
+            credits=0,
+            note=note + f" ({threshold_pct}% 미만, 크레딧 없음)",
+            day=day,
+            time=time,
+            round_label=round_label,
+            first_score=score_label,
+            attempts=attempts,
+            session_id=session_id,
+            message_id=message_id,
+            **extra,
+        )
+        result["reason"] = (
+            f"1차 {score_label}는 {threshold_pct}% 미만이라 크레딧이 없어요. "
             f"오늘 {round_label}은 더 이상 점수를 받을 수 없지만, "
             "하루 보상 횟수(2회)는 쓰지 않았어요."
         )
@@ -829,7 +965,7 @@ def record_result(
             **extra,
         )
         result["reason"] = (
-            f"1차 {score_label}는 80% 이상이지만, 오늘 보상은 이미 "
+            f"1차 {score_label}는 기준 이상이지만, 오늘 보상은 이미 "
             f"{MAX_REWARDED_PER_DAY}회 받았어요 ({', '.join(rewarded)}). "
             "크레딧은 0이고, 이 회차의 오늘 첫 제출로 기록했어요."
         )
@@ -853,8 +989,9 @@ def record_result(
     )
     result["awarded"] = REWARD_CREDITS
     result["used_reward_slot"] = True
-    kind_ko = {"new": "새 시험", "review": "오늘의 복습", "mix": "섞어 풀기"}[kind]
-    reason = f"{kind_ko} 1차 {score_label}로 80% 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
+    kind_ko = {"new": "새 시험", "review": "오늘의 복습"}.get(kind, kind)
+    threshold_pct = 90 if kind == "review" else 80
+    reason = f"{kind_ko} 1차 {score_label}로 {threshold_pct}% 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
     if is_perfect(first_score, total):
         add_entry(
             data,
@@ -1093,6 +1230,7 @@ def print_result(kind: str, result: dict[str, Any]) -> None:
         "used_reward_slot",
         "kind",
         "assigned_review",
+        "assigned",
         "lifetime_earned",
         "milestone_reached",
         "milestones_reached",
@@ -1213,19 +1351,24 @@ def cmd_adjust(args: argparse.Namespace, path: Path) -> int:
 
 
 def cmd_plan(args: argparse.Namespace, path: Path) -> int:
-    """Show today's assigned review and mixed-review words for a child."""
+    """Show today's assigned review core and the composite 오늘의 복습 words."""
     import build  # same folder; only imported for this command
 
     data = load_ledger(path)
     day = args.date or today_seoul()
+    if args.date and " " not in str(args.date):
+        day = str(args.date)
+    elif args.date:
+        parsed = parse_stamp(args.date)
+        if parsed:
+            day = parsed[0]
     cfg = load_rounds_config()
     labels = kid_round_labels(args.name, cfg) or []
     review = assigned_review(data, args.name, day, labels) if labels else None
     print(f"{args.name} {day}")
     print(f"  rounds: {', '.join(labels) or '-'}")
-    print(f"  오늘의 복습: {review or '(없음)'}")
-    if len(labels) < 2:
-        print("  섞어 풀기: 곧 열려요 (시험이 2개 이상일 때)")
+    print(f"  오늘의 복습 중심 회차: {review or '(없음)'}")
+    if not review:
         return 0
     pool: list[dict[str, Any]] = []
     for r in cfg.get("rounds", []):
@@ -1233,9 +1376,9 @@ def cmd_plan(args: argparse.Namespace, path: Path) -> int:
             continue
         words = json.loads((ROOT / "data" / r["slug"] / "words.json").read_text(encoding="utf-8"))
         for item in build.load_items(words, f"../icons/{r['slug']}", ROOT / "data" / r["slug"] / "icons"):
-            pool.append({"english": item["english"], "round": r["shortLabel"]})
-    picked = mix_plan(data, args.name, day, labels, pool)
-    print(f"  섞어 풀기 ({len(picked)}개): " + ", ".join(w["english"] for w in picked))
+            pool.append({"english": item["english"], "korean": item["korean"], "round": r["shortLabel"]})
+    picked = review_plan(data, args.name, day, labels, pool)
+    print(f"  오늘의 복습 ({len(picked)}문제): " + ", ".join(w["english"] for w in picked))
     return 0
 
 
@@ -1511,7 +1654,7 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--note", default="")
     a.set_defaults(func=cmd_adjust)
 
-    pl = sub.add_parser("plan", help="Show today's assigned review and mixed words")
+    pl = sub.add_parser("plan", help="Show today's 오늘의 복습 word list")
     pl.add_argument("--name", required=True)
     pl.add_argument("--date", default=None)
     pl.set_defaults(func=cmd_plan)

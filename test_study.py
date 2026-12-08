@@ -73,8 +73,8 @@ def test_kid_pages_put_study_before_quiz() -> None:
         # static fallback and JS both put study first
         check(html.find("✨ 외우기") < html.find("시험 보기"), f"{kid} button order")
         check('class="go study"' in html, "study button class")
-        mix_fn = html[html.find("function mixCard"): html.find("async function load")]
-        check("외우기" not in mix_fn, "mix card should not have 외우기")
+        review_fn = html[html.find("function reviewCard"): html.find("async function load")]
+        check("외우기" not in review_fn, "review card should not have 외우기")
 
 
 def test_order_study_words_flags_first() -> None:
@@ -90,8 +90,34 @@ def test_order_study_words_flags_first() -> None:
     check(build.order_study_words(words, []) == words, "no wrongs keeps order")
 
 
+
+def test_review_pages_replace_mix() -> None:
+    for kid, name in (("joy", "Joy"), ("ian", "Ian")):
+        mix = ROOT / kid / "mix.html"
+        check(not mix.exists(), f"{mix} should be removed")
+        path = ROOT / kid / "review.html"
+        check(path.is_file(), f"missing {path}")
+        html = path.read_text(encoding="utf-8")
+        check('name="robots" content="noindex,nofollow"' in html, f"noindex {path}")
+        check("오늘의 복습" in html, f"title {path}")
+        check('"review":true' in html or '"review": true' in html, f"review flag {path}")
+        check('"kid":"' + name + '"' in html or '"kid": "' + name + '"' in html, f"kid lock {path}")
+        check("creditReviewPlan" in html, "plan fn")
+        check("90점" in html, "90% copy")
+        check("섞어 풀기" not in html, f"mix leftover in {path}")
+        index = (ROOT / kid / "index.html").read_text(encoding="utf-8")
+        check("섞어 풀기" not in index, f"mix card on {kid} index")
+        check("90점" in index, f"90% on {kid} index")
+        check("review.html" in index, f"review link on {kid} index")
+    credits = (ROOT / "credits.html").read_text(encoding="utf-8")
+    check("오늘의 복습" in credits and "90점" in credits, "credits 90%")
+    check("처음 보는 시험" in credits and "80점" in credits, "credits 80%")
+    check("섞어 풀기" not in credits, "mix leftover on credits")
+
+
 def run_study_tests() -> list:
     return [
+        test_review_pages_replace_mix,
         test_study_pages_built,
         test_study_pages_have_no_web3forms,
         test_study_page_has_flashcard_features,

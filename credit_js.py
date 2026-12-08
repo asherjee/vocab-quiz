@@ -1,6 +1,6 @@
-"""Browser-side credit helpers shared by kid pages and the mixed-review page.
+"""Browser-side credit helpers shared by kid pages and the 오늘의 복습 page.
 
-These mirror ledger.py exactly (assigned_review, mix_plan, mulberry32, fnv1a32).
+These mirror ledger.py exactly (assigned_review, review_plan, mulberry32, fnv1a32).
 test_ledger.py runs this code under node and compares with the Python version.
 """
 
@@ -8,11 +8,14 @@ CREDIT_JS = r"""
   function creditIsMix(label) {
     return String(label || "").replace(/\s+/g, "") === "섞어풀기";
   }
+  function creditIsTodayReview(label) {
+    return String(label || "").replace(/\s+/g, "") === "오늘의복습";
+  }
   function creditBareWord(w) {
     return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
   }
   function creditIsReview(entries, name, roundLabel, day) {
-    if (creditIsMix(roundLabel)) return true;
+    if (creditIsTodayReview(roundLabel) || creditIsMix(roundLabel)) return true;
     const att = creditAttempts(entries, name, day);
     return !!(roundLabel && att[roundLabel]);
   }
@@ -84,9 +87,14 @@ CREDIT_JS = r"""
       if (e.name !== name || e.type !== "earn" || !e.round) return;
       if (creditIsMix(e.round)) return;
       if (!((e.date || "") < beforeDay)) return;
+      let label = e.round;
+      if (creditIsTodayReview(e.round)) {
+        label = (e.assigned || e.review_of || "").trim();
+        if (!label) return;
+      }
       const dt = e.datetime || e.date || "";
-      const cur = out[e.round];
-      if (!cur || dt >= cur.dt) out[e.round] = { dt: dt, date: e.date || "", ratio: creditRatio(e.first_score) };
+      const cur = out[label];
+      if (!cur || dt >= cur.dt) out[label] = { dt: dt, date: e.date || "", ratio: creditRatio(e.first_score) };
     });
     return out;
   }
@@ -168,7 +176,68 @@ CREDIT_JS = r"""
     }
     return picked;
   }
+  function creditWrongCounts(entries, name, day) {
+    const wrongCount = {};
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.type !== "earn") return;
+      if (!((e.date || "") < day)) return;
+      (e.wrong_words || []).forEach((w) => {
+        const k = creditBareWord(w).toLowerCase();
+        if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
+      });
+    });
+    return wrongCount;
+  }
+  function creditWeightedSample(items, k, weights, rnd) {
+    const picked = [];
+    let remaining = items.map((w, i) => i);
+    const count = Math.min(k, remaining.length);
+    for (let n = 0; n < count; n++) {
+      let total = 0;
+      remaining.forEach((i) => { total += weights[i]; });
+      if (total <= 0) break;
+      const t = rnd() * total;
+      let acc = 0;
+      let chosen = remaining[remaining.length - 1];
+      for (let j = 0; j < remaining.length; j++) {
+        acc += weights[remaining[j]];
+        if (t < acc) { chosen = remaining[j]; break; }
+      }
+      picked.push(items[chosen]);
+      remaining = remaining.filter((i) => i !== chosen);
+    }
+    return picked;
+  }
+  function creditReviewPlan(pool, labels, entries, name, day, size) {
+    size = size || 20;
+    const assigned = creditAssignedReview(entries, name, day, labels);
+    if (!assigned) return [];
+    const att = creditAttempts(entries, name, day);
+    const past = labels.filter((lab) => att[lab]);
+    const assignedWords = (pool || []).filter((w) => (w.round || "") === assigned).map((w) => Object.assign({}, w));
+    const otherWords = (pool || []).filter((w) => att[w.round || ""] && (w.round || "") !== assigned).map((w) => Object.assign({}, w));
+    const rnd = creditMulberry32(creditFnv1a32(String(name) + "|" + String(day) + "|review"));
+    if (past.length < 2 || !otherWords.length) {
+      return creditShuffleInPlace(assignedWords, rnd);
+    }
+    const counts = creditWrongCounts(entries, name, day);
+    const weightsFor = (items) => items.map((w) => 1 + 8 * Math.min(counts[creditBareWord(w.english).toLowerCase()] || 0, 3));
+    let nAssigned;
+    let nOther;
+    if (assignedWords.length >= size) {
+      const nOtherTarget = size - Math.round(size * 0.7);
+      nOther = Math.min(otherWords.length, Math.max(1, nOtherTarget));
+      nAssigned = Math.min(assignedWords.length, size - nOther);
+    } else {
+      nAssigned = assignedWords.length;
+      nOther = Math.min(otherWords.length, Math.max(0, size - nAssigned));
+    }
+    const pickedA = creditWeightedSample(assignedWords, nAssigned, weightsFor(assignedWords), rnd);
+    const pickedO = creditWeightedSample(otherWords, nOther, weightsFor(otherWords), rnd);
+    return creditShuffleInPlace(pickedA.concat(pickedO), rnd);
+  }
   function creditTodaySeoul() {
+
     const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
     const parts = {};
     fmt.formatToParts(new Date()).forEach((p) => { if (p.type !== "literal") parts[p.type] = p.value; });

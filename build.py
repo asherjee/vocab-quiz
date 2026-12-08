@@ -345,9 +345,9 @@ __CARDS__
     <div class="rules">
       <h2>크레딧은 이렇게 모여요</h2>
       <ul>
-        <li>처음 본 점수가 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
-        <li><strong>처음 보는 시험</strong>, <strong>오늘의 복습</strong>, <strong>섞어 풀기</strong>만 크레딧을 받아요. 다른 시험은 연습이에요(보상 없음).</li>
-        <li>하루에 크레딧을 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
+        <li>처음 보는 시험은 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
+        <li>오늘의 복습은 90점 이상이면 5 크레딧, 만점이면 8 크레딧이에요. 중심 회차에 다른 회차 단어가 조금 섞여요.</li>
+        <li>이미 본 다른 시험을 다시 보면 연습이에요(보상 없음). 하루에 크레딧을 받는 시험은 두 개까지예요.</li>
         <li>5 크레딧은 500원 또는 게임 10분이에요. 쓰는 것은 아빠가 도와줘요.</li>
         <li>받은 크레딧을 300개씩 모으면 💎 보석 상자를 열어요. 상자 선물은 크레딧을 쓰지 않아요. 열리면 아빠한테 보여 주세요.</li>
       </ul>
@@ -361,7 +361,6 @@ __CARDS__
   <script>
   const NAME = "__NAME__";
   const ROUNDS = __ROUNDS_JSON__;
-  const MIX = __MIX_JSON__;
 __CREDIT_JS__
   function esc(s) {
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -399,18 +398,22 @@ __CREDIT_JS__
       + '<a class="' + btnCls + ' test" href="' + quizHref(r) + '">' + btn + '</a>'
       + "</div></div>";
   }
-  function mixCard(state) {
-    if (!MIX.available) {
-      return '<div class="card disabled"><div class="label">섞어 풀기<span class="badge none">곧 열려요</span></div>'
-        + '<h2>섞어 풀기</h2><div class="meta">시험이 2개 이상 생기면 열려요.</div></div>';
+  function reviewCard(rev, done) {
+    if (!rev) {
+      return '<div class="card disabled"><div class="label">오늘의 복습</div><h2>오늘은 복습할 시험이 없어요</h2>'
+        + '<div class="meta">이전에 본 시험이 있으면, 내일부터 오늘의 복습이 열려요.</div></div>';
     }
-    const href = "mix.html?name=" + encodeURIComponent(NAME);
-    if (state === "done") {
-      return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge done">오늘 완료</span></div>'
-        + '<h2>섞어 풀기</h2><div class="meta">' + MIX.size + '문제 · 한→영 쓰기 + 영→한 고르기 · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
+    const href = "review.html";
+    const others = ROUNDS.length > 1;
+    const meta = others
+      ? esc(rev.label) + "을 중심으로 다른 회차 단어도 조금 섞여요. 한→영 쓰기 + 영→한 고르기 · 90점 이상이면 크레딧"
+      : esc(rev.label) + " 단어를 다시 봐요. 한→영 쓰기 + 영→한 고르기 · 90점 이상이면 크레딧";
+    if (done) {
+      return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge done">오늘 완료</span></div>'
+        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + ' · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
     }
-    return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge reward">크레딧 받아요</span></div>'
-      + '<h2>섞어 풀기</h2><div class="meta">지난 시험 단어를 섞어서 ' + MIX.size + '문제예요. 한→영 쓰기 + 영→한 고르기.</div><span class="go gold">시작하기</span></a>';
+    return '<a class="card featured" href="' + href + '"><div class="label">오늘의 복습<span class="badge reward">크레딧 받아요</span></div>'
+      + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go gold">복습 시작</span></a>';
   }
   async function load() {
     const credit = document.getElementById("creditBox");
@@ -449,16 +452,20 @@ __CREDIT_JS__
     const takenToday = {};
     const everTaken = {};
     let rewardedToday = 0;
-    let mixToday = false;
+    let reviewToday = false;
     mine.forEach((e) => {
-      if (creditIsMix(e.round)) {
-        if (e.date === today) mixToday = true;
-      } else {
-        everTaken[e.round] = true;
-        if (e.date === today) takenToday[e.round] = true;
+      if (typeof creditIsTodayReview === "function" && creditIsTodayReview(e.round)) {
+        if (e.date === today) reviewToday = true;
+        return;
       }
+      if (typeof creditIsMix === "function" && creditIsMix(e.round)) return;
+      everTaken[e.round] = true;
+      if (e.date === today) takenToday[e.round] = true;
       if (e.date === today && Number(e.credits || 0) > 0) rewardedToday += 1;
     });
+    if (reviewToday && mine.some((e) => e.date === today && Number(e.credits || 0) > 0 && (typeof creditIsTodayReview === "function") && creditIsTodayReview(e.round))) {
+      rewardedToday += 1;
+    }
     const assigned = creditAssignedReview(entries, NAME, today, labels);
 
     if (rewardedToday >= 2) {
@@ -466,19 +473,11 @@ __CREDIT_JS__
     }
 
     let html = "";
-    // 1) today's review
     html += '<h3 class="section">오늘의 복습</h3><div class="list">';
     const rev = ROUNDS.find((r) => r.label === assigned);
-    if (rev) {
-      html += roundCard(rev, takenToday[rev.label] ? "done" : "review");
-    } else {
-      html += '<div class="card disabled"><div class="label">오늘의 복습</div><h2>오늘은 복습할 시험이 없어요</h2>'
-        + '<div class="meta">처음 보는 시험을 풀면 크레딧을 받아요.</div></div>';
-    }
+    html += reviewCard(rev, reviewToday);
     html += "</div>";
-    // 2) mixed review
-    html += '<h3 class="section">섞어 풀기</h3><div class="list">' + mixCard(mixToday ? "done" : "open") + "</div>";
-    // 3) other rounds
+    // other rounds
     const others = ROUNDS.filter((r) => !rev || r.label !== rev.label);
     if (others.length) {
       html += '<h3 class="section">다른 시험</h3><div class="list">';
@@ -2067,14 +2066,14 @@ __CREDIT_JS__
     const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
     const nType = (DATA.words || []).length - nChoice;
     let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
-    if (DATA.mix) msg = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. 하루 동안 같은 단어로 나와요.";
+    if (DATA.review) msg = "오늘의 복습은 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. 90점 이상이면 크레딧을 받아요. 하루 동안 같은 단어로 나와요.";
     $("startCount").textContent = msg;
   }
 
   async function prepareQuiz() {
     $("btnStart").disabled = true;
-    $("startCount").textContent = DATA.mix
-      ? "오늘의 섞어 풀기를 준비하고 있어요…"
+    $("startCount").textContent = DATA.review
+      ? "오늘의 복습을 준비하고 있어요…"
       : "시험을 준비하고 있어요…";
     const name = queryName() || DATA.kid || "";
     let entries = [];
@@ -2086,9 +2085,14 @@ __CREDIT_JS__
       }
     } catch (err) {}
     const day = creditTodaySeoul();
-    if (DATA.mix) {
+    if (DATA.review) {
       try {
-        const picked = creditMixPlan(DATA.pool, DATA.labels, entries, DATA.kid, day, DATA.mixSize || 20);
+        const picked = creditReviewPlan(DATA.pool, DATA.labels, entries, DATA.kid, day, DATA.reviewSize || 20);
+        if (!picked.length) {
+          $("startCount").textContent = "오늘은 복습할 시험이 없어요. 이전에 본 시험이 있으면 내일 열려요.";
+          $("btnStart").disabled = true;
+          return;
+        }
         DATA.words = picked.map((w) => ({
           english: w.english, korean: w.korean, icon: w.icon, round: w.round
         }));
@@ -2097,13 +2101,13 @@ __CREDIT_JS__
         return;
       }
     }
-    DATA.isReview = !!(DATA.mix || creditIsReview(entries, name, DATA.shortLabel, day));
+    DATA.isReview = !!(DATA.review || creditIsReview(entries, name, DATA.shortLabel, day));
     if (DATA.isReview) {
       DATA.words = creditAssignReviewFormat(
         DATA.words, DATA.pool || DATA.words, name, day, DATA.shortLabel
       );
       applyReviewCopy();
-    } else if (!DATA.mix) {
+    } else {
       $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
     }
     $("btnStart").disabled = false;
@@ -2159,8 +2163,8 @@ def render_quiz(
     return html
 
 
-MIX_SIZE = 20
-MIX_LABEL = "섞어 풀기"
+REVIEW_SIZE = 20
+REVIEW_LABEL = "오늘의 복습"
 
 
 def kid_rounds_of(cfg: dict, kid: dict) -> list[dict]:
@@ -2182,19 +2186,19 @@ def build_pool(rounds_of_kid: list[dict]) -> list[dict]:
     return pool
 
 
-def render_mix(kid: dict, rounds_of_kid: list[dict], endpoint: str, access_key: str) -> str:
+def render_review(kid: dict, rounds_of_kid: list[dict], endpoint: str, access_key: str) -> str:
     pool = build_pool(rounds_of_kid)
     data = {
-        "heading": MIX_LABEL,
-        "shortLabel": MIX_LABEL,
-        "subjectLabel": "섞어풀기",
-        "topic": MIX_LABEL,
+        "heading": REVIEW_LABEL,
+        "shortLabel": REVIEW_LABEL,
+        "subjectLabel": REVIEW_LABEL,
+        "topic": REVIEW_LABEL,
         "nameMode": "select",
         "names": [kid["name"]],
         "kid": kid["name"],
         "kidSlug": kid["slug"],
-        "mix": True,
-        "mixSize": MIX_SIZE,
+        "review": True,
+        "reviewSize": REVIEW_SIZE,
         "labels": [r["shortLabel"] for r in rounds_of_kid],
         "pool": pool,
         "web3forms": endpoint,
@@ -2202,7 +2206,7 @@ def render_mix(kid: dict, rounds_of_kid: list[dict], endpoint: str, access_key: 
         "words": [],
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    html = QUIZ_TEMPLATE.replace("__HEADING__", f"{MIX_LABEL} ({kid['name']})")
+    html = QUIZ_TEMPLATE.replace("__HEADING__", f"{REVIEW_LABEL} ({kid['name']})")
     html = html.replace("__DATA__", payload)
     html = html.replace("__CREDIT_JS__", CREDIT_JS)
     return html
@@ -2329,16 +2333,10 @@ def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> st
         ensure_ascii=False,
         separators=(",", ":"),
     )
-    total_words = sum(counts.get(r["slug"], 0) for r in mine)
-    mix_json = json.dumps(
-        {"available": len(mine) >= 2, "size": min(MIX_SIZE, total_words)},
-        separators=(",", ":"),
-    )
     html = KID_TEMPLATE.replace("__NAME__", kid["name"])
     html = html.replace("__SLUG__", kid["slug"])
     html = html.replace("__CARDS__", "\n".join(cards) if cards else "      <p>아직 시험이 없어요.</p>")
     html = html.replace("__ROUNDS_JSON__", rounds_json)
-    html = html.replace("__MIX_JSON__", mix_json)
     html = html.replace("__CREDIT_JS__", CREDIT_JS)
     return html
 
@@ -2400,14 +2398,16 @@ def build_all() -> None:
         (kdir / "index.html").write_text(page, encoding="utf-8")
         print(f"Wrote {kdir / 'index.html'}")
         mine = kid_rounds_of(cfg, k)
+        review_path = kdir / "review.html"
+        if mine:
+            review_path.write_text(render_review(k, mine, endpoint, access_key), encoding="utf-8")
+            print(f"Wrote {review_path} ({len(mine)} rounds)")
+        elif review_path.exists():
+            review_path.unlink()
         mix_path = kdir / "mix.html"
-        if len(mine) >= 2:
-            mix_path.write_text(render_mix(k, mine, endpoint, access_key), encoding="utf-8")
-            print(f"Wrote {mix_path} ({len(mine)} rounds)")
-        else:
-            if mix_path.exists():
-                mix_path.unlink()
-            print(f"Skipped {mix_path} (needs >=2 rounds, has {len(mine)})")
+        if mix_path.exists():
+            mix_path.unlink()
+            print(f"Removed {mix_path}")
 
 
 def add_round(args: argparse.Namespace) -> None:
