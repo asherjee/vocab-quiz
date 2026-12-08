@@ -138,6 +138,13 @@
       font-weight: 700;
       text-decoration: none;
     }
+    .home + .home { margin-left: 16px; }
+    .preset-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin: 4px 0 8px;
+    }
     .quiz-meta {
       display: flex;
       justify-content: space-between;
@@ -308,7 +315,8 @@
           <button type="button" class="btn btn-primary" id="btnStart">시작하기</button>
         </div>
         <p style="margin:16px 0 0;color:var(--muted);font-size:0.95rem;" id="startCount"></p>
-        <a class="home" href="../index.html">← 시험 목록</a>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
 
@@ -331,6 +339,7 @@
       <div class="btn-row after-grade" id="afterActions" style="display:none;">
         <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
         <button type="button" class="btn btn-primary" id="btnToSummary">결과 보기</button>
+        <a class="btn btn-ghost" data-credits-link href="../credits.html">내 크레딧 보기</a>
       </div>
       <div id="questionList"></div>
       <div class="sticky-actions" id="quizActions">
@@ -347,7 +356,8 @@
           <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
           <button type="button" class="btn btn-ghost" id="btnRestart">처음부터 다시</button>
         </div>
-        <a class="home" href="../index.html">← 시험 목록</a>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
 
@@ -356,7 +366,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script>
-  const DATA = {"heading":"DAY 33 Politics","shortLabel":"DAY 33","topic":"Politics","nameMode":"select","names":["Joy"],"web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"mayor","korean":"시장","icon":"../icons/day33/mayor.png"},{"english":"official","korean":"공무원, 임원; 공식적인","icon":"../icons/day33/official.png"},{"english":"policy","korean":"정책, 방침","icon":"../icons/day33/policy.png"},{"english":"minister","korean":"장관; 성직자, 목사","icon":"../icons/day33/minister.png"},{"english":"election","korean":"선거, 당선","icon":"../icons/day33/election.png"},{"english":"government","korean":"정부, 정권; 통치, 행정","icon":"../icons/day33/government.png"},{"english":"union","korean":"연합, 연방; 조합","icon":"../icons/day33/union.png"},{"english":"republic","korean":"공화국","icon":"../icons/day33/republic.png"},{"english":"council","korean":"(지방) 의회; 회의","icon":"../icons/day33/council.png"},{"english":"candidate","korean":"후보자, 지원자","icon":"../icons/day33/candidate.png"},{"english":"committee","korean":"위원회","icon":"../icons/day33/committee.png"},{"english":"appeal","korean":"애원하다; 상소하다","icon":"../icons/day33/appeal.png"},{"english":"unify","korean":"통합하다, 통일하다","icon":"../icons/day33/unify.png"},{"english":"declare","korean":"선언하다, 표명하다","icon":"../icons/day33/declare.png"},{"english":"deed","korean":"업적, 위업; 행위","icon":"../icons/day33/deed.png"},{"english":"oppose","korean":"반대하다, 대항하다","icon":"../icons/day33/oppose.png"},{"english":"authority","korean":"권한, 권위; 당국","icon":"../icons/day33/authority.png"},{"english":"insist","korean":"주장하다, 고집하다","icon":"../icons/day33/insist.png"},{"english":"civil","korean":"시민의, 국내의","icon":"../icons/day33/civil.png"},{"english":"result in","korean":"~을 초래하다, 야기하다","icon":"../icons/day33/result_in.png"},{"english":"democracy","korean":"민주주의; 민주 국가","icon":"../icons/day33/democracy.png"},{"english":"permit","korean":"허가하다, 허용하다","icon":"../icons/day33/permit.png"},{"english":"approve","korean":"승인하다, 찬성하다","icon":"../icons/day33/approve.png"},{"english":"assume","korean":"추측하다, 가정하다","icon":"../icons/day33/assume.png"},{"english":"convince","korean":"설득하다, 납득시키다","icon":"../icons/day33/convince.png"},{"english":"command","korean":"명령; 지휘하다","icon":"../icons/day33/command.png"},{"english":"conservative","korean":"보수적인; 보수주의자","icon":"../icons/day33/conservative.png"},{"english":"postpone","korean":"미루다, 연기하다","icon":"../icons/day33/postpone.png"},{"english":"be known as","korean":"~으로 알려져 있다","icon":"../icons/day33/be_known_as.png"},{"english":"make a decision","korean":"결정하다","icon":"../icons/day33/make_a_decision.png"}]};
+  const DATA = {"heading":"DAY 33 Politics","shortLabel":"DAY 33","topic":"Politics","nameMode":"select","names":["Joy"],"kid":"Joy","kidSlug":"joy","web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"mayor","korean":"시장","icon":"../icons/day33/mayor.png"},{"english":"official","korean":"공무원, 임원; 공식적인","icon":"../icons/day33/official.png"},{"english":"policy","korean":"정책, 방침","icon":"../icons/day33/policy.png"},{"english":"minister","korean":"장관; 성직자, 목사","icon":"../icons/day33/minister.png"},{"english":"election","korean":"선거, 당선","icon":"../icons/day33/election.png"},{"english":"government","korean":"정부, 정권; 통치, 행정","icon":"../icons/day33/government.png"},{"english":"union","korean":"연합, 연방; 조합","icon":"../icons/day33/union.png"},{"english":"republic","korean":"공화국","icon":"../icons/day33/republic.png"},{"english":"council","korean":"(지방) 의회; 회의","icon":"../icons/day33/council.png"},{"english":"candidate","korean":"후보자, 지원자","icon":"../icons/day33/candidate.png"},{"english":"committee","korean":"위원회","icon":"../icons/day33/committee.png"},{"english":"appeal","korean":"애원하다; 상소하다","icon":"../icons/day33/appeal.png"},{"english":"unify","korean":"통합하다, 통일하다","icon":"../icons/day33/unify.png"},{"english":"declare","korean":"선언하다, 표명하다","icon":"../icons/day33/declare.png"},{"english":"deed","korean":"업적, 위업; 행위","icon":"../icons/day33/deed.png"},{"english":"oppose","korean":"반대하다, 대항하다","icon":"../icons/day33/oppose.png"},{"english":"authority","korean":"권한, 권위; 당국","icon":"../icons/day33/authority.png"},{"english":"insist","korean":"주장하다, 고집하다","icon":"../icons/day33/insist.png"},{"english":"civil","korean":"시민의, 국내의","icon":"../icons/day33/civil.png"},{"english":"result in","korean":"~을 초래하다, 야기하다","icon":"../icons/day33/result_in.png"},{"english":"democracy","korean":"민주주의; 민주 국가","icon":"../icons/day33/democracy.png"},{"english":"permit","korean":"허가하다, 허용하다","icon":"../icons/day33/permit.png"},{"english":"approve","korean":"승인하다, 찬성하다","icon":"../icons/day33/approve.png"},{"english":"assume","korean":"추측하다, 가정하다","icon":"../icons/day33/assume.png"},{"english":"convince","korean":"설득하다, 납득시키다","icon":"../icons/day33/convince.png"},{"english":"command","korean":"명령; 지휘하다","icon":"../icons/day33/command.png"},{"english":"conservative","korean":"보수적인; 보수주의자","icon":"../icons/day33/conservative.png"},{"english":"postpone","korean":"미루다, 연기하다","icon":"../icons/day33/postpone.png"},{"english":"be known as","korean":"~으로 알려져 있다","icon":"../icons/day33/be_known_as.png"},{"english":"make a decision","korean":"결정하다","icon":"../icons/day33/make_a_decision.png"}]};
 
   const $ = (id) => document.getElementById(id);
 
@@ -418,6 +428,7 @@
 
   const state = {
     name: "",
+    sessionId: "",
     round: 0,
     current: [],
     firstScore: null,
@@ -430,9 +441,54 @@
     sentFinish: false
   };
 
+  function queryName() {
+    try {
+      const q = new URLSearchParams(location.search).get("name");
+      return q ? q.trim() : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function newSessionId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "s-" + Date.now().toString(16) + "-" + Math.random().toString(16).slice(2);
+  }
+
+  function setNavLinks() {
+    const name = state.name || queryName();
+    const credits = name
+      ? "../credits.html?name=" + encodeURIComponent(name)
+      : "../credits.html";
+    document.querySelectorAll("[data-credits-link]").forEach((a) => { a.href = credits; });
+    let home = "../index.html";
+    let homeLabel = "← 시험 목록";
+    if (name && DATA.kidSlug) {
+      home = "../" + DATA.kidSlug + "/";
+      homeLabel = "← " + name + "의 시험";
+    }
+    document.querySelectorAll("[data-kid-home]").forEach((a) => {
+      a.href = home;
+      a.textContent = homeLabel;
+    });
+  }
+
   function buildNameField() {
     const box = $("nameBlock");
     box.replaceChildren();
+    const preset = queryName();
+    if (preset) {
+      const shown = document.createElement("div");
+      shown.className = "preset-name";
+      shown.textContent = "이름: " + preset;
+      box.appendChild(shown);
+      const hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.id = "nameInput";
+      hidden.value = preset;
+      box.appendChild(hidden);
+      return;
+    }
     const label = document.createElement("label");
     label.className = "field";
     label.setAttribute("for", "nameInput");
@@ -623,7 +679,8 @@
       wrong_words_first: state.firstWrong.length ? state.firstWrong.join(", ") : "없음",
       attempts: String(state.roundsTaken),
       finished_at: finished ? when.stamp : "",
-      result_line: line
+      result_line: line,
+      session_id: state.sessionId || ""
     };
     try {
       const res = await fetch(DATA.web3forms, {
@@ -778,6 +835,7 @@
       return;
     }
     state.name = name;
+    state.sessionId = newSessionId();
     state.round = 0;
     state.firstScore = null;
     state.firstWrong = [];
@@ -785,6 +843,7 @@
     state.sentFirst = false;
     state.sentFinish = false;
     state.copyText = "";
+    setNavLinks();
     ["mailStatusQuiz", "mailStatusSummary"].forEach((id) => {
       const el = $(id);
       if (el) { el.className = "mail-status"; el.textContent = ""; }
@@ -845,6 +904,7 @@
 
   setHeader();
   buildNameField();
+  setNavLinks();
   </script>
 </body>
 </html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Joy의 단어 시험</title>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-deep: #14283F;
+      --gold: #C99438;
+      --gold-soft: #E8C882;
+      --paper: #FFFEFB;
+      --ink: #1A2332;
+      --muted: #5B6775;
+      --line: #D0D7E2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Apple SD Gothic Neo", "Apple SD 고딕 Neo", "Noto Sans KR",
+        "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "Nanum Gothic",
+        system-ui, -apple-system, sans-serif;
+      background: #E8EEF4;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    header.app {
+      background: var(--navy);
+      color: #fff;
+      padding: 22px 20px 18px;
+      border-bottom: 5px solid var(--gold);
+    }
+    header.app .kicker { color: var(--gold-soft); font-weight: 600; font-size: 0.9rem; }
+    header.app h1 { margin: 6px 0 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    header.app p { margin: 8px 0 0; color: #D6DEE8; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+    .credit {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 28px rgba(20, 40, 68, 0.08);
+      text-align: center;
+    }
+    .credit .label { color: var(--gold); font-weight: 700; }
+    .credit .big { font-size: 2.4rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+    .credit .eq { margin-top: 4px; font-weight: 700; color: var(--navy-deep); }
+    .credit a { display: inline-block; margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    .list { display: grid; gap: 14px; }
+    a.card {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 20px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 8px 28px rgba(20, 40, 68, 0.08);
+    }
+    a.card:hover { border-color: var(--navy); }
+    a.card .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+    a.card h2 { margin: 4px 0 6px; color: var(--navy); font-size: 1.45rem; }
+    a.card .meta { color: var(--muted); font-weight: 600; }
+    .go {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .rules {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      color: var(--ink);
+    }
+    .rules h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.15rem; }
+    .rules ul { margin: 0; padding-left: 1.2em; }
+    .rules li { margin: 6px 0; }
+    .home { display: inline-block; margin-top: 18px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="kicker">영어 단어</div>
+    <h1>Joy의 단어 시험</h1>
+    <p>시험을 골라 시작해 보세요. 이름은 이미 들어 있어요.</p>
+  </header>
+  <div class="wrap">
+    <div class="credit" id="creditBox">
+      <div class="label">내 크레딧</div>
+      <div class="big">…</div>
+    </div>
+    <div class="list">
+      <a class="card" href="../quizzes/day33.html?name=Joy">
+        <div class="label">DAY 33</div>
+        <h2>Politics</h2>
+        <div class="meta">30문제</div>
+        <span class="go">시험 시작</span>
+      </a>
+      <a class="card" href="../quizzes/day34.html?name=Joy">
+        <div class="label">DAY 34</div>
+        <h2>Law & Order</h2>
+        <div class="meta">30문제</div>
+        <span class="go">시험 시작</span>
+      </a>
+    </div>
+    <div class="rules">
+      <h2>크레딧은 이렇게 모여요</h2>
+      <ul>
+        <li>처음 본 점수가 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
+        <li>하루에 점수를 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
+        <li>5 크레딧 = 500원 = 게임 10분이에요. 하루 게임은 30분까지고, 쓰는 것은 아빠가 도와줘요.</li>
+      </ul>
+    </div>
+    <a class="home" href="../credits.html?name=Joy">내 크레딧 자세히 보기</a><br>
+    <a class="home" href="../index.html">← 처음 화면</a>
+    <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
+  </div>
+  <script>
+  const NAME = "Joy";
+  async function loadCredits() {
+    const el = document.getElementById("creditBox");
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
+      el.innerHTML = '<div class="label">내 크레딧</div>'
+        + '<div class="big">' + bal + ' 크레딧</div>'
+        + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
+        + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+    } catch (err) {
+      el.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+    }
+  }
+  loadCredits();
+  </script>
+</body>
+</html>

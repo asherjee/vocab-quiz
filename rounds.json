@@ -2,6 +2,16 @@
   "email": "asherjee@gmail.com",
   "web3forms": "https://api.web3forms.com/submit",
   "access_key": "5c5dcc3d-d185-41d1-a7a7-2a798219f18c",
+  "kids": [
+    {
+      "name": "Joy",
+      "slug": "joy"
+    },
+    {
+      "name": "Ian",
+      "slug": "ian"
+    }
+  ],
   "rounds": [
     {
       "slug": "day33",
@@ -11,7 +21,8 @@
       "name_mode": "select",
       "names": [
         "Joy"
-      ]
+      ],
+      "kid": "Joy"
     },
     {
       "slug": "day34",
@@ -21,15 +32,19 @@
       "name_mode": "select",
       "names": [
         "Joy"
-      ]
+      ],
+      "kid": "Joy"
     },
     {
       "slug": "unit15",
       "heading": "Unit 15",
       "shortLabel": "Unit 15",
       "topic": "Unit 15",
-      "name_mode": "text",
-      "names": []
+      "name_mode": "select",
+      "names": [
+        "Ian"
+      ],
+      "kid": "Ian"
     }
   ]
 }

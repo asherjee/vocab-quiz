@@ -150,14 +150,159 @@ INDEX_TEMPLATE = r'''<!DOCTYPE html>
   <header class="app">
     <div class="kicker">영어 단어</div>
     <h1>단어 시험</h1>
-    <p>원하는 시험을 골라 시작해 보세요.</p>
+    <p>누구의 시험인지 골라 보세요.</p>
   </header>
   <div class="wrap">
     <div class="list">
 __CARDS__
     </div>
+    <p style="text-align:center;margin-top:22px;">
+      <a href="credits.html" style="color:#1E3A5F;font-weight:700;text-decoration:none;">크레딧 장부 보기</a>
+    </p>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
+</body>
+</html>
+'''
+
+
+KID_TEMPLATE = r'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>__NAME__의 단어 시험</title>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-deep: #14283F;
+      --gold: #C99438;
+      --gold-soft: #E8C882;
+      --paper: #FFFEFB;
+      --ink: #1A2332;
+      --muted: #5B6775;
+      --line: #D0D7E2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Apple SD Gothic Neo", "Apple SD 고딕 Neo", "Noto Sans KR",
+        "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "Nanum Gothic",
+        system-ui, -apple-system, sans-serif;
+      background: #E8EEF4;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    header.app {
+      background: var(--navy);
+      color: #fff;
+      padding: 22px 20px 18px;
+      border-bottom: 5px solid var(--gold);
+    }
+    header.app .kicker { color: var(--gold-soft); font-weight: 600; font-size: 0.9rem; }
+    header.app h1 { margin: 6px 0 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    header.app p { margin: 8px 0 0; color: #D6DEE8; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+    .credit {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 28px rgba(20, 40, 68, 0.08);
+      text-align: center;
+    }
+    .credit .label { color: var(--gold); font-weight: 700; }
+    .credit .big { font-size: 2.4rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+    .credit .eq { margin-top: 4px; font-weight: 700; color: var(--navy-deep); }
+    .credit a { display: inline-block; margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    .list { display: grid; gap: 14px; }
+    a.card {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 20px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 8px 28px rgba(20, 40, 68, 0.08);
+    }
+    a.card:hover { border-color: var(--navy); }
+    a.card .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+    a.card h2 { margin: 4px 0 6px; color: var(--navy); font-size: 1.45rem; }
+    a.card .meta { color: var(--muted); font-weight: 600; }
+    .go {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .rules {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      color: var(--ink);
+    }
+    .rules h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.15rem; }
+    .rules ul { margin: 0; padding-left: 1.2em; }
+    .rules li { margin: 6px 0; }
+    .home { display: inline-block; margin-top: 18px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="kicker">영어 단어</div>
+    <h1>__NAME__의 단어 시험</h1>
+    <p>시험을 골라 시작해 보세요. 이름은 이미 들어 있어요.</p>
+  </header>
+  <div class="wrap">
+    <div class="credit" id="creditBox">
+      <div class="label">내 크레딧</div>
+      <div class="big">…</div>
+    </div>
+    <div class="list">
+__CARDS__
+    </div>
+    <div class="rules">
+      <h2>크레딧은 이렇게 모여요</h2>
+      <ul>
+        <li>처음 본 점수가 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
+        <li>하루에 점수를 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
+        <li>5 크레딧 = 500원 = 게임 10분이에요. 하루 게임은 30분까지고, 쓰는 것은 아빠가 도와줘요.</li>
+      </ul>
+    </div>
+    <a class="home" href="../credits.html?name=__NAME__">내 크레딧 자세히 보기</a><br>
+    <a class="home" href="../index.html">← 처음 화면</a>
+    <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
+  </div>
+  <script>
+  const NAME = "__NAME__";
+  async function loadCredits() {
+    const el = document.getElementById("creditBox");
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
+      el.innerHTML = '<div class="label">내 크레딧</div>'
+        + '<div class="big">' + bal + ' 크레딧</div>'
+        + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
+        + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+    } catch (err) {
+      el.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+    }
+  }
+  loadCredits();
+  </script>
 </body>
 </html>
 '''
@@ -302,6 +447,13 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       color: var(--navy);
       font-weight: 700;
       text-decoration: none;
+    }
+    .home + .home { margin-left: 16px; }
+    .preset-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin: 4px 0 8px;
     }
     .quiz-meta {
       display: flex;
@@ -473,7 +625,8 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
           <button type="button" class="btn btn-primary" id="btnStart">시작하기</button>
         </div>
         <p style="margin:16px 0 0;color:var(--muted);font-size:0.95rem;" id="startCount"></p>
-        <a class="home" href="../index.html">← 시험 목록</a>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
 
@@ -496,6 +649,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       <div class="btn-row after-grade" id="afterActions" style="display:none;">
         <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
         <button type="button" class="btn btn-primary" id="btnToSummary">결과 보기</button>
+        <a class="btn btn-ghost" data-credits-link href="../credits.html">내 크레딧 보기</a>
       </div>
       <div id="questionList"></div>
       <div class="sticky-actions" id="quizActions">
@@ -512,7 +666,8 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
           <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
           <button type="button" class="btn btn-ghost" id="btnRestart">처음부터 다시</button>
         </div>
-        <a class="home" href="../index.html">← 시험 목록</a>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
 
@@ -583,6 +738,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
 
   const state = {
     name: "",
+    sessionId: "",
     round: 0,
     current: [],
     firstScore: null,
@@ -595,9 +751,54 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     sentFinish: false
   };
 
+  function queryName() {
+    try {
+      const q = new URLSearchParams(location.search).get("name");
+      return q ? q.trim() : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function newSessionId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "s-" + Date.now().toString(16) + "-" + Math.random().toString(16).slice(2);
+  }
+
+  function setNavLinks() {
+    const name = state.name || queryName();
+    const credits = name
+      ? "../credits.html?name=" + encodeURIComponent(name)
+      : "../credits.html";
+    document.querySelectorAll("[data-credits-link]").forEach((a) => { a.href = credits; });
+    let home = "../index.html";
+    let homeLabel = "← 시험 목록";
+    if (name && DATA.kidSlug) {
+      home = "../" + DATA.kidSlug + "/";
+      homeLabel = "← " + name + "의 시험";
+    }
+    document.querySelectorAll("[data-kid-home]").forEach((a) => {
+      a.href = home;
+      a.textContent = homeLabel;
+    });
+  }
+
   function buildNameField() {
     const box = $("nameBlock");
     box.replaceChildren();
+    const preset = queryName();
+    if (preset) {
+      const shown = document.createElement("div");
+      shown.className = "preset-name";
+      shown.textContent = "이름: " + preset;
+      box.appendChild(shown);
+      const hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.id = "nameInput";
+      hidden.value = preset;
+      box.appendChild(hidden);
+      return;
+    }
     const label = document.createElement("label");
     label.className = "field";
     label.setAttribute("for", "nameInput");
@@ -788,7 +989,8 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       wrong_words_first: state.firstWrong.length ? state.firstWrong.join(", ") : "없음",
       attempts: String(state.roundsTaken),
       finished_at: finished ? when.stamp : "",
-      result_line: line
+      result_line: line,
+      session_id: state.sessionId || ""
     };
     try {
       const res = await fetch(DATA.web3forms, {
@@ -943,6 +1145,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       return;
     }
     state.name = name;
+    state.sessionId = newSessionId();
     state.round = 0;
     state.firstScore = null;
     state.firstWrong = [];
@@ -950,6 +1153,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     state.sentFirst = false;
     state.sentFinish = false;
     state.copyText = "";
+    setNavLinks();
     ["mailStatusQuiz", "mailStatusSummary"].forEach((id) => {
       const el = $(id);
       if (el) { el.className = "mail-status"; el.textContent = ""; }
@@ -1010,19 +1214,27 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
 
   setHeader();
   buildNameField();
+  setNavLinks();
   </script>
 </body>
 </html>
 '''
 
 
+def kid_slug(name: str) -> str:
+    return (name or "").strip().lower()
+
+
 def render_quiz(round_meta: dict, items: list[dict], endpoint: str, access_key: str) -> str:
+    kid = (round_meta.get("kid") or "").strip()
     data = {
         "heading": round_meta["heading"],
         "shortLabel": round_meta["shortLabel"],
         "topic": round_meta.get("topic") or round_meta["heading"],
         "nameMode": round_meta.get("name_mode") or "text",
         "names": round_meta.get("names") or [],
+        "kid": kid,
+        "kidSlug": kid_slug(kid) if kid else "",
         "web3forms": endpoint,
         "accessKey": access_key,
         "words": items,
@@ -1033,19 +1245,59 @@ def render_quiz(round_meta: dict, items: list[dict], endpoint: str, access_key: 
     return html
 
 
-def render_index(rounds: list[dict], counts: dict[str, int]) -> str:
+def load_kids(cfg: dict) -> list[dict]:
+    kids = cfg.get("kids") or []
+    if kids:
+        out = []
+        for k in kids:
+            if isinstance(k, str):
+                out.append({"name": k, "slug": kid_slug(k)})
+            else:
+                name = k.get("name") or ""
+                out.append({"name": name, "slug": k.get("slug") or kid_slug(name)})
+        return [k for k in out if k["name"]]
+    seen: list[dict] = []
+    names: list[str] = []
+    for r in cfg.get("rounds") or []:
+        name = (r.get("kid") or "").strip()
+        if name and name not in names:
+            names.append(name)
+            seen.append({"name": name, "slug": kid_slug(name)})
+    return seen
+
+
+def render_index(kids: list[dict], rounds: list[dict]) -> str:
     cards = []
-    for r in rounds:
+    for k in kids:
+        n = sum(1 for r in rounds if r.get("kid") == k["name"])
+        cards.append(
+            f'''      <a class="card" href="{k["slug"]}/">
+        <div class="label">{k["name"]}</div>
+        <h2>{k["name"]}의 시험</h2>
+        <div class="meta">시험 {n}개</div>
+        <span class="go">들어가기</span>
+      </a>'''
+        )
+    return INDEX_TEMPLATE.replace("__CARDS__", "\n".join(cards))
+
+
+def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> str:
+    cards = []
+    mine = [r for r in rounds if r.get("kid") == kid["name"]]
+    for r in mine:
         n = counts.get(r["slug"], 0)
         cards.append(
-            f'''      <a class="card" href="quizzes/{r["slug"]}.html">
+            f'''      <a class="card" href="../quizzes/{r["slug"]}.html?name={kid["name"]}">
         <div class="label">{r["shortLabel"]}</div>
         <h2>{r["topic"] or r["heading"]}</h2>
         <div class="meta">{n}문제</div>
         <span class="go">시험 시작</span>
       </a>'''
         )
-    return INDEX_TEMPLATE.replace("__CARDS__", "\n".join(cards))
+    html = KID_TEMPLATE.replace("__NAME__", kid["name"])
+    html = html.replace("__SLUG__", kid["slug"])
+    html = html.replace("__CARDS__", "\n".join(cards) if cards else "      <p>아직 시험이 없어요.</p>")
+    return html
 
 
 def copy_icons(slug: str) -> Path:
@@ -1080,9 +1332,16 @@ def build_all() -> None:
         out = ROOT / "quizzes" / f"{slug}.html"
         out.write_text(html, encoding="utf-8")
         print(f"Wrote {out} ({len(items)} words)")
-    index = render_index(cfg["rounds"], counts)
+    kids = load_kids(cfg)
+    index = render_index(kids, cfg["rounds"])
     (ROOT / "index.html").write_text(index, encoding="utf-8")
-    print(f"Wrote {ROOT / 'index.html'} ({len(cfg['rounds'])} rounds)")
+    print(f"Wrote {ROOT / 'index.html'} ({len(kids)} kids, {len(cfg['rounds'])} rounds)")
+    for k in kids:
+        kdir = ROOT / k["slug"]
+        kdir.mkdir(exist_ok=True)
+        page = render_kid_page(k, cfg["rounds"], counts)
+        (kdir / "index.html").write_text(page, encoding="utf-8")
+        print(f"Wrote {kdir / 'index.html'}")
 
 
 def add_round(args: argparse.Namespace) -> None:
@@ -1105,19 +1364,29 @@ def add_round(args: argparse.Namespace) -> None:
     shutil.copytree(icons, idst)
 
     cfg = load_rounds()
+    kid = (args.kid or "").strip()
+    names = args.names if args.names is not None else ([] if not kid else [kid])
+    if args.name_mode == "select" and kid and kid not in names:
+        names = [kid] + [n for n in names if n != kid]
     entry = {
         "slug": slug,
         "heading": args.heading,
         "shortLabel": args.short_label or args.heading,
         "topic": args.topic or args.heading,
+        "kid": kid,
         "name_mode": args.name_mode,
-        "names": args.names or [],
+        "names": names,
     }
     existing = [r for r in cfg["rounds"] if r["slug"] != slug]
     existing.append(entry)
     cfg["rounds"] = existing
+    if kid:
+        kids = load_kids(cfg)
+        if not any(k["name"] == kid for k in kids):
+            kids.append({"name": kid, "slug": kid_slug(kid)})
+        cfg["kids"] = kids
     save_rounds(cfg)
-    print(f"Registered {slug} in rounds.json")
+    print(f"Registered {slug} in rounds.json (kid={kid or '-'})")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1129,11 +1398,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--topic", help='Topic shown as the big title, e.g. "Title"')
     p.add_argument("--name-mode", choices=("select", "text"), default="select")
     p.add_argument("--names", nargs="*", default=None, help="Names for select mode, e.g. Joy")
+    p.add_argument("--kid", help="Child this round belongs to, e.g. Joy or Ian")
     args = p.parse_args(argv)
 
     if args.from_dir:
         if not args.slug or not args.heading:
             print("--from requires --slug and --heading", file=sys.stderr)
+            return 1
+        if not (args.kid or "").strip():
+            print("--from requires --kid (e.g. --kid Joy)", file=sys.stderr)
             return 1
         add_round(args)
 

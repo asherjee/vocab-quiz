@@ -138,6 +138,13 @@
       font-weight: 700;
       text-decoration: none;
     }
+    .home + .home { margin-left: 16px; }
+    .preset-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin: 4px 0 8px;
+    }
     .quiz-meta {
       display: flex;
       justify-content: space-between;
@@ -308,7 +315,8 @@
           <button type="button" class="btn btn-primary" id="btnStart">시작하기</button>
         </div>
         <p style="margin:16px 0 0;color:var(--muted);font-size:0.95rem;" id="startCount"></p>
-        <a class="home" href="../index.html">← 시험 목록</a>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
 
@@ -331,6 +339,7 @@
       <div class="btn-row after-grade" id="afterActions" style="display:none;">
         <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
         <button type="button" class="btn btn-primary" id="btnToSummary">결과 보기</button>
+        <a class="btn btn-ghost" data-credits-link href="../credits.html">내 크레딧 보기</a>
       </div>
       <div id="questionList"></div>
       <div class="sticky-actions" id="quizActions">
@@ -347,7 +356,8 @@
           <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
           <button type="button" class="btn btn-ghost" id="btnRestart">처음부터 다시</button>
         </div>
-        <a class="home" href="../index.html">← 시험 목록</a>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
 
@@ -356,7 +366,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script>
-  const DATA = {"heading":"DAY 34 Law & Order","shortLabel":"DAY 34","topic":"Law & Order","nameMode":"select","names":["Joy"],"web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"law","korean":"법, 법률","icon":"../icons/day34/law.png"},{"english":"trial","korean":"재판; 시도, 시험","icon":"../icons/day34/trial.png"},{"english":"murder","korean":"살인, 살해하다","icon":"../icons/day34/murder.png"},{"english":"obey","korean":"(명령·법 등을) 지키다, 복종하다","icon":"../icons/day34/obey.png"},{"english":"commit","korean":"(죄를) 범하다; 위임하다, 맡기다","icon":"../icons/day34/commit.png"},{"english":"apologize","korean":"사과하다","icon":"../icons/day34/apologize.png"},{"english":"guilty","korean":"유죄의; 죄책감을 느끼는","icon":"../icons/day34/guilty.png"},{"english":"innocent","korean":"결백한, 죄 없는; 순진한","icon":"../icons/day34/innocent.png"},{"english":"clue","korean":"단서, 실마리","icon":"../icons/day34/clue.png"},{"english":"illegal","korean":"불법의, 비합법적인","icon":"../icons/day34/illegal.png"},{"english":"accuse","korean":"고발하다, 기소하다; 비난하다","icon":"../icons/day34/accuse.png"},{"english":"evidence","korean":"증거, 흔적","icon":"../icons/day34/evidence.png"},{"english":"witness","korean":"증인, 목격자; 목격하다","icon":"../icons/day34/witness.png"},{"english":"victim","korean":"피해자, 희생자","icon":"../icons/day34/victim.png"},{"english":"jury","korean":"배심원단, 심사위원단","icon":"../icons/day34/jury.png"},{"english":"robbery","korean":"강도(사건), 강탈","icon":"../icons/day34/robbery.png"},{"english":"prevent","korean":"막다, 방해하다","icon":"../icons/day34/prevent.png"},{"english":"suspect","korean":"의심하다; 용의자","icon":"../icons/day34/suspect.png"},{"english":"sentence","korean":"형, 선고; 문장","icon":"../icons/day34/sentence.png"},{"english":"stand for","korean":"~을 나타내다, 상징하다","icon":"../icons/day34/stand_for.png"},{"english":"identify","korean":"식별하다, 확인하다; 동일시하다","icon":"../icons/day34/identify.png"},{"english":"violate","korean":"위반하다, 어기다; 침해하다","icon":"../icons/day34/violate.png"},{"english":"sue","korean":"고소하다, 소송을 제기하다","icon":"../icons/day34/sue.png"},{"english":"deceive","korean":"속이다, 기만하다","icon":"../icons/day34/deceive.png"},{"english":"confess","korean":"자백하다, 고백하다","icon":"../icons/day34/confess.png"},{"english":"restrict","korean":"제한하다, 통제하다","icon":"../icons/day34/restrict.png"},{"english":"regulate","korean":"규제하다; (기계를) 조절하다","icon":"../icons/day34/regulate.png"},{"english":"forbid","korean":"금지하다, 금하다","icon":"../icons/day34/forbid.png"},{"english":"sooner or later","korean":"조만간, 머지않아","icon":"../icons/day34/sooner_or_later.png"},{"english":"look up","korean":"(정보를) 찾아보다; 올려다보다","icon":"../icons/day34/look_up.png"}]};
+  const DATA = {"heading":"DAY 34 Law & Order","shortLabel":"DAY 34","topic":"Law & Order","nameMode":"select","names":["Joy"],"kid":"Joy","kidSlug":"joy","web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"law","korean":"법, 법률","icon":"../icons/day34/law.png"},{"english":"trial","korean":"재판; 시도, 시험","icon":"../icons/day34/trial.png"},{"english":"murder","korean":"살인, 살해하다","icon":"../icons/day34/murder.png"},{"english":"obey","korean":"(명령·법 등을) 지키다, 복종하다","icon":"../icons/day34/obey.png"},{"english":"commit","korean":"(죄를) 범하다; 위임하다, 맡기다","icon":"../icons/day34/commit.png"},{"english":"apologize","korean":"사과하다","icon":"../icons/day34/apologize.png"},{"english":"guilty","korean":"유죄의; 죄책감을 느끼는","icon":"../icons/day34/guilty.png"},{"english":"innocent","korean":"결백한, 죄 없는; 순진한","icon":"../icons/day34/innocent.png"},{"english":"clue","korean":"단서, 실마리","icon":"../icons/day34/clue.png"},{"english":"illegal","korean":"불법의, 비합법적인","icon":"../icons/day34/illegal.png"},{"english":"accuse","korean":"고발하다, 기소하다; 비난하다","icon":"../icons/day34/accuse.png"},{"english":"evidence","korean":"증거, 흔적","icon":"../icons/day34/evidence.png"},{"english":"witness","korean":"증인, 목격자; 목격하다","icon":"../icons/day34/witness.png"},{"english":"victim","korean":"피해자, 희생자","icon":"../icons/day34/victim.png"},{"english":"jury","korean":"배심원단, 심사위원단","icon":"../icons/day34/jury.png"},{"english":"robbery","korean":"강도(사건), 강탈","icon":"../icons/day34/robbery.png"},{"english":"prevent","korean":"막다, 방해하다","icon":"../icons/day34/prevent.png"},{"english":"suspect","korean":"의심하다; 용의자","icon":"../icons/day34/suspect.png"},{"english":"sentence","korean":"형, 선고; 문장","icon":"../icons/day34/sentence.png"},{"english":"stand for","korean":"~을 나타내다, 상징하다","icon":"../icons/day34/stand_for.png"},{"english":"identify","korean":"식별하다, 확인하다; 동일시하다","icon":"../icons/day34/identify.png"},{"english":"violate","korean":"위반하다, 어기다; 침해하다","icon":"../icons/day34/violate.png"},{"english":"sue","korean":"고소하다, 소송을 제기하다","icon":"../icons/day34/sue.png"},{"english":"deceive","korean":"속이다, 기만하다","icon":"../icons/day34/deceive.png"},{"english":"confess","korean":"자백하다, 고백하다","icon":"../icons/day34/confess.png"},{"english":"restrict","korean":"제한하다, 통제하다","icon":"../icons/day34/restrict.png"},{"english":"regulate","korean":"규제하다; (기계를) 조절하다","icon":"../icons/day34/regulate.png"},{"english":"forbid","korean":"금지하다, 금하다","icon":"../icons/day34/forbid.png"},{"english":"sooner or later","korean":"조만간, 머지않아","icon":"../icons/day34/sooner_or_later.png"},{"english":"look up","korean":"(정보를) 찾아보다; 올려다보다","icon":"../icons/day34/look_up.png"}]};
 
   const $ = (id) => document.getElementById(id);
 
@@ -418,6 +428,7 @@
 
   const state = {
     name: "",
+    sessionId: "",
     round: 0,
     current: [],
     firstScore: null,
@@ -430,9 +441,54 @@
     sentFinish: false
   };
 
+  function queryName() {
+    try {
+      const q = new URLSearchParams(location.search).get("name");
+      return q ? q.trim() : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function newSessionId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "s-" + Date.now().toString(16) + "-" + Math.random().toString(16).slice(2);
+  }
+
+  function setNavLinks() {
+    const name = state.name || queryName();
+    const credits = name
+      ? "../credits.html?name=" + encodeURIComponent(name)
+      : "../credits.html";
+    document.querySelectorAll("[data-credits-link]").forEach((a) => { a.href = credits; });
+    let home = "../index.html";
+    let homeLabel = "← 시험 목록";
+    if (name && DATA.kidSlug) {
+      home = "../" + DATA.kidSlug + "/";
+      homeLabel = "← " + name + "의 시험";
+    }
+    document.querySelectorAll("[data-kid-home]").forEach((a) => {
+      a.href = home;
+      a.textContent = homeLabel;
+    });
+  }
+
   function buildNameField() {
     const box = $("nameBlock");
     box.replaceChildren();
+    const preset = queryName();
+    if (preset) {
+      const shown = document.createElement("div");
+      shown.className = "preset-name";
+      shown.textContent = "이름: " + preset;
+      box.appendChild(shown);
+      const hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.id = "nameInput";
+      hidden.value = preset;
+      box.appendChild(hidden);
+      return;
+    }
     const label = document.createElement("label");
     label.className = "field";
     label.setAttribute("for", "nameInput");
@@ -623,7 +679,8 @@
       wrong_words_first: state.firstWrong.length ? state.firstWrong.join(", ") : "없음",
       attempts: String(state.roundsTaken),
       finished_at: finished ? when.stamp : "",
-      result_line: line
+      result_line: line,
+      session_id: state.sessionId || ""
     };
     try {
       const res = await fetch(DATA.web3forms, {
@@ -778,6 +835,7 @@
       return;
     }
     state.name = name;
+    state.sessionId = newSessionId();
     state.round = 0;
     state.firstScore = null;
     state.firstWrong = [];
@@ -785,6 +843,7 @@
     state.sentFirst = false;
     state.sentFinish = false;
     state.copyText = "";
+    setNavLinks();
     ["mailStatusQuiz", "mailStatusSummary"].forEach((id) => {
       const el = $(id);
       if (el) { el.className = "mail-status"; el.textContent = ""; }
@@ -845,6 +904,7 @@
 
   setHeader();
   buildNameField();
+  setNavLinks();
   </script>
 </body>
 </html>
