@@ -1,3 +1,15 @@
+// Dec 9 KST: keep the two published rounds separate for the review-only day.
+window.vocabSplitReviewParts = function(kid, day) {
+  if (!day) {
+    var f = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
+    var p = Object.fromEntries(f.formatToParts(new Date()).map(function(x){return [x.type,x.value];}));
+    day = p.year+"-"+p.month+"-"+p.day;
+  }
+  if (day !== "2026-12-09") return [];
+  return kid === "joy" ? [{slug:"day34", label:"DAY 34", count:30},{slug:"day35", label:"DAY 35", count:30}] :
+    kid === "ian" ? [{slug:"unit15", label:"Unit 15", count:25},{slug:"unit14", label:"Unit 14", count:25}] : [];
+};
+window.vocabSplitDoneKey = function(kid, slug) { return "vocab-split-review:2026-12-09:"+kid+":"+slug; };
 /* Shared gem / milestone UI for vocab-quiz. Lifetime earned = earn+bonus only. */
 (function (global) {
   "use strict";
@@ -651,7 +663,41 @@
         ? data.canEarn[label] : undefined;
     }
     var joyReviewCard, joyReviewLabel, joyReviewAction;
-    if (hasIndex && (NAME === "Joy" || NAME === "Ian")) {
+    var splitTiles = [];
+    var split = hasIndex ? window.vocabSplitReviewParts(NAME.toLowerCase()) : [];
+    if (split.length) {
+      var plan = document.getElementById("plan");
+      if (plan) {
+        plan.hidden = true;
+        var splitSection = document.createElement("section");
+        var splitHead = document.createElement("h3");
+        splitHead.className = "section";
+        splitHead.textContent = "오늘의 복습";
+        splitSection.append(splitHead);
+        var splitList = document.createElement("div");
+        splitList.className = "list";
+        splitSection.append(splitList);
+        function splitLink(kind, name, href) {
+          var a = document.createElement("a");
+          a.className = "go " + kind; a.textContent = name; a.href = href;
+          return a;
+        }
+        split.forEach(function(p) {
+          var card = document.createElement("div"), label = document.createElement("div"), actions = document.createElement("div");
+          card.className = "card"; label.className = "label"; actions.className = "actions";
+          label.textContent = p.label + " · " + p.count + "문제";
+          var path = "./today-review.html?v=split-dec09&part=" + p.slug;
+          var test = splitLink("test","시험보기",path);
+          actions.append(splitLink("practice","연습하기","../quizzes/"+p.slug+"-practice.html"),test,
+            splitLink("study","✨ 외우기","./"+p.slug+"/study.html"));
+          card.append(label, actions);
+          splitList.append(card);
+          splitTiles.push({part:p,label:label,action:test});
+        });
+        plan.before(splitSection);
+      }
+    }
+    if (!split.length && hasIndex && (NAME === "Joy" || NAME === "Ian")) {
       var parent = document.getElementById("plan");
       if (parent) {
         var block = document.createElement("section");
@@ -694,6 +740,14 @@
         r = Object.assign({}, r, {done:used, canEarn:!used, retry:!used});
       window.vocabJoyReviewStatus = r;
       window.dispatchEvent(new CustomEvent("vocab-joy-review-state",{detail:r}));
+      splitTiles.forEach(function(t) {
+        if (r.day !== "2026-12-09") return;
+        var done = false;
+        try { done = localStorage.getItem(window.vocabSplitDoneKey(NAME.toLowerCase(),t.part.slug)) === "1"; } catch (_) {}
+        t.label.textContent = t.part.label + " · " + t.part.count + "문제 · " +
+          (done ? "복습 완료" : r.canEarn ? "크레딧을 받을 수 있어요" : "응시 가능 · 추가 크레딧 없음");
+        if (done) { t.action.removeAttribute("href"); t.action.setAttribute("aria-disabled","true"); t.action.tabIndex=-1; }
+      });
       if (!joyReviewCard) return;
       joyReviewLabel.textContent = r.rounds.join(" + ") + " · " + r.total + "문제 · " +
         (r.done ? "오늘 복습 완료" : r.retry ? "다시 응시 가능 · 크레딧을 받을 수 있어요" : r.canEarn ? "크레딧을 받을 수 있어요" : "오늘 크레딧 한도 도달");

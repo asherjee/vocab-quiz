@@ -418,7 +418,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="../boxes-config.js"></script>
-  <script src="../gem.js?v=ian-review-credit"></script>
+  <script src="../gem.js?v=split-dec09"></script>
   <script src="./review-rounds.js?v=ian25"></script>
   <script>
   const DATA = {"heading":"오늘의 복습","shortLabel":"오늘의 복습","subjectLabel":"오늘의 복습","topic":"오늘의 복습","nameMode":"select","names":["Ian"],"kid":"Ian","kidSlug":"ian","review":true,"reviewSize":20,"labels":["Unit 14","Unit 15"],"pool":[],"web3forms":"https://api.web3forms.com/submit","accessKey":"54b35d3b-4e52-4630-808e-f6dc9e3220b0","appsScriptUrl":"https://script.google.com/macros/s/AKfycbxmopTO98qql2KP3VQNxBT6oMrhBdw-Hr8bm7H1KlNtbTedJpTJ8QUs3s0QH-CDFUsf/exec","words":[]};
@@ -835,7 +835,7 @@
   function appsScriptPayload(event, mailPayload) {
     return {
       event: event,
-      round: mailPayload.round,
+      round: DATA.shortLabel.startsWith("오늘의 복습 · ") ? "오늘의 복습" : mailPayload.round,
       name: mailPayload.name,
       date: mailPayload.date,
       first_score: String(state.firstScore),
@@ -1823,7 +1823,26 @@
     $("btnStart").disabled = true;
     $("startCount").textContent = "오늘의 복습을 준비하고 있어요…";
     const day = creditTodaySeoul();
-    let complete = false;
+    const parts = window.vocabSplitReviewParts(DATA.kidSlug,day);
+    const requested = new URL(location.href).searchParams.get("part");
+    const splitPart = parts.find(p=>p.slug===requested);
+    if (parts.length && !splitPart) { location.replace("./?v=split-dec09"); return; }
+    if (!parts.length && requested) { $("startCount").textContent="이 복습 회차의 응시일이 아니에요."; return; }
+    const splitKey = splitPart && window.vocabSplitDoneKey(DATA.kidSlug,splitPart.slug);
+    let localDone = false;
+    if (splitPart) {
+      DATA.shortLabel = "오늘의 복습 · " + splitPart.label;
+      DATA.subjectLabel = DATA.shortLabel;
+      $("heading").textContent = DATA.shortLabel;
+      try { localDone = localStorage.getItem(splitKey) === "1"; } catch (_) {}
+      const mail = $("mailStatusQuiz");
+      if (mail && typeof MutationObserver !== "undefined") new MutationObserver(()=>{
+        if (!state.sentFirst || !mail.classList.contains("ok")) return;
+        localDone = true;
+        try { localStorage.setItem(splitKey,"1"); } catch (_) {}
+      }).observe(mail,{attributes:true,attributeFilter:["class"]});
+    }
+    let complete = localDone;
     let rewarded;
     let reviewRetry = false;
     function showGate() {
@@ -1840,19 +1859,19 @@
       const condition = complete ? " · 오늘 복습 완료"
         : reviewRetry ? " · 다시 응시 가능 · 크레딧을 받을 수 있어요"
         : rewarded === true ? " · 크레딧을 받을 수 있어요"
-        : rewarded === false ? " · 오늘 크레딧 한도 도달" : " · 크레딧 확인 중";
+        : rewarded === false ? (splitPart ? " · 응시 가능 · 추가 크레딧 없음" : " · 오늘 크레딧 한도 도달") : " · 크레딧 확인 중";
       $("startCount").textContent = DATA.selectedLabels.join(" + ") + " · " + DATA.words.length + "문제" + condition;
-      $("btnStart").disabled = complete || typeof rewarded !== "boolean";
+      $("btnStart").disabled = complete || (!splitPart && typeof rewarded !== "boolean");
       $("btnStart").textContent = complete ? "오늘 복습 완료" : "복습 시작";
     }
     window.addEventListener("vocab-joy-review-state", function(ev) {
       const x=ev.detail;
       if (!x || x.day!==day) return;
-      complete=x.done; rewarded=x.canEarn; reviewRetry=!!x.retry;
+      complete=splitPart ? localDone : x.done; rewarded=x.canEarn; reviewRetry=!!x.retry;
       showGate();
     });
     try {
-      const chosen=await window.joyReviewRounds(day);
+      const chosen=splitPart ? [splitPart] : await window.joyReviewRounds(day);
       const words=await Promise.all(chosen.map(async (d)=>{
         const path=new URL("../data/"+d.slug+"/words.json",location.href);
         const w=await fetch(path);
@@ -1863,14 +1882,14 @@
         return book.test_order.map(x=>({english:x.english,korean:x.test_korean||x.korean,round:d.label}));
       }));
       DATA.selectedLabels=chosen.map(x=>x.label);
-      DATA.pool=window.ianReviewSelection(day,words);
+      DATA.pool=splitPart ? words[0] : window.ianReviewSelection(day,words);
       DATA.words=creditAssignReviewFormat(DATA.pool,DATA.pool,DATA.kid,day,"오늘의 복습");
       DATA.isReview=true;
       DATA.quizState={kind:DATA.practice?"practice":"review",mixed:true,reason:DATA.practice?"practice":"review"};
       applyQuizCopy(DATA.quizState);
       showGate();
       const latestStatus=window.vocabJoyReviewStatus;
-      if (latestStatus && latestStatus.day===day){complete=latestStatus.done;rewarded=latestStatus.canEarn;reviewRetry=!!latestStatus.retry;showGate();}
+      if (latestStatus && latestStatus.day===day){complete=splitPart ? localDone : latestStatus.done;rewarded=latestStatus.canEarn;reviewRetry=!!latestStatus.retry;showGate();}
     } catch (_) {
       $("startCount").textContent = "오늘의 복습을 불러오지 못했어요. 잠시 후 새로고침해 주세요.";
       $("btnStart").disabled = true;
