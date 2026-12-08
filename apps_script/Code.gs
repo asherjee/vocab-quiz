@@ -4,6 +4,10 @@
  * 단어시험 결과 수신 웹 앱. 이 스프레드시트만 읽고 씁니다.
  * 배포: 웹 앱, 실행할 사용자 = 나, 액세스할 수 있는 사용자 = 모든 사용자.
  * 사이트는 text/plain JSON 으로 POST 합니다(프리플라이트 없음).
+ *
+ * 허용 회차·단어는 사이트의 results-config.json 을 읽어 캐시합니다.
+ * 새 회차는 사이트만 올리면 되고, 이 스크립트를 다시 배포할 필요는 없습니다.
+ * 아래 CONFIG 는 그 파일을 못 가져올 때만 쓰는 예비 목록입니다.
  */
 
 var CONFIG = {
@@ -83,9 +87,35 @@ var CONFIG = {
     },
     "Ian": {
       "rounds": {
+        "Unit 14": 25,
         "Unit 15": 25
       },
       "words": [
+        "kit",
+        "truth",
+        "western",
+        "mood",
+        "historic",
+        "gravity",
+        "whisker",
+        "forgive",
+        "sum",
+        "gain",
+        "quit",
+        "household",
+        "cast",
+        "popularity",
+        "customer",
+        "fearless",
+        "celebrity",
+        "plumber",
+        "spring",
+        "tide",
+        "architecture",
+        "various",
+        "mean",
+        "pride",
+        "especially",
         "attack",
         "smooth",
         "flesh",
@@ -291,6 +321,65 @@ function validatePayload(data, config, nowMs) {
 }
 /* PORTABLE_END */
 
+/* CONFIG_LOADER_START */
+var RESULTS_CONFIG_URL = "https://asherjee.github.io/vocab-quiz/results-config.json";
+var CONFIG_CACHE_KEY = "resultsConfig";
+var CONFIG_CACHE_SECONDS = 600;
+
+function isUsableConfig_(cfg) {
+  if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) return false;
+  if (!Array.isArray(cfg.names) || cfg.names.length < 1) return false;
+  if (!cfg.reviewLabel || typeof cfg.reviewLabel !== "string") return false;
+  if (!cfg.kids || typeof cfg.kids !== "object" || Array.isArray(cfg.kids)) return false;
+  for (var i = 0; i < cfg.names.length; i++) {
+    var kid = cfg.kids[cfg.names[i]];
+    if (!kid || typeof kid !== "object" || Array.isArray(kid)) return false;
+    if (!kid.rounds || typeof kid.rounds !== "object" || Array.isArray(kid.rounds)) return false;
+    if (!Array.isArray(kid.words)) return false;
+  }
+  if (cfg.maxAttempts == null) cfg.maxAttempts = CONFIG.maxAttempts || 20;
+  if (cfg.dateWindowMs == null) cfg.dateWindowMs = CONFIG.dateWindowMs;
+  if (cfg.futureGraceMs == null) cfg.futureGraceMs = CONFIG.futureGraceMs;
+  return true;
+}
+
+function getConfig_() {
+  var cache = null;
+  try {
+    cache = CacheService.getScriptCache();
+  } catch (err) {
+    cache = null;
+  }
+  if (cache) {
+    try {
+      var hit = cache.get(CONFIG_CACHE_KEY);
+      if (hit) {
+        var cached = JSON.parse(hit);
+        if (isUsableConfig_(cached)) return cached;
+      }
+    } catch (err2) {}
+  }
+  try {
+    var resp = UrlFetchApp.fetch(RESULTS_CONFIG_URL, {
+      muteHttpExceptions: true,
+      followRedirects: true
+    });
+    if (resp.getResponseCode() === 200) {
+      var remote = JSON.parse(resp.getContentText());
+      if (isUsableConfig_(remote)) {
+        if (cache) {
+          try {
+            cache.put(CONFIG_CACHE_KEY, JSON.stringify(remote), CONFIG_CACHE_SECONDS);
+          } catch (err3) {}
+        }
+        return remote;
+      }
+    }
+  } catch (err4) {}
+  return CONFIG;
+}
+/* CONFIG_LOADER_END */
+
 function jsonOut_(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
@@ -318,7 +407,7 @@ function doPost(e) {
     } catch (err) {
       return jsonOut_({ ok: false, error: "invalid" });
     }
-    var result = validatePayload(data, CONFIG, Date.now());
+    var result = validatePayload(data, getConfig_(), Date.now());
     if (!result.ok) {
       return jsonOut_({ ok: false, error: "invalid" });
     }

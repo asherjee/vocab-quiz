@@ -200,12 +200,29 @@ def test_apps_script_validation_and_sync() -> None:
     site = Path(__file__).resolve().parent
     gs = (site / "apps_script" / "Code.gs").read_text(encoding="utf-8")
     check("OnlyCurrentDoc" in gs, "missing @OnlyCurrentDoc")
-    check("UrlFetch" not in gs and "GmailApp" not in gs and "DriveApp" not in gs, "unexpected scopes")
+    check("GmailApp" not in gs and "DriveApp" not in gs, "unexpected scopes")
+    check("UrlFetchApp.fetch" in gs and "CacheService" in gs, "allowlist fetch+cache")
+    check("https://asherjee.github.io/vocab-quiz/results-config.json" in gs, "public allowlist url")
     start = gs.find("/* PORTABLE_START */")
     end = gs.find("/* PORTABLE_END */")
     check(start != -1 and end != -1, "portable markers")
+    loader_start = gs.find("/* CONFIG_LOADER_START */")
+    loader_end = gs.find("/* CONFIG_LOADER_END */")
+    check(loader_start != -1 and loader_end != -1, "config loader markers")
     config_part = gs[gs.find("var CONFIG"): start]
     portable = gs[start:end]
+    loader = gs[loader_start:loader_end]
+
+    import build
+    allowlist_path = site / "results-config.json"
+    check(allowlist_path.is_file(), "missing results-config.json")
+    allowlist = json.loads(allowlist_path.read_text(encoding="utf-8"))
+    check(allowlist == build.results_config_from(build.load_rounds()), "results-config.json is stale; run build.py")
+    check(allowlist["kids"]["Ian"]["rounds"].get("Unit 14") == 25, "Unit 14 must be in the allowlist")
+    check("celebrity" in allowlist["kids"]["Ian"]["words"], "Unit 14 word celebrity")
+    allow_text = allowlist_path.read_text(encoding="utf-8")
+    check("book_range" not in allow_text and "Politics" not in allow_text, "no book or topic metadata")
+    check("korean" not in allow_text.lower(), "no Korean meanings in allowlist")
     now_script = (
         "const now = Date.now();\n"
         "const d = new Date(now + 9*60*60*1000);\n"  # we'll use Python-provided stamp instead
@@ -245,6 +262,12 @@ def test_apps_script_validation_and_sync() -> None:
         ("unknown-word", {**good, "wrong_words_first": "notaword"}, False),
         ("ian-unit", {**good, "name": "Ian", "round": "Unit 15", "first_score": "25", "total": "25",
                       "wrong_words_first": "attack"}, True),
+        ("ian-unit14", {**good, "name": "Ian", "round": "Unit 14", "first_score": "25", "total": "25",
+                        "wrong_words_first": "celebrity"}, True),
+        ("ian-review-u14", {**good, "name": "Ian", "round": "오늘의 복습", "first_score": "19",
+                            "total": "20", "wrong_words_first": "celebrity(선택)"}, True),
+        ("ian-unit16-missing", {**good, "name": "Ian", "round": "Unit 16",
+                                "first_score": "25", "total": "25"}, False),
         ("fallback-sid", {**good, "session_id": "s-abc123-def456"}, True),
     ]
     script = (
@@ -262,6 +285,90 @@ def test_apps_script_validation_and_sync() -> None:
     for row in json.loads(raw):
         check(row["ok"] is row["expect"], row)
         check(row["echoed"] is False, "must not echo result_line")
+
+    # A round listed only in the fetched allowlist is accepted; unknown stays rejected.
+    unit16 = {**good, "name": "Ian", "round": "Unit 16", "first_score": "25", "total": "25"}
+    unknown = {**good, "name": "Ian", "round": "Unit 99", "first_score": "25", "total": "25"}
+    allow_script = (
+        config_part + "\n" + portable + "\n"
+        "const nowMs = " + str(now_ms) + ";\n"
+        "const allow = JSON.parse(JSON.stringify(CONFIG));\n"
+        "allow.kids.Ian.rounds['Unit 16'] = 25;\n"
+        "const u16 = " + json.dumps(unit16, ensure_ascii=False) + ";\n"
+        "const u99 = " + json.dumps(unknown, ensure_ascii=False) + ";\n"
+        "const r16 = validatePayload(u16, allow, nowMs);\n"
+        "const r16fb = validatePayload(u16, CONFIG, nowMs);\n"
+        "const r99 = validatePayload(u99, allow, nowMs);\n"
+        "console.log(JSON.stringify({ok16: !!r16.ok, fallback16: !!r16fb.ok, ok99: !!r99.ok}));\n"
+    )
+    extra = json.loads(_run_node(allow_script))
+    check(extra["ok16"] is True, extra)
+    check(extra["fallback16"] is False, extra)
+    check(extra["ok99"] is False, extra)
+
+    # Fetch + cache: success is cached; failure falls back to the embedded CONFIG.
+    ian_review = {
+        **good,
+        "name": "Ian",
+        "round": "오늘의 복습",
+        "first_score": "19",
+        "total": "20",
+        "wrong_words_first": "celebrity(선택)",
+    }
+    fetch_script = (
+        config_part + "\n" + portable + "\n"
+        "const nowMs = " + str(now_ms) + ";\n"
+        "const allow = JSON.parse(JSON.stringify(CONFIG));\n"
+        "allow.kids.Ian.rounds['Unit 16'] = 25;\n"
+        "const unit16 = " + json.dumps(unit16, ensure_ascii=False) + ";\n"
+        "const review = " + json.dumps(ian_review, ensure_ascii=False) + ";\n"
+        "function mockCache() {\n"
+        "  const store = {};\n"
+        "  return { get: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),\n"
+        "           put: (k, v, _ttl) => { store[k] = v; } };\n"
+        "}\n"
+        "function mockFetch(impl) {\n"
+        "  var n = 0;\n"
+        "  var UrlFetchApp = { fetch: function(url, opts) { n += 1; return impl(url, opts, n); } };\n"
+        "  var CacheService = { getScriptCache: function() { return cache; } };\n"
+        "  var cache = mockCache();\n"
+        + loader + "\n"
+        "  return { getConfig_, fetchCount: () => n, cache };\n"
+        "}\n"
+        "const okFetch = mockFetch((_u, _o, _n) => ({\n"
+        "  getResponseCode: () => 200,\n"
+        "  getContentText: () => JSON.stringify(allow)\n"
+        "}));\n"
+        "const c1 = okFetch.getConfig_();\n"
+        "const c2 = okFetch.getConfig_();\n"
+        "const failFetch = mockFetch((_u, _o, _n) => { throw new Error('network'); });\n"
+        "const cFail = failFetch.getConfig_();\n"
+        "const badFetch = mockFetch((_u, _o, _n) => ({\n"
+        "  getResponseCode: () => 500,\n"
+        "  getContentText: () => 'nope'\n"
+        "}));\n"
+        "const cBad = badFetch.getConfig_();\n"
+        "console.log(JSON.stringify({\n"
+        "  fetchOnce: okFetch.fetchCount(),\n"
+        "  has16: !!(c1.kids.Ian.rounds['Unit 16'] && c2.kids.Ian.rounds['Unit 16']),\n"
+        "  unit16: !!validatePayload(unit16, c1, nowMs).ok,\n"
+        "  review: !!validatePayload(review, c1, nowMs).ok,\n"
+        "  failOk: failFetch.fetchCount() === 1,\n"
+        "  failNo16: !cFail.kids.Ian.rounds['Unit 16'],\n"
+        "  failReview: !!validatePayload(review, cFail, nowMs).ok,\n"
+        "  failUnit16: !!validatePayload(unit16, cFail, nowMs).ok,\n"
+        "  badNo16: !cBad.kids.Ian.rounds['Unit 16'],\n"
+        "  badReview: !!validatePayload(review, cBad, nowMs).ok\n"
+        "}));\n"
+    )
+    fetched = json.loads(_run_node(fetch_script))
+    check(fetched["fetchOnce"] == 1, fetched)
+    check(fetched["has16"] is True and fetched["unit16"] is True, fetched)
+    check(fetched["review"] is True, fetched)
+    check(fetched["failOk"] is True, fetched)
+    check(fetched["failNo16"] is True and fetched["failUnit16"] is False, fetched)
+    check(fetched["failReview"] is True, "fallback CONFIG must include Unit 14 review words")
+    check(fetched["badNo16"] is True and fetched["badReview"] is True, fetched)
 
     # empty apps script url is skipped; no live endpoints in generated pages
     unit = (site / "quizzes" / "unit15.html").read_text(encoding="utf-8")
@@ -303,6 +410,8 @@ def test_apps_script_validation_and_sync() -> None:
     args = S.record_args(picked[1])
     check("--round" in args and "DAY 34" in args and "--session-id" in args and "sess-c" in args, args)
     check("api.web3forms.com" not in script and "api.web3forms.com" not in script2, "no live mail")
+    check("api.web3forms.com" not in allow_script and "api.web3forms.com" not in fetch_script, "no live mail in allowlist tests")
+    check("script.google.com" not in allow_script and "script.google.com" not in fetch_script, "no live Apps Script posts")
 
 
 

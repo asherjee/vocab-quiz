@@ -73,3 +73,5 @@ python3 ledger.py selftest
 ## 바로 기록 (Google Apps Script)
 
 제출 결과는 메일(Web3Forms) 백업과 함께, 배포된 Apps Script 웹 앱으로 스프레드시트 `단어시험 결과 기록`에 바로 저장할 수 있습니다. 배포 방법은 `apps_script/DEPLOY.md`를 보세요. `rounds.json`의 `apps_script_url`이 비어 있으면 사이트는 웹 앱을 호출하지 않습니다.
+
+허용 회차와 단어 목록은 빌드할 때 `results-config.json`으로 사이트에 올라갑니다. Apps Script가 이 파일을 읽기 때문에, 한 번 배포한 뒤에는 새 회차를 올려도 스크립트를 다시 배포할 필요가 없습니다.

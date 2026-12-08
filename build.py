@@ -2482,6 +2482,50 @@ def load_kids(cfg: dict) -> list[dict]:
     return seen
 
 
+def results_config_from(cfg: dict) -> dict:
+    """Public allowlist for the Apps Script receiver: names, rounds, totals, words.
+
+    Only english headwords and round labels. No book titles, meanings, or examples.
+    """
+    kids_out: dict[str, dict] = {}
+    names: list[str] = []
+    for kid in load_kids(cfg):
+        names.append(kid["name"])
+        rounds_meta: dict[str, int] = {}
+        words: list[str] = []
+        seen: set[str] = set()
+        for r in kid_rounds_of(cfg, kid):
+            slug = r["slug"]
+            words_path = ROOT / "data" / slug / "words.json"
+            if not words_path.is_file():
+                raise SystemExit(f"Missing {words_path}")
+            data = json.loads(words_path.read_text(encoding="utf-8"))
+            items = load_items(data, f"icons/{slug}", ROOT / "data" / slug / "icons")
+            rounds_meta[r["shortLabel"]] = len(items)
+            for it in items:
+                eng = it["english"]
+                if eng not in seen:
+                    seen.add(eng)
+                    words.append(eng)
+        kids_out[kid["name"]] = {"rounds": rounds_meta, "words": words}
+    return {
+        "names": names,
+        "reviewLabel": REVIEW_LABEL,
+        "kids": kids_out,
+        "maxAttempts": 20,
+        "dateWindowMs": 86400000,
+        "futureGraceMs": 600000,
+    }
+
+
+def write_results_config(cfg: dict) -> Path:
+    payload = results_config_from(cfg)
+    path = ROOT / "results-config.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {path}")
+    return path
+
+
 
 def bare_study_word(value: str) -> str:
     """Strip the 'word(선택)' marker used in quiz result emails."""
@@ -2613,6 +2657,7 @@ def write_credit_helpers() -> None:
 def build_all() -> None:
     cfg = load_rounds()
     write_boxes_config(cfg)
+    write_results_config(cfg)
     write_credit_helpers()
     endpoint = cfg.get("web3forms") or "https://api.web3forms.com/submit"
     access_key = cfg.get("access_key") or ""
