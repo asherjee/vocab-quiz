@@ -686,6 +686,7 @@ def run_tests() -> int:
     tests = [
         test_threshold_and_bonus,
         test_parse_stamp_single_digit_hour,
+        test_voided_practice_rerecorded_as_review,
         test_fail_locks_round_but_not_reward_slot,
         test_same_round_once_per_day,
         test_daily_reward_cap,
@@ -1550,13 +1551,13 @@ def test_void_clears_lifetime_and_daily_slot() -> None:
     check(L.lifetime_earned(d, "Joy") == 0, L.lifetime_earned(d, "Joy"))
     check(L.rewarded_rounds_today(d, "Joy", "2026-12-07") == [], "daily slot restored")
     check(L.first_round_entry_today(d, "Joy", "DAY 33", "2026-12-07") is None, "round lock cleared")
-    # same message later, any name, is rejected
+    # A voided session/message no longer blocks recording (re-record under the right round).
     r2 = rec(
         d, name="Ian", round_label="Unit 15", first_score=25, total=25,
         session_id="sess-void", message_id="mid-void",
     )
-    check(r2.get("duplicate") is True, r2)
-    check(d["children"]["Ian"]["balance"] == 0, "Ian not credited after void-dedupe")
+    check(not r2.get("duplicate"), r2)
+    check(d["children"]["Ian"]["balance"] == 8, "re-record after void is allowed")
     # A later real result (new message) on the same day can still earn.
     r3 = rec(
         d, name="Joy", round_label="DAY 34", first_score=30, total=30,
@@ -1564,9 +1565,10 @@ def test_void_clears_lifetime_and_daily_slot() -> None:
     )
     check(r3["total_awarded"] == 8, r3)
     check(L.lifetime_earned(d, "Joy") == 8, "new result counts")
-    # void again is a no-op
+    # voiding that session again cancels the re-recorded entries too
     out2 = L.void_entries(d, message_id="mid-void")
-    check(out2["voided"] == 0 and out2.get("already"), out2)
+    check(out2["voided"] >= 1, out2)
+    check(d["children"]["Ian"]["balance"] == 0, "re-recorded entries voided")
 
 
 
@@ -1606,6 +1608,30 @@ def test_parse_stamp_single_digit_hour() -> None:
     check(len(rows) == 1, rows)
     args = S.record_args(rows[0])
     check(args[args.index("--date") + 1] == "2026-12-08 08:07", args)
+
+
+def test_voided_practice_rerecorded_as_review() -> None:
+    d = fresh()
+    rec(d, name="Ian", round_label="Unit 15", first_score=25, total=25, session_id="u15", day="2026-12-07")
+    before_bal = d["children"]["Ian"]["balance"]
+    before_life = L.lifetime_earned(d, "Ian")
+    p = rec(d, name="Ian", round_label="Unit 15", first_score=24, total=25, session_id="rev-1", day="2026-12-08")
+    check(p["kind"] == "practice" and p["total_awarded"] == 0, p)
+    L.void_entries(d, session_id="rev-1", note="오늘의 복습으로 다시 기록")
+    r = rec(d, name="Ian", round_label="오늘의 복습", first_score=24, total=25, session_id="rev-1", day="2026-12-08")
+    check(not r.get("duplicate"), r)
+    check(r["kind"] == "review" and r["total_awarded"] == 7, r)
+    check(d["children"]["Ian"]["balance"] == before_bal + 7, d["children"])
+    check(L.lifetime_earned(d, "Ian") == before_life + 7, "lifetime +7")
+    # same session again is still a duplicate
+    again = rec(d, name="Ian", round_label="오늘의 복습", first_score=24, total=25, session_id="rev-1", day="2026-12-08")
+    check(again.get("duplicate") is True, again)
+    check("오늘의 복습" in L.rewarded_rounds_today(d, "Ian", "2026-12-08"), "review uses daily slot")
+    # skip markers still block
+    L.void_entries(d, session_id="rev-1")
+    d["entries"].append({"id": "sk", "name": "system", "type": "skip", "credits": 0, "session_id": "rev-1", "date": "2026-12-08"})
+    blocked = rec(d, name="Ian", round_label="오늘의 복습", first_score=24, total=25, session_id="rev-1", day="2026-12-08")
+    check(blocked.get("duplicate") is True, blocked)
 
 
 if __name__ == "__main__":

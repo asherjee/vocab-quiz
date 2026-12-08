@@ -726,6 +726,10 @@ def find_duplicate(
     day: str,
 ) -> dict[str, Any] | None:
     for e in data.get("entries", []):
+        # A voided entry no longer counts, so its session can be recorded again
+        # (e.g. re-recorded under the correct round). `skip` markers still block.
+        if e.get("type") == "void":
+            continue
         if message_id and e.get("message_id") and e["message_id"] == message_id:
             return e
         if session_id and e.get("session_id") and e["session_id"] == session_id:

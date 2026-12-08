@@ -92,6 +92,7 @@
     .card.disabled { opacity: 0.7; }
     .card .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
     .card h2 { margin: 4px 0 6px; color: var(--navy); font-size: 1.45rem; }
+    .card .sub-round { color: var(--muted); font-size: 0.9rem; font-weight: 600; margin: -2px 0 6px; }
     .card .meta { color: var(--muted); font-weight: 600; }
     .badge {
       display: inline-block;
@@ -869,14 +870,14 @@
         : base + " · 90% 기준(내림)이면 크레딧");
     if (done) {
       return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge done">오늘 완료</span></div>'
-        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
+        + '<h2>오늘의 복습</h2><div class="sub-round">중심 회차: ' + esc(rev.label) + '</div><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
     }
     if (capped) {
       return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge none">오늘은 한도예요 · 연습</span></div>'
-        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
+        + '<h2>오늘의 복습</h2><div class="sub-round">중심 회차: ' + esc(rev.label) + '</div><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
     }
     return '<a class="card featured" href="' + href + '"><div class="label">오늘의 복습<span class="badge reward">크레딧 받아요</span></div>'
-      + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go gold">복습 시작</span></a>';
+      + '<h2>오늘의 복습</h2><div class="sub-round">중심 회차: ' + esc(rev.label) + '</div><div class="meta">' + meta + '</div><span class="go gold">복습 시작</span></a>';
   }
   let pendingTimer = null;
   function renderPendingLines(entries) {
