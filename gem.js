@@ -551,6 +551,7 @@
       return "";
     }
     function statusValue(data,label) {
+      if (typeof window.vocabWasSubmitted === "function" && window.vocabWasSubmitted(label)) return false;
       return data && data.canEarn && Object.prototype.hasOwnProperty.call(data.canEarn,label)
         ? data.canEarn[label] : undefined;
     }
@@ -589,6 +590,8 @@
         } else {
           mounts.forEach(function(m) { m.card.hidden = true; m.card.style.display = "none"; });
         }
+        if (data && data.ok === true && data.submitted && typeof window.dispatchEvent === "function")
+          window.dispatchEvent(new CustomEvent("vocab-official-submitted", {detail:data.submitted}));
         annotate(data && data.ok === true ? data : null);
         clear();
       };
@@ -606,5 +609,97 @@
     });
     document.addEventListener("visibilitychange", refresh);
     window.setInterval(refresh, 45000);
+  });
+})();
+
+// Lock only after a confirmed official submission; practice and flashcards stay usable.
+(function(){
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function() {
+    var official = typeof DATA !== "undefined" && !DATA.practice && !DATA.review &&
+      ["Ian","Joy"].includes(DATA.kid);
+    var home = !official && typeof NAME !== "undefined" && ["Ian","Joy"].includes(NAME) &&
+      typeof ROUNDS !== "undefined" && Array.isArray(ROUNDS);
+    if (!official && !home) return;
+    var learner = official ? DATA.kid : NAME;
+    var labels = official ? [{label:DATA.shortLabel}] : ROUNDS;
+    var submitted = new Set();
+    var key = function(label){ return "vocab-official-submitted-v1:" + learner + ":" + label; };
+    function locallyLocked(label) {
+      if (submitted.has(label)) return true;
+      try { return localStorage.getItem(key(label)) === "1"; } catch (_) { return false; }
+    }
+    window.vocabWasSubmitted = locallyLocked;
+    function keep(label) {
+      if (!labels.some(function(r){return r.label === label;})) return;
+      submitted.add(label);
+      try { localStorage.setItem(key(label), "1"); } catch (_) {}
+    }
+    var message = "크레딧을 받을 수 없어요";
+    function mark(node) {
+      if (!node || node.querySelector(".official-taken-note")) return;
+      var badge = document.createElement("span");
+      badge.className = "badge none official-taken-note";
+      badge.textContent = message;
+      badge.style.cssText = "display:inline-block;margin:.35rem .3rem;color:#505b69;font-weight:700";
+      node.appendChild(badge);
+    }
+    function rerender() {
+      if (official && locallyLocked(DATA.shortLabel)) {
+        var start = document.getElementById("btnStart");
+        if (start) start.disabled = true;
+        if (!document.querySelector("#screen-start .official-taken-note")) {
+          var screen = document.getElementById("screen-start");
+          if (screen) mark(screen);
+        }
+        return;
+      }
+      if (!home) return;
+      document.querySelectorAll("#plan .card").forEach(function(card) {
+        var test = card.querySelector("a.go.test");
+        if (!test) return;
+        var oldLink = test.getAttribute("href") || test.dataset.originalOfficial || "";
+        var match = labels.find(function(r){return oldLink.endsWith("/"+r.slug+".html");});
+        if (!match || !locallyLocked(match.label)) return;
+        test.dataset.originalOfficial = oldLink;
+        test.removeAttribute("href");
+        test.setAttribute("aria-disabled","true");
+        test.tabIndex = -1;
+        test.style.opacity = ".5";
+        test.style.cursor = "not-allowed";
+        if (!card.querySelector(".official-taken-note")) mark(card);
+      });
+    }
+    if (official) {
+      var form = document.getElementById("btnStart");
+      if (form) form.addEventListener("click",function(e){
+        if (!locallyLocked(DATA.shortLabel)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }, true);
+      // The quiz sets the existing "ok" class only after result mail has succeeded.
+      var mail = document.getElementById("mailStatusQuiz");
+      if (mail && typeof MutationObserver !== "undefined") {
+        var capture = function(){
+          if (mail.classList.contains("ok") && typeof state !== "undefined" &&
+              state.sentFirst && Number.isInteger(state.firstTotal) && state.firstTotal > 0) {
+            keep(DATA.shortLabel);
+            rerender();
+          }
+        };
+        new MutationObserver(capture).observe(mail,{attributes:true,attributeFilter:["class"],childList:true});
+        capture();
+      }
+    }
+    window.addEventListener("vocab-official-submitted",function(e){
+      labels.forEach(function(r){
+        if (e.detail && Object.prototype.hasOwnProperty.call(e.detail,r.label) && e.detail[r.label] === true)
+          keep(r.label);
+      });
+      rerender();
+    });
+    window.addEventListener("storage",rerender);
+    window.addEventListener("pageshow",rerender);
+    rerender();
   });
 })();
