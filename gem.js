@@ -540,10 +540,10 @@
         x.boxTarget >= step && x.boxTarget % step === 0 && x.boxLeft >= 1 && x.boxLeft <= step;
       var reviewState = null;
       var r = x.review;
-      if (slot === "p2" && x.day === date && r && typeof r.done === "boolean" &&
+      if (x.day === date && r && typeof r.done === "boolean" &&
           typeof r.canEarn === "boolean" && !(r.done && r.canEarn) && Array.isArray(r.rounds) &&
-          r.rounds.length >= 1 && r.rounds.length <= 2 && r.rounds.every(function(k){return /^DAY [0-9]{1,4}$/.test(k);}) &&
-          r.total === r.rounds.length * 30) {
+          r.rounds.length >= 1 && r.rounds.length <= 2 && r.rounds.every(function(k){return slot === "p2" ? /^DAY [0-9]{1,4}$/.test(k) : /^Unit [0-9]{1,4}$/.test(k);}) &&
+          r.total === r.rounds.length * (slot === "p2" ? 30 : 25)) {
         reviewState = {day:x.day,done:r.done,canEarn:r.canEarn,rounds:r.rounds,total:r.total};
       }
       return {ok:true,balance:x.balance,today:x.day===date?x.today:null,review:reviewState,
@@ -649,7 +649,7 @@
         ? data.canEarn[label] : undefined;
     }
     var joyReviewCard, joyReviewLabel, joyReviewAction;
-    if (hasIndex && NAME === "Joy") {
+    if (hasIndex && (NAME === "Joy" || NAME === "Ian")) {
       var parent = document.getElementById("plan");
       if (parent) {
         var block = document.createElement("section");

@@ -2649,7 +2649,7 @@ def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> st
             '      <h3 class="section">신규 시험 <small>· 가장 최근에 올라온 회차</small></h3>\n'
             '      <div class="list" id="new-rounds">\n' + cards[-1] + '\n      </div>'
         )
-        if len(cards) > 1 and kid["name"] != "Joy":
+        if len(cards) > 1 and kid["name"] not in ("Joy", "Ian"):
             sections.append(
                 '      <h3 class="section">복습 <small>· 지난 회차</small></h3>\n'
                 '      <div class="list" id="previous-rounds">\n'
