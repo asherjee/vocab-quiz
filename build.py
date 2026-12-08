@@ -356,10 +356,7 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
     </div>
     <div id="todayNote"></div>
     <div id="plan">
-      <h3 class="section">시험 목록</h3>
-      <div class="list">
 __CARDS__
-      </div>
     </div>
     <div class="rules">
       <h2>크레딧은 이렇게 모여요</h2>
@@ -2646,7 +2643,19 @@ def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> st
     )
     html = KID_TEMPLATE.replace("__NAME__", kid["name"])
     html = html.replace("__SLUG__", kid["slug"])
-    html = html.replace("__CARDS__", "\n".join(cards) if cards else "      <p>아직 시험이 없어요.</p>")
+    sections = []
+    if cards:
+        sections.append(
+            '      <h3 class="section">신규 시험 <small>· 가장 최근에 올라온 회차</small></h3>\n'
+            '      <div class="list" id="new-rounds">\n' + cards[-1] + '\n      </div>'
+        )
+        if len(cards) > 1:
+            sections.append(
+                '      <h3 class="section">복습 <small>· 지난 회차</small></h3>\n'
+                '      <div class="list" id="previous-rounds">\n'
+                + "\n".join(cards[:-1]) + '\n      </div>'
+            )
+    html = html.replace("__CARDS__", "\n".join(sections) or "      <p>아직 시험이 없어요.</p>")
     html = html.replace("__ROUNDS_JSON__", rounds_json)
     html = html.replace("__CREDIT_JS__", CREDIT_JS)
     return html
