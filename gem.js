@@ -683,14 +683,20 @@
         parent.before(block);
       }
     }
+    var reviewRetryKey = "vocab-review-retry:p1:2026-12-08";
+    var reviewRetryUsed = false;
     function showJoyReview(data) {
       var r = data && data.review;
       if (!r) return;
+      var used = reviewRetryUsed;
+      try { used = used || localStorage.getItem(reviewRetryKey) === "1"; } catch (_) {}
+      if (slot === "p1" && r.day === "2026-12-08" && r.done && !used)
+        r = Object.assign({}, r, {done:false, canEarn:false, retry:true});
       window.vocabJoyReviewStatus = r;
       window.dispatchEvent(new CustomEvent("vocab-joy-review-state",{detail:r}));
       if (!joyReviewCard) return;
       joyReviewLabel.textContent = r.rounds.join(" + ") + " · " + r.total + "문제 · " +
-        (r.done ? "오늘 복습 완료" : r.canEarn ? "크레딧을 받을 수 있어요" : "오늘 크레딧 한도 도달");
+        (r.done ? "오늘 복습 완료" : r.retry ? "다시 응시 가능 · 추가 크레딧 없음" : r.canEarn ? "크레딧을 받을 수 있어요" : "오늘 크레딧 한도 도달");
       if (r.done) {
         joyReviewAction.removeAttribute("href");
         joyReviewAction.setAttribute("aria-disabled","true");
@@ -750,6 +756,17 @@
       document.head.appendChild(tag);
     }
     refresh();
+    if (slot === "p1" && hasExam && DATA.review && !DATA.practice && typeof MutationObserver !== "undefined") {
+      var reviewMail = document.getElementById("mailStatusQuiz");
+      if (reviewMail) new MutationObserver(function() {
+        var current = window.vocabJoyReviewStatus;
+        if (!current || !current.retry || !reviewMail.classList.contains("ok") ||
+            typeof state === "undefined" || !state.sentFirst) return;
+        reviewRetryUsed = true;
+        try { localStorage.setItem(reviewRetryKey, "1"); } catch (_) {}
+        refresh();
+      }).observe(reviewMail, {attributes:true, attributeFilter:["class"]});
+    }
     var submit = document.getElementById("btnSubmit");
     if (submit) submit.addEventListener("click", function() {
       window.setTimeout(refresh, 1800);
@@ -772,7 +789,11 @@
     var learner = official ? DATA.kid : NAME;
     var labels = official ? [{label:DATA.shortLabel}] : ROUNDS;
     var submitted = new Set();
-    var key = function(label){ return "vocab-official-submitted-v1:" + learner + ":" + label; };
+    var key = function(label) {
+      // Start a new local lock generation for this round only after an authorized reset.
+      var version = learner === "Joy" && label === "DAY 35" ? "v2" : "v1";
+      return "vocab-official-submitted-" + version + ":" + learner + ":" + label;
+    };
     function locallyLocked(label) {
       if (submitted.has(label)) return true;
       try { return localStorage.getItem(key(label)) === "1"; } catch (_) { return false; }
