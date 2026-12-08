@@ -486,3 +486,80 @@
   global.gemFlushMailQueue = flushMailQueue;
   global.GEM_MILESTONE = boxStep();
 })(typeof window !== "undefined" ? window : this);
+
+// The official exam may show two public aggregates. It does not read the private ledger.
+(function () {
+  "use strict";
+  var callbackName = "vocabPublicCreditBadgeV1";
+  document.addEventListener("DOMContentLoaded", function () {
+    if (typeof DATA === "undefined" || DATA.practice || !["ian", "joy"].includes(DATA.kidSlug)) return;
+    var start = document.getElementById("screen-start");
+    var quiz = document.getElementById("creditTeaserQuiz");
+    var summary = document.getElementById("creditTeaserSummary");
+    if (!start || !quiz || !summary) return;
+    var endpoint;
+    try { endpoint = new URL(DATA.appsScriptUrl); } catch (_) { return; }
+    if (endpoint.origin !== "https://script.google.com" || !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint.pathname)) return;
+    endpoint.search = "";
+    endpoint.hash = "";
+    endpoint.searchParams.set("view", "credit-badge-v1");
+    endpoint.searchParams.set("kid", DATA.kidSlug);
+    endpoint.searchParams.set("format", "script");
+    var mounts = [start, quiz, summary].map(function (anchor, index) {
+      var card = document.createElement("div");
+      card.hidden = true;
+      card.setAttribute("aria-live", "polite");
+      card.style.cssText = "padding:.65rem .85rem;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;border:1px solid #b4dec9;border-radius:.75rem;background:#edfaf2;color:#193f32";
+      card.style.display = "none";
+      var balance = document.createElement("span");
+      var today = document.createElement("strong");
+      today.style.cssText = "font-size:1.28rem;color:#115c39";
+      card.append(balance, today);
+      if (index === 0) anchor.prepend(card);
+      else anchor.after(card);
+      return {card:card,balance:balance,today:today};
+    });
+    var inFlight = false;
+    function refresh() {
+      if (inFlight || document.hidden) return;
+      inFlight = true;
+      var tag = document.createElement("script");
+      var timer = window.setTimeout(clear, 9000);
+      function clear() {
+        window.clearTimeout(timer);
+        tag.remove();
+        delete window[callbackName];
+        inFlight = false;
+      }
+      window[callbackName] = function (data) {
+        if (data && data.ok === true && Number.isSafeInteger(data.balance) &&
+            Number.isSafeInteger(data.today) && data.today >= 0) {
+          mounts.forEach(function(m) {
+            var a = "크레딧 " + data.balance.toLocaleString("ko-KR") + "개";
+            var b = "오늘 +" + data.today.toLocaleString("ko-KR") + "개";
+            if (m.balance.textContent !== a) m.balance.textContent = a;
+            if (m.today.textContent !== b) m.today.textContent = b;
+            m.card.hidden = false;
+            m.card.style.display = "flex";
+          });
+        } else {
+          mounts.forEach(function(m) { m.card.hidden = true; m.card.style.display = "none"; });
+        }
+        clear();
+      };
+      endpoint.searchParams.set("_", String(Date.now()));
+      tag.referrerPolicy = "no-referrer";
+      tag.src = endpoint.href;
+      tag.onerror = tag.onload = function() { if (tag.isConnected) clear(); };
+      document.head.appendChild(tag);
+    }
+    refresh();
+    var submit = document.getElementById("btnSubmit");
+    if (submit) submit.addEventListener("click", function() {
+      window.setTimeout(refresh, 1800);
+      window.setTimeout(refresh, 5500);
+    });
+    document.addEventListener("visibilitychange", refresh);
+    window.setInterval(refresh, 45000);
+  });
+})();
