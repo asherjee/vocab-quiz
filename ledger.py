@@ -132,12 +132,17 @@ def parse_wrong_words(value: Any) -> list[str]:
         raw = re.split(r"[,\n;]", str(value))
     out: list[str] = []
     for w in raw:
-        w = w.strip()
+        w = bare_word(w)
         if not w or w in {"없음", "-", "none", "None"}:
             continue
         if w not in out:
             out.append(w)
     return out
+
+
+def bare_word(value: str) -> str:
+    """Strip 'policy(선택)' markers from email wrong_words_first entries."""
+    return re.sub(r"\s*\(선택\)\s*$", "", str(value or "").strip()).strip()
 
 
 def load_rounds_config(path: Path | None = None) -> dict[str, Any]:
@@ -266,7 +271,7 @@ def mix_plan(
         if not (e.get("date", "") < day):
             continue
         for w in e.get("wrong_words") or []:
-            k = str(w).strip().lower()
+            k = bare_word(w).lower()
             if k:
                 wrong_count[k] = wrong_count.get(k, 0) + 1
     d = n - 1
@@ -293,6 +298,86 @@ def mix_plan(
         picked.append(items[chosen])
         remaining.remove(chosen)
     return picked
+
+
+def choice_count(n: int) -> int:
+    return int(round(n * 0.3))
+
+
+def _shuffle(arr: list, rnd) -> list:
+    a = list(arr)
+    for i in range(len(a) - 1, 0, -1):
+        j = int(rnd() * (i + 1))
+        a[i], a[j] = a[j], a[i]
+    return a
+
+
+def make_choices(word: dict, pool: list[dict], rnd) -> list[str]:
+    correct = str(word.get("korean") or "")
+    self = str(word.get("english") or "").lower()
+    same: list[dict] = []
+    other: list[dict] = []
+    for w in pool or []:
+        if not w or str(w.get("english") or "").lower() == self:
+            continue
+        if not w.get("korean") or str(w.get("korean")) == correct:
+            continue
+        if (w.get("round") or "") == (word.get("round") or ""):
+            same.append(w)
+        else:
+            other.append(w)
+    same = _shuffle(same, rnd)
+    other = _shuffle(other, rnd)
+    picked: list[str] = []
+    seen = {correct}
+    for src in (same, other):
+        for w in src:
+            k = str(w["korean"])
+            if k in seen:
+                continue
+            seen.add(k)
+            picked.append(k)
+            if len(picked) >= 3:
+                break
+        if len(picked) >= 3:
+            break
+    return _shuffle([correct] + picked, rnd)
+
+
+def assign_review_format(
+    items: list[dict],
+    pool: list[dict],
+    name: str,
+    day: str,
+    round_label: str,
+) -> list[dict]:
+    """Tag ~30% of items as English→Korean 4-choice; rest stay typing.
+
+    Which items and which distractors are deterministic for (name, day, round).
+    """
+    rnd = mulberry32(fnv1a32(f"{name}|{day}|{round_label}|fmt"))
+    n = len(items)
+    n_choice = choice_count(n)
+    idx = _shuffle(list(range(n)), rnd)
+    choice_at = set(idx[:n_choice])
+    out: list[dict] = []
+    for i, w in enumerate(items):
+        item = dict(w)
+        if not item.get("round"):
+            item["round"] = round_label
+        if i in choice_at:
+            item["qtype"] = "choice"
+            item["choices"] = make_choices(item, pool, rnd)
+        else:
+            item["qtype"] = "type"
+        out.append(item)
+    return out
+
+
+def is_review_round(data: dict, name: str, round_label: str, day: str) -> bool:
+    if is_mix_label(round_label):
+        return True
+    return round_taken_before(data, name, round_label, day)
 
 
 def empty_ledger() -> dict[str, Any]:

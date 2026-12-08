@@ -206,6 +206,45 @@
       padding: 11px 12px;
     }
     .q input.answer[readonly] { background: #F3F5F7; }
+    .q-en {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      padding-top: 4px;
+      flex: 1;
+    }
+    .q-tag {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EEF3F9;
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .q-choices { display: grid; gap: 8px; }
+    .q-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      word-break: keep-all;
+    }
+    .q-choice.selected { border-color: var(--navy); background: #EEF3F9; }
+    .q-choice[disabled] { cursor: default; }
+    .q.ok .q-choice.selected { border-color: var(--ok); background: var(--ok-bg); }
+    .q.bad .q-choice.selected { border-color: var(--bad); background: #fff; }
+    .q.bad .q-choice.correct { border-color: var(--ok); background: var(--ok-bg); }
     .verdict { margin-top: 8px; font-size: 1rem; font-weight: 600; display: none; }
     .q.ok .verdict, .q.bad .verdict { display: block; }
     .q.ok .verdict { color: var(--ok); }
@@ -219,7 +258,7 @@
       margin-top: 8px;
     }
     #questionList { padding-bottom: 8px; }
-    #screen-quiz { padding-bottom: 72px; }
+    #screen-quiz { padding-bottom: 180px; }
     .score-banner {
       display: none;
       margin: 16px 0 12px;
@@ -366,7 +405,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script>
-  const DATA = {"heading":"DAY 34 Law & Order","shortLabel":"DAY 34","topic":"Law & Order","nameMode":"select","names":["Joy"],"kid":"Joy","kidSlug":"joy","web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"law","korean":"법, 법률","icon":"../icons/day34/law.png"},{"english":"trial","korean":"재판; 시도, 시험","icon":"../icons/day34/trial.png"},{"english":"murder","korean":"살인, 살해하다","icon":"../icons/day34/murder.png"},{"english":"obey","korean":"(명령·법 등을) 지키다, 복종하다","icon":"../icons/day34/obey.png"},{"english":"commit","korean":"(죄를) 범하다; 위임하다, 맡기다","icon":"../icons/day34/commit.png"},{"english":"apologize","korean":"사과하다","icon":"../icons/day34/apologize.png"},{"english":"guilty","korean":"유죄의; 죄책감을 느끼는","icon":"../icons/day34/guilty.png"},{"english":"innocent","korean":"결백한, 죄 없는; 순진한","icon":"../icons/day34/innocent.png"},{"english":"clue","korean":"단서, 실마리","icon":"../icons/day34/clue.png"},{"english":"illegal","korean":"불법의, 비합법적인","icon":"../icons/day34/illegal.png"},{"english":"accuse","korean":"고발하다, 기소하다; 비난하다","icon":"../icons/day34/accuse.png"},{"english":"evidence","korean":"증거, 흔적","icon":"../icons/day34/evidence.png"},{"english":"witness","korean":"증인, 목격자; 목격하다","icon":"../icons/day34/witness.png"},{"english":"victim","korean":"피해자, 희생자","icon":"../icons/day34/victim.png"},{"english":"jury","korean":"배심원단, 심사위원단","icon":"../icons/day34/jury.png"},{"english":"robbery","korean":"강도(사건), 강탈","icon":"../icons/day34/robbery.png"},{"english":"prevent","korean":"막다, 방해하다","icon":"../icons/day34/prevent.png"},{"english":"suspect","korean":"의심하다; 용의자","icon":"../icons/day34/suspect.png"},{"english":"sentence","korean":"형, 선고; 문장","icon":"../icons/day34/sentence.png"},{"english":"stand for","korean":"~을 나타내다, 상징하다","icon":"../icons/day34/stand_for.png"},{"english":"identify","korean":"식별하다, 확인하다; 동일시하다","icon":"../icons/day34/identify.png"},{"english":"violate","korean":"위반하다, 어기다; 침해하다","icon":"../icons/day34/violate.png"},{"english":"sue","korean":"고소하다, 소송을 제기하다","icon":"../icons/day34/sue.png"},{"english":"deceive","korean":"속이다, 기만하다","icon":"../icons/day34/deceive.png"},{"english":"confess","korean":"자백하다, 고백하다","icon":"../icons/day34/confess.png"},{"english":"restrict","korean":"제한하다, 통제하다","icon":"../icons/day34/restrict.png"},{"english":"regulate","korean":"규제하다; (기계를) 조절하다","icon":"../icons/day34/regulate.png"},{"english":"forbid","korean":"금지하다, 금하다","icon":"../icons/day34/forbid.png"},{"english":"sooner or later","korean":"조만간, 머지않아","icon":"../icons/day34/sooner_or_later.png"},{"english":"look up","korean":"(정보를) 찾아보다; 올려다보다","icon":"../icons/day34/look_up.png"}]};
+  const DATA = {"heading":"DAY 34 Law & Order","shortLabel":"DAY 34","topic":"Law & Order","nameMode":"select","names":["Joy"],"kid":"Joy","kidSlug":"joy","web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"law","korean":"법, 법률","icon":"../icons/day34/law.png","round":"DAY 34"},{"english":"trial","korean":"재판; 시도, 시험","icon":"../icons/day34/trial.png","round":"DAY 34"},{"english":"murder","korean":"살인, 살해하다","icon":"../icons/day34/murder.png","round":"DAY 34"},{"english":"obey","korean":"(명령·법 등을) 지키다, 복종하다","icon":"../icons/day34/obey.png","round":"DAY 34"},{"english":"commit","korean":"(죄를) 범하다; 위임하다, 맡기다","icon":"../icons/day34/commit.png","round":"DAY 34"},{"english":"apologize","korean":"사과하다","icon":"../icons/day34/apologize.png","round":"DAY 34"},{"english":"guilty","korean":"유죄의; 죄책감을 느끼는","icon":"../icons/day34/guilty.png","round":"DAY 34"},{"english":"innocent","korean":"결백한, 죄 없는; 순진한","icon":"../icons/day34/innocent.png","round":"DAY 34"},{"english":"clue","korean":"단서, 실마리","icon":"../icons/day34/clue.png","round":"DAY 34"},{"english":"illegal","korean":"불법의, 비합법적인","icon":"../icons/day34/illegal.png","round":"DAY 34"},{"english":"accuse","korean":"고발하다, 기소하다; 비난하다","icon":"../icons/day34/accuse.png","round":"DAY 34"},{"english":"evidence","korean":"증거, 흔적","icon":"../icons/day34/evidence.png","round":"DAY 34"},{"english":"witness","korean":"증인, 목격자; 목격하다","icon":"../icons/day34/witness.png","round":"DAY 34"},{"english":"victim","korean":"피해자, 희생자","icon":"../icons/day34/victim.png","round":"DAY 34"},{"english":"jury","korean":"배심원단, 심사위원단","icon":"../icons/day34/jury.png","round":"DAY 34"},{"english":"robbery","korean":"강도(사건), 강탈","icon":"../icons/day34/robbery.png","round":"DAY 34"},{"english":"prevent","korean":"막다, 방해하다","icon":"../icons/day34/prevent.png","round":"DAY 34"},{"english":"suspect","korean":"의심하다; 용의자","icon":"../icons/day34/suspect.png","round":"DAY 34"},{"english":"sentence","korean":"형, 선고; 문장","icon":"../icons/day34/sentence.png","round":"DAY 34"},{"english":"stand for","korean":"~을 나타내다, 상징하다","icon":"../icons/day34/stand_for.png","round":"DAY 34"},{"english":"identify","korean":"식별하다, 확인하다; 동일시하다","icon":"../icons/day34/identify.png","round":"DAY 34"},{"english":"violate","korean":"위반하다, 어기다; 침해하다","icon":"../icons/day34/violate.png","round":"DAY 34"},{"english":"sue","korean":"고소하다, 소송을 제기하다","icon":"../icons/day34/sue.png","round":"DAY 34"},{"english":"deceive","korean":"속이다, 기만하다","icon":"../icons/day34/deceive.png","round":"DAY 34"},{"english":"confess","korean":"자백하다, 고백하다","icon":"../icons/day34/confess.png","round":"DAY 34"},{"english":"restrict","korean":"제한하다, 통제하다","icon":"../icons/day34/restrict.png","round":"DAY 34"},{"english":"regulate","korean":"규제하다; (기계를) 조절하다","icon":"../icons/day34/regulate.png","round":"DAY 34"},{"english":"forbid","korean":"금지하다, 금하다","icon":"../icons/day34/forbid.png","round":"DAY 34"},{"english":"sooner or later","korean":"조만간, 머지않아","icon":"../icons/day34/sooner_or_later.png","round":"DAY 34"},{"english":"look up","korean":"(정보를) 찾아보다; 올려다보다","icon":"../icons/day34/look_up.png","round":"DAY 34"}],"pool":[{"english":"mayor","korean":"시장","round":"DAY 33","icon":"../icons/day33/mayor.png"},{"english":"official","korean":"공무원, 임원; 공식적인","round":"DAY 33","icon":"../icons/day33/official.png"},{"english":"policy","korean":"정책, 방침","round":"DAY 33","icon":"../icons/day33/policy.png"},{"english":"minister","korean":"장관; 성직자, 목사","round":"DAY 33","icon":"../icons/day33/minister.png"},{"english":"election","korean":"선거, 당선","round":"DAY 33","icon":"../icons/day33/election.png"},{"english":"government","korean":"정부, 정권; 통치, 행정","round":"DAY 33","icon":"../icons/day33/government.png"},{"english":"union","korean":"연합, 연방; 조합","round":"DAY 33","icon":"../icons/day33/union.png"},{"english":"republic","korean":"공화국","round":"DAY 33","icon":"../icons/day33/republic.png"},{"english":"council","korean":"(지방) 의회; 회의","round":"DAY 33","icon":"../icons/day33/council.png"},{"english":"candidate","korean":"후보자, 지원자","round":"DAY 33","icon":"../icons/day33/candidate.png"},{"english":"committee","korean":"위원회","round":"DAY 33","icon":"../icons/day33/committee.png"},{"english":"appeal","korean":"애원하다; 상소하다","round":"DAY 33","icon":"../icons/day33/appeal.png"},{"english":"unify","korean":"통합하다, 통일하다","round":"DAY 33","icon":"../icons/day33/unify.png"},{"english":"declare","korean":"선언하다, 표명하다","round":"DAY 33","icon":"../icons/day33/declare.png"},{"english":"deed","korean":"업적, 위업; 행위","round":"DAY 33","icon":"../icons/day33/deed.png"},{"english":"oppose","korean":"반대하다, 대항하다","round":"DAY 33","icon":"../icons/day33/oppose.png"},{"english":"authority","korean":"권한, 권위; 당국","round":"DAY 33","icon":"../icons/day33/authority.png"},{"english":"insist","korean":"주장하다, 고집하다","round":"DAY 33","icon":"../icons/day33/insist.png"},{"english":"civil","korean":"시민의, 국내의","round":"DAY 33","icon":"../icons/day33/civil.png"},{"english":"result in","korean":"~을 초래하다, 야기하다","round":"DAY 33","icon":"../icons/day33/result_in.png"},{"english":"democracy","korean":"민주주의; 민주 국가","round":"DAY 33","icon":"../icons/day33/democracy.png"},{"english":"permit","korean":"허가하다, 허용하다","round":"DAY 33","icon":"../icons/day33/permit.png"},{"english":"approve","korean":"승인하다, 찬성하다","round":"DAY 33","icon":"../icons/day33/approve.png"},{"english":"assume","korean":"추측하다, 가정하다","round":"DAY 33","icon":"../icons/day33/assume.png"},{"english":"convince","korean":"설득하다, 납득시키다","round":"DAY 33","icon":"../icons/day33/convince.png"},{"english":"command","korean":"명령; 지휘하다","round":"DAY 33","icon":"../icons/day33/command.png"},{"english":"conservative","korean":"보수적인; 보수주의자","round":"DAY 33","icon":"../icons/day33/conservative.png"},{"english":"postpone","korean":"미루다, 연기하다","round":"DAY 33","icon":"../icons/day33/postpone.png"},{"english":"be known as","korean":"~으로 알려져 있다","round":"DAY 33","icon":"../icons/day33/be_known_as.png"},{"english":"make a decision","korean":"결정하다","round":"DAY 33","icon":"../icons/day33/make_a_decision.png"},{"english":"law","korean":"법, 법률","round":"DAY 34","icon":"../icons/day34/law.png"},{"english":"trial","korean":"재판; 시도, 시험","round":"DAY 34","icon":"../icons/day34/trial.png"},{"english":"murder","korean":"살인, 살해하다","round":"DAY 34","icon":"../icons/day34/murder.png"},{"english":"obey","korean":"(명령·법 등을) 지키다, 복종하다","round":"DAY 34","icon":"../icons/day34/obey.png"},{"english":"commit","korean":"(죄를) 범하다; 위임하다, 맡기다","round":"DAY 34","icon":"../icons/day34/commit.png"},{"english":"apologize","korean":"사과하다","round":"DAY 34","icon":"../icons/day34/apologize.png"},{"english":"guilty","korean":"유죄의; 죄책감을 느끼는","round":"DAY 34","icon":"../icons/day34/guilty.png"},{"english":"innocent","korean":"결백한, 죄 없는; 순진한","round":"DAY 34","icon":"../icons/day34/innocent.png"},{"english":"clue","korean":"단서, 실마리","round":"DAY 34","icon":"../icons/day34/clue.png"},{"english":"illegal","korean":"불법의, 비합법적인","round":"DAY 34","icon":"../icons/day34/illegal.png"},{"english":"accuse","korean":"고발하다, 기소하다; 비난하다","round":"DAY 34","icon":"../icons/day34/accuse.png"},{"english":"evidence","korean":"증거, 흔적","round":"DAY 34","icon":"../icons/day34/evidence.png"},{"english":"witness","korean":"증인, 목격자; 목격하다","round":"DAY 34","icon":"../icons/day34/witness.png"},{"english":"victim","korean":"피해자, 희생자","round":"DAY 34","icon":"../icons/day34/victim.png"},{"english":"jury","korean":"배심원단, 심사위원단","round":"DAY 34","icon":"../icons/day34/jury.png"},{"english":"robbery","korean":"강도(사건), 강탈","round":"DAY 34","icon":"../icons/day34/robbery.png"},{"english":"prevent","korean":"막다, 방해하다","round":"DAY 34","icon":"../icons/day34/prevent.png"},{"english":"suspect","korean":"의심하다; 용의자","round":"DAY 34","icon":"../icons/day34/suspect.png"},{"english":"sentence","korean":"형, 선고; 문장","round":"DAY 34","icon":"../icons/day34/sentence.png"},{"english":"stand for","korean":"~을 나타내다, 상징하다","round":"DAY 34","icon":"../icons/day34/stand_for.png"},{"english":"identify","korean":"식별하다, 확인하다; 동일시하다","round":"DAY 34","icon":"../icons/day34/identify.png"},{"english":"violate","korean":"위반하다, 어기다; 침해하다","round":"DAY 34","icon":"../icons/day34/violate.png"},{"english":"sue","korean":"고소하다, 소송을 제기하다","round":"DAY 34","icon":"../icons/day34/sue.png"},{"english":"deceive","korean":"속이다, 기만하다","round":"DAY 34","icon":"../icons/day34/deceive.png"},{"english":"confess","korean":"자백하다, 고백하다","round":"DAY 34","icon":"../icons/day34/confess.png"},{"english":"restrict","korean":"제한하다, 통제하다","round":"DAY 34","icon":"../icons/day34/restrict.png"},{"english":"regulate","korean":"규제하다; (기계를) 조절하다","round":"DAY 34","icon":"../icons/day34/regulate.png"},{"english":"forbid","korean":"금지하다, 금하다","round":"DAY 34","icon":"../icons/day34/forbid.png"},{"english":"sooner or later","korean":"조만간, 머지않아","round":"DAY 34","icon":"../icons/day34/sooner_or_later.png"},{"english":"look up","korean":"(정보를) 찾아보다; 올려다보다","round":"DAY 34","icon":"../icons/day34/look_up.png"}],"labels":["DAY 33","DAY 34"]};
 
   const $ = (id) => document.getElementById(id);
 
@@ -551,7 +590,7 @@
     $("btnToSummary").style.display = "none";
     renderQuestions(state.current);
     showScreen("screen-quiz");
-    const first = document.querySelector("#questionList input.answer");
+    const first = document.querySelector("#questionList input.answer, #questionList .q-choice");
     if (first) first.focus();
   }
 
@@ -561,41 +600,73 @@
     items.forEach((w, i) => {
       const q = document.createElement("div");
       q.className = "q";
+      q.dataset.qtype = w.qtype === "choice" ? "choice" : "type";
       const top = document.createElement("div");
       top.className = "q-top";
       const num = document.createElement("div");
       num.className = "q-num";
       num.textContent = String(i + 1);
       top.appendChild(num);
-      if (w.icon) {
-        const img = document.createElement("img");
-        img.className = "q-icon";
-        img.src = w.icon;
-        img.alt = "";
-        img.draggable = false;
-        top.appendChild(img);
+      if (w.qtype === "choice") {
+        const en = document.createElement("div");
+        en.className = "q-en";
+        en.textContent = w.english;
+        top.appendChild(en);
+      } else {
+        if (w.icon) {
+          const img = document.createElement("img");
+          img.className = "q-icon";
+          img.src = w.icon;
+          img.alt = "";
+          img.draggable = false;
+          top.appendChild(img);
+        }
+        const ko = document.createElement("div");
+        ko.className = "q-ko";
+        ko.textContent = w.korean;
+        top.appendChild(ko);
       }
-      const ko = document.createElement("div");
-      ko.className = "q-ko";
-      ko.textContent = w.korean;
-      top.appendChild(ko);
-
-      const input = document.createElement("input");
-      input.type = "text";
-      input.className = "answer";
-      input.setAttribute("autocomplete", "off");
-      input.setAttribute("autocorrect", "off");
-      input.setAttribute("autocapitalize", "off");
-      input.setAttribute("spellcheck", "false");
-      input.setAttribute("inputmode", "text");
-      input.setAttribute("lang", "en");
-      input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
-      input.setAttribute("aria-label", (i + 1) + "번 영어 단어");
 
       const verdict = document.createElement("div");
       verdict.className = "verdict";
       q.appendChild(top);
-      q.appendChild(input);
+      if (w.qtype === "choice") {
+        const tag = document.createElement("div");
+        tag.className = "q-tag";
+        tag.textContent = "영→한 고르기";
+        q.appendChild(tag);
+        const box = document.createElement("div");
+        box.className = "q-choices";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", (i + 1) + "번 뜻 고르기");
+        (w.choices || []).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-choice";
+          btn.dataset.value = opt;
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            box.querySelectorAll(".q-choice").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          box.appendChild(btn);
+        });
+        q.appendChild(box);
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "answer";
+        input.setAttribute("autocomplete", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute("autocapitalize", "off");
+        input.setAttribute("spellcheck", "false");
+        input.setAttribute("inputmode", "text");
+        input.setAttribute("lang", "en");
+        input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
+        input.setAttribute("aria-label", (i + 1) + "번 영어 단어");
+        q.appendChild(input);
+      }
       q.appendChild(verdict);
       list.appendChild(q);
     });
@@ -607,25 +678,41 @@
     const wrong = [];
     nodes.forEach((q, i) => {
       const word = state.current[i];
-      const input = q.querySelector("input.answer");
-      const given = input.value;
-      const ok = normalize(given) === normalize(word.english);
-      input.setAttribute("readonly", "readonly");
-      q.classList.remove("ok", "bad");
-      q.classList.add(ok ? "ok" : "bad");
       const verdict = q.querySelector(".verdict");
+      q.classList.remove("ok", "bad");
+      let ok = false;
+      let given = "";
+      if (word.qtype === "choice") {
+        const buttons = [...q.querySelectorAll(".q-choice")];
+        const selected = buttons.find((b) => b.classList.contains("selected"));
+        given = selected ? (selected.dataset.value || "") : "";
+        ok = given === word.korean;
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.value === word.korean) b.classList.add("correct");
+        });
+      } else {
+        const input = q.querySelector("input.answer");
+        given = input ? input.value : "";
+        ok = normalize(given) === normalize(word.english);
+        if (input) input.setAttribute("readonly", "readonly");
+      }
+      q.classList.add(ok ? "ok" : "bad");
       if (ok) {
         correct += 1;
-        verdict.textContent = "정답이에요!  " + word.english;
+        verdict.textContent = word.qtype === "choice"
+          ? ("정답이에요!  " + word.korean)
+          : ("정답이에요!  " + word.english);
       } else {
-        const typed = given.trim();
-        verdict.innerHTML = "";
+        verdict.replaceChildren();
         const prefix = document.createTextNode(
-          (typed ? ("적은 답: " + typed + "  ·  ") : "답을 적지 않았어요.  ") + "정답: "
+          word.qtype === "choice"
+            ? ((given ? ("고른 답: " + given + "  ·  ") : "고르지 않았어요.  ") + "정답: ")
+            : ((given.trim() ? ("적은 답: " + given.trim() + "  ·  ") : "답을 적지 않았어요.  ") + "정답: ")
         );
         const ans = document.createElement("span");
         ans.className = "ans";
-        ans.textContent = word.english;
+        ans.textContent = word.qtype === "choice" ? word.korean : word.english;
         verdict.appendChild(prefix);
         verdict.appendChild(ans);
         wrong.push(word);
@@ -717,7 +804,9 @@
     if (state.round === 1) {
       state.firstScore = result.correct;
       state.firstTotal = result.total;
-      state.firstWrong = result.wrong.map((w) => w.english);
+      state.firstWrong = result.wrong.map((w) =>
+        w.qtype === "choice" ? (w.english + "(선택)") : w.english
+      );
     }
 
     const allCorrect = result.wrong.length === 0;
@@ -891,13 +980,15 @@
     const quiz = $("screen-quiz");
     if (!quiz.classList.contains("active")) return;
     if ($("btnSubmit").style.display === "none") return;
-    const items = [...document.querySelectorAll("#questionList input.answer")];
+    const items = [...document.querySelectorAll("#questionList .q")].map((q) =>
+      q.querySelector("input.answer") || q.querySelector(".q-choice.selected") || q.querySelector(".q-choice")
+    );
     const i = items.indexOf(document.activeElement);
     if (i === -1) return;
     e.preventDefault();
     if (i < items.length - 1) {
       items[i + 1].focus();
-      items[i + 1].select();
+      if (items[i + 1].select) items[i + 1].select();
     } else {
       $("btnSubmit").focus();
     }
@@ -906,6 +997,71 @@
 
   function creditIsMix(label) {
     return String(label || "").replace(/\s+/g, "") === "섞어풀기";
+  }
+  function creditBareWord(w) {
+    return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
+  }
+  function creditIsReview(entries, name, roundLabel, day) {
+    if (creditIsMix(roundLabel)) return true;
+    const att = creditAttempts(entries, name, day);
+    return !!(roundLabel && att[roundLabel]);
+  }
+  function creditChoiceCount(n) {
+    return Math.round(Number(n) * 0.3);
+  }
+  function creditShuffleInPlace(arr, rnd) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function creditMakeChoices(word, pool, rnd) {
+    const correct = String(word.korean || "");
+    const self = String(word.english || "").toLowerCase();
+    const same = [];
+    const other = [];
+    (pool || []).forEach((w) => {
+      if (!w || String(w.english || "").toLowerCase() === self) return;
+      if (String(w.korean || "") === correct || !w.korean) return;
+      if ((w.round || "") === (word.round || "")) same.push(w);
+      else other.push(w);
+    });
+    creditShuffleInPlace(same, rnd);
+    creditShuffleInPlace(other, rnd);
+    const picked = [];
+    const seen = {};
+    seen[correct] = true;
+    [same, other].forEach((src) => {
+      src.forEach((w) => {
+        if (picked.length >= 3) return;
+        const k = String(w.korean);
+        if (seen[k]) return;
+        seen[k] = true;
+        picked.push(k);
+      });
+    });
+    return creditShuffleInPlace([correct].concat(picked), rnd);
+  }
+  function creditAssignReviewFormat(items, pool, name, day, roundLabel) {
+    const rnd = creditMulberry32(creditFnv1a32(String(name) + "|" + String(day) + "|" + String(roundLabel) + "|fmt"));
+    const n = items.length;
+    const nChoice = creditChoiceCount(n);
+    const idx = items.map((_, i) => i);
+    creditShuffleInPlace(idx, rnd);
+    const choiceAt = {};
+    idx.slice(0, nChoice).forEach((i) => { choiceAt[i] = true; });
+    return items.map((w, i) => {
+      const item = Object.assign({}, w);
+      if (!item.round) item.round = roundLabel;
+      if (choiceAt[i]) {
+        item.qtype = "choice";
+        item.choices = creditMakeChoices(item, pool, rnd);
+      } else {
+        item.qtype = "type";
+      }
+      return item;
+    });
   }
   function creditRatio(s) {
     const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(s || ""));
@@ -974,7 +1130,7 @@
       if (e.name !== name || e.type !== "earn") return;
       if (!((e.date || "") < day)) return;
       (e.wrong_words || []).forEach((w) => {
-        const k = String(w).trim().toLowerCase();
+        const k = creditBareWord(w).toLowerCase();
         if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
       });
     });
@@ -1010,27 +1166,59 @@
   }
 
 
-  async function prepareMix() {
+  function applyReviewCopy() {
+    const hero = document.querySelector(".hero");
+    if (hero) hero.innerHTML = "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요.";
+    $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 고르기 문제는 영어를 보고 한글 뜻을 고르세요.";
+    const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
+    const nType = (DATA.words || []).length - nChoice;
+    let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
+    if (DATA.mix) msg = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. 하루 동안 같은 단어로 나와요.";
+    $("startCount").textContent = msg;
+  }
+
+  async function prepareQuiz() {
     $("btnStart").disabled = true;
-    $("startCount").textContent = "오늘의 섞어 풀기를 준비하고 있어요…";
+    $("startCount").textContent = DATA.mix
+      ? "오늘의 섞어 풀기를 준비하고 있어요…"
+      : "시험을 준비하고 있어요…";
+    const name = queryName() || DATA.kid || "";
+    let entries = [];
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const ledger = await res.json();
-      const day = creditTodaySeoul();
-      const picked = creditMixPlan(DATA.pool, DATA.labels, ledger.entries || [], DATA.kid, day, DATA.mixSize || 20);
-      DATA.words = picked.map((w) => ({ english: w.english, korean: w.korean, icon: w.icon }));
-      $("startCount").textContent = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 하루 동안 같은 단어로 나와요.";
-      $("btnStart").disabled = false;
-    } catch (err) {
-      $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
+      if (res.ok) {
+        const ledger = await res.json();
+        entries = ledger.entries || [];
+      }
+    } catch (err) {}
+    const day = creditTodaySeoul();
+    if (DATA.mix) {
+      try {
+        const picked = creditMixPlan(DATA.pool, DATA.labels, entries, DATA.kid, day, DATA.mixSize || 20);
+        DATA.words = picked.map((w) => ({
+          english: w.english, korean: w.korean, icon: w.icon, round: w.round
+        }));
+      } catch (err) {
+        $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
+        return;
+      }
     }
+    DATA.isReview = !!(DATA.mix || creditIsReview(entries, name, DATA.shortLabel, day));
+    if (DATA.isReview) {
+      DATA.words = creditAssignReviewFormat(
+        DATA.words, DATA.pool || DATA.words, name, day, DATA.shortLabel
+      );
+      applyReviewCopy();
+    } else if (!DATA.mix) {
+      $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+    }
+    $("btnStart").disabled = false;
   }
 
   setHeader();
   buildNameField();
   setNavLinks();
-  if (DATA.mix) prepareMix();
+  prepareQuiz();
   </script>
 </body>
 </html>

@@ -206,6 +206,45 @@
       padding: 11px 12px;
     }
     .q input.answer[readonly] { background: #F3F5F7; }
+    .q-en {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      padding-top: 4px;
+      flex: 1;
+    }
+    .q-tag {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EEF3F9;
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .q-choices { display: grid; gap: 8px; }
+    .q-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      word-break: keep-all;
+    }
+    .q-choice.selected { border-color: var(--navy); background: #EEF3F9; }
+    .q-choice[disabled] { cursor: default; }
+    .q.ok .q-choice.selected { border-color: var(--ok); background: var(--ok-bg); }
+    .q.bad .q-choice.selected { border-color: var(--bad); background: #fff; }
+    .q.bad .q-choice.correct { border-color: var(--ok); background: var(--ok-bg); }
     .verdict { margin-top: 8px; font-size: 1rem; font-weight: 600; display: none; }
     .q.ok .verdict, .q.bad .verdict { display: block; }
     .q.ok .verdict { color: var(--ok); }
@@ -219,7 +258,7 @@
       margin-top: 8px;
     }
     #questionList { padding-bottom: 8px; }
-    #screen-quiz { padding-bottom: 72px; }
+    #screen-quiz { padding-bottom: 180px; }
     .score-banner {
       display: none;
       margin: 16px 0 12px;
@@ -366,7 +405,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script>
-  const DATA = {"heading":"Unit 15","shortLabel":"Unit 15","topic":"Unit 15","nameMode":"select","names":["Ian"],"kid":"Ian","kidSlug":"ian","web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"attack","korean":"공격; 공격하다","icon":"../icons/unit15/attack.png"},{"english":"smooth","korean":"부드러운, 매끄한","icon":"../icons/unit15/smooth.png"},{"english":"flesh","korean":"살, 고기","icon":"../icons/unit15/flesh.png"},{"english":"vehicle","korean":"탈것, 운송 수단","icon":"../icons/unit15/vehicle.png"},{"english":"countless","korean":"셀 수 없는","icon":"../icons/unit15/countless.png"},{"english":"brief","korean":"짧은","icon":"../icons/unit15/brief.png"},{"english":"hunger","korean":"배고픔, 굶주림","icon":"../icons/unit15/hunger.png"},{"english":"agree","korean":"동의하다","icon":"../icons/unit15/agree.png"},{"english":"homeland","korean":"고국, 조국","icon":"../icons/unit15/homeland.png"},{"english":"stand","korean":"참다, 견디다; 가판대","icon":"../icons/unit15/stand.png"},{"english":"elementary","korean":"초등의, 초급의","icon":"../icons/unit15/elementary.png"},{"english":"activity","korean":"활동, 운동","icon":"../icons/unit15/activity.png"},{"english":"protect","korean":"보호하다","icon":"../icons/unit15/protect.png"},{"english":"interest","korean":"관심, 흥미; 이자","icon":"../icons/unit15/interest.png"},{"english":"engine","korean":"엔진","icon":"../icons/unit15/engine.png"},{"english":"memory","korean":"기억(력)","icon":"../icons/unit15/memory.png"},{"english":"instead","korean":"대신에","icon":"../icons/unit15/instead.png"},{"english":"handy","korean":"편리한, 유용한","icon":"../icons/unit15/handy.png"},{"english":"flatten","korean":"납작하게 하다, 평평하게 하다","icon":"../icons/unit15/flatten.png"},{"english":"nation","korean":"국가","icon":"../icons/unit15/nation.png"},{"english":"hidden","korean":"숨겨진, 비밀의","icon":"../icons/unit15/hidden.png"},{"english":"depress","korean":"우울하게 하다","icon":"../icons/unit15/depress.png"},{"english":"grade","korean":"성적, 점수; 학년","icon":"../icons/unit15/grade.png"},{"english":"grassy","korean":"풀로 덮인, 풀이 우거진","icon":"../icons/unit15/grassy.png"},{"english":"university","korean":"대학","icon":"../icons/unit15/university.png"}]};
+  const DATA = {"heading":"Unit 15","shortLabel":"Unit 15","topic":"Unit 15","nameMode":"select","names":["Ian"],"kid":"Ian","kidSlug":"ian","web3forms":"https://api.web3forms.com/submit","accessKey":"5c5dcc3d-d185-41d1-a7a7-2a798219f18c","words":[{"english":"attack","korean":"공격; 공격하다","icon":"../icons/unit15/attack.png","round":"Unit 15"},{"english":"smooth","korean":"부드러운, 매끄한","icon":"../icons/unit15/smooth.png","round":"Unit 15"},{"english":"flesh","korean":"살, 고기","icon":"../icons/unit15/flesh.png","round":"Unit 15"},{"english":"vehicle","korean":"탈것, 운송 수단","icon":"../icons/unit15/vehicle.png","round":"Unit 15"},{"english":"countless","korean":"셀 수 없는","icon":"../icons/unit15/countless.png","round":"Unit 15"},{"english":"brief","korean":"짧은","icon":"../icons/unit15/brief.png","round":"Unit 15"},{"english":"hunger","korean":"배고픔, 굶주림","icon":"../icons/unit15/hunger.png","round":"Unit 15"},{"english":"agree","korean":"동의하다","icon":"../icons/unit15/agree.png","round":"Unit 15"},{"english":"homeland","korean":"고국, 조국","icon":"../icons/unit15/homeland.png","round":"Unit 15"},{"english":"stand","korean":"참다, 견디다; 가판대","icon":"../icons/unit15/stand.png","round":"Unit 15"},{"english":"elementary","korean":"초등의, 초급의","icon":"../icons/unit15/elementary.png","round":"Unit 15"},{"english":"activity","korean":"활동, 운동","icon":"../icons/unit15/activity.png","round":"Unit 15"},{"english":"protect","korean":"보호하다","icon":"../icons/unit15/protect.png","round":"Unit 15"},{"english":"interest","korean":"관심, 흥미; 이자","icon":"../icons/unit15/interest.png","round":"Unit 15"},{"english":"engine","korean":"엔진","icon":"../icons/unit15/engine.png","round":"Unit 15"},{"english":"memory","korean":"기억(력)","icon":"../icons/unit15/memory.png","round":"Unit 15"},{"english":"instead","korean":"대신에","icon":"../icons/unit15/instead.png","round":"Unit 15"},{"english":"handy","korean":"편리한, 유용한","icon":"../icons/unit15/handy.png","round":"Unit 15"},{"english":"flatten","korean":"납작하게 하다, 평평하게 하다","icon":"../icons/unit15/flatten.png","round":"Unit 15"},{"english":"nation","korean":"국가","icon":"../icons/unit15/nation.png","round":"Unit 15"},{"english":"hidden","korean":"숨겨진, 비밀의","icon":"../icons/unit15/hidden.png","round":"Unit 15"},{"english":"depress","korean":"우울하게 하다","icon":"../icons/unit15/depress.png","round":"Unit 15"},{"english":"grade","korean":"성적, 점수; 학년","icon":"../icons/unit15/grade.png","round":"Unit 15"},{"english":"grassy","korean":"풀로 덮인, 풀이 우거진","icon":"../icons/unit15/grassy.png","round":"Unit 15"},{"english":"university","korean":"대학","icon":"../icons/unit15/university.png","round":"Unit 15"}],"pool":[{"english":"attack","korean":"공격; 공격하다","round":"Unit 15","icon":"../icons/unit15/attack.png"},{"english":"smooth","korean":"부드러운, 매끄한","round":"Unit 15","icon":"../icons/unit15/smooth.png"},{"english":"flesh","korean":"살, 고기","round":"Unit 15","icon":"../icons/unit15/flesh.png"},{"english":"vehicle","korean":"탈것, 운송 수단","round":"Unit 15","icon":"../icons/unit15/vehicle.png"},{"english":"countless","korean":"셀 수 없는","round":"Unit 15","icon":"../icons/unit15/countless.png"},{"english":"brief","korean":"짧은","round":"Unit 15","icon":"../icons/unit15/brief.png"},{"english":"hunger","korean":"배고픔, 굶주림","round":"Unit 15","icon":"../icons/unit15/hunger.png"},{"english":"agree","korean":"동의하다","round":"Unit 15","icon":"../icons/unit15/agree.png"},{"english":"homeland","korean":"고국, 조국","round":"Unit 15","icon":"../icons/unit15/homeland.png"},{"english":"stand","korean":"참다, 견디다; 가판대","round":"Unit 15","icon":"../icons/unit15/stand.png"},{"english":"elementary","korean":"초등의, 초급의","round":"Unit 15","icon":"../icons/unit15/elementary.png"},{"english":"activity","korean":"활동, 운동","round":"Unit 15","icon":"../icons/unit15/activity.png"},{"english":"protect","korean":"보호하다","round":"Unit 15","icon":"../icons/unit15/protect.png"},{"english":"interest","korean":"관심, 흥미; 이자","round":"Unit 15","icon":"../icons/unit15/interest.png"},{"english":"engine","korean":"엔진","round":"Unit 15","icon":"../icons/unit15/engine.png"},{"english":"memory","korean":"기억(력)","round":"Unit 15","icon":"../icons/unit15/memory.png"},{"english":"instead","korean":"대신에","round":"Unit 15","icon":"../icons/unit15/instead.png"},{"english":"handy","korean":"편리한, 유용한","round":"Unit 15","icon":"../icons/unit15/handy.png"},{"english":"flatten","korean":"납작하게 하다, 평평하게 하다","round":"Unit 15","icon":"../icons/unit15/flatten.png"},{"english":"nation","korean":"국가","round":"Unit 15","icon":"../icons/unit15/nation.png"},{"english":"hidden","korean":"숨겨진, 비밀의","round":"Unit 15","icon":"../icons/unit15/hidden.png"},{"english":"depress","korean":"우울하게 하다","round":"Unit 15","icon":"../icons/unit15/depress.png"},{"english":"grade","korean":"성적, 점수; 학년","round":"Unit 15","icon":"../icons/unit15/grade.png"},{"english":"grassy","korean":"풀로 덮인, 풀이 우거진","round":"Unit 15","icon":"../icons/unit15/grassy.png"},{"english":"university","korean":"대학","round":"Unit 15","icon":"../icons/unit15/university.png"}],"labels":["Unit 15"]};
 
   const $ = (id) => document.getElementById(id);
 
@@ -551,7 +590,7 @@
     $("btnToSummary").style.display = "none";
     renderQuestions(state.current);
     showScreen("screen-quiz");
-    const first = document.querySelector("#questionList input.answer");
+    const first = document.querySelector("#questionList input.answer, #questionList .q-choice");
     if (first) first.focus();
   }
 
@@ -561,41 +600,73 @@
     items.forEach((w, i) => {
       const q = document.createElement("div");
       q.className = "q";
+      q.dataset.qtype = w.qtype === "choice" ? "choice" : "type";
       const top = document.createElement("div");
       top.className = "q-top";
       const num = document.createElement("div");
       num.className = "q-num";
       num.textContent = String(i + 1);
       top.appendChild(num);
-      if (w.icon) {
-        const img = document.createElement("img");
-        img.className = "q-icon";
-        img.src = w.icon;
-        img.alt = "";
-        img.draggable = false;
-        top.appendChild(img);
+      if (w.qtype === "choice") {
+        const en = document.createElement("div");
+        en.className = "q-en";
+        en.textContent = w.english;
+        top.appendChild(en);
+      } else {
+        if (w.icon) {
+          const img = document.createElement("img");
+          img.className = "q-icon";
+          img.src = w.icon;
+          img.alt = "";
+          img.draggable = false;
+          top.appendChild(img);
+        }
+        const ko = document.createElement("div");
+        ko.className = "q-ko";
+        ko.textContent = w.korean;
+        top.appendChild(ko);
       }
-      const ko = document.createElement("div");
-      ko.className = "q-ko";
-      ko.textContent = w.korean;
-      top.appendChild(ko);
-
-      const input = document.createElement("input");
-      input.type = "text";
-      input.className = "answer";
-      input.setAttribute("autocomplete", "off");
-      input.setAttribute("autocorrect", "off");
-      input.setAttribute("autocapitalize", "off");
-      input.setAttribute("spellcheck", "false");
-      input.setAttribute("inputmode", "text");
-      input.setAttribute("lang", "en");
-      input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
-      input.setAttribute("aria-label", (i + 1) + "번 영어 단어");
 
       const verdict = document.createElement("div");
       verdict.className = "verdict";
       q.appendChild(top);
-      q.appendChild(input);
+      if (w.qtype === "choice") {
+        const tag = document.createElement("div");
+        tag.className = "q-tag";
+        tag.textContent = "영→한 고르기";
+        q.appendChild(tag);
+        const box = document.createElement("div");
+        box.className = "q-choices";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", (i + 1) + "번 뜻 고르기");
+        (w.choices || []).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-choice";
+          btn.dataset.value = opt;
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            box.querySelectorAll(".q-choice").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          box.appendChild(btn);
+        });
+        q.appendChild(box);
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "answer";
+        input.setAttribute("autocomplete", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute("autocapitalize", "off");
+        input.setAttribute("spellcheck", "false");
+        input.setAttribute("inputmode", "text");
+        input.setAttribute("lang", "en");
+        input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
+        input.setAttribute("aria-label", (i + 1) + "번 영어 단어");
+        q.appendChild(input);
+      }
       q.appendChild(verdict);
       list.appendChild(q);
     });
@@ -607,25 +678,41 @@
     const wrong = [];
     nodes.forEach((q, i) => {
       const word = state.current[i];
-      const input = q.querySelector("input.answer");
-      const given = input.value;
-      const ok = normalize(given) === normalize(word.english);
-      input.setAttribute("readonly", "readonly");
-      q.classList.remove("ok", "bad");
-      q.classList.add(ok ? "ok" : "bad");
       const verdict = q.querySelector(".verdict");
+      q.classList.remove("ok", "bad");
+      let ok = false;
+      let given = "";
+      if (word.qtype === "choice") {
+        const buttons = [...q.querySelectorAll(".q-choice")];
+        const selected = buttons.find((b) => b.classList.contains("selected"));
+        given = selected ? (selected.dataset.value || "") : "";
+        ok = given === word.korean;
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.value === word.korean) b.classList.add("correct");
+        });
+      } else {
+        const input = q.querySelector("input.answer");
+        given = input ? input.value : "";
+        ok = normalize(given) === normalize(word.english);
+        if (input) input.setAttribute("readonly", "readonly");
+      }
+      q.classList.add(ok ? "ok" : "bad");
       if (ok) {
         correct += 1;
-        verdict.textContent = "정답이에요!  " + word.english;
+        verdict.textContent = word.qtype === "choice"
+          ? ("정답이에요!  " + word.korean)
+          : ("정답이에요!  " + word.english);
       } else {
-        const typed = given.trim();
-        verdict.innerHTML = "";
+        verdict.replaceChildren();
         const prefix = document.createTextNode(
-          (typed ? ("적은 답: " + typed + "  ·  ") : "답을 적지 않았어요.  ") + "정답: "
+          word.qtype === "choice"
+            ? ((given ? ("고른 답: " + given + "  ·  ") : "고르지 않았어요.  ") + "정답: ")
+            : ((given.trim() ? ("적은 답: " + given.trim() + "  ·  ") : "답을 적지 않았어요.  ") + "정답: ")
         );
         const ans = document.createElement("span");
         ans.className = "ans";
-        ans.textContent = word.english;
+        ans.textContent = word.qtype === "choice" ? word.korean : word.english;
         verdict.appendChild(prefix);
         verdict.appendChild(ans);
         wrong.push(word);
@@ -717,7 +804,9 @@
     if (state.round === 1) {
       state.firstScore = result.correct;
       state.firstTotal = result.total;
-      state.firstWrong = result.wrong.map((w) => w.english);
+      state.firstWrong = result.wrong.map((w) =>
+        w.qtype === "choice" ? (w.english + "(선택)") : w.english
+      );
     }
 
     const allCorrect = result.wrong.length === 0;
@@ -891,13 +980,15 @@
     const quiz = $("screen-quiz");
     if (!quiz.classList.contains("active")) return;
     if ($("btnSubmit").style.display === "none") return;
-    const items = [...document.querySelectorAll("#questionList input.answer")];
+    const items = [...document.querySelectorAll("#questionList .q")].map((q) =>
+      q.querySelector("input.answer") || q.querySelector(".q-choice.selected") || q.querySelector(".q-choice")
+    );
     const i = items.indexOf(document.activeElement);
     if (i === -1) return;
     e.preventDefault();
     if (i < items.length - 1) {
       items[i + 1].focus();
-      items[i + 1].select();
+      if (items[i + 1].select) items[i + 1].select();
     } else {
       $("btnSubmit").focus();
     }
@@ -906,6 +997,71 @@
 
   function creditIsMix(label) {
     return String(label || "").replace(/\s+/g, "") === "섞어풀기";
+  }
+  function creditBareWord(w) {
+    return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
+  }
+  function creditIsReview(entries, name, roundLabel, day) {
+    if (creditIsMix(roundLabel)) return true;
+    const att = creditAttempts(entries, name, day);
+    return !!(roundLabel && att[roundLabel]);
+  }
+  function creditChoiceCount(n) {
+    return Math.round(Number(n) * 0.3);
+  }
+  function creditShuffleInPlace(arr, rnd) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function creditMakeChoices(word, pool, rnd) {
+    const correct = String(word.korean || "");
+    const self = String(word.english || "").toLowerCase();
+    const same = [];
+    const other = [];
+    (pool || []).forEach((w) => {
+      if (!w || String(w.english || "").toLowerCase() === self) return;
+      if (String(w.korean || "") === correct || !w.korean) return;
+      if ((w.round || "") === (word.round || "")) same.push(w);
+      else other.push(w);
+    });
+    creditShuffleInPlace(same, rnd);
+    creditShuffleInPlace(other, rnd);
+    const picked = [];
+    const seen = {};
+    seen[correct] = true;
+    [same, other].forEach((src) => {
+      src.forEach((w) => {
+        if (picked.length >= 3) return;
+        const k = String(w.korean);
+        if (seen[k]) return;
+        seen[k] = true;
+        picked.push(k);
+      });
+    });
+    return creditShuffleInPlace([correct].concat(picked), rnd);
+  }
+  function creditAssignReviewFormat(items, pool, name, day, roundLabel) {
+    const rnd = creditMulberry32(creditFnv1a32(String(name) + "|" + String(day) + "|" + String(roundLabel) + "|fmt"));
+    const n = items.length;
+    const nChoice = creditChoiceCount(n);
+    const idx = items.map((_, i) => i);
+    creditShuffleInPlace(idx, rnd);
+    const choiceAt = {};
+    idx.slice(0, nChoice).forEach((i) => { choiceAt[i] = true; });
+    return items.map((w, i) => {
+      const item = Object.assign({}, w);
+      if (!item.round) item.round = roundLabel;
+      if (choiceAt[i]) {
+        item.qtype = "choice";
+        item.choices = creditMakeChoices(item, pool, rnd);
+      } else {
+        item.qtype = "type";
+      }
+      return item;
+    });
   }
   function creditRatio(s) {
     const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(s || ""));
@@ -974,7 +1130,7 @@
       if (e.name !== name || e.type !== "earn") return;
       if (!((e.date || "") < day)) return;
       (e.wrong_words || []).forEach((w) => {
-        const k = String(w).trim().toLowerCase();
+        const k = creditBareWord(w).toLowerCase();
         if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
       });
     });
@@ -1010,27 +1166,59 @@
   }
 
 
-  async function prepareMix() {
+  function applyReviewCopy() {
+    const hero = document.querySelector(".hero");
+    if (hero) hero.innerHTML = "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요.";
+    $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 고르기 문제는 영어를 보고 한글 뜻을 고르세요.";
+    const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
+    const nType = (DATA.words || []).length - nChoice;
+    let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
+    if (DATA.mix) msg = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. 하루 동안 같은 단어로 나와요.";
+    $("startCount").textContent = msg;
+  }
+
+  async function prepareQuiz() {
     $("btnStart").disabled = true;
-    $("startCount").textContent = "오늘의 섞어 풀기를 준비하고 있어요…";
+    $("startCount").textContent = DATA.mix
+      ? "오늘의 섞어 풀기를 준비하고 있어요…"
+      : "시험을 준비하고 있어요…";
+    const name = queryName() || DATA.kid || "";
+    let entries = [];
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const ledger = await res.json();
-      const day = creditTodaySeoul();
-      const picked = creditMixPlan(DATA.pool, DATA.labels, ledger.entries || [], DATA.kid, day, DATA.mixSize || 20);
-      DATA.words = picked.map((w) => ({ english: w.english, korean: w.korean, icon: w.icon }));
-      $("startCount").textContent = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 하루 동안 같은 단어로 나와요.";
-      $("btnStart").disabled = false;
-    } catch (err) {
-      $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
+      if (res.ok) {
+        const ledger = await res.json();
+        entries = ledger.entries || [];
+      }
+    } catch (err) {}
+    const day = creditTodaySeoul();
+    if (DATA.mix) {
+      try {
+        const picked = creditMixPlan(DATA.pool, DATA.labels, entries, DATA.kid, day, DATA.mixSize || 20);
+        DATA.words = picked.map((w) => ({
+          english: w.english, korean: w.korean, icon: w.icon, round: w.round
+        }));
+      } catch (err) {
+        $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
+        return;
+      }
     }
+    DATA.isReview = !!(DATA.mix || creditIsReview(entries, name, DATA.shortLabel, day));
+    if (DATA.isReview) {
+      DATA.words = creditAssignReviewFormat(
+        DATA.words, DATA.pool || DATA.words, name, day, DATA.shortLabel
+      );
+      applyReviewCopy();
+    } else if (!DATA.mix) {
+      $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+    }
+    $("btnStart").disabled = false;
   }
 
   setHeader();
   buildNameField();
   setNavLinks();
-  if (DATA.mix) prepareMix();
+  prepareQuiz();
   </script>
 </body>
 </html>

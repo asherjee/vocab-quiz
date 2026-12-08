@@ -8,6 +8,71 @@ CREDIT_JS = r"""
   function creditIsMix(label) {
     return String(label || "").replace(/\s+/g, "") === "섞어풀기";
   }
+  function creditBareWord(w) {
+    return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
+  }
+  function creditIsReview(entries, name, roundLabel, day) {
+    if (creditIsMix(roundLabel)) return true;
+    const att = creditAttempts(entries, name, day);
+    return !!(roundLabel && att[roundLabel]);
+  }
+  function creditChoiceCount(n) {
+    return Math.round(Number(n) * 0.3);
+  }
+  function creditShuffleInPlace(arr, rnd) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function creditMakeChoices(word, pool, rnd) {
+    const correct = String(word.korean || "");
+    const self = String(word.english || "").toLowerCase();
+    const same = [];
+    const other = [];
+    (pool || []).forEach((w) => {
+      if (!w || String(w.english || "").toLowerCase() === self) return;
+      if (String(w.korean || "") === correct || !w.korean) return;
+      if ((w.round || "") === (word.round || "")) same.push(w);
+      else other.push(w);
+    });
+    creditShuffleInPlace(same, rnd);
+    creditShuffleInPlace(other, rnd);
+    const picked = [];
+    const seen = {};
+    seen[correct] = true;
+    [same, other].forEach((src) => {
+      src.forEach((w) => {
+        if (picked.length >= 3) return;
+        const k = String(w.korean);
+        if (seen[k]) return;
+        seen[k] = true;
+        picked.push(k);
+      });
+    });
+    return creditShuffleInPlace([correct].concat(picked), rnd);
+  }
+  function creditAssignReviewFormat(items, pool, name, day, roundLabel) {
+    const rnd = creditMulberry32(creditFnv1a32(String(name) + "|" + String(day) + "|" + String(roundLabel) + "|fmt"));
+    const n = items.length;
+    const nChoice = creditChoiceCount(n);
+    const idx = items.map((_, i) => i);
+    creditShuffleInPlace(idx, rnd);
+    const choiceAt = {};
+    idx.slice(0, nChoice).forEach((i) => { choiceAt[i] = true; });
+    return items.map((w, i) => {
+      const item = Object.assign({}, w);
+      if (!item.round) item.round = roundLabel;
+      if (choiceAt[i]) {
+        item.qtype = "choice";
+        item.choices = creditMakeChoices(item, pool, rnd);
+      } else {
+        item.qtype = "type";
+      }
+      return item;
+    });
+  }
   function creditRatio(s) {
     const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(s || ""));
     if (!m || Number(m[2]) === 0) return 0;
@@ -75,7 +140,7 @@ CREDIT_JS = r"""
       if (e.name !== name || e.type !== "earn") return;
       if (!((e.date || "") < day)) return;
       (e.wrong_words || []).forEach((w) => {
-        const k = String(w).trim().toLowerCase();
+        const k = creditBareWord(w).toLowerCase();
         if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
       });
     });

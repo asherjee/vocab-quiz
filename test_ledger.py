@@ -80,6 +80,9 @@ def run_tests() -> int:
         test_wrong_words_stored,
         test_mix_plan_deterministic_and_weighted,
         test_js_parity_with_node,
+        test_wrong_words_strips_choice_marker,
+        test_review_format_ratio_and_distractors,
+        test_review_format_js_parity,
     ]
     passed = 0
     failed = 0
@@ -558,6 +561,96 @@ def test_js_parity_with_node() -> None:
         py_mix = [w["english"] for w in L.mix_plan(d, "Joy", day, labels, pool)]
         check(row["review"] == py_review, f"{day}: review js={row['review']} py={py_review}")
         check(row["mix"] == py_mix, f"{day}: mix differs\n js={row['mix']}\n py={py_mix}")
+
+
+
+def test_wrong_words_strips_choice_marker() -> None:
+    check(L.parse_wrong_words("policy(선택), union, assume (선택)") == ["policy", "union", "assume"], "strip")
+    check(L.parse_wrong_words("없음") == [], "없음")
+    check(L.bare_word("policy(선택)") == "policy", "bare")
+    # stored in the ledger without the marker, so mix weighting still hits the English word
+    d = fresh()
+    rec(d, first_score=27, total=30, session_id="mk", wrong_words="mayor(선택), union")
+    e = [x for x in d["entries"] if x["type"] == "earn"][0]
+    check(e["wrong_words"] == ["mayor", "union"], e)
+
+
+def test_review_format_ratio_and_distractors() -> None:
+    check(L.choice_count(20) == 6 and L.choice_count(30) == 9 and L.choice_count(25) == 8, "30%")
+    check(L.choice_count(0) == 0 and L.choice_count(1) == 0 and L.choice_count(2) == 1, "tiny")
+    pool = _pool()
+    day = "2026-12-10"
+    a = L.assign_review_format(pool[:], pool, "Joy", day, "DAY 33")
+    b = L.assign_review_format(pool[:], pool, "Joy", day, "DAY 33")
+    check([ (w["english"], w["qtype"], w.get("choices")) for w in a ] ==
+          [ (w["english"], w["qtype"], w.get("choices")) for w in b ], "deterministic")
+    n_choice = sum(1 for w in a if w["qtype"] == "choice")
+    check(n_choice == L.choice_count(len(pool)), f"count {n_choice}")
+    # not all choice items bunched at the start or end in original order
+    flags = [1 if w["qtype"] == "choice" else 0 for w in a]
+    bunched = flags[:n_choice] == [1] * n_choice or flags[-n_choice:] == [1] * n_choice
+    # over one seed it might bunch; check several days and require most are interleaved
+    bunched_days = 0
+    for i in range(12):
+        plan = L.assign_review_format(pool[:], pool, "Joy", f"2026-12-{10+i:02d}", "섞어 풀기")
+        fl = [1 if w["qtype"] == "choice" else 0 for w in plan]
+        nc = sum(fl)
+        if fl[:nc] == [1] * nc or fl[-nc:] == [1] * nc:
+            bunched_days += 1
+    check(bunched_days <= 3, f"too often grouped: {bunched_days}/12")
+    for w in a:
+        if w["qtype"] != "choice":
+            continue
+        ch = w["choices"]
+        check(w["korean"] in ch, "correct present")
+        check(len(ch) == len(set(ch)), f"unique {ch}")
+        check(len(ch) == 4, f"4 choices {ch}")
+        # same-round preference: all 3 distractors from the same round when possible
+        others = [c for c in ch if c != w["korean"]]
+        same_meanings = {x["korean"] for x in pool if x["round"] == w["round"] and x["english"] != w["english"]}
+        check(all(c in same_meanings for c in others), f"prefer same round: {w['english']} {others}")
+    other_day = L.assign_review_format(pool[:], pool, "Joy", "2026-12-28", "DAY 33")
+    check([w["qtype"] for w in a] != [w["qtype"] for w in other_day] or
+          [w.get("choices") for w in a] != [w.get("choices") for w in other_day], "day seed changes")
+    # retry keeps type: the objects themselves carry qtype/choices
+    retry = [dict(w) for w in a if w["qtype"] == "choice"][:3]
+    check(all(w["qtype"] == "choice" and w["choices"] == a[[x["english"] for x in a].index(w["english"])]["choices"] for w in retry), "retry same type")
+
+
+def test_review_format_js_parity() -> None:
+    import shutil, subprocess, tempfile, json as _json
+    from pathlib import Path as P
+    node = shutil.which("node")
+    if not node:
+        print("        (node not found, skipping)")
+        return
+    import credit_js
+    pool = _pool()
+    days = ["2026-12-10", "2026-12-11", "2026-12-25"]
+    py = {}
+    for day in days:
+        plan = L.assign_review_format(pool[:], pool, "Joy", day, "섞어 풀기")
+        py[day] = [{"english": w["english"], "qtype": w["qtype"], "choices": w.get("choices"), "korean": w["korean"]} for w in plan]
+    script = (
+        "const pool = " + _json.dumps(pool, ensure_ascii=False) + ";\n"
+        + credit_js.CREDIT_JS +
+        "const days = " + _json.dumps(days) + ";\n"
+        "const out = {};\n"
+        "for (const day of days) {\n"
+        "  const plan = creditAssignReviewFormat(pool, pool, 'Joy', day, '섞어 풀기');\n"
+        "  out[day] = plan.map(w => ({english: w.english, qtype: w.qtype, choices: w.choices || null, korean: w.korean}));\n"
+        "}\n"
+        "console.log(JSON.stringify(out));\n"
+    )
+    with tempfile.TemporaryDirectory() as td:
+        f = P(td) / "fmt.js"
+        f.write_text(script, encoding="utf-8")
+        res = subprocess.run([node, str(f)], capture_output=True, text=True, timeout=30)
+    check(res.returncode == 0, res.stderr or res.stdout)
+    js = _json.loads(res.stdout)
+    for day in days:
+        check(js[day] == py[day], f"{day} js/py differ\n js={js[day][:3]}\n py={py[day][:3]}")
+
 
 
 if __name__ == "__main__":

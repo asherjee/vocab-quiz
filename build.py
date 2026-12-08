@@ -350,10 +350,11 @@ __CREDIT_JS__
       btnCls = "go grey";
       btn = "연습하기";
     }
+    const fmt = (state === "new") ? "" : " · 한→영 쓰기 + 영→한 고르기";
     return '<a class="' + cls + '" href="' + quizHref(r) + '">'
       + '<div class="label">' + esc(r.label) + badge + '</div>'
       + '<h2>' + esc(r.topic || r.label) + '</h2>'
-      + '<div class="meta">' + r.count + '문제</div>'
+      + '<div class="meta">' + r.count + '문제' + fmt + '</div>'
       + '<span class="' + btnCls + '">' + btn + '</span></a>';
   }
   function mixCard(state) {
@@ -364,10 +365,10 @@ __CREDIT_JS__
     const href = "mix.html?name=" + encodeURIComponent(NAME);
     if (state === "done") {
       return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge done">오늘 완료</span></div>'
-        + '<h2>섞어 풀기</h2><div class="meta">' + MIX.size + '문제 · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
+        + '<h2>섞어 풀기</h2><div class="meta">' + MIX.size + '문제 · 한→영 쓰기 + 영→한 고르기 · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
     }
     return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge reward">크레딧 받아요</span></div>'
-      + '<h2>섞어 풀기</h2><div class="meta">지난 시험 단어를 섞어서 ' + MIX.size + '문제예요.</div><span class="go gold">시작하기</span></a>';
+      + '<h2>섞어 풀기</h2><div class="meta">지난 시험 단어를 섞어서 ' + MIX.size + '문제예요. 한→영 쓰기 + 영→한 고르기.</div><span class="go gold">시작하기</span></a>';
   }
   async function load() {
     const credit = document.getElementById("creditBox");
@@ -651,6 +652,45 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       padding: 11px 12px;
     }
     .q input.answer[readonly] { background: #F3F5F7; }
+    .q-en {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      padding-top: 4px;
+      flex: 1;
+    }
+    .q-tag {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EEF3F9;
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .q-choices { display: grid; gap: 8px; }
+    .q-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      word-break: keep-all;
+    }
+    .q-choice.selected { border-color: var(--navy); background: #EEF3F9; }
+    .q-choice[disabled] { cursor: default; }
+    .q.ok .q-choice.selected { border-color: var(--ok); background: var(--ok-bg); }
+    .q.bad .q-choice.selected { border-color: var(--bad); background: #fff; }
+    .q.bad .q-choice.correct { border-color: var(--ok); background: var(--ok-bg); }
     .verdict { margin-top: 8px; font-size: 1rem; font-weight: 600; display: none; }
     .q.ok .verdict, .q.bad .verdict { display: block; }
     .q.ok .verdict { color: var(--ok); }
@@ -664,7 +704,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       margin-top: 8px;
     }
     #questionList { padding-bottom: 8px; }
-    #screen-quiz { padding-bottom: 72px; }
+    #screen-quiz { padding-bottom: 180px; }
     .score-banner {
       display: none;
       margin: 16px 0 12px;
@@ -996,7 +1036,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     $("btnToSummary").style.display = "none";
     renderQuestions(state.current);
     showScreen("screen-quiz");
-    const first = document.querySelector("#questionList input.answer");
+    const first = document.querySelector("#questionList input.answer, #questionList .q-choice");
     if (first) first.focus();
   }
 
@@ -1006,41 +1046,73 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     items.forEach((w, i) => {
       const q = document.createElement("div");
       q.className = "q";
+      q.dataset.qtype = w.qtype === "choice" ? "choice" : "type";
       const top = document.createElement("div");
       top.className = "q-top";
       const num = document.createElement("div");
       num.className = "q-num";
       num.textContent = String(i + 1);
       top.appendChild(num);
-      if (w.icon) {
-        const img = document.createElement("img");
-        img.className = "q-icon";
-        img.src = w.icon;
-        img.alt = "";
-        img.draggable = false;
-        top.appendChild(img);
+      if (w.qtype === "choice") {
+        const en = document.createElement("div");
+        en.className = "q-en";
+        en.textContent = w.english;
+        top.appendChild(en);
+      } else {
+        if (w.icon) {
+          const img = document.createElement("img");
+          img.className = "q-icon";
+          img.src = w.icon;
+          img.alt = "";
+          img.draggable = false;
+          top.appendChild(img);
+        }
+        const ko = document.createElement("div");
+        ko.className = "q-ko";
+        ko.textContent = w.korean;
+        top.appendChild(ko);
       }
-      const ko = document.createElement("div");
-      ko.className = "q-ko";
-      ko.textContent = w.korean;
-      top.appendChild(ko);
-
-      const input = document.createElement("input");
-      input.type = "text";
-      input.className = "answer";
-      input.setAttribute("autocomplete", "off");
-      input.setAttribute("autocorrect", "off");
-      input.setAttribute("autocapitalize", "off");
-      input.setAttribute("spellcheck", "false");
-      input.setAttribute("inputmode", "text");
-      input.setAttribute("lang", "en");
-      input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
-      input.setAttribute("aria-label", (i + 1) + "번 영어 단어");
 
       const verdict = document.createElement("div");
       verdict.className = "verdict";
       q.appendChild(top);
-      q.appendChild(input);
+      if (w.qtype === "choice") {
+        const tag = document.createElement("div");
+        tag.className = "q-tag";
+        tag.textContent = "영→한 고르기";
+        q.appendChild(tag);
+        const box = document.createElement("div");
+        box.className = "q-choices";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", (i + 1) + "번 뜻 고르기");
+        (w.choices || []).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-choice";
+          btn.dataset.value = opt;
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            box.querySelectorAll(".q-choice").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          box.appendChild(btn);
+        });
+        q.appendChild(box);
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "answer";
+        input.setAttribute("autocomplete", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute("autocapitalize", "off");
+        input.setAttribute("spellcheck", "false");
+        input.setAttribute("inputmode", "text");
+        input.setAttribute("lang", "en");
+        input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
+        input.setAttribute("aria-label", (i + 1) + "번 영어 단어");
+        q.appendChild(input);
+      }
       q.appendChild(verdict);
       list.appendChild(q);
     });
@@ -1052,25 +1124,41 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     const wrong = [];
     nodes.forEach((q, i) => {
       const word = state.current[i];
-      const input = q.querySelector("input.answer");
-      const given = input.value;
-      const ok = normalize(given) === normalize(word.english);
-      input.setAttribute("readonly", "readonly");
-      q.classList.remove("ok", "bad");
-      q.classList.add(ok ? "ok" : "bad");
       const verdict = q.querySelector(".verdict");
+      q.classList.remove("ok", "bad");
+      let ok = false;
+      let given = "";
+      if (word.qtype === "choice") {
+        const buttons = [...q.querySelectorAll(".q-choice")];
+        const selected = buttons.find((b) => b.classList.contains("selected"));
+        given = selected ? (selected.dataset.value || "") : "";
+        ok = given === word.korean;
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.value === word.korean) b.classList.add("correct");
+        });
+      } else {
+        const input = q.querySelector("input.answer");
+        given = input ? input.value : "";
+        ok = normalize(given) === normalize(word.english);
+        if (input) input.setAttribute("readonly", "readonly");
+      }
+      q.classList.add(ok ? "ok" : "bad");
       if (ok) {
         correct += 1;
-        verdict.textContent = "정답이에요!  " + word.english;
+        verdict.textContent = word.qtype === "choice"
+          ? ("정답이에요!  " + word.korean)
+          : ("정답이에요!  " + word.english);
       } else {
-        const typed = given.trim();
-        verdict.innerHTML = "";
+        verdict.replaceChildren();
         const prefix = document.createTextNode(
-          (typed ? ("적은 답: " + typed + "  ·  ") : "답을 적지 않았어요.  ") + "정답: "
+          word.qtype === "choice"
+            ? ((given ? ("고른 답: " + given + "  ·  ") : "고르지 않았어요.  ") + "정답: ")
+            : ((given.trim() ? ("적은 답: " + given.trim() + "  ·  ") : "답을 적지 않았어요.  ") + "정답: ")
         );
         const ans = document.createElement("span");
         ans.className = "ans";
-        ans.textContent = word.english;
+        ans.textContent = word.qtype === "choice" ? word.korean : word.english;
         verdict.appendChild(prefix);
         verdict.appendChild(ans);
         wrong.push(word);
@@ -1162,7 +1250,9 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     if (state.round === 1) {
       state.firstScore = result.correct;
       state.firstTotal = result.total;
-      state.firstWrong = result.wrong.map((w) => w.english);
+      state.firstWrong = result.wrong.map((w) =>
+        w.qtype === "choice" ? (w.english + "(선택)") : w.english
+      );
     }
 
     const allCorrect = result.wrong.length === 0;
@@ -1336,13 +1426,15 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     const quiz = $("screen-quiz");
     if (!quiz.classList.contains("active")) return;
     if ($("btnSubmit").style.display === "none") return;
-    const items = [...document.querySelectorAll("#questionList input.answer")];
+    const items = [...document.querySelectorAll("#questionList .q")].map((q) =>
+      q.querySelector("input.answer") || q.querySelector(".q-choice.selected") || q.querySelector(".q-choice")
+    );
     const i = items.indexOf(document.activeElement);
     if (i === -1) return;
     e.preventDefault();
     if (i < items.length - 1) {
       items[i + 1].focus();
-      items[i + 1].select();
+      if (items[i + 1].select) items[i + 1].select();
     } else {
       $("btnSubmit").focus();
     }
@@ -1350,27 +1442,59 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
 
 __CREDIT_JS__
 
-  async function prepareMix() {
+  function applyReviewCopy() {
+    const hero = document.querySelector(".hero");
+    if (hero) hero.innerHTML = "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요.";
+    $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 고르기 문제는 영어를 보고 한글 뜻을 고르세요.";
+    const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
+    const nType = (DATA.words || []).length - nChoice;
+    let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
+    if (DATA.mix) msg = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. 하루 동안 같은 단어로 나와요.";
+    $("startCount").textContent = msg;
+  }
+
+  async function prepareQuiz() {
     $("btnStart").disabled = true;
-    $("startCount").textContent = "오늘의 섞어 풀기를 준비하고 있어요…";
+    $("startCount").textContent = DATA.mix
+      ? "오늘의 섞어 풀기를 준비하고 있어요…"
+      : "시험을 준비하고 있어요…";
+    const name = queryName() || DATA.kid || "";
+    let entries = [];
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const ledger = await res.json();
-      const day = creditTodaySeoul();
-      const picked = creditMixPlan(DATA.pool, DATA.labels, ledger.entries || [], DATA.kid, day, DATA.mixSize || 20);
-      DATA.words = picked.map((w) => ({ english: w.english, korean: w.korean, icon: w.icon }));
-      $("startCount").textContent = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 하루 동안 같은 단어로 나와요.";
-      $("btnStart").disabled = false;
-    } catch (err) {
-      $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
+      if (res.ok) {
+        const ledger = await res.json();
+        entries = ledger.entries || [];
+      }
+    } catch (err) {}
+    const day = creditTodaySeoul();
+    if (DATA.mix) {
+      try {
+        const picked = creditMixPlan(DATA.pool, DATA.labels, entries, DATA.kid, day, DATA.mixSize || 20);
+        DATA.words = picked.map((w) => ({
+          english: w.english, korean: w.korean, icon: w.icon, round: w.round
+        }));
+      } catch (err) {
+        $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
+        return;
+      }
     }
+    DATA.isReview = !!(DATA.mix || creditIsReview(entries, name, DATA.shortLabel, day));
+    if (DATA.isReview) {
+      DATA.words = creditAssignReviewFormat(
+        DATA.words, DATA.pool || DATA.words, name, day, DATA.shortLabel
+      );
+      applyReviewCopy();
+    } else if (!DATA.mix) {
+      $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+    }
+    $("btnStart").disabled = false;
   }
 
   setHeader();
   buildNameField();
   setNavLinks();
-  if (DATA.mix) prepareMix();
+  prepareQuiz();
   </script>
 </body>
 </html>
@@ -1381,11 +1505,24 @@ def kid_slug(name: str) -> str:
     return (name or "").strip().lower()
 
 
-def render_quiz(round_meta: dict, items: list[dict], endpoint: str, access_key: str) -> str:
+def render_quiz(
+    round_meta: dict,
+    items: list[dict],
+    endpoint: str,
+    access_key: str,
+    pool: list[dict] | None = None,
+    labels: list[str] | None = None,
+) -> str:
     kid = (round_meta.get("kid") or "").strip()
+    label = round_meta["shortLabel"]
+    words = []
+    for it in items:
+        row = dict(it)
+        row["round"] = label
+        words.append(row)
     data = {
         "heading": round_meta["heading"],
-        "shortLabel": round_meta["shortLabel"],
+        "shortLabel": label,
         "topic": round_meta.get("topic") or round_meta["heading"],
         "nameMode": round_meta.get("name_mode") or "text",
         "names": round_meta.get("names") or [],
@@ -1393,7 +1530,9 @@ def render_quiz(round_meta: dict, items: list[dict], endpoint: str, access_key: 
         "kidSlug": kid_slug(kid) if kid else "",
         "web3forms": endpoint,
         "accessKey": access_key,
-        "words": items,
+        "words": words,
+        "pool": pool if pool is not None else words,
+        "labels": labels or [label],
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     html = QUIZ_TEMPLATE.replace("__HEADING__", round_meta["heading"])
@@ -1555,7 +1694,11 @@ def build_all() -> None:
         copy_icons(slug)
         items = load_items(data, f"../icons/{slug}", icons_dir)
         counts[slug] = len(items)
-        html = render_quiz(r, items, endpoint, access_key)
+        kid_name = (r.get("kid") or "").strip()
+        kid_rounds = [x for x in cfg["rounds"] if (x.get("kid") or "") == kid_name] if kid_name else [r]
+        pool = build_pool(kid_rounds) if kid_name else None
+        labels = [x["shortLabel"] for x in kid_rounds]
+        html = render_quiz(r, items, endpoint, access_key, pool=pool, labels=labels)
         out = ROOT / "quizzes" / f"{slug}.html"
         out.write_text(html, encoding="utf-8")
         print(f"Wrote {out} ({len(items)} words)")
