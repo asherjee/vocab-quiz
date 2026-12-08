@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>오늘의 복습 (Joy)</title>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-deep: #14283F;
+      --gold: #C99438;
+      --gold-soft: #E8C882;
+      --paper: #FFFEFB;
+      --ink: #1A2332;
+      --muted: #5B6775;
+      --line: #D0D7E2;
+      --card: #F3F6FA;
+      --ok: #14643C;
+      --ok-bg: #E7F6EE;
+      --bad: #B42318;
+      --bad-bg: #FDECEC;
+      --white: #FFFFFF;
+      --shadow: 0 8px 28px rgba(20, 40, 68, 0.10);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Apple SD Gothic Neo", "Apple SD 고딕 Neo", "Noto Sans KR",
+        "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "Nanum Gothic",
+        "Gothic A1", system-ui, -apple-system, sans-serif;
+      background: #E8EEF4;
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+    header.app {
+      background: var(--navy);
+      color: var(--white);
+      padding: 18px 20px 16px;
+      border-bottom: 5px solid var(--gold);
+    }
+    header.app .kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+    header.app h1 {
+      margin: 4px 0 0;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    header.app .sub { margin-top: 4px; color: #D6DEE8; font-size: 0.95rem; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 22px;
+      margin-top: 22px;
+    }
+    .start-card { text-align: center; padding: 36px 22px 28px; }
+    .start-card .hero {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    label.field {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      margin: 0 auto 8px;
+      max-width: 420px;
+      color: var(--navy);
+    }
+    label.field span.hint {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    input[type="text"], input[type="search"], select {
+      width: 100%;
+      max-width: 420px;
+      font-size: 1.15rem;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 14px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      transition: transform 0.05s ease, background 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: var(--white); width: 100%; max-width: 420px; }
+    .btn-primary:hover { background: var(--navy-deep); }
+    .btn-gold { background: var(--gold); color: var(--navy-deep); width: 100%; max-width: 420px; }
+    .btn-ghost {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      width: 100%;
+      max-width: 420px;
+    }
+    .btn-row { display: grid; gap: 10px; margin-top: 18px; justify-items: center; }
+    .after-grade { margin: 8px 0 16px; }
+    .home {
+      display: inline-block;
+      margin: 14px 0 0;
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .home + .home { margin-left: 16px; }
+    .preset-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin: 4px 0 8px;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 16px 0 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .quiz-meta strong { color: var(--navy); }
+    .help {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .q {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      margin: 0 0 10px;
+    }
+    .q:nth-child(odd) { background: #F7F9FC; }
+    .q.ok { background: var(--ok-bg); border-color: #B7E0C6; }
+    .q.bad { background: var(--bad-bg); border-color: #F3C0BC; }
+    .q-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .q-num {
+      flex: 0 0 auto;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .q.ok .q-num { background: var(--ok); }
+    .q.bad .q-num { background: var(--bad); }
+    .q-ko {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.35;
+      padding-top: 4px;
+      flex: 1;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .q input.answer {
+      max-width: none;
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 11px 12px;
+    }
+    .q input.answer[readonly] { background: #F3F5F7; }
+    .q-en {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      padding-top: 4px;
+      flex: 1;
+    }
+    .q-tag {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EEF3F9;
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .q-choices { display: grid; gap: 8px; }
+    .q-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      word-break: keep-all;
+    }
+    .q-choice.selected { border-color: var(--navy); background: #EEF3F9; }
+    .q-choice[disabled] { cursor: default; }
+    .q.ok .q-choice.selected { border-color: var(--ok); background: var(--ok-bg); }
+    .q.bad .q-choice.selected { border-color: var(--bad); background: #fff; }
+    .q.bad .q-choice.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .verdict { margin-top: 8px; font-size: 1rem; font-weight: 600; display: none; }
+    .q.ok .verdict, .q.bad .verdict { display: block; }
+    .q.ok .verdict { color: var(--ok); }
+    .q.bad .verdict { color: var(--bad); }
+    .verdict .ans { font-weight: 800; }
+    .sticky-actions {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(232,238,244,0) 0%, #E8EEF4 18%, #E8EEF4 100%);
+      padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+      margin-top: 8px;
+    }
+    #questionList { padding-bottom: 8px; }
+    #screen-quiz { padding-bottom: 180px; }
+    .score-banner {
+      display: none;
+      margin: 16px 0 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+    .score-banner.show { display: block; }
+    .score-banner .big {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .score-banner p { margin: 4px 0 0; color: #D6DEE8; }
+    .celebrate { display: none; text-align: center; padding: 10px 8px 4px; }
+    .celebrate.show { display: block; }
+    .celebrate .emoji { font-size: 3rem; line-height: 1; }
+    .celebrate h2 { margin: 8px 0 4px; color: var(--navy); font-size: 1.55rem; }
+    .celebrate p { margin: 0; color: var(--muted); }
+    .mail-status {
+      display: none;
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .mail-status.show { display: block; }
+    .mail-status.ok { background: var(--ok-bg); color: var(--ok); }
+    .mail-status.bad { background: var(--bad-bg); color: var(--bad); }
+    .mail-status.wait { background: var(--card); color: var(--navy); }
+    .credit-pending {
+      display: none;
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FFF8E8;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+    }
+    .credit-pending.show { display: block; }
+    .summary-list { margin: 0; padding: 0; list-style: none; }
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.05rem;
+    }
+    .summary-list li.block { flex-direction: column; gap: 8px; }
+    .summary-list .k { color: var(--muted); }
+    .summary-list .v { font-weight: 700; color: var(--navy); text-align: right; }
+    .wrong-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+    .chip {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 20;
+      font-weight: 600;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer.note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 20px; }
+    @media (min-width: 640px) {
+      header.app { padding: 22px 28px 18px; }
+      header.app h1 { font-size: 2rem; }
+      .q-ko { font-size: 1.28rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="kicker" id="kicker">DAY</div>
+    <h1 id="heading">영어 단어 시험</h1>
+    <div class="sub" id="headerSub">영어 단어 시험</div>
+  </header>
+
+  <div class="wrap">
+    <section id="screen-start" class="screen active">
+      <div class="card start-card">
+        <p class="hero">한글 뜻을 보고 영어 단어를 써 보세요.<br>순서는 매번 섞여요.</p>
+        <div id="nameBlock"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnStart">시작하기</button>
+        </div>
+        <p style="margin:16px 0 0;color:var(--muted);font-size:0.95rem;" id="startCount"></p>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
+      </div>
+    </section>
+
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-meta">
+        <span id="roundLabel"><strong>1차 시험</strong></span>
+        <span id="nameTag"></span>
+      </div>
+      <div class="help" id="quizHelp">한글 뜻을 보고 영어 단어를 쓰세요.</div>
+      <div class="score-banner" id="scoreBanner">
+        <div class="big" id="scoreBig">0 / 0</div>
+        <p id="scoreMsg"></p>
+      </div>
+      <div class="celebrate" id="celebrate">
+        <div class="emoji">🎉</div>
+        <h2>모두 맞혔어요!</h2>
+        <p>정말 잘했어요. 수고했어요!</p>
+      </div>
+      <div class="mail-status" id="mailStatusQuiz"></div>
+      <div class="credit-pending" id="creditPendingQuiz"></div>
+      <div id="creditTeaserQuiz"></div>
+      <div class="btn-row after-grade" id="afterActions" style="display:none;">
+        <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
+        <button type="button" class="btn btn-primary" id="btnToSummary">결과 보기</button>
+        <a class="btn btn-ghost" data-credits-link href="../credits.html">내 크레딧 보기</a>
+      </div>
+      <div id="questionList"></div>
+      <div class="sticky-actions" id="quizActions">
+        <button type="button" class="btn btn-primary" id="btnSubmit">제출</button>
+      </div>
+    </section>
+
+    <section id="screen-summary" class="screen">
+      <div class="card">
+        <h2 style="margin:0 0 12px;color:var(--navy);">시험 결과</h2>
+        <ul class="summary-list" id="summaryList"></ul>
+        <div class="mail-status" id="mailStatusSummary"></div>
+        <div class="credit-pending" id="creditPendingSummary"></div>
+        <div id="creditTeaserSummary"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn btn-ghost" id="btnRestart">처음부터 다시</button>
+        </div>
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
+        <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
+      </div>
+    </section>
+
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="./review-rounds.js"></script>
+  <script>
+  const DATA = {"heading":"오늘의 복습 연습","shortLabel":"오늘의 복습","subjectLabel":"오늘의 복습","topic":"오늘의 복습 연습","nameMode":"select","names":["Joy"],"kid":"Joy","kidSlug":"joy","review":true,"reviewSize":20,"labels":["DAY 33","DAY 34","DAY 35"],"pool":[{"english":"mayor","korean":"시장","round":"DAY 33"},{"english":"official","korean":"공무원, 임원; 공식적인","round":"DAY 33"},{"english":"policy","korean":"정책, 방침","round":"DAY 33"},{"english":"minister","korean":"장관; 성직자, 목사","round":"DAY 33"},{"english":"election","korean":"선거, 당선","round":"DAY 33"},{"english":"government","korean":"정부, 정권; 통치, 행정","round":"DAY 33"},{"english":"union","korean":"연합, 연방; 조합","round":"DAY 33"},{"english":"republic","korean":"공화국","round":"DAY 33"},{"english":"council","korean":"(지방) 의회; 회의","round":"DAY 33"},{"english":"candidate","korean":"후보자, 지원자","round":"DAY 33"},{"english":"committee","korean":"위원회","round":"DAY 33"},{"english":"appeal","korean":"애원하다; 상소하다","round":"DAY 33"},{"english":"unify","korean":"통합하다, 통일하다","round":"DAY 33"},{"english":"declare","korean":"선언하다, 표명하다","round":"DAY 33"},{"english":"deed","korean":"업적, 위업; 행위","round":"DAY 33"},{"english":"oppose","korean":"반대하다, 대항하다","round":"DAY 33"},{"english":"authority","korean":"권한, 권위; 당국","round":"DAY 33"},{"english":"insist","korean":"주장하다, 고집하다","round":"DAY 33"},{"english":"civil","korean":"시민의, 국내의","round":"DAY 33"},{"english":"result in","korean":"~을 초래하다, 야기하다","round":"DAY 33"},{"english":"democracy","korean":"민주주의; 민주 국가","round":"DAY 33"},{"english":"permit","korean":"허가하다, 허용하다","round":"DAY 33"},{"english":"approve","korean":"승인하다, 찬성하다","round":"DAY 33"},{"english":"assume","korean":"추측하다, 가정하다","round":"DAY 33"},{"english":"convince","korean":"설득하다, 납득시키다","round":"DAY 33"},{"english":"command","korean":"명령; 지휘하다","round":"DAY 33"},{"english":"conservative","korean":"보수적인; 보수주의자","round":"DAY 33"},{"english":"postpone","korean":"미루다, 연기하다","round":"DAY 33"},{"english":"be known as","korean":"~으로 알려져 있다","round":"DAY 33"},{"english":"make a decision","korean":"결정하다","round":"DAY 33"},{"english":"law","korean":"법, 법률","round":"DAY 34"},{"english":"trial","korean":"재판; 시도, 시험","round":"DAY 34"},{"english":"murder","korean":"살인, 살해하다","round":"DAY 34"},{"english":"obey","korean":"(명령·법 등을) 지키다, 복종하다","round":"DAY 34"},{"english":"commit","korean":"(죄를) 범하다; 위임하다, 맡기다","round":"DAY 34"},{"english":"apologize","korean":"사과하다","round":"DAY 34"},{"english":"guilty","korean":"유죄의; 죄책감을 느끼는","round":"DAY 34"},{"english":"innocent","korean":"결백한, 죄 없는; 순진한","round":"DAY 34"},{"english":"clue","korean":"단서, 실마리","round":"DAY 34"},{"english":"illegal","korean":"불법의, 비합법적인","round":"DAY 34"},{"english":"accuse","korean":"고발하다, 기소하다; 비난하다","round":"DAY 34"},{"english":"evidence","korean":"증거, 흔적","round":"DAY 34"},{"english":"witness","korean":"증인, 목격자; 목격하다","round":"DAY 34"},{"english":"victim","korean":"피해자, 희생자","round":"DAY 34"},{"english":"jury","korean":"배심원단, 심사위원단","round":"DAY 34"},{"english":"robbery","korean":"강도(사건), 강탈","round":"DAY 34"},{"english":"prevent","korean":"막다, 방해하다","round":"DAY 34"},{"english":"suspect","korean":"의심하다; 용의자","round":"DAY 34"},{"english":"sentence","korean":"형, 선고; 문장","round":"DAY 34"},{"english":"stand for","korean":"~을 나타내다, 상징하다","round":"DAY 34"},{"english":"identify","korean":"식별하다, 확인하다; 동일시하다","round":"DAY 34"},{"english":"violate","korean":"위반하다, 어기다; 침해하다","round":"DAY 34"},{"english":"sue","korean":"고소하다, 소송을 제기하다","round":"DAY 34"},{"english":"deceive","korean":"속이다, 기만하다","round":"DAY 34"},{"english":"confess","korean":"자백하다, 고백하다","round":"DAY 34"},{"english":"restrict","korean":"제한하다, 통제하다","round":"DAY 34"},{"english":"regulate","korean":"규제하다; (기계를) 조절하다","round":"DAY 34"},{"english":"forbid","korean":"금지하다, 금하다","round":"DAY 34"},{"english":"sooner or later","korean":"조만간, 머지않아","round":"DAY 34"},{"english":"look up","korean":"(정보를) 찾아보다; 올려다보다","round":"DAY 34"},{"english":"myth","korean":"신화; (근거 없는) 통념, 허구","round":"DAY 35"},{"english":"legend","korean":"전설","round":"DAY 35"},{"english":"empire","korean":"제국","round":"DAY 35"},{"english":"decade","korean":"십 년, 십 년간","round":"DAY 35"},{"english":"dynasty","korean":"왕조, 왕가; (왕조의) 지배, 통치 기간","round":"DAY 35"},{"english":"origin","korean":"유래, 기원","round":"DAY 35"},{"english":"able","korean":"유능한, 재능 있는; ~할 수 있는","round":"DAY 35"},{"english":"custom","korean":"풍습, 관습; (-s) 관세, 세관","round":"DAY 35"},{"english":"ancient","korean":"고대의; 아주 오래된","round":"DAY 35"},{"english":"minority","korean":"소수 민족; 소수","round":"DAY 35"},{"english":"previous","korean":"이전의, 앞의","round":"DAY 35"},{"english":"remains","korean":"유적; (죽은 사람·동물의) 유해; 나머지","round":"DAY 35"},{"english":"ruin","korean":"(-s) 유적, 폐허; 파괴; 파괴하다; 망치다","round":"DAY 35"},{"english":"prior","korean":"사전의, 앞의; 우선하는, 중요한","round":"DAY 35"},{"english":"rid","korean":"없애다, 제거하다","round":"DAY 35"},{"english":"revolution","korean":"혁명","round":"DAY 35"},{"english":"separate","korean":"분리하다; 분리된","round":"DAY 35"},{"english":"conserve","korean":"보존하다, 보호하다","round":"DAY 35"},{"english":"civilization","korean":"문명","round":"DAY 35"},{"english":"look for","korean":"~을 찾다, 구하다","round":"DAY 35"},{"english":"modern","korean":"근대의, 현대의","round":"DAY 35"},{"english":"sacred","korean":"신성한, 성스러운; 종교적인","round":"DAY 35"},{"english":"antique","korean":"골동품인, 고미술의; 골동품, 고미술품","round":"DAY 35"},{"english":"consider","korean":"여기다, 생각하다; 숙고하다, 고려하다","round":"DAY 35"},{"english":"generation","korean":"세대, 동시대의 사람들; 발생","round":"DAY 35"},{"english":"settle","korean":"정착하다; 해결하다, 합의를 보다","round":"DAY 35"},{"english":"evaluate","korean":"평가하다","round":"DAY 35"},{"english":"gradual","korean":"점진적인, 점차적인","round":"DAY 35"},{"english":"end up","korean":"결국 ~하게 되다","round":"DAY 35"},{"english":"go by","korean":"(시간이) 지나다; (옆을) 지나가다","round":"DAY 35"}],"words":[],"practice":true};
+
+  const $ = (id) => document.getElementById(id);
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function normalize(s) {
+    return String(s || "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .replace(/\.+$/, "")
+      .trim()
+      .toLowerCase();
+  }
+
+  function nowSeoulParts() {
+    const fmt = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    });
+    const parts = {};
+    for (const p of fmt.formatToParts(new Date())) {
+      if (p.type !== "literal") parts[p.type] = p.value;
+    }
+    const date = `${parts.year}-${parts.month}-${parts.day}`;
+    const time = `${parts.hour}:${parts.minute}`;
+    return { date, time, stamp: date + " " + time };
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+    $(id).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  function setMailStatus(kind, msg) {
+    ["mailStatusQuiz", "mailStatusSummary"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.className = "mail-status show " + kind;
+      el.textContent = msg;
+    });
+  }
+
+  const state = {
+    name: "",
+    sessionId: "",
+    round: 0,
+    current: [],
+    firstScore: null,
+    firstTotal: 0,
+    firstWrong: [],
+    roundsTaken: 0,
+    finished: false,
+    copyText: "",
+    sentFirst: false,
+    sentFinish: false,
+    pendingStored: false,
+    ledgerEntries: [],
+    ledgerLoaded: false
+  };
+
+  function assignedName() {
+    return (DATA.kid || "").trim();
+  }
+
+  function queryName() {
+    // A round assigned to a child always uses that child's name.
+    // Ignore ?name=, autofill, and anything stored in the browser.
+    const assigned = assignedName();
+    if (assigned) return assigned;
+    try {
+      const q = new URLSearchParams(location.search).get("name");
+      return q ? q.trim() : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function newSessionId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "s-" + Date.now().toString(16) + "-" + Math.random().toString(16).slice(2);
+  }
+
+  function setNavLinks() {
+    const name = state.name || queryName() || DATA.kid || "";
+    const credits = name
+      ? "../credits.html?name=" + encodeURIComponent(name)
+      : "../credits.html";
+    document.querySelectorAll("[data-credits-link]").forEach((a) => { a.href = credits; });
+    let home = "../index.html";
+    let homeLabel = "← 시험 목록";
+    if (name && DATA.kidSlug) {
+      home = "../" + DATA.kidSlug + "/";
+      homeLabel = "← " + name + "의 시험";
+    }
+    document.querySelectorAll("[data-kid-home]").forEach((a) => {
+      a.href = home;
+      a.textContent = homeLabel;
+    });
+  }
+
+  function buildNameField() {
+    const box = $("nameBlock");
+    box.replaceChildren();
+    const preset = queryName();
+    if (preset) {
+      const shown = document.createElement("div");
+      shown.className = "preset-name";
+      shown.textContent = "이름: " + preset;
+      box.appendChild(shown);
+      return;
+    }
+    const label = document.createElement("label");
+    label.className = "field";
+    label.setAttribute("for", "nameInput");
+    if (DATA.nameMode === "select") {
+      label.textContent = "이름";
+      box.appendChild(label);
+      const sel = document.createElement("select");
+      sel.id = "nameInput";
+      (DATA.names || []).forEach((n) => {
+        const opt = document.createElement("option");
+        opt.value = n;
+        opt.textContent = n;
+        sel.appendChild(opt);
+      });
+      if (!sel.options.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "이름 선택";
+        sel.appendChild(opt);
+      }
+      box.appendChild(sel);
+    } else {
+      label.innerHTML = '이름 <span class="hint">(적어 주세요)</span>';
+      box.appendChild(label);
+      const input = document.createElement("input");
+      input.id = "nameInput";
+      input.type = "text";
+      input.maxLength = 40;
+      input.placeholder = "이름을 적어 주세요";
+      input.setAttribute("autocomplete", "name");
+      box.appendChild(input);
+    }
+  }
+
+  function readName() {
+    const assigned = assignedName();
+    if (assigned) return assigned;
+    const el = $("nameInput");
+    return el ? el.value.trim() : "";
+  }
+
+  function setHeader() {
+    $("kicker").textContent = DATA.shortLabel;
+    $("heading").textContent = DATA.topic || DATA.heading;
+    $("headerSub").textContent = DATA.practice ? "영어 단어 연습" : "영어 단어 시험";
+    $("startCount").textContent = DATA.review
+      ? "오늘의 복습을 준비하고 있어요…"
+      : "시험을 준비하고 있어요…";
+  }
+
+  function startRound(items, label) {
+    state.round += 1;
+    state.roundsTaken = state.round;
+    state.current = shuffle(items);
+    state.finished = false;
+    $("roundLabel").innerHTML = "<strong>" + label + "</strong> · " + state.current.length + "문제";
+    $("nameTag").textContent = state.name ? state.name : "";
+    $("quizHelp").style.display = "";
+    $("scoreBanner").classList.remove("show");
+    $("celebrate").classList.remove("show");
+    $("btnSubmit").style.display = "";
+    $("quizActions").style.display = "";
+    $("afterActions").style.display = "none";
+    $("btnToSummary").style.display = "none";
+    renderQuestions(state.current);
+    showScreen("screen-quiz");
+    const first = document.querySelector("#questionList input.answer, #questionList .q-choice");
+    if (first) first.focus();
+  }
+
+  function renderQuestions(items) {
+    const list = $("questionList");
+    list.replaceChildren();
+    items.forEach((w, i) => {
+      const q = document.createElement("div");
+      q.className = "q";
+      q.dataset.qtype = w.qtype === "choice" ? "choice" : "type";
+      const top = document.createElement("div");
+      top.className = "q-top";
+      const num = document.createElement("div");
+      num.className = "q-num";
+      num.textContent = String(i + 1);
+      top.appendChild(num);
+      if (w.qtype === "choice") {
+        const en = document.createElement("div");
+        en.className = "q-en";
+        en.textContent = w.english;
+        top.appendChild(en);
+      } else {
+        // 시험에는 이미지/아이콘을 넣지 않아요 (아이콘은 암기 단어장에만).
+        const ko = document.createElement("div");
+        ko.className = "q-ko";
+        ko.textContent = w.korean;
+        top.appendChild(ko);
+      }
+
+      const verdict = document.createElement("div");
+      verdict.className = "verdict";
+      q.appendChild(top);
+      if (w.qtype === "choice") {
+        const tag = document.createElement("div");
+        tag.className = "q-tag";
+        tag.textContent = "영→한 고르기";
+        q.appendChild(tag);
+        const box = document.createElement("div");
+        box.className = "q-choices";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", (i + 1) + "번 뜻 고르기");
+        shuffle(w.choices || []).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-choice";
+          btn.dataset.value = opt;
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            box.querySelectorAll(".q-choice").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          box.appendChild(btn);
+        });
+        q.appendChild(box);
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "answer";
+        input.setAttribute("autocomplete", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute("autocapitalize", "off");
+        input.setAttribute("spellcheck", "false");
+        input.setAttribute("data-gramm", "false");
+        input.setAttribute("data-gramm_editor", "false");
+        input.setAttribute("data-enable-grammarly", "false");
+        input.setAttribute("inputmode", "text");
+        input.setAttribute("lang", "en");
+        input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
+        input.setAttribute("aria-label", (i + 1) + "번 영어 단어");
+        q.appendChild(input);
+      }
+      q.appendChild(verdict);
+      list.appendChild(q);
+    });
+  }
+
+  function gradeCurrent() {
+    const nodes = [...document.querySelectorAll("#questionList .q")];
+    let correct = 0;
+    const wrong = [];
+    nodes.forEach((q, i) => {
+      const word = state.current[i];
+      const verdict = q.querySelector(".verdict");
+      q.classList.remove("ok", "bad");
+      let ok = false;
+      let given = "";
+      if (word.qtype === "choice") {
+        const buttons = [...q.querySelectorAll(".q-choice")];
+        const selected = buttons.find((b) => b.classList.contains("selected"));
+        given = selected ? (selected.dataset.value || "") : "";
+        ok = given === word.korean;
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.value === word.korean) b.classList.add("correct");
+        });
+      } else {
+        const input = q.querySelector("input.answer");
+        given = input ? input.value : "";
+        ok = normalize(given) === normalize(word.english);
+        if (input) input.setAttribute("readonly", "readonly");
+      }
+      q.classList.add(ok ? "ok" : "bad");
+      if (ok) {
+        correct += 1;
+        verdict.textContent = word.qtype === "choice"
+          ? ("정답이에요!  " + word.korean)
+          : ("정답이에요!  " + word.english);
+      } else {
+        verdict.replaceChildren();
+        const prefix = document.createTextNode(
+          word.qtype === "choice"
+            ? ((given ? ("고른 답: " + given + "  ·  ") : "고르지 않았어요.  ") + "정답: ")
+            : ((given.trim() ? ("적은 답: " + given.trim() + "  ·  ") : "답을 적지 않았어요.  ") + "정답: ")
+        );
+        const ans = document.createElement("span");
+        ans.className = "ans";
+        ans.textContent = word.qtype === "choice" ? word.korean : word.english;
+        verdict.appendChild(prefix);
+        verdict.appendChild(ans);
+        wrong.push(word);
+      }
+    });
+    return { correct, total: nodes.length, wrong };
+  }
+
+  function resultLine(when) {
+    const firstTotal = state.firstTotal || DATA.words.length;
+    const firstScore = state.firstScore == null ? 0 : state.firstScore;
+    const wrong = state.firstWrong;
+    const name = assignedName() || state.name || "이름 없음";
+    const bits = [
+      DATA.shortLabel,
+      when.date,
+      name,
+      "1차 " + firstScore + "/" + firstTotal,
+      "틀린 단어: " + (wrong.length ? wrong.join(", ") : "없음"),
+      "시도 " + state.roundsTaken + "회"
+    ];
+    return bits.join(" | ");
+  }
+
+  function buildMailPayload(finished) {
+    const when = nowSeoulParts();
+    const firstTotal = state.firstTotal || DATA.words.length;
+    const firstScore = state.firstScore == null ? 0 : state.firstScore;
+    const first_score = firstScore + "/" + firstTotal;
+    const name = assignedName() || state.name || "이름 없음";
+    const round = DATA.shortLabel;
+    const line = resultLine(when);
+    state.copyText = line;
+    const subjectLabel = DATA.subjectLabel || round;
+    const subject = finished
+      ? "[단어시험] " + subjectLabel + " " + name + " 완료"
+      : "[단어시험] " + subjectLabel + " " + name + " 1차 " + first_score;
+    return {
+      access_key: DATA.accessKey,
+      subject: subject,
+      from_name: "단어시험",
+      botcheck: "",
+      round: round,
+      name: name,
+      date: when.stamp,
+      first_score: first_score,
+      total: String(firstTotal),
+      wrong_words_first: state.firstWrong.length ? state.firstWrong.join(", ") : "없음",
+      attempts: String(state.roundsTaken),
+      finished_at: finished ? when.stamp : "",
+      result_line: line,
+      session_id: state.sessionId || ""
+    };
+  }
+
+  function showPendingCreditNote(rec) {
+    const text = (typeof creditPendingStatusText === "function")
+      ? creditPendingStatusText(rec)
+      : "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
+    ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.className = "credit-pending show";
+      el.textContent = text;
+    });
+  }
+
+  function clearPendingCreditNote() {
+    ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.className = "credit-pending";
+      el.textContent = "";
+    });
+  }
+
+  let resultPendingTimer = null;
+  async function pollPendingOnResult() {
+    if (typeof creditReconcilePending !== "function" || !state.sessionId) return;
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const left = creditReconcilePending(data.entries || []);
+      const still = left.some((p) => p.session_id === state.sessionId);
+      if (!still && creditPendingHasSession(data.entries || [], state.sessionId)) {
+        ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.className = "credit-pending show";
+          el.textContent = "크레딧 기록이 반영됐어요 ✅ 잔액은 크레딧 페이지에서 볼 수 있어요.";
+        });
+        if (resultPendingTimer) { clearInterval(resultPendingTimer); resultPendingTimer = null; }
+      }
+    } catch (err) {}
+  }
+
+  function appsScriptPayload(event, mailPayload) {
+    return {
+      event: event,
+      round: mailPayload.round,
+      name: mailPayload.name,
+      date: mailPayload.date,
+      first_score: String(state.firstScore),
+      total: String(mailPayload.total),
+      wrong_words_first: mailPayload.wrong_words_first,
+      attempts: mailPayload.attempts,
+      finished_at: mailPayload.finished_at,
+      session_id: mailPayload.session_id,
+      result_line: mailPayload.result_line
+    };
+  }
+
+  async function postAppsScript(event, mailPayload) {
+    if (DATA.practice) return false;
+    const url = String((DATA && DATA.appsScriptUrl) || "").trim();
+    if (!url) return false;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(appsScriptPayload(event, mailPayload))
+      });
+      if (!res.ok) return false;
+      const text = await res.text();
+      try {
+        const body = JSON.parse(text);
+        return !!(body && (body.ok === true || body.status === "ok" || body.status === "duplicate"));
+      } catch (err) {
+        return true;
+      }
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function sendResult(finished) {
+    if (DATA.practice) return { ok: true, skipped: true };
+    const hasMail = !!(DATA.web3forms && DATA.accessKey);
+    const hasScript = !!(DATA.appsScriptUrl && String(DATA.appsScriptUrl).trim());
+    if (!hasMail && !hasScript) return { ok: false, reason: "no-endpoint" };
+    if (finished && state.sentFinish) return { ok: true, skipped: true };
+    if (!finished && state.sentFirst) return { ok: true, skipped: true };
+    if (hasMail) setMailStatus("wait", "결과를 보내는 중이에요…");
+    const kind = finished ? "finish" : "first";
+    const event = finished ? "done" : "first";
+    const payload = buildMailPayload(finished);
+    const post = (typeof gemPostMail === "function")
+      ? gemPostMail
+      : (body) => fetch(DATA.web3forms, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(body)
+        }).then((res) => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json().catch(() => ({})); });
+    const tryOnce = () => post(payload).then((body) => {
+      if (body && body.message && /error/i.test(String(body.message)) && body.success !== true && body.success !== "true") {
+        throw new Error(body.message);
+      }
+    });
+    const markOk = () => {
+      if (finished) { state.sentFinish = true; state.sentFirst = true; }
+      else state.sentFirst = true;
+      if (typeof gemDropMail === "function") {
+        gemDropMail(kind, payload.session_id);
+        if (finished) gemDropMail("first", payload.session_id);
+      }
+      setMailStatus("ok", "선생님(아빠)께 결과 보냈어요!");
+    };
+    // Persist first so a closed tab or failed network can resend on the next page load.
+    if (hasMail && typeof gemQueueMail === "function") gemQueueMail(kind, payload);
+    if (typeof creditMakePending === "function" && state.firstScore != null && state.firstTotal && !state.pendingStored && state.ledgerLoaded) {
+      const rec = creditMakePending({
+        entries: state.ledgerEntries || [],
+        ledgerLoaded: !!state.ledgerLoaded,
+        name: assignedName() || state.name,
+        round: DATA.shortLabel,
+        firstScore: state.firstScore,
+        total: state.firstTotal,
+        day: (typeof creditTodaySeoul === "function") ? creditTodaySeoul() : "",
+        labels: DATA.labels || [],
+        session_id: payload.session_id
+      });
+      state.pendingStored = true;
+      showPendingCreditNote(rec);
+    }
+    const scriptP = hasScript
+      ? postAppsScript(event, payload).then((ok) => {
+          if (ok && typeof creditMarkPendingConfirmed === "function") {
+            const rec = creditMarkPendingConfirmed(payload.session_id);
+            if (rec) showPendingCreditNote(rec);
+          }
+          return ok;
+        }).catch(() => false)
+      : Promise.resolve(false);
+    const markBad = () => {
+      setMailStatus("bad", "결과를 바로 보내지 못했어요. 다시 시도하고 있어요. ‘결과 복사’로도 보낼 수 있어요.");
+    };
+    let mailResult = { ok: true, skipped: !hasMail };
+    if (hasMail) {
+      try {
+        await tryOnce();
+        markOk();
+        mailResult = { ok: true };
+      } catch (err) {
+        markBad();
+        mailResult = { ok: false, error: String(err) };
+        for (let i = 0; i < 2; i++) {
+          await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+          try {
+            await tryOnce();
+            markOk();
+            mailResult = { ok: true };
+            break;
+          } catch (e2) {}
+        }
+      }
+    }
+    try { await scriptP; } catch (e3) {}
+    return mailResult;
+  }
+
+  async function showCreditTeaser() {
+    if (typeof gemMountTeaser !== "function" || !state.name || !state.ledgerLoaded) return;
+    let earned = 0;
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        earned = gemLifetimeEarned(data.entries || [], state.name);
+      }
+    } catch (err) {}
+    let pending = 0;
+    if (typeof creditEstimateAward === "function" && state.firstTotal && state.firstScore != null) {
+      const est = creditEstimateAward(
+        state.ledgerEntries || [],
+        state.name || (DATA.kid || ""),
+        DATA.shortLabel,
+        state.firstScore,
+        state.firstTotal,
+        creditTodaySeoul(),
+        DATA.labels || [],
+        state.ledgerLoaded !== false
+      );
+      if (!est.unsure && Number(est.credits || 0) > 0) pending = Number(est.credits);
+    }
+    const opts = { name: state.name || (DATA.kid || ""), earned: earned, pending: pending };
+    gemMountTeaser($("creditTeaserQuiz"), opts);
+    gemMountTeaser($("creditTeaserSummary"), opts);
+  }
+
+  function showResults(result) {
+    $("quizHelp").style.display = "none";
+    $("scoreBanner").classList.add("show");
+    $("scoreBig").textContent = result.correct + " / " + result.total;
+    $("btnSubmit").style.display = "none";
+    $("quizActions").style.display = "none";
+    $("afterActions").style.display = "grid";
+
+    if (state.round === 1) {
+      state.firstScore = result.correct;
+      state.firstTotal = result.total;
+      state.firstWrong = result.wrong.map((w) =>
+        w.qtype === "choice" ? (w.english + "(선택)") : w.english
+      );
+    }
+
+    const allCorrect = result.wrong.length === 0;
+    if (allCorrect) {
+      $("scoreMsg").textContent = "전부 맞혔어요!";
+      $("celebrate").classList.add("show");
+      $("btnRetest").style.display = "none";
+      $("btnToSummary").style.display = "";
+      buildSummary();
+    } else {
+      $("celebrate").classList.remove("show");
+      const missed = result.total - result.correct;
+      $("scoreMsg").textContent = missed + "개를 틀렸어요. 틀린 단어만 다시 풀어 볼까요?";
+      $("btnRetest").style.display = "";
+      $("btnToSummary").style.display = "none";
+    }
+    $("scoreBanner").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    if (DATA.practice) return;
+    if (state.round === 1) {
+      sendResult(allCorrect).then(() => {
+        if (state.pendingStored && !resultPendingTimer) {
+          resultPendingTimer = setInterval(pollPendingOnResult, 60000);
+          pollPendingOnResult();
+        }
+      });
+      showCreditTeaser();
+    } else if (allCorrect) {
+      sendResult(true);
+    }
+  }
+
+  function buildSummary() {
+    const when = nowSeoulParts();
+    const firstTotal = state.firstTotal || DATA.words.length;
+    const firstScore = state.firstScore == null ? 0 : state.firstScore;
+    const wrong = state.firstWrong;
+    const name = state.name;
+    const rows = [
+      ["날짜", when.stamp + " (Asia/Seoul)"],
+      ["이름", name || "—"],
+      ["1차 점수", firstScore + " / " + firstTotal],
+      ["1차에서 틀린 단어", wrong.length ? wrong.join(", ") : "없음"],
+      ["푼 횟수", state.roundsTaken + "회"]
+    ];
+    const ul = $("summaryList");
+    ul.replaceChildren();
+    rows.forEach(([k, v]) => {
+      const li = document.createElement("li");
+      const ks = document.createElement("span");
+      ks.className = "k";
+      ks.textContent = k;
+      const vs = document.createElement("span");
+      vs.className = "v";
+      if (k === "1차에서 틀린 단어" && wrong.length) {
+        li.className = "block";
+        vs.className = "v wrong-chips";
+        wrong.forEach((w) => {
+          const c = document.createElement("span");
+          c.className = "chip";
+          c.textContent = w;
+          vs.appendChild(c);
+        });
+      } else {
+        vs.textContent = v;
+      }
+      li.appendChild(ks);
+      li.appendChild(vs);
+      ul.appendChild(li);
+    });
+    state.copyText = resultLine(when);
+  }
+
+  async function copySummary() {
+    const text = state.copyText || "";
+    if (!text) buildSummary();
+    const value = state.copyText || "";
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(value);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+    }
+    if (ok) {
+      toast("결과를 복사했어요!");
+    } else {
+      toast("복사가 안 되면 아래 글을 길게 눌러 복사해 주세요.");
+      let box = $("copyFallback");
+      if (!box) {
+        box = document.createElement("textarea");
+        box.id = "copyFallback";
+        box.setAttribute("readonly", "");
+        box.style.width = "100%";
+        box.style.minHeight = "80px";
+        box.style.marginTop = "12px";
+        box.style.fontSize = "0.95rem";
+        $("screen-summary").querySelector(".card").appendChild(box);
+      }
+      box.value = value;
+      box.focus();
+      box.select();
+    }
+  }
+
+  $("btnStart").addEventListener("click", () => {
+    const name = readName();
+    if (!name) {
+      toast(DATA.nameMode === "select" ? "이름을 골라 주세요." : "이름을 적어 주세요.");
+      const el = $("nameInput");
+      if (el) el.focus();
+      return;
+    }
+    state.name = name;
+    state.sessionId = newSessionId();
+    state.round = 0;
+    state.firstScore = null;
+    state.firstWrong = [];
+    state.roundsTaken = 0;
+    state.sentFirst = false;
+    state.sentFinish = false;
+    state.copyText = "";
+    setNavLinks();
+    ["mailStatusQuiz", "mailStatusSummary"].forEach((id) => {
+      const el = $(id);
+      if (el) { el.className = "mail-status"; el.textContent = ""; }
+    });
+    startRound(DATA.words, DATA.practice ? "연습 문제" : "1차 시험");
+  });
+
+  $("btnSubmit").addEventListener("click", () => {
+    const result = gradeCurrent();
+    showResults(result);
+  });
+
+  $("btnRetest").addEventListener("click", () => {
+    const nodes = [...document.querySelectorAll("#questionList .q")];
+    const wrong = [];
+    nodes.forEach((q, i) => {
+      if (q.classList.contains("bad")) wrong.push(state.current[i]);
+    });
+    if (!wrong.length) return;
+    startRound(wrong, "틀린 단어 다시 풀기");
+  });
+
+  $("btnToSummary").addEventListener("click", () => {
+    if (!state.copyText) buildSummary();
+    showScreen("screen-summary");
+  });
+
+  $("btnCopy").addEventListener("click", () => { copySummary(); });
+
+  $("btnRestart").addEventListener("click", () => {
+    showScreen("screen-start");
+    $("headerSub").textContent = DATA.practice ? "영어 단어 연습" : "영어 단어 시험";
+    const el = $("nameInput");
+    if (el && el.tagName === "INPUT") el.focus();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    if ($("screen-start").classList.contains("active")) {
+      e.preventDefault();
+      $("btnStart").click();
+      return;
+    }
+    const quiz = $("screen-quiz");
+    if (!quiz.classList.contains("active")) return;
+    if ($("btnSubmit").style.display === "none") return;
+    const items = [...document.querySelectorAll("#questionList .q")].map((q) =>
+      q.querySelector("input.answer") || q.querySelector(".q-choice.selected") || q.querySelector(".q-choice")
+    );
+    const i = items.indexOf(document.activeElement);
+    if (i === -1) return;
+    e.preventDefault();
+    if (i < items.length - 1) {
+      items[i + 1].focus();
+      if (items[i + 1].select) items[i + 1].select();
+    } else {
+      $("btnSubmit").focus();
+    }
+  });
+
+
+  function creditIsMix(label) {
+    return String(label || "").replace(/\s+/g, "") === "섞어풀기";
+  }
+  function creditIsTodayReview(label) {
+    return String(label || "").replace(/\s+/g, "") === "오늘의복습";
+  }
+  function creditReviewNeeded(total) {
+    total = Number(total) || 0;
+    if (total <= 0) return 0;
+    return Math.floor((total * 9) / 10);
+  }
+  function creditNewNeeded(total) {
+    total = Number(total) || 0;
+    if (total <= 0) return 0;
+    return Math.floor((total * 8) / 10);
+  }
+  function creditBareWord(w) {
+    return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
+  }
+  // "studied" = round already studied before it was put on the site (0 credits).
+  // It counts as a past attempt (practice / 오늘의 복습), never as earn/bonus.
+  function creditIsPastAttemptType(type) {
+    return type === "earn" || type === "studied";
+  }
+  function creditStudiedOnOrBefore(entries, name, roundLabel, day) {
+    return (entries || []).some((e) => (
+      e.name === name && e.type === "studied" && e.round === roundLabel && (!day || (e.date || "") <= day)
+    ));
+  }
+  function creditRoundTakenOnOrBefore(entries, name, roundLabel, day) {
+    if (!roundLabel) return false;
+    return (entries || []).some((e) => {
+      if (e.name !== name || !creditIsPastAttemptType(e.type) || !e.round) return false;
+      if (creditIsMix(e.round) || creditIsTodayReview(e.round)) return false;
+      if (day && !((e.date || "") <= day)) return false;
+      return e.round === roundLabel;
+    });
+  }
+  function creditIsReview(entries, name, roundLabel, day) {
+    if (creditIsTodayReview(roundLabel) || creditIsMix(roundLabel)) return true;
+    return creditRoundTakenOnOrBefore(entries, name, roundLabel, day);
+  }
+  function creditQuizState(entries, name, roundLabel, day, ledgerLoaded) {
+    const out = { kind: "new", mixed: false, reason: "new" };
+    if (ledgerLoaded === false) {
+      const isRev = creditIsTodayReview(roundLabel) || creditIsMix(roundLabel);
+      out.kind = isRev ? "review" : "new";
+      out.mixed = isRev;
+      out.reason = "no-ledger";
+      return out;
+    }
+    if (creditIsTodayReview(roundLabel) || creditIsMix(roundLabel)) {
+      out.kind = "review";
+      out.mixed = true;
+      if (creditRoundLockedToday(entries, name, roundLabel, day)) {
+        out.reason = "already-today";
+      } else if (creditRewardedCountToday(entries, name, day) >= 2) {
+        out.reason = "cap";
+      } else {
+        out.reason = "review";
+      }
+      return out;
+    }
+    if (creditRoundTakenOnOrBefore(entries, name, roundLabel, day)) {
+      out.kind = "practice";
+      out.mixed = true;
+      out.reason = creditRoundLockedToday(entries, name, roundLabel, day) ? "already-today" : "practice";
+      return out;
+    }
+    if (creditRewardedCountToday(entries, name, day) >= 2) {
+      out.reason = "cap";
+      return out;
+    }
+    return out;
+  }
+  function creditPassLine(n, review) {
+    n = Number(n) || 0;
+    const m = review ? creditReviewNeeded(n) : creditNewNeeded(n);
+    const k = Math.max(0, n - m);
+    return n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. " + k + "개까지 틀려도 통과예요. 다 맞히면 +3, 하나만 틀리면 +2 보너스예요.";
+  }
+  function creditStartCopy(state, opts) {
+    opts = opts || {};
+    state = state || { kind: "new", mixed: false, reason: "new" };
+    const n = Number(opts.n) || 0;
+    const hasSplit = Number.isFinite(Number(opts.nType)) && Number.isFinite(Number(opts.nChoice));
+    const nType = Number(opts.nType);
+    const nChoice = Number(opts.nChoice);
+    const mixed = !!state.mixed;
+    const reason = state.reason || "new";
+    const kind = state.kind || "new";
+    const hero = mixed
+      ? "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요."
+      : "한글 뜻을 보고 영어 단어를 써 보세요.<br>순서는 매번 섞여요.";
+    const help = mixed
+      ? "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 고르기 문제는 영어를 보고 한글 뜻을 고르세요."
+      : "한글 뜻을 보고 영어 단어를 쓰세요.";
+    const split = (mixed && hasSplit) ? " 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요." : "";
+    const counts = (kind === "review")
+      ? ("오늘의 복습은 " + n + "문제예요." + split)
+      : ("모두 " + n + "문제예요." + split);
+    let credit = "";
+    if (reason === "review") credit = " " + creditPassLine(n, true);
+    else if (reason === "new") credit = " " + creditPassLine(n, false);
+    else if (reason === "already-today") credit = " 오늘은 이미 이 시험을 해서, 연습이라 크레딧은 없어요.";
+    else if (reason === "cap") credit = " 오늘은 크레딧 받는 시험을 이미 두 개 해서, 연습이라 크레딧은 없어요.";
+    else if (reason === "practice") credit = " 이미 본 시험이라 연습이에요. 연습이라 크레딧은 없어요.";
+    else if (reason === "no-ledger") credit = " 크레딧은 장부를 불러온 뒤에 안내할게요.";
+    let startCount = counts + credit;
+    if (kind === "review" && reason !== "no-ledger") {
+      startCount += " 하루 동안 같은 단어로 나와요.";
+    }
+    return { hero: hero, help: help, startCount: startCount };
+  }
+  function creditChoiceCount(n) {
+    return Math.round(Number(n) * 0.3);
+  }
+  function creditShuffleInPlace(arr, rnd) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function creditMakeChoices(word, pool, rnd) {
+    const correct = String(word.korean || "");
+    const self = String(word.english || "").toLowerCase();
+    const same = [];
+    const other = [];
+    (pool || []).forEach((w) => {
+      if (!w || String(w.english || "").toLowerCase() === self) return;
+      if (String(w.korean || "") === correct || !w.korean) return;
+      if ((w.round || "") === (word.round || "")) same.push(w);
+      else other.push(w);
+    });
+    creditShuffleInPlace(same, rnd);
+    creditShuffleInPlace(other, rnd);
+    const picked = [];
+    const seen = {};
+    seen[correct] = true;
+    [same, other].forEach((src) => {
+      src.forEach((w) => {
+        if (picked.length >= 3) return;
+        const k = String(w.korean);
+        if (seen[k]) return;
+        seen[k] = true;
+        picked.push(k);
+      });
+    });
+    return creditShuffleInPlace([correct].concat(picked), rnd);
+  }
+  function creditAssignReviewFormat(items, pool, name, day, roundLabel) {
+    const rnd = creditMulberry32(creditFnv1a32(String(name) + "|" + String(day) + "|" + String(roundLabel) + "|fmt"));
+    const n = items.length;
+    const nChoice = creditChoiceCount(n);
+    const idx = items.map((_, i) => i);
+    creditShuffleInPlace(idx, rnd);
+    const choiceAt = {};
+    idx.slice(0, nChoice).forEach((i) => { choiceAt[i] = true; });
+    return items.map((w, i) => {
+      const item = Object.assign({}, w);
+      if (!item.round) item.round = roundLabel;
+      if (choiceAt[i]) {
+        item.qtype = "choice";
+        item.choices = creditMakeChoices(item, pool, rnd);
+      } else {
+        item.qtype = "type";
+      }
+      return item;
+    });
+  }
+  function creditRatio(s) {
+    const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(s || ""));
+    if (!m || Number(m[2]) === 0) return 0;
+    return Number(m[1]) / Number(m[2]);
+  }
+  function creditHasStudiedOnOrBefore(entries, name, day) {
+    return (entries || []).some((e) => (
+      e.name === name && e.type === "studied" && (!day || (e.date || "") <= day)
+    ));
+  }
+  function creditAttempts(entries, name, beforeDay) {
+    const out = {};
+    const includeTodayEarns = creditHasStudiedOnOrBefore(entries, name, beforeDay);
+    (entries || []).forEach((e) => {
+      if (e.name !== name || !creditIsPastAttemptType(e.type) || !e.round) return;
+      if (creditIsMix(e.round)) return;
+      const d = e.date || "";
+      if (e.type === "studied") {
+        if (!(d <= beforeDay)) return;
+      } else if (d < beforeDay) {
+        // earn from a previous day
+      } else if (includeTodayEarns && d <= beforeDay && !creditIsTodayReview(e.round)) {
+        // same-day named-round earn, mixed into a review opened by a studied marker
+      } else {
+        return;
+      }
+      let label = e.round;
+      if (creditIsTodayReview(e.round)) {
+        label = (e.assigned || e.review_of || "").trim();
+        if (!label) return;
+      }
+      const dt = e.datetime || e.date || "";
+      const cur = out[label];
+      if (!cur || dt >= cur.dt) out[label] = { dt: dt, date: e.date || "", ratio: creditRatio(e.first_score) };
+    });
+    return out;
+  }
+  function creditAssignedReview(entries, name, day, labels) {
+    const att = creditAttempts(entries, name, day);
+    let best = null;
+    labels.forEach((label, idx) => {
+      const a = att[label];
+      if (!a) return;
+      const key = [a.date, a.ratio, idx];
+      let better = false;
+      if (!best) better = true;
+      else if (key[0] !== best.key[0]) better = key[0] < best.key[0];
+      else if (key[1] !== best.key[1]) better = key[1] < best.key[1];
+      else better = key[2] < best.key[2];
+      if (better) best = { label: label, key: key };
+    });
+    return best ? best.label : null;
+  }
+  function creditFnv1a32(text) {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function creditMulberry32(seed) {
+    let a = seed | 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function creditMixPlan(pool, labels, entries, name, day, size) {
+    const n = labels.length;
+    if (n < 2) return [];
+    const att = creditAttempts(entries, name, day);
+    const order = labels.map((l, i) => i).sort((x, y) => {
+      const dx = att[labels[x]] ? att[labels[x]].date : "";
+      const dy = att[labels[y]] ? att[labels[y]].date : "";
+      if (dx !== dy) return dx < dy ? -1 : 1;
+      return x - y;
+    });
+    const rank = {};
+    order.forEach((i, r) => { rank[labels[i]] = r; });
+    const wrongCount = {};
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.type !== "earn") return;
+      if (!((e.date || "") < day)) return;
+      (e.wrong_words || []).forEach((w) => {
+        const k = creditBareWord(w).toLowerCase();
+        if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
+      });
+    });
+    const d = n - 1;
+    const items = pool.filter((w) => Object.prototype.hasOwnProperty.call(rank, w.round));
+    const weights = items.map((w) =>
+      d + 3 * d * Math.min(wrongCount[String(w.english).trim().toLowerCase()] || 0, 3) + 2 * (n - 1 - rank[w.round])
+    );
+    const rnd = creditMulberry32(creditFnv1a32(name + "|" + day + "|mix"));
+    const picked = [];
+    let remaining = items.map((w, i) => i);
+    const count = Math.min(size, items.length);
+    for (let k = 0; k < count; k++) {
+      let total = 0;
+      remaining.forEach((i) => { total += weights[i]; });
+      const t = rnd() * total;
+      let acc = 0;
+      let chosen = remaining[remaining.length - 1];
+      for (let j = 0; j < remaining.length; j++) {
+        acc += weights[remaining[j]];
+        if (t < acc) { chosen = remaining[j]; break; }
+      }
+      picked.push(items[chosen]);
+      remaining = remaining.filter((i) => i !== chosen);
+    }
+    return picked;
+  }
+  function creditWrongCounts(entries, name, day) {
+    const wrongCount = {};
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.type !== "earn") return;
+      if (!((e.date || "") < day)) return;
+      (e.wrong_words || []).forEach((w) => {
+        const k = creditBareWord(w).toLowerCase();
+        if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
+      });
+    });
+    return wrongCount;
+  }
+  function creditWeightedSample(items, k, weights, rnd) {
+    const picked = [];
+    let remaining = items.map((w, i) => i);
+    const count = Math.min(k, remaining.length);
+    for (let n = 0; n < count; n++) {
+      let total = 0;
+      remaining.forEach((i) => { total += weights[i]; });
+      if (total <= 0) break;
+      const t = rnd() * total;
+      let acc = 0;
+      let chosen = remaining[remaining.length - 1];
+      for (let j = 0; j < remaining.length; j++) {
+        acc += weights[remaining[j]];
+        if (t < acc) { chosen = remaining[j]; break; }
+      }
+      picked.push(items[chosen]);
+      remaining = remaining.filter((i) => i !== chosen);
+    }
+    return picked;
+  }
+  function creditReviewPlan(pool, labels, entries, name, day, size) {
+    size = size || 20;
+    const assigned = creditAssignedReview(entries, name, day, labels);
+    if (!assigned) return [];
+    const att = creditAttempts(entries, name, day);
+    const past = labels.filter((lab) => att[lab]);
+    const assignedWords = (pool || []).filter((w) => (w.round || "") === assigned).map((w) => Object.assign({}, w));
+    const otherWords = (pool || []).filter((w) => att[w.round || ""] && (w.round || "") !== assigned).map((w) => Object.assign({}, w));
+    const rnd = creditMulberry32(creditFnv1a32(String(name) + "|" + String(day) + "|review"));
+    if (past.length < 2 || !otherWords.length) {
+      return creditShuffleInPlace(assignedWords, rnd);
+    }
+    const counts = creditWrongCounts(entries, name, day);
+    const weightsFor = (items) => items.map((w) => 1 + 8 * Math.min(counts[creditBareWord(w.english).toLowerCase()] || 0, 3));
+    let nAssigned;
+    let nOther;
+    if (assignedWords.length >= size) {
+      const nOtherTarget = size - Math.round(size * 0.7);
+      nOther = Math.min(otherWords.length, Math.max(1, nOtherTarget));
+      nAssigned = Math.min(assignedWords.length, size - nOther);
+    } else {
+      nAssigned = assignedWords.length;
+      nOther = Math.min(otherWords.length, Math.max(0, size - nAssigned));
+    }
+    const pickedA = creditWeightedSample(assignedWords, nAssigned, weightsFor(assignedWords), rnd);
+    const pickedO = creditWeightedSample(otherWords, nOther, weightsFor(otherWords), rnd);
+    return creditShuffleInPlace(pickedA.concat(pickedO), rnd);
+  }
+  function creditTodaySeoul() {
+
+    const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+    const parts = {};
+    fmt.formatToParts(new Date()).forEach((p) => { if (p.type !== "literal") parts[p.type] = p.value; });
+    return parts.year + "-" + parts.month + "-" + parts.day;
+  }
+
+  var CREDIT_PENDING_KEY = "vocab-quiz-pending-credits";
+  var CREDIT_PENDING_MAX_MS = 45 * 60 * 1000;
+
+  function creditRewardedCountToday(entries, name, day) {
+    const seen = {};
+    let n = 0;
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.date !== day || e.type !== "earn") return;
+      if (Number(e.credits || 0) > 0 && !seen[e.round]) {
+        seen[e.round] = true;
+        n += 1;
+      }
+    });
+    return n;
+  }
+
+  function creditRoundLockedToday(entries, name, roundLabel, day) {
+    return (entries || []).some((e) => {
+      if (e.name !== name || e.date !== day) return false;
+      if (e.type !== "earn" && e.type !== "bonus") return false;
+      if (creditIsTodayReview(roundLabel) && creditIsTodayReview(e.round)) return true;
+      if (creditIsMix(roundLabel) && creditIsMix(e.round)) return true;
+      return e.round === roundLabel;
+    });
+  }
+
+  function creditFirstTryBonus(score, total) {
+    score = Number(score);
+    total = Number(total);
+    if (!(total > 0) || !Number.isFinite(score)) return 0;
+    if (score === total) return 3;
+    if (score === total - 1) return 2;
+    return 0;
+  }
+  function creditEstimateAward(entries, name, roundLabel, firstScore, total, day, labels, ledgerLoaded) {
+    name = String(name || "").trim();
+    roundLabel = String(roundLabel || "").trim();
+    firstScore = Number(firstScore);
+    total = Number(total);
+    const out = { credits: null, unsure: false, reason: "" };
+    if (!name || String(name).toUpperCase() === "TEST") {
+      out.credits = 0;
+      out.reason = "ignored";
+      return out;
+    }
+    if (!roundLabel || !(total > 0) || !Number.isFinite(firstScore)) {
+      out.unsure = true;
+      out.reason = "incomplete";
+      return out;
+    }
+    if (ledgerLoaded === false) {
+      out.unsure = true;
+      out.reason = "no-ledger";
+      return out;
+    }
+    entries = entries || [];
+    if (creditIsMix(roundLabel)) {
+      out.credits = 0;
+      out.reason = "mix";
+      return out;
+    }
+    const isReview = creditIsTodayReview(roundLabel);
+    if (isReview) roundLabel = "오늘의 복습";
+    if (creditRoundLockedToday(entries, name, roundLabel, day)) {
+      out.credits = 0;
+      out.reason = "already-today";
+      return out;
+    }
+    if (isReview) {
+      if (!Array.isArray(labels)) {
+        out.unsure = true;
+        out.reason = "no-labels";
+        return out;
+      }
+      const assigned = creditAssignedReview(entries, name, day, labels);
+      if (!assigned) {
+        out.credits = 0;
+        out.reason = "no-review";
+        return out;
+      }
+      if (firstScore < creditReviewNeeded(total)) {
+        out.credits = 0;
+        out.reason = "below";
+        return out;
+      }
+      if (creditRewardedCountToday(entries, name, day) >= 2) {
+        out.credits = 0;
+        out.reason = "cap";
+        return out;
+      }
+      out.credits = 5 + creditFirstTryBonus(firstScore, total);
+      out.reason = "review";
+      return out;
+    }
+    const att = creditAttempts(entries, name, day);
+    if (roundLabel && (att[roundLabel] || creditStudiedOnOrBefore(entries, name, roundLabel, day))) {
+      out.credits = 0;
+      out.reason = "practice";
+      return out;
+    }
+    if (firstScore < creditNewNeeded(total)) {
+      out.credits = 0;
+      out.reason = "below";
+      return out;
+    }
+    if (creditRewardedCountToday(entries, name, day) >= 2) {
+      out.credits = 0;
+      out.reason = "cap";
+      return out;
+    }
+    out.credits = 5 + creditFirstTryBonus(firstScore, total);
+    out.reason = "new";
+    return out;
+  }
+
+  function creditPendingStorage() {
+    try { return globalThis.localStorage; } catch (err) { return null; }
+  }
+  function creditLoadPending() {
+    try {
+      const raw = creditPendingStorage() && creditPendingStorage().getItem(CREDIT_PENDING_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (err) {
+      return [];
+    }
+  }
+  function creditSavePending(list) {
+    try {
+      const store = creditPendingStorage();
+      if (store) store.setItem(CREDIT_PENDING_KEY, JSON.stringify(list || []));
+    } catch (err) {}
+  }
+  function creditUpsertPending(rec) {
+    if (!rec || !rec.session_id) return rec;
+    const list = creditLoadPending().filter((p) => p.session_id !== rec.session_id);
+    list.push(rec);
+    creditSavePending(list);
+    return rec;
+  }
+  function creditMakePending(opts) {
+    opts = opts || {};
+    const est = creditEstimateAward(
+      opts.entries || [],
+      opts.name,
+      opts.round,
+      opts.firstScore,
+      opts.total,
+      opts.day,
+      opts.labels,
+      opts.ledgerLoaded
+    );
+    return creditUpsertPending({
+      name: String(opts.name || "").trim(),
+      round: String(opts.round || "").trim(),
+      session_id: String(opts.session_id || "").trim(),
+      first_score: Number(opts.firstScore),
+      total: Number(opts.total),
+      expected: est.unsure ? null : Number(est.credits || 0),
+      date: opts.day || "",
+      created_at: opts.created_at || Date.now()
+    });
+  }
+  function creditPendingHasSession(entries, sessionId) {
+    if (!sessionId) return false;
+    return (entries || []).some((e) => e && e.session_id === sessionId);
+  }
+  function creditPendingMatched(entries, rec) {
+    if (!rec) return false;
+    if (creditPendingHasSession(entries, rec.session_id)) return true;
+    const score = rec.first_score + "/" + rec.total;
+    return (entries || []).some((e) => (
+      e && (e.type === "earn" || e.type === "bonus")
+      && e.name === rec.name
+      && e.round === rec.round
+      && e.date === rec.date
+      && e.first_score === score
+    ));
+  }
+  function creditReconcilePending(entries, now) {
+    now = now || Date.now();
+    const list = creditLoadPending();
+    const kept = list.filter((p) => {
+      if (p.created_at && (now - Number(p.created_at)) > CREDIT_PENDING_MAX_MS) return false;
+      if (creditPendingMatched(entries, p)) return false;
+      return true;
+    });
+    if (kept.length !== list.length) creditSavePending(kept);
+    return kept;
+  }
+  function creditPendingForName(name, entries, now) {
+    const list = (entries != null) ? creditReconcilePending(entries, now) : creditLoadPending();
+    name = String(name || "");
+    return list.filter((p) => p.name === name);
+  }
+  function creditPendingStatusText(p) {
+    if (p && p.confirmed) {
+      if (p.expected == null) {
+        return "받아 두었어요 ✅ 크레딧은 곧 반영돼요 (확인 중)";
+      }
+      const n = Number(p.expected || 0);
+      if (n > 0) {
+        return "받아 두었어요 ✅ 크레딧은 곧 반영돼요 (예상 +" + n + ")";
+      }
+      return "받아 두었어요 ✅ 이번 시험은 크레딧이 없을 거예요.";
+    }
+    if (!p || p.expected == null) {
+      return "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
+    }
+    const n = Number(p.expected || 0);
+    if (n > 0) {
+      return "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (예상 +" + n + ")";
+    }
+    return "이번 시험은 크레딧이 없을 거예요. 기록이 되면 확인돼요.";
+  }
+  function creditPendingListText(p) {
+    const round = (p && p.round) ? p.round : "시험";
+    if (p && p.confirmed) {
+      if (p.expected == null) {
+        return "받아 둠 ✅ " + round + " · 확인 중 · 곧 반영돼요";
+      }
+      const n = Number(p.expected || 0);
+      if (n > 0) {
+        return "받아 둠 ✅ " + round + " · 예상 +" + n + " · 곧 반영돼요";
+      }
+      return "받아 둠 ✅ " + round + " · 크레딧 없음 예정";
+    }
+    if (!p || p.expected == null) {
+      return "기록 중 ⏳ " + round + " · 확인 중 · 보통 15분 안에 들어와요";
+    }
+    const n = Number(p.expected || 0);
+    if (n > 0) {
+      return "기록 중 ⏳ " + round + " · 예상 +" + n + " · 보통 15분 안에 들어와요";
+    }
+    return "기록 중 ⏳ " + round + " · 크레딧 없음 예정";
+  }
+  function creditMarkPendingConfirmed(sessionId) {
+    const list = creditLoadPending();
+    let found = null;
+    list.forEach((p) => {
+      if (p.session_id === sessionId) {
+        p.confirmed = true;
+        found = p;
+      }
+    });
+    if (found) creditSavePending(list);
+    return found;
+  }
+
+
+  function neededCorrect(n, review) {
+    if (review) {
+      return (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
+    }
+    return (typeof creditNewNeeded === "function") ? creditNewNeeded(n) : Math.floor((n * 8) / 10);
+  }
+
+  function applyQuizCopy(qstate) {
+    const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
+    const nType = (DATA.words || []).length - nChoice;
+    const copy = creditStartCopy(qstate, {
+      n: (DATA.words || []).length,
+      nType: nType,
+      nChoice: nChoice
+    });
+    const hero = document.querySelector(".hero");
+    if (hero) hero.innerHTML = copy.hero;
+    $("quizHelp").textContent = copy.help;
+    $("startCount").textContent = copy.startCount;
+  }
+
+  async function prepareQuiz() {
+    $("btnStart").disabled = true;
+    $("startCount").textContent = "오늘의 복습을 준비하고 있어요…";
+    const day = creditTodaySeoul();
+    let complete = false;
+    let rewarded;
+    function showGate() {
+      if (state.round > 0 || !DATA.words.length) return;
+      if (DATA.practice) {
+        const hero = document.querySelector(".hero");
+        if (hero) hero.textContent = "오늘의 복습 문제를 연습해요. 기록과 크레딧은 남지 않아요.";
+        $("startCount").textContent = DATA.selectedLabels.join(" + ") + " · " + DATA.words.length + "문제 · 연습";
+        $("btnStart").textContent = "연습 시작";
+        $("btnSubmit").textContent = "채점하기";
+        $("btnStart").disabled = false;
+        return;
+      }
+      const condition = complete ? " · 오늘 복습 완료"
+        : rewarded === true ? " · 크레딧을 받을 수 있어요"
+        : rewarded === false ? " · 오늘 크레딧 한도 도달" : " · 크레딧 확인 중";
+      $("startCount").textContent = DATA.selectedLabels.join(" + ") + " · " + DATA.words.length + "문제" + condition;
+      $("btnStart").disabled = complete;
+      $("btnStart").textContent = complete ? "오늘 복습 완료" : "복습 시작";
+    }
+    window.addEventListener("vocab-joy-review-state", function(ev) {
+      const x=ev.detail;
+      if (!x || x.day!==day) return;
+      complete=x.done; rewarded=x.canEarn;
+      showGate();
+    });
+    try {
+      const chosen=await window.joyReviewRounds(day);
+      const words=await Promise.all(chosen.map(async (d)=>{
+        const path=new URL("../data/"+d.slug+"/words.json",location.href);
+        const w=await fetch(path);
+        if (!w.ok) throw Error("missing vocabulary");
+        const book=await w.json();
+        if (!Array.isArray(book.test_order)||book.test_order.length!==30||
+            book.test_order.some(x=>!x.english||!(x.test_korean||x.korean))) throw Error("bad words");
+        return book.test_order.map(x=>({english:x.english,korean:x.test_korean||x.korean,round:d.label}));
+      }));
+      DATA.selectedLabels=chosen.map(x=>x.label);
+      DATA.pool=words.flat();
+      DATA.words=creditAssignReviewFormat(DATA.pool,DATA.pool,DATA.kid,day,"오늘의 복습");
+      DATA.isReview=true;
+      DATA.quizState={kind:DATA.practice?"practice":"review",mixed:true,reason:DATA.practice?"practice":"review"};
+      applyQuizCopy(DATA.quizState);
+      showGate();
+      const latestStatus=window.vocabJoyReviewStatus;
+      if (latestStatus && latestStatus.day===day){complete=latestStatus.done;rewarded=latestStatus.canEarn;showGate();}
+    } catch (_) {
+      $("startCount").textContent = "오늘의 복습을 불러오지 못했어요. 잠시 후 새로고침해 주세요.";
+      $("btnStart").disabled = true;
+    }
+  }
+
+  setHeader();
+  buildNameField();
+  setNavLinks();
+  prepareQuiz();
+  </script>
+</body>
+</html>

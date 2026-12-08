@@ -663,9 +663,20 @@
         joyReviewLabel.textContent = "복습 회차와 크레딧 확인 중";
         joyReviewAction = document.createElement("a");
         joyReviewAction.href = "./today-review.html";
-        joyReviewAction.className = "go gold";
-        joyReviewAction.textContent = "복습 시작";
-        joyReviewCard.append(joyReviewLabel, joyReviewAction);
+        joyReviewAction.className = "go test";
+        joyReviewAction.textContent = "시험보기";
+        var practice = document.createElement("a");
+        practice.href = "./today-review-practice.html";
+        practice.className = "go practice";
+        practice.textContent = "연습하기";
+        var study = document.createElement("a");
+        study.href = "./today-review-study.html";
+        study.className = "go study";
+        study.textContent = "✨ 외우기";
+        var buttons = document.createElement("div");
+        buttons.className = "actions";
+        buttons.append(practice,joyReviewAction,study);
+        joyReviewCard.append(joyReviewLabel, buttons);
         block.append(heading,joyReviewCard);
         parent.before(block);
       }
@@ -681,11 +692,11 @@
       if (r.done) {
         joyReviewAction.removeAttribute("href");
         joyReviewAction.setAttribute("aria-disabled","true");
-        joyReviewAction.textContent = "오늘 복습 완료";
+        joyReviewAction.textContent = "시험보기";
       } else {
         joyReviewAction.href = "./today-review.html";
         joyReviewAction.removeAttribute("aria-disabled");
-        joyReviewAction.textContent = "복습 시작";
+        joyReviewAction.textContent = "시험보기";
       }
     }
     function annotate(data) {
