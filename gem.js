@@ -535,8 +535,12 @@
         submitted[label] = x.submitted[label];
         if (x.day === date) eligibility[label]=x.canEarn[label];
       }
+      var step = Number(window.GEM_MILESTONE || 300);
+      var validGoal = Number.isSafeInteger(x.boxTarget) && Number.isSafeInteger(x.boxLeft) &&
+        x.boxTarget >= step && x.boxTarget % step === 0 && x.boxLeft >= 1 && x.boxLeft <= step;
       return {ok:true,balance:x.balance,today:x.day===date?x.today:null,
-        canEarn:eligibility,submitted:submitted};
+        canEarn:eligibility,submitted:submitted,boxEarned:validGoal?x.boxTarget-x.boxLeft:null,
+        boxTarget:validGoal?x.boxTarget:null};
     }
     // Keep the existing fallback intact: it may be updated asynchronously by the index.
     var oldHomeCredit = hasIndex ? document.getElementById("creditBox") : null;
@@ -556,9 +560,12 @@
       var increased = document.createElement("strong");
       increased.className = "eq";
       increased.style.cssText = "display:inline-block;padding:.28em .7em;border-radius:999px;background:#edfaf2;color:#115c39;font-size:1.08rem";
-      section.append(title,number,increased);
+      var reward = document.createElement("div");
+      reward.className = "eq";
+      reward.hidden = true;
+      section.append(title,number,increased,reward);
       oldHomeCredit.after(section);
-      homeCredit = {section:section,number:number,increased:increased};
+      homeCredit = {section:section,number:number,increased:increased,reward:reward,key:null};
     }
     function showHomeCredit(data) {
       if (!homeCredit) return;
@@ -566,7 +573,25 @@
       if (visible) {
         var balanceText = data.balance.toLocaleString("ko-KR") + "개";
         var todayText = data.today === null ? "오늘 크레딧 집계 중" : "오늘 +" + data.today.toLocaleString("ko-KR") + "개";
-        if (homeCredit.number.textContent !== balanceText) homeCredit.number.textContent = balanceText;
+        var decorated = Number.isSafeInteger(data.boxEarned) && typeof window.gemMountBalance === "function";
+        var renderKey = String(data.balance) + ":" + String(decorated ? data.boxEarned : "simple");
+        if (homeCredit.key !== renderKey) {
+          if (decorated) {
+            homeCredit.number.className = "";
+            window.gemMountBalance(homeCredit.number,{name:NAME,balance:data.balance,earned:data.boxEarned,showBadges:false,size:"lg"});
+          } else {
+            homeCredit.number.className = "big";
+            homeCredit.number.textContent = balanceText;
+          }
+          homeCredit.key = renderKey;
+        }
+        var configured = window.VOCAB_BOXES && window.VOCAB_BOXES.rewards && window.VOCAB_BOXES.rewards[NAME];
+        var prize = configured && (typeof configured === "string" ? configured : configured.label);
+        if (decorated && prize) {
+          var rewardText = data.boxTarget.toLocaleString("ko-KR") + " 크레딧 보상: " + prize;
+          if (homeCredit.reward.textContent !== rewardText) homeCredit.reward.textContent = rewardText;
+        }
+        homeCredit.reward.hidden = !decorated || !prize;
         if (homeCredit.increased.textContent !== todayText) homeCredit.increased.textContent = todayText;
       }
       oldHomeCredit.style.display = visible ? "none" : "";
