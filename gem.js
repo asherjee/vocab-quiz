@@ -183,11 +183,11 @@
       '"></span><div class="big">' +
       bal +
       " <span>크레딧</span></div></div>" +
-      '<div class="eq">' +
+      '<div class="eq">(' +
       won.toLocaleString("ko-KR") +
-      "원  ·  게임 " +
+      "원 또는 게임 " +
       min +
-      "분</div>" +
+      "분)</div>" +
       '<div class="gem-life">누적 획득 💎 ' +
       earned +
       " 크레딧</div>" +

@@ -26,8 +26,8 @@ Earning is based only on a result's FIRST attempt:
     always agree.
 
 Spending (dad / bot only):
-  - 1 credit = 100원 = 2 minutes of game time
-  - spend in 5-credit units only (500원 / 10분)
+  - 1 credit is 100원 or 2 minutes of game time (either/or, not both)
+  - spend in 5-credit units only (500원 or 10분)
   - game time cap 30 minutes per child per Seoul day
   - balance cannot go below 0
 """
@@ -58,6 +58,17 @@ WON_PER_CREDIT = 100
 MIN_PER_CREDIT = 2
 DAILY_GAME_MIN_CAP = 30
 LEDGER_VERSION = 2
+
+
+def format_credit_or(credits: int) -> str:
+    """Human-facing conversion: credits can be spent as money OR game time, not both."""
+    won = int(credits) * WON_PER_CREDIT
+    minutes = int(credits) * MIN_PER_CREDIT
+    return f"{won}원 또는 게임 {minutes}분"
+
+
+def format_credit_balance(credits: int) -> str:
+    return f"{int(credits)} 크레딧 ({format_credit_or(credits)})"
 MILESTONE = 100
 MIX_LABEL = "섞어 풀기"
 MIX_SIZE = 20
@@ -834,7 +845,7 @@ def credits_from_spend_args(game_min: int | None, won: int | None) -> tuple[int,
         if game_min % (SPEND_UNIT_CREDITS * MIN_PER_CREDIT) != 0:
             raise ValueError(
                 f"게임 시간은 {SPEND_UNIT_CREDITS * MIN_PER_CREDIT}분 단위로만 쓸 수 있어요 "
-                f"(5크레딧 = 500원 = 10분)."
+                f"(5 크레딧은 {format_credit_or(SPEND_UNIT_CREDITS)})."
             )
         credits = game_min // MIN_PER_CREDIT
         return credits, game_min, credits * WON_PER_CREDIT
@@ -843,7 +854,7 @@ def credits_from_spend_args(game_min: int | None, won: int | None) -> tuple[int,
         raise ValueError("금액은 0보다 커야 해요.")
     unit_won = SPEND_UNIT_CREDITS * WON_PER_CREDIT
     if won % unit_won != 0:
-        raise ValueError(f"금액은 {unit_won}원 단위로만 쓸 수 있어요 (5크레딧 = 500원 = 10분).")
+        raise ValueError(f"금액은 {unit_won}원 단위로만 쓸 수 있어요 (5 크레딧은 {format_credit_or(SPEND_UNIT_CREDITS)}).")
     credits = won // WON_PER_CREDIT
     return credits, credits * MIN_PER_CREDIT, won
 
@@ -905,7 +916,7 @@ def spend_credits(
         name=name,
         typ="spend",
         credits=-credits,
-        note=f"게임 {minutes}분 ({amount}원)",
+        note=f"{credits} 크레딧 사용 ({format_credit_or(credits)})",
         day=day,
         time=time,
     )
@@ -913,7 +924,7 @@ def spend_credits(
     entry["won"] = amount
     return {
         "ok": True,
-        "reason": f"{name}의 크레딧 {credits}개를 썼어요. 게임 {minutes}분 ({amount}원).",
+        "reason": f"{name}의 크레딧 {credits}개를 썼어요 ({format_credit_or(credits)}).",
         "credits": credits,
         "game_min": minutes,
         "won": amount,
@@ -980,7 +991,7 @@ def format_show(data: dict[str, Any], name: str | None = None) -> str:
         earned = lifetime_earned(data, n)
         nxt = next_milestone(earned)
         lines.append(
-            f"{n}: {bal} 크레딧  =  {bal * WON_PER_CREDIT}원  =  게임 {bal * MIN_PER_CREDIT}분"
+            f"{n}: {format_credit_balance(bal)}"
             f"  (누적 획득 {earned}, 다음 보석 상자 {nxt}까지 {nxt - earned})"
         )
     entries = data.get("entries", [])

@@ -89,6 +89,7 @@ def run_tests() -> int:
         test_record_from_finish_email_fields,
         test_quiz_name_locked_to_kid,
         test_void_clears_lifetime_and_daily_slot,
+        test_credit_wording_is_either_or,
     ]
     passed = 0
     failed = 0
@@ -798,6 +799,29 @@ def test_void_clears_lifetime_and_daily_slot() -> None:
     # void again is a no-op
     out2 = L.void_entries(d, message_id="mid-void")
     check(out2["voided"] == 0 and out2.get("already"), out2)
+
+
+
+def test_credit_wording_is_either_or() -> None:
+    check(L.format_credit_or(8) == "800원 또는 게임 16분", L.format_credit_or(8))
+    check(L.format_credit_balance(8) == "8 크레딧 (800원 또는 게임 16분)", L.format_credit_balance(8))
+    d = fresh()
+    rec(d, first_score=30, total=30, session_id="word-1")
+    text = L.format_show(d)
+    check("8 크레딧 (800원 또는 게임 16분)" in text, text)
+    head = text.split("최근 기록")[0]
+    check(" = " not in head, head)
+    r = L.spend_credits(d, name="Joy", game_min=10, day="2026-12-07", time="12:00")
+    check(r["ok"] is True, r)
+    check("500원 또는 게임 10분" in r["reason"] and " = " not in r["reason"], r["reason"])
+    notes = [e["note"] for e in d["entries"] if e["type"] == "spend"]
+    check(notes and "또는" in notes[0] and " = " not in notes[0], notes)
+    try:
+        L.credits_from_spend_args(game_min=16, won=None)
+        check(False, "16분 should be rejected")
+    except ValueError as exc:
+        msg = str(exc)
+        check("또는" in msg and " = " not in msg, msg)
 
 
 if __name__ == "__main__":
