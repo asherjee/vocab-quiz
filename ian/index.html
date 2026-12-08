@@ -215,10 +215,90 @@
   function creditBareWord(w) {
     return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
   }
+  function creditRoundTakenOnOrBefore(entries, name, roundLabel, day) {
+    if (!roundLabel) return false;
+    return (entries || []).some((e) => {
+      if (e.name !== name || e.type !== "earn" || !e.round) return false;
+      if (creditIsMix(e.round) || creditIsTodayReview(e.round)) return false;
+      if (day && !((e.date || "") <= day)) return false;
+      return e.round === roundLabel;
+    });
+  }
   function creditIsReview(entries, name, roundLabel, day) {
     if (creditIsTodayReview(roundLabel) || creditIsMix(roundLabel)) return true;
-    const att = creditAttempts(entries, name, day);
-    return !!(roundLabel && att[roundLabel]);
+    return creditRoundTakenOnOrBefore(entries, name, roundLabel, day);
+  }
+  function creditQuizState(entries, name, roundLabel, day, ledgerLoaded) {
+    const out = { kind: "new", mixed: false, reason: "new" };
+    if (ledgerLoaded === false) {
+      const isRev = creditIsTodayReview(roundLabel) || creditIsMix(roundLabel);
+      out.kind = isRev ? "review" : "new";
+      out.mixed = isRev;
+      out.reason = "no-ledger";
+      return out;
+    }
+    if (creditIsTodayReview(roundLabel) || creditIsMix(roundLabel)) {
+      out.kind = "review";
+      out.mixed = true;
+      if (creditRoundLockedToday(entries, name, roundLabel, day)) {
+        out.reason = "already-today";
+      } else if (creditRewardedCountToday(entries, name, day) >= 2) {
+        out.reason = "cap";
+      } else {
+        out.reason = "review";
+      }
+      return out;
+    }
+    if (creditRoundTakenOnOrBefore(entries, name, roundLabel, day)) {
+      out.kind = "practice";
+      out.mixed = true;
+      out.reason = creditRoundLockedToday(entries, name, roundLabel, day) ? "already-today" : "practice";
+      return out;
+    }
+    if (creditRewardedCountToday(entries, name, day) >= 2) {
+      out.reason = "cap";
+      return out;
+    }
+    return out;
+  }
+  function creditPassLine(n, review) {
+    n = Number(n) || 0;
+    const m = review ? creditReviewNeeded(n) : creditNewNeeded(n);
+    const k = Math.max(0, n - m);
+    return n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. " + k + "개까지 틀려도 통과예요.";
+  }
+  function creditStartCopy(state, opts) {
+    opts = opts || {};
+    state = state || { kind: "new", mixed: false, reason: "new" };
+    const n = Number(opts.n) || 0;
+    const hasSplit = Number.isFinite(Number(opts.nType)) && Number.isFinite(Number(opts.nChoice));
+    const nType = Number(opts.nType);
+    const nChoice = Number(opts.nChoice);
+    const mixed = !!state.mixed;
+    const reason = state.reason || "new";
+    const kind = state.kind || "new";
+    const hero = mixed
+      ? "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요."
+      : "한글 뜻을 보고 영어 단어를 써 보세요.<br>순서는 매번 섞여요.";
+    const help = mixed
+      ? "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 고르기 문제는 영어를 보고 한글 뜻을 고르세요."
+      : "한글 뜻을 보고 영어 단어를 쓰세요.";
+    const split = (mixed && hasSplit) ? " 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요." : "";
+    const counts = (kind === "review")
+      ? ("오늘의 복습은 " + n + "문제예요." + split)
+      : ("모두 " + n + "문제예요." + split);
+    let credit = "";
+    if (reason === "review") credit = " " + creditPassLine(n, true);
+    else if (reason === "new") credit = " " + creditPassLine(n, false);
+    else if (reason === "already-today") credit = " 오늘은 이미 이 시험을 해서, 연습이라 크레딧은 없어요.";
+    else if (reason === "cap") credit = " 오늘은 크레딧 받는 시험을 이미 두 개 해서, 연습이라 크레딧은 없어요.";
+    else if (reason === "practice") credit = " 이미 본 시험이라 연습이에요. 연습이라 크레딧은 없어요.";
+    else if (reason === "no-ledger") credit = " 크레딧은 장부를 불러온 뒤에 안내할게요.";
+    let startCount = counts + credit;
+    if (kind === "review" && reason !== "no-ledger") {
+      startCount += " 하루 동안 같은 단어로 나와요.";
+    }
+    return { hero: hero, help: help, startCount: startCount };
   }
   function creditChoiceCount(n) {
     return Math.round(Number(n) * 0.3);
@@ -706,35 +786,52 @@
       badge = '<span class="badge done">오늘 완료</span>';
       btnCls = "go grey";
       btn = "연습하기";
+    } else if (state === "capped") {
+      badge = '<span class="badge none">오늘은 한도예요 · 연습</span>';
+      btnCls = "go grey";
+      btn = "연습하기";
     } else {
       badge = '<span class="badge none">보상 없음 (연습)</span>';
       btnCls = "go grey";
       btn = "연습하기";
     }
-    const fmt = (state === "new") ? "" : " · 한→영 쓰기 + 영→한 고르기";
+    const mixed = (state !== "new" && state !== "capped");
+    const fmt = mixed ? " · 한→영 쓰기 + 영→한 고르기" : "";
+    let extra = "";
+    if (state === "done" || state === "practice") extra = " · 연습이라 크레딧은 없어요";
+    else if (state === "capped") extra = " · 오늘은 크레딧 한도라 연습이에요";
     const studyHref = r.slug + "/study.html";
     return '<div class="' + cls + '">'
       + '<div class="label">' + esc(r.label) + badge + '</div>'
       + '<h2>' + esc(r.topic || r.label) + '</h2>'
-      + '<div class="meta">' + r.count + '문제' + fmt + '</div>'
+      + '<div class="meta">' + r.count + '문제' + fmt + extra + '</div>'
       + '<div class="actions">'
       + '<a class="go study" href="' + studyHref + '">✨ 외우기</a>'
       + '<a class="' + btnCls + ' test" href="' + quizHref(r) + '">' + btn + '</a>'
       + "</div></div>";
   }
-  function reviewCard(rev, done) {
+  function reviewCard(rev, done, capped) {
     if (!rev) {
       return '<div class="card disabled"><div class="label">오늘의 복습</div><h2>오늘은 복습할 시험이 없어요</h2>'
         + '<div class="meta">이전에 본 시험이 있으면, 내일부터 오늘의 복습이 열려요.</div></div>';
     }
     const href = "review.html";
     const others = ROUNDS.length > 1;
-    const meta = others
-      ? esc(rev.label) + "을 중심으로 다른 회차 단어도 조금 섞여요. 한→영 쓰기 + 영→한 고르기 · 90% 기준(내림)이면 크레딧"
-      : esc(rev.label) + " 단어를 다시 봐요. 한→영 쓰기 + 영→한 고르기 · 90% 기준(내림)이면 크레딧";
+    const base = others
+      ? esc(rev.label) + "을 중심으로 다른 회차 단어도 조금 섞여요. 한→영 쓰기 + 영→한 고르기"
+      : esc(rev.label) + " 단어를 다시 봐요. 한→영 쓰기 + 영→한 고르기";
+    const meta = done
+      ? base + " · 오늘은 이미 했어요. 연습이라 크레딧은 없어요"
+      : (capped
+        ? base + " · 오늘은 크레딧 한도라 연습이에요. 연습이라 크레딧은 없어요"
+        : base + " · 90% 기준(내림)이면 크레딧");
     if (done) {
       return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge done">오늘 완료</span></div>'
-        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + ' · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
+        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
+    }
+    if (capped) {
+      return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge none">오늘은 한도예요 · 연습</span></div>'
+        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
     }
     return '<a class="card featured" href="' + href + '"><div class="label">오늘의 복습<span class="badge reward">크레딧 받아요</span></div>'
       + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go gold">복습 시작</span></a>';
@@ -839,7 +936,7 @@
     let html = "";
     html += '<h3 class="section">오늘의 복습</h3><div class="list">';
     const rev = ROUNDS.find((r) => r.label === assigned);
-    html += reviewCard(rev, reviewToday);
+    html += reviewCard(rev, reviewToday, !reviewToday && rewardedToday >= 2);
     html += "</div>";
     // other rounds
     const others = ROUNDS.filter((r) => !rev || r.label !== rev.label);
@@ -848,7 +945,7 @@
       others.forEach((r) => {
         let state = "practice";
         if (takenToday[r.label]) state = "done";
-        else if (!everTaken[r.label]) state = "new";
+        else if (!everTaken[r.label]) state = (rewardedToday >= 2) ? "capped" : "new";
         html += roundCard(r, state);
       });
       html += "</div>";

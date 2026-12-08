@@ -305,6 +305,130 @@ def test_apps_script_validation_and_sync() -> None:
     check("api.web3forms.com" not in script and "api.web3forms.com" not in script2, "no live mail")
 
 
+
+def test_is_review_includes_today() -> None:
+    """A named round taken today is mixed practice, not a new write-only test."""
+    d = fresh()
+    check(L.is_review_round(d, "Joy", "DAY 34", "2026-12-07") is False, "untaken is new")
+    rec(d, name="Joy", round_label="DAY 34", first_score=30, total=30, session_id="d34", day="2026-12-07")
+    check(L.round_taken_before(d, "Joy", "DAY 34", "2026-12-07") is False, "before-today still false")
+    check(L.round_taken_on_or_before(d, "Joy", "DAY 34", "2026-12-07") is True, "inclusive today")
+    check(L.is_review_round(d, "Joy", "DAY 34", "2026-12-07") is True, "taken today is practice format")
+    check(L.is_review_round(d, "Joy", "DAY 33", "2026-12-07") is False, "other round still new")
+    check(L.is_review_round(d, "Ian", "DAY 34", "2026-12-07") is False, "other child")
+    # past day still counts
+    d2 = fresh()
+    rec(d2, name="Ian", round_label="Unit 15", first_score=25, total=25, session_id="u15", day="2026-12-06")
+    check(L.is_review_round(d2, "Ian", "Unit 15", "2026-12-07") is True, "taken yesterday")
+    check(L.is_review_round(d2, "Ian", "오늘의 복습", "2026-12-07") is True, "review label")
+    # awards for a first try today stay 'new'
+    d3 = fresh()
+    r = rec(d3, name="Joy", round_label="DAY 33", first_score=30, total=30, session_id="new33", day="2026-12-07")
+    check(r["kind"] == "new" and r["total_awarded"] == 8, r)
+
+
+def test_quiz_state_and_copy_js() -> None:
+    node = shutil.which("node")
+    if not node:
+        print("        (node not found, skipping)")
+        return
+    import credit_js
+
+    # taken today
+    d_today = fresh()
+    rec(d_today, name="Joy", round_label="DAY 34", first_score=30, total=30, session_id="t34", day="2026-12-07")
+    # taken before today
+    d_past = fresh()
+    rec(d_past, name="Joy", round_label="DAY 33", first_score=24, total=30, session_id="t33", day="2026-12-06")
+    # cap: two rewarded new rounds today, a third is new-format practice
+    d_cap = fresh()
+    rec(d_cap, name="Joy", round_label="DAY 33", first_score=24, total=30, session_id="c1", day="2026-12-07")
+    rec(d_cap, name="Joy", round_label="DAY 34", first_score=30, total=30, session_id="c2", day="2026-12-07")
+    # 오늘의 복습 available
+    d_rev = fresh()
+    _two_rounds_done(d_rev)
+    # 오늘의 복습 already done today
+    d_rev_done = fresh()
+    _two_rounds_done(d_rev_done)
+    rec(d_rev_done, name="Joy", round_label="오늘의 복습", first_score=20, total=20, session_id="rv1", day="2026-12-03", kid_rounds=KID_ROUNDS["Joy"])
+
+    payload = {
+        "today": d_today["entries"],
+        "past": d_past["entries"],
+        "fresh": fresh()["entries"],
+        "cap": d_cap["entries"],
+        "rev": d_rev["entries"],
+        "revDone": d_rev_done["entries"],
+    }
+    script = (
+        credit_js.CREDIT_JS + "\n"
+        "const d = " + __import__("json").dumps(payload, ensure_ascii=False) + ";\n"
+        "function row(entries, name, label, day, loaded, n, nType, nChoice) {\n"
+        "  const st = creditQuizState(entries, name, label, day, loaded);\n"
+        "  const copy = creditStartCopy(st, {n:n, nType:nType, nChoice:nChoice});\n"
+        "  return {isReview: creditIsReview(entries, name, label, day), state: st, copy: copy};\n"
+        "}\n"
+        "const out = {\n"
+        "  today: row(d.today, 'Joy', 'DAY 34', '2026-12-07', true, 30, 21, 9),\n"
+        "  todayOther: row(d.today, 'Joy', 'DAY 33', '2026-12-07', true, 30, 30, 0),\n"
+        "  past: row(d.past, 'Joy', 'DAY 33', '2026-12-07', true, 30, 21, 9),\n"
+        "  fresh: row(d.fresh, 'Joy', 'DAY 34', '2026-12-07', true, 30, 30, 0),\n"
+        "  cap: row(d.cap, 'Joy', 'DAY 35', '2026-12-07', true, 30, 30, 0),\n"
+        "  already: row(d.cap, 'Joy', 'DAY 34', '2026-12-07', true, 30, 21, 9),\n"
+        "  rev: row(d.rev, 'Joy', '오늘의 복습', '2026-12-03', true, 20, 14, 6),\n"
+        "  revDone: row(d.revDone, 'Joy', '오늘의 복습', '2026-12-03', true, 20, 14, 6),\n"
+        "  noLedger: row([], 'Joy', 'DAY 34', '2026-12-07', false, 30, 30, 0),\n"
+        "};\n"
+        "console.log(JSON.stringify(out));\n"
+    )
+    raw = _run_node(script)
+    check(bool(raw), "node produced no output")
+    out = json.loads(raw)
+
+    check(out["today"]["isReview"] is True, out["today"])
+    check(out["today"]["state"]["mixed"] is True and out["today"]["state"]["reason"] == "already-today", out["today"]["state"])
+    check("연습이라 크레딧은 없어요" in out["today"]["copy"]["startCount"], out["today"]["copy"]["startCount"])
+    check("오늘은 이미 이 시험을 해서" in out["today"]["copy"]["startCount"], out["today"]["copy"]["startCount"])
+    check("한→영 쓰기와 영→한 고르기" in out["today"]["copy"]["hero"], out["today"]["copy"]["hero"])
+    check("고르기 문제" in out["today"]["copy"]["help"], out["today"]["copy"]["help"])
+    check("쓰기 21개, 고르기 9개" in out["today"]["copy"]["startCount"], out["today"]["copy"]["startCount"])
+    check("맞히면 크레딧을 받아요" not in out["today"]["copy"]["startCount"], out["today"]["copy"]["startCount"])
+
+    check(out["todayOther"]["isReview"] is False, out["todayOther"])
+    check(out["todayOther"]["state"]["reason"] == "new" and out["todayOther"]["state"]["mixed"] is False, out["todayOther"]["state"])
+    check("30문제 중 24개 이상 맞히면 크레딧을 받아요" in out["todayOther"]["copy"]["startCount"], out["todayOther"]["copy"]["startCount"])
+    check("한글 뜻을 보고 영어 단어를 써 보세요" in out["todayOther"]["copy"]["hero"], out["todayOther"]["copy"]["hero"])
+
+    check(out["past"]["isReview"] is True, out["past"])
+    check(out["past"]["state"]["reason"] == "practice" and out["past"]["state"]["mixed"] is True, out["past"]["state"])
+    check("이미 본 시험이라 연습이에요. 연습이라 크레딧은 없어요" in out["past"]["copy"]["startCount"], out["past"]["copy"]["startCount"])
+
+    check(out["fresh"]["isReview"] is False, out["fresh"])
+    check(out["fresh"]["state"]["reason"] == "new", out["fresh"]["state"])
+    check("30문제 중 24개 이상 맞히면 크레딧을 받아요. 6개까지 틀려도 통과예요" in out["fresh"]["copy"]["startCount"], out["fresh"]["copy"]["startCount"])
+
+    check(out["cap"]["isReview"] is False, out["cap"])
+    check(out["cap"]["state"]["reason"] == "cap" and out["cap"]["state"]["mixed"] is False, out["cap"]["state"])
+    check("오늘은 크레딧 받는 시험을 이미 두 개 해서, 연습이라 크레딧은 없어요" in out["cap"]["copy"]["startCount"], out["cap"]["copy"]["startCount"])
+    check("한글 뜻을 보고 영어 단어를 써 보세요" in out["cap"]["copy"]["hero"], out["cap"]["copy"]["hero"])
+
+    check(out["already"]["state"]["reason"] == "already-today" and out["already"]["state"]["mixed"] is True, out["already"]["state"])
+
+    check(out["rev"]["isReview"] is True, out["rev"])
+    check(out["rev"]["state"]["reason"] == "review" and out["rev"]["state"]["mixed"] is True, out["rev"]["state"])
+    sc = out["rev"]["copy"]["startCount"]
+    check(sc.startswith("오늘의 복습은 20문제예요"), sc)
+    check("20문제 중 18개 이상 맞히면 크레딧을 받아요" in sc, sc)
+    check("하루 동안 같은 단어로 나와요" in sc, sc)
+
+    check(out["revDone"]["state"]["reason"] == "already-today", out["revDone"]["state"])
+    check("연습이라 크레딧은 없어요" in out["revDone"]["copy"]["startCount"], out["revDone"]["copy"]["startCount"])
+    check("맞히면 크레딧을 받아요" not in out["revDone"]["copy"]["startCount"], out["revDone"]["copy"]["startCount"])
+
+    check(out["noLedger"]["state"]["reason"] == "no-ledger" and out["noLedger"]["state"]["mixed"] is False, out["noLedger"]["state"])
+    check("크레딧은 장부를 불러온 뒤에 안내할게요" in out["noLedger"]["copy"]["startCount"], out["noLedger"]["copy"]["startCount"])
+
+
 def run_tests() -> int:
     tests = [
         test_threshold_and_bonus,
@@ -344,6 +468,8 @@ def run_tests() -> int:
         test_credit_wording_is_either_or,
         test_box_given_and_unclaimed,
         test_pending_credits_js,
+        test_is_review_includes_today,
+        test_quiz_state_and_copy_js,
         test_apps_script_validation_and_sync,
     ] + run_study_tests()
     passed = 0

@@ -395,35 +395,52 @@ __CREDIT_JS__
       badge = '<span class="badge done">오늘 완료</span>';
       btnCls = "go grey";
       btn = "연습하기";
+    } else if (state === "capped") {
+      badge = '<span class="badge none">오늘은 한도예요 · 연습</span>';
+      btnCls = "go grey";
+      btn = "연습하기";
     } else {
       badge = '<span class="badge none">보상 없음 (연습)</span>';
       btnCls = "go grey";
       btn = "연습하기";
     }
-    const fmt = (state === "new") ? "" : " · 한→영 쓰기 + 영→한 고르기";
+    const mixed = (state !== "new" && state !== "capped");
+    const fmt = mixed ? " · 한→영 쓰기 + 영→한 고르기" : "";
+    let extra = "";
+    if (state === "done" || state === "practice") extra = " · 연습이라 크레딧은 없어요";
+    else if (state === "capped") extra = " · 오늘은 크레딧 한도라 연습이에요";
     const studyHref = r.slug + "/study.html";
     return '<div class="' + cls + '">'
       + '<div class="label">' + esc(r.label) + badge + '</div>'
       + '<h2>' + esc(r.topic || r.label) + '</h2>'
-      + '<div class="meta">' + r.count + '문제' + fmt + '</div>'
+      + '<div class="meta">' + r.count + '문제' + fmt + extra + '</div>'
       + '<div class="actions">'
       + '<a class="go study" href="' + studyHref + '">✨ 외우기</a>'
       + '<a class="' + btnCls + ' test" href="' + quizHref(r) + '">' + btn + '</a>'
       + "</div></div>";
   }
-  function reviewCard(rev, done) {
+  function reviewCard(rev, done, capped) {
     if (!rev) {
       return '<div class="card disabled"><div class="label">오늘의 복습</div><h2>오늘은 복습할 시험이 없어요</h2>'
         + '<div class="meta">이전에 본 시험이 있으면, 내일부터 오늘의 복습이 열려요.</div></div>';
     }
     const href = "review.html";
     const others = ROUNDS.length > 1;
-    const meta = others
-      ? esc(rev.label) + "을 중심으로 다른 회차 단어도 조금 섞여요. 한→영 쓰기 + 영→한 고르기 · 90% 기준(내림)이면 크레딧"
-      : esc(rev.label) + " 단어를 다시 봐요. 한→영 쓰기 + 영→한 고르기 · 90% 기준(내림)이면 크레딧";
+    const base = others
+      ? esc(rev.label) + "을 중심으로 다른 회차 단어도 조금 섞여요. 한→영 쓰기 + 영→한 고르기"
+      : esc(rev.label) + " 단어를 다시 봐요. 한→영 쓰기 + 영→한 고르기";
+    const meta = done
+      ? base + " · 오늘은 이미 했어요. 연습이라 크레딧은 없어요"
+      : (capped
+        ? base + " · 오늘은 크레딧 한도라 연습이에요. 연습이라 크레딧은 없어요"
+        : base + " · 90% 기준(내림)이면 크레딧");
     if (done) {
       return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge done">오늘 완료</span></div>'
-        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + ' · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
+        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
+    }
+    if (capped) {
+      return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge none">오늘은 한도예요 · 연습</span></div>'
+        + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go grey">연습하기</span></a>';
     }
     return '<a class="card featured" href="' + href + '"><div class="label">오늘의 복습<span class="badge reward">크레딧 받아요</span></div>'
       + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + '</div><span class="go gold">복습 시작</span></a>';
@@ -528,7 +545,7 @@ __CREDIT_JS__
     let html = "";
     html += '<h3 class="section">오늘의 복습</h3><div class="list">';
     const rev = ROUNDS.find((r) => r.label === assigned);
-    html += reviewCard(rev, reviewToday);
+    html += reviewCard(rev, reviewToday, !reviewToday && rewardedToday >= 2);
     html += "</div>";
     // other rounds
     const others = ROUNDS.filter((r) => !rev || r.label !== rev.label);
@@ -537,7 +554,7 @@ __CREDIT_JS__
       others.forEach((r) => {
         let state = "practice";
         if (takenToday[r.label]) state = "done";
-        else if (!everTaken[r.label]) state = "new";
+        else if (!everTaken[r.label]) state = (rewardedToday >= 2) ? "capped" : "new";
         html += roundCard(r, state);
       });
       html += "</div>";
@@ -1661,7 +1678,9 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     $("kicker").textContent = DATA.shortLabel;
     $("heading").textContent = DATA.topic || DATA.heading;
     $("headerSub").textContent = "영어 단어 시험";
-    if (!DATA.review) $("startCount").textContent = newRoundStartMessage();
+    $("startCount").textContent = DATA.review
+      ? "오늘의 복습을 준비하고 있어요…"
+      : "시험을 준비하고 있어요…";
   }
 
   function startRound(items, label) {
@@ -2267,30 +2286,18 @@ __CREDIT_JS__
     return (typeof creditNewNeeded === "function") ? creditNewNeeded(n) : Math.floor((n * 8) / 10);
   }
 
-  function passLine(n, review) {
-    const m = neededCorrect(n, review);
-    const k = Math.max(0, n - m);
-    return n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. " + k + "개까지 틀려도 통과예요.";
-  }
-
-  function newRoundStartMessage() {
-    const n = (DATA.words || []).length;
-    return "모두 " + n + "문제예요. " + passLine(n, false);
-  }
-
-  function applyReviewCopy() {
-    const hero = document.querySelector(".hero");
-    if (hero) hero.innerHTML = "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요.";
-    $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 고르기 문제는 영어를 보고 한글 뜻을 고르세요.";
+  function applyQuizCopy(qstate) {
     const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
     const nType = (DATA.words || []).length - nChoice;
-    let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
-    if (DATA.review) {
-      const n = DATA.words.length;
-      msg = "오늘의 복습은 " + n + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. "
-        + passLine(n, true) + " 하루 동안 같은 단어로 나와요.";
-    }
-    $("startCount").textContent = msg;
+    const copy = creditStartCopy(qstate, {
+      n: (DATA.words || []).length,
+      nType: nType,
+      nChoice: nChoice
+    });
+    const hero = document.querySelector(".hero");
+    if (hero) hero.innerHTML = copy.hero;
+    $("quizHelp").textContent = copy.help;
+    $("startCount").textContent = copy.startCount;
   }
 
   async function prepareQuiz() {
@@ -2328,15 +2335,16 @@ __CREDIT_JS__
         return;
       }
     }
-    DATA.isReview = !!(DATA.review || creditIsReview(entries, name, DATA.shortLabel, day));
-    if (DATA.isReview) {
+    const roundLabel = DATA.review ? "오늘의 복습" : DATA.shortLabel;
+    const qstate = creditQuizState(entries, name, roundLabel, day, ledgerLoaded);
+    DATA.quizState = qstate;
+    DATA.isReview = !!qstate.mixed;
+    if (qstate.mixed) {
       DATA.words = creditAssignReviewFormat(
-        DATA.words, DATA.pool || DATA.words, name, day, DATA.shortLabel
+        DATA.words, DATA.pool || DATA.words, name, day, roundLabel
       );
-      applyReviewCopy();
-    } else {
-      $("startCount").textContent = newRoundStartMessage();
     }
+    applyQuizCopy(qstate);
     $("btnStart").disabled = false;
   }
 

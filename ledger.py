@@ -292,6 +292,19 @@ def round_taken_before(data: dict[str, Any], name: str, label: str, day: str) ->
     return False
 
 
+def round_taken_on_or_before(data: dict[str, Any], name: str, label: str, day: str) -> bool:
+    """True if this named round was taken on or before `day` (inclusive)."""
+    for e in data.get("entries", []):
+        if (
+            e.get("name") == name
+            and e.get("round") == label
+            and e.get("type") == "earn"
+            and e.get("date", "") <= day
+        ):
+            return True
+    return False
+
+
 # ---- mixed review plan (mirrors the JS in build.py exactly) ----
 
 def fnv1a32(text: str) -> int:
@@ -527,9 +540,10 @@ def assign_review_format(
 
 
 def is_review_round(data: dict, name: str, round_label: str, day: str) -> bool:
+    """Mixed practice/review format: 오늘의 복습, or a named round already taken (including today)."""
     if is_today_review_label(round_label) or is_mix_label(round_label):
         return True
-    return round_taken_before(data, name, round_label, day)
+    return round_taken_on_or_before(data, name, round_label, day)
 
 
 def empty_ledger() -> dict[str, Any]:
