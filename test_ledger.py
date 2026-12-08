@@ -11,6 +11,7 @@ import traceback
 from pathlib import Path
 
 import ledger as L
+from test_study import run_study_tests
 
 # Explicit rotation fixtures so tests never depend on rounds.json.
 KID_ROUNDS = {
@@ -91,7 +92,7 @@ def run_tests() -> int:
         test_void_clears_lifetime_and_daily_slot,
         test_credit_wording_is_either_or,
         test_box_given_and_unclaimed,
-    ]
+    ] + run_study_tests()
     passed = 0
     failed = 0
     for fn in tests:

@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Tests for 외우기 (study) pages."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import build
+
+
+class Fail(Exception):
+    pass
+
+
+def check(cond: bool, msg: str) -> None:
+    if not cond:
+        raise Fail(msg)
+
+ROOT = Path(__file__).resolve().parent
+
+ROUNDS = [
+    ("joy", "day33", "DAY 33", 30),
+    ("joy", "day34", "DAY 34", 30),
+    ("ian", "unit15", "Unit 15", 25),
+]
+
+
+def test_study_pages_built() -> None:
+    for kid, slug, label, count in ROUNDS:
+        path = ROOT / kid / slug / "study.html"
+        check(path.is_file(), f"missing {path}")
+        html = path.read_text(encoding="utf-8")
+        check('name="robots" content="noindex,nofollow"' in html, f"noindex {path}")
+        check(label in html, f"title {label}")
+        check(html.count('class="pic"') >= 0, "template")
+        # word count in DATA
+        n = len(re.findall(r'"english":"', html))
+        check(n == count, f"{path} has {n} words, expected {count}")
+        check(f"../../icons/{slug}/" in html, f"icon path {slug}")
+        # icon file for first word exists
+        m = re.search(rf'"icon":"../../icons/{slug}/([^"]+)"', html)
+        check(bool(m), f"no icon in {path}")
+        icon = ROOT / "icons" / slug / m.group(1)
+        check(icon.is_file(), f"missing icon {icon}")
+
+
+def test_study_pages_have_no_web3forms() -> None:
+    for kid, slug, _label, _n in ROUNDS:
+        html = (ROOT / kid / slug / "study.html").read_text(encoding="utf-8")
+        low = html.lower()
+        check("web3forms" not in low, f"web3forms leaked in {kid}/{slug}")
+        check("access_key" not in low and "accesskey" not in low, f"access key in {kid}/{slug}")
+        check("api.web3forms.com" not in low, "endpoint")
+
+
+def test_study_page_has_flashcard_features() -> None:
+    html = (ROOT / "ian" / "unit15" / "study.html").read_text(encoding="utf-8")
+    check("알아요" in html and "아직 몰라요" in html, "rate buttons")
+    check("speechSynthesis" in html and "en-US" in html, "pronunciation")
+    check("영어 가리기" in html and "목록" in html, "list toggle")
+    check("vocab-quiz-study:v1:" in html, "localStorage key")
+    check("⭐ 다시 보기" in html, "review flag")
+    check("../../data/ledger.json" in html, "ledger fetch for wrong words")
+    check("이 시험 보러 가기" in html, "test CTA")
+    check("function orderStudyWords" in html, "client order fn")
+
+
+def test_kid_pages_put_study_before_quiz() -> None:
+    for kid in ("joy", "ian"):
+        html = (ROOT / kid / "index.html").read_text(encoding="utf-8")
+        check("✨ 외우기" in html, f"{kid} missing 외우기")
+        # static fallback and JS both put study first
+        check(html.find("✨ 외우기") < html.find("시험 보기"), f"{kid} button order")
+        check('class="go study"' in html, "study button class")
+        mix_fn = html[html.find("function mixCard"): html.find("async function load")]
+        check("외우기" not in mix_fn, "mix card should not have 외우기")
+
+
+def test_order_study_words_flags_first() -> None:
+    words = [
+        {"english": "attack", "korean": "공격"},
+        {"english": "smooth", "korean": "부드러운"},
+        {"english": "engine", "korean": "엔진"},
+        {"english": "grade", "korean": "성적"},
+    ]
+    ordered = build.order_study_words(words, ["engine(선택)", "grade", "engine", "missing"])
+    check([w["english"] for w in ordered] == ["engine", "grade", "attack", "smooth"], ordered)
+    check(build.bare_study_word("policy(선택)") == "policy", "bare")
+    check(build.order_study_words(words, []) == words, "no wrongs keeps order")
+
+
+def run_study_tests() -> list:
+    return [
+        test_study_pages_built,
+        test_study_pages_have_no_web3forms,
+        test_study_page_has_flashcard_features,
+        test_kid_pages_put_study_before_quiz,
+        test_order_study_words_flags_first,
+    ]

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Build GitHub Pages vocab quizzes and the index page.
+"""Build GitHub Pages vocab quizzes, study (외우기) pages, and the index page.
 
 Rebuild everything from rounds.json + data/<slug>/:
   python3 build.py
+
+Every round also gets a per-kid study page at <kid>/<slug>/study.html.
+Future rounds added with --kid (or the Thu/Sun routine) get one automatically.
 
 Add a new round, then rebuild:
   python3 build.py --from /workspace/vocab/day35 --slug day35 \\
@@ -14,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -286,6 +290,25 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
     }
     .go.gold { background: var(--gold); color: #fff; }
     .go.grey { background: #8A94A3; }
+    .card .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .card .actions .go {
+      flex: 1 1 140px;
+      margin-top: 0;
+      text-align: center;
+      text-decoration: none;
+    }
+    .card .actions .go.study {
+      background: var(--gold);
+      color: #fff;
+      font-size: 1.08rem;
+      box-shadow: 0 6px 16px rgba(201, 148, 56, 0.35);
+    }
+    .card .actions .go.test { background: var(--navy); color: #fff; }
     .rules {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -305,7 +328,7 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
   <header class="app">
     <div class="kicker">영어 단어</div>
     <h1>__NAME__의 단어 시험</h1>
-    <p>시험을 골라 시작해 보세요. 이름은 이미 들어 있어요.</p>
+    <p>먼저 외우고, 시험을 봐 보세요. 이름은 이미 들어 있어요.</p>
   </header>
   <div class="wrap">
     <div class="credit" id="creditBox">
@@ -347,7 +370,7 @@ __CREDIT_JS__
   function roundCard(r, state) {
     let badge = "";
     let cls = "card";
-    let btn = "시험 시작";
+    let btn = "시험 보기";
     let btnCls = "go";
     if (state === "review") {
       cls += " featured";
@@ -366,11 +389,15 @@ __CREDIT_JS__
       btn = "연습하기";
     }
     const fmt = (state === "new") ? "" : " · 한→영 쓰기 + 영→한 고르기";
-    return '<a class="' + cls + '" href="' + quizHref(r) + '">'
+    const studyHref = r.slug + "/study.html";
+    return '<div class="' + cls + '">'
       + '<div class="label">' + esc(r.label) + badge + '</div>'
       + '<h2>' + esc(r.topic || r.label) + '</h2>'
       + '<div class="meta">' + r.count + '문제' + fmt + '</div>'
-      + '<span class="' + btnCls + '">' + btn + '</span></a>';
+      + '<div class="actions">'
+      + '<a class="go study" href="' + studyHref + '">✨ 외우기</a>'
+      + '<a class="' + btnCls + ' test" href="' + quizHref(r) + '">' + btn + '</a>'
+      + "</div></div>";
   }
   function mixCard(state) {
     if (!MIX.available) {
@@ -466,6 +493,514 @@ __CREDIT_JS__
     document.getElementById("plan").innerHTML = html;
   }
   load();
+  </script>
+</body>
+</html>
+'''
+
+
+STUDY_TEMPLATE = r'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>__TITLE__ 외우기</title>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-deep: #14283F;
+      --gold: #C99438;
+      --gold-soft: #E8C882;
+      --paper: #FFFEFB;
+      --page: #E8EEF4;
+      --ink: #1A2332;
+      --muted: #5B6775;
+      --line: #D5DEE8;
+      --ok: #14643C;
+      --ok-bg: #E7F6EE;
+      --warn: #9A5B12;
+      --warn-bg: #FFF3DC;
+      --safe: max(16px, env(safe-area-inset-bottom));
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    header.app {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 18px 18px;
+      padding-top: max(16px, env(safe-area-inset-top));
+    }
+    header .kicker { opacity: .8; font-weight: 700; font-size: .85rem; }
+    header h1 { margin: 4px 0 0; font-size: 1.45rem; letter-spacing: -.02em; }
+    header .sub { margin-top: 6px; opacity: .9; font-weight: 600; font-size: .95rem; word-break: keep-all; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 14px 16px calc(var(--safe) + 12px); }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 12px;
+    }
+    .seg {
+      display: flex; background: #fff; border: 1px solid var(--line);
+      border-radius: 999px; overflow: hidden; flex: 1 1 auto;
+    }
+    .seg button {
+      flex: 1; border: 0; background: transparent; font: inherit;
+      font-weight: 800; padding: 10px 12px; color: var(--muted); cursor: pointer;
+    }
+    .seg button.on { background: var(--navy); color: #fff; }
+    .btn-reset {
+      border: 0; background: #fff; color: var(--navy); font: inherit;
+      font-weight: 800; padding: 10px 12px; border-radius: 999px;
+      border: 1px solid var(--line); cursor: pointer;
+    }
+    .progress {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 12px; font-weight: 700;
+    }
+    .progress .bar { height: 10px; background: #E4EAF1; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7AD7F0, #C99438); border-radius: 999px; transition: width .3s ease; }
+    .pass-note { margin-top: 6px; color: var(--warn); font-size: .9rem; }
+    .star { color: #C99438; font-weight: 800; }
+    .flip-wrap { perspective: 1400px; margin: 8px 0 14px; }
+    .flip {
+      position: relative;
+      min-height: min(58vh, 460px);
+      transform-style: preserve-3d;
+      transition: transform .45s ease;
+      cursor: pointer;
+    }
+    .flip.is-back { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 22px 18px 20px;
+      box-shadow: 0 14px 36px rgba(20,40,68,.12);
+      text-align: center;
+    }
+    .face.back { transform: rotateY(180deg); background: var(--navy); color: #fff; border-color: var(--navy-deep); }
+    .flag {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--warn-bg); color: var(--warn);
+      font-weight: 800; font-size: .85rem;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .face.back .flag { background: rgba(255,255,255,.16); color: #FFE7A8; }
+    .pic {
+      width: min(42vw, 160px); height: min(42vw, 160px);
+      object-fit: contain; margin-bottom: 14px;
+    }
+    .ko { font-size: clamp(1.5rem, 7vw, 2.15rem); font-weight: 800; word-break: keep-all; line-height: 1.3; }
+    .en { font-size: clamp(2.1rem, 9vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; word-break: break-word; line-height: 1.2; }
+    .hint { margin-top: 14px; color: var(--muted); font-weight: 700; font-size: .95rem; }
+    .face.back .hint { color: rgba(255,255,255,.8); }
+    .speak {
+      margin-top: 16px; border: 0; border-radius: 999px;
+      background: #fff; color: var(--navy); font: inherit; font-weight: 800;
+      padding: 10px 18px; cursor: pointer;
+    }
+    .face.front .speak { background: #EEF3F9; }
+    .rate {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      position: sticky; bottom: 0;
+      padding-bottom: 4px;
+      padding-bottom: var(--safe);
+    }
+    .rate button {
+      font: inherit; font-weight: 800; font-size: 1.15rem;
+      border: 0; border-radius: 16px; padding: 16px 10px;
+      cursor: pointer; min-height: 58px; word-break: keep-all;
+    }
+    .rate .yes { background: #14643C; color: #fff; }
+    .rate .no { background: #fff; color: var(--navy-deep); border: 2px solid var(--line); }
+    .done {
+      background: var(--paper); border-radius: 24px; padding: 32px 20px;
+      text-align: center; box-shadow: 0 14px 36px rgba(20,40,68,.12);
+    }
+    .done h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.7rem; word-break: keep-all; }
+    .done p { font-weight: 700; color: var(--muted); }
+    .done .go {
+      display: inline-block; margin-top: 18px; background: var(--gold);
+      color: #fff; font-weight: 800; text-decoration: none;
+      padding: 14px 22px; border-radius: 14px; font-size: 1.1rem;
+    }
+    .list-tools { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 10px; font-weight: 700; }
+    .list-tools label { display: flex; gap: 8px; align-items: center; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { color: var(--muted); font-size: .85rem; }
+    td.enw { font-weight: 800; color: var(--navy); font-size: 1.05rem; }
+    td.kow { font-weight: 700; word-break: keep-all; }
+    td img { width: 36px; height: 36px; object-fit: contain; display: block; }
+    tr.review { background: #FFF8E8; }
+    .hide-en td.enw { color: transparent; text-shadow: 0 0 10px rgba(30,58,95,.45); user-select: none; }
+    .nav { margin-top: 22px; }
+    .nav a { color: var(--navy); font-weight: 800; text-decoration: none; display: inline-block; margin-right: 14px; }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 24px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="kicker">외우기</div>
+    <h1 id="title">__TITLE__</h1>
+    <p class="sub">한글과 그림을 보고, 카드를 눌러 영어를 확인해요.</p>
+  </header>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="seg" role="tablist">
+        <button type="button" id="tabCard" class="on">카드</button>
+        <button type="button" id="tabList">목록</button>
+      </div>
+      <button type="button" class="btn-reset" id="btnReset">처음부터</button>
+    </div>
+    <div id="screen-card">
+      <div class="progress" id="progressBox"></div>
+      <div id="cardStage"></div>
+    </div>
+    <div id="screen-list" class="hidden">
+      <div class="list-tools">
+        <label><input type="checkbox" id="hideEn"> 영어 가리기</label>
+        <span id="listCount"></span>
+      </div>
+      <table>
+        <thead>
+          <tr><th></th><th>뜻</th><th>영어</th></tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+    </div>
+    <div class="nav">
+      <a href="__HOME__">← __KID__의 시험</a>
+      <a href="__QUIZ__">시험 보기</a>
+    </div>
+    <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
+  </div>
+  <script>
+  const DATA = __DATA__;
+
+  function bareWord(value) {
+    return String(value || "").replace(/\s*\(선택\)\s*$/, "").trim();
+  }
+
+  function orderStudyWords(words, wrongList) {
+    const byEng = {};
+    (words || []).forEach((w) => { byEng[bareWord(w.english).toLowerCase()] = w; });
+    const used = {};
+    const first = [];
+    (wrongList || []).forEach((raw) => {
+      const key = bareWord(raw).toLowerCase();
+      if (!key || used[key] || !byEng[key]) return;
+      used[key] = true;
+      first.push(byEng[key]);
+    });
+    const rest = (words || []).filter((w) => !used[bareWord(w.english).toLowerCase()]);
+    return first.concat(rest);
+  }
+
+  function storageKey() {
+    return "vocab-quiz-study:v1:" + DATA.kid + ":" + DATA.slug;
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(storageKey());
+      const data = raw ? JSON.parse(raw) : null;
+      return data && typeof data === "object" ? data : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveProgress(state) {
+    try {
+      localStorage.setItem(storageKey(), JSON.stringify({
+        known: state.known.slice(),
+        leftover: state.leftover.slice(),
+        pass: state.pass,
+        done: !!state.done
+      }));
+    } catch (err) {}
+  }
+
+  function clearProgress() {
+    try { localStorage.removeItem(storageKey()); } catch (err) {}
+  }
+
+  function canSpeak() {
+    return typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+  }
+
+  function speak(word) {
+    if (!canSpeak() || !word) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    } catch (err) {}
+  }
+
+  function uniqueWrongs(entries) {
+    const out = [];
+    const seen = {};
+    const rows = (entries || []).slice().reverse();
+    rows.forEach((e) => {
+      if (e.name !== DATA.kid || e.type !== "earn") return;
+      if ((e.round || "") !== DATA.round) return;
+      (e.wrong_words || []).forEach((w) => {
+        const b = bareWord(w);
+        const key = b.toLowerCase();
+        if (!b || seen[key]) return;
+        seen[key] = true;
+        out.push(b);
+      });
+    });
+    return out;
+  }
+
+  const state = {
+    words: [],
+    review: {},
+    queue: [],
+    leftover: [],
+    known: [],
+    pass: 1,
+    flipped: false,
+    done: false,
+    list: false
+  };
+
+  function knownSet() {
+    const s = {};
+    state.known.forEach((w) => { s[w] = true; });
+    return s;
+  }
+
+  function current() {
+    return state.queue[0] || null;
+  }
+
+  function renderProgress() {
+    const total = state.words.length;
+    const ok = state.known.length;
+    const left = state.done ? 0 : (state.queue.length + state.leftover.length);
+    const pct = total ? Math.round((ok / total) * 100) : 0;
+    const passNote = state.pass > 1 && !state.done
+      ? '<div class="pass-note">아직 모르는 단어만 다시 보고 있어요 (' + state.pass + '번째)</div>'
+      : "";
+    document.getElementById("progressBox").innerHTML =
+      '알아요 ' + ok + ' / ' + total + '  ·  남은 단어 ' + left +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
+      passNote;
+  }
+
+  function speakBtn(word) {
+    if (!canSpeak()) return "";
+    return '<button type="button" class="speak" data-speak="' + escapeAttr(word) + '">소리 듣기</button>';
+  }
+
+  function escapeAttr(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+
+  function star(w) {
+    return state.review[bareWord(w.english).toLowerCase()]
+      ? '<div class="flag">⭐ 다시 보기</div>' : "";
+  }
+
+  function renderCard() {
+    const stage = document.getElementById("cardStage");
+    renderProgress();
+    if (state.done) {
+      stage.innerHTML =
+        '<div class="done">' +
+        "<h2>정말 잘했어요!</h2>" +
+        "<p>이 회차 단어를 모두 외웠어요. 이제 시험을 해 볼까요?</p>" +
+        '<a class="go" href="' + DATA.quiz + '">이 시험 보러 가기</a>' +
+        "</div>";
+      return;
+    }
+    const w = current();
+    if (!w) {
+      stage.innerHTML = "";
+      return;
+    }
+    const icon = w.icon
+      ? '<img class="pic" src="' + escapeAttr(w.icon) + '" alt="">'
+      : "";
+    stage.innerHTML =
+      '<div class="flip-wrap"><div class="flip" id="flip" role="button" tabindex="0" aria-label="카드 뒤집기">' +
+      '<div class="face front">' + star(w) + icon +
+      '<div class="ko">' + escapeAttr(w.korean) + "</div>" +
+      '<div class="hint">카드를 눌러 영어를 보세요</div></div>' +
+      '<div class="face back">' + star(w) +
+      '<div class="en">' + escapeAttr(w.english) + "</div>" +
+      '<div class="hint">' + escapeAttr(w.korean) + "</div>" +
+      speakBtn(w.english) + "</div></div></div>" +
+      '<div class="rate">' +
+      '<button type="button" class="yes" id="btnYes">알아요</button>' +
+      '<button type="button" class="no" id="btnNo">아직 몰라요</button>' +
+      "</div>";
+    const flip = document.getElementById("flip");
+    const setFlip = (on) => {
+      state.flipped = !!on;
+      flip.classList.toggle("is-back", state.flipped);
+    };
+    setFlip(false);
+    const toggle = () => setFlip(!state.flipped);
+    flip.addEventListener("click", (ev) => {
+      if (ev.target.closest("[data-speak]")) return;
+      toggle();
+    });
+    flip.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); }
+    });
+    stage.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        speak(btn.getAttribute("data-speak"));
+      });
+    });
+    document.getElementById("btnYes").addEventListener("click", () => rate(true));
+    document.getElementById("btnNo").addEventListener("click", () => rate(false));
+  }
+
+  function rate(knows) {
+    const w = current();
+    if (!w) return;
+    const eng = bareWord(w.english);
+    state.queue.shift();
+    if (knows) {
+      if (state.known.indexOf(eng) === -1) state.known.push(eng);
+    } else {
+      state.leftover.push(eng);
+    }
+    if (!state.queue.length) {
+      if (state.leftover.length) {
+        state.pass += 1;
+        state.queue = wordsByNames(state.leftover);
+        state.leftover = [];
+      } else {
+        state.done = true;
+      }
+    }
+    saveProgress(state);
+    renderCard();
+  }
+
+  function wordsByNames(names) {
+    const map = {};
+    state.words.forEach((w) => { map[bareWord(w.english)] = w; });
+    return names.map((n) => map[bareWord(n)]).filter(Boolean);
+  }
+
+  function renderList() {
+    const hide = document.getElementById("hideEn").checked;
+    document.getElementById("listCount").textContent = state.words.length + "개";
+    document.getElementById("listBody").innerHTML = state.words.map((w) => {
+      const review = state.review[bareWord(w.english).toLowerCase()];
+      const icon = w.icon ? '<img src="' + escapeAttr(w.icon) + '" alt="">' : "";
+      const starCell = review ? "⭐ " : "";
+      return '<tr class="' + (review ? "review" : "") + '">' +
+        "<td>" + icon + "</td>" +
+        '<td class="kow">' + starCell + escapeAttr(w.korean) + "</td>" +
+        '<td class="enw">' + escapeAttr(w.english) + "</td></tr>";
+    }).join("");
+    document.getElementById("screen-list").classList.toggle("hide-en", hide);
+  }
+
+  function showMode(list) {
+    state.list = !!list;
+    document.getElementById("tabCard").classList.toggle("on", !list);
+    document.getElementById("tabList").classList.toggle("on", list);
+    document.getElementById("screen-card").classList.toggle("hidden", list);
+    document.getElementById("screen-list").classList.toggle("hidden", !list);
+    if (list) renderList();
+    else renderCard();
+  }
+
+  function startFresh(wrongList) {
+    state.words = orderStudyWords(DATA.words, wrongList || []);
+    state.review = {};
+    (wrongList || []).forEach((w) => {
+      const k = bareWord(w).toLowerCase();
+      if (k) state.review[k] = true;
+    });
+    const saved = loadProgress();
+    const all = state.words.map((w) => bareWord(w.english));
+    const valid = saved && Array.isArray(saved.known);
+    if (valid && !saved.done) {
+      const known = (saved.known || []).filter((n) => all.indexOf(bareWord(n)) !== -1);
+      const leftover = (saved.leftover || []).filter((n) => all.indexOf(bareWord(n)) !== -1 && known.indexOf(bareWord(n)) === -1);
+      const remaining = all.filter((n) => known.indexOf(n) === -1 && leftover.indexOf(n) === -1);
+      // Prefer leftover (current pass misses) then not-yet-seen remaining, in study order
+      const ordered = orderStudyWords(state.words, leftover.concat(remaining))
+        .map((w) => bareWord(w.english))
+        .filter((n) => known.indexOf(n) === -1);
+      state.known = known;
+      state.leftover = [];
+      state.queue = wordsByNames(ordered);
+      state.pass = Math.max(1, Number(saved.pass) || 1);
+      state.done = !state.queue.length;
+    } else if (valid && saved.done && (saved.known || []).length >= all.length) {
+      state.known = all.slice();
+      state.queue = [];
+      state.leftover = [];
+      state.pass = Math.max(1, Number(saved.pass) || 1);
+      state.done = true;
+    } else {
+      state.known = [];
+      state.leftover = [];
+      state.queue = state.words.slice();
+      state.pass = 1;
+      state.done = false;
+    }
+    state.flipped = false;
+    saveProgress(state);
+  }
+
+  async function loadWrongs() {
+    try {
+      const res = await fetch(DATA.ledger, { cache: "no-store" });
+      if (!res.ok) return [];
+      const data = await res.json();
+      return uniqueWrongs(data.entries || []);
+    } catch (err) {
+      return [];
+    }
+  }
+
+  document.getElementById("tabCard").addEventListener("click", () => showMode(false));
+  document.getElementById("tabList").addEventListener("click", () => showMode(true));
+  document.getElementById("hideEn").addEventListener("change", renderList);
+  document.getElementById("btnReset").addEventListener("click", () => {
+    if (!confirm("처음부터 다시 외울까요?")) return;
+    clearProgress();
+    const wrongs = Object.keys(state.review);
+    startFresh(wrongs);
+    showMode(state.list);
+  });
+
+  (async function init() {
+    const wrongs = await loadWrongs();
+    startFresh(wrongs);
+    showMode(false);
+  })();
   </script>
 </body>
 </html>
@@ -1694,6 +2229,62 @@ def load_kids(cfg: dict) -> list[dict]:
     return seen
 
 
+
+def bare_study_word(value: str) -> str:
+    """Strip the 'word(선택)' marker used in quiz result emails."""
+    return re.sub(r"\s*\(선택\)\s*$", "", str(value or "").strip()).strip()
+
+
+def order_study_words(words: list[dict], wrong_words: list[str] | None = None) -> list[dict]:
+    """Put previously missed words first, keeping each group in original order."""
+    by_eng: dict[str, dict] = {}
+    for w in words or []:
+        key = bare_study_word(w.get("english") or "").lower()
+        if key and key not in by_eng:
+            by_eng[key] = w
+    used: set[str] = set()
+    first: list[dict] = []
+    for raw in wrong_words or []:
+        key = bare_study_word(raw).lower()
+        if not key or key in used or key not in by_eng:
+            continue
+        used.add(key)
+        first.append(by_eng[key])
+    rest = [w for w in (words or []) if bare_study_word(w.get("english") or "").lower() not in used]
+    return first + rest
+
+
+def render_study(round_info: dict, items: list[dict], kid: dict) -> str:
+    """Study (외우기) page for one kid and one round. No credits, no mail."""
+    label = round_info.get("shortLabel") or round_info.get("heading") or ""
+    slug = round_info["slug"]
+    topic = round_info.get("topic") or label
+    data = {
+        "kid": kid["name"],
+        "kidSlug": kid["slug"],
+        "slug": slug,
+        "round": label,
+        "topic": topic,
+        "quiz": f"../../quizzes/{slug}.html",
+        "ledger": "../../data/ledger.json",
+        "words": [
+            {
+                "english": w["english"],
+                "korean": w["korean"],
+                "icon": w.get("icon") or "",
+            }
+            for w in items
+        ],
+    }
+    html = STUDY_TEMPLATE
+    html = html.replace("__TITLE__", label)
+    html = html.replace("__KID__", kid["name"])
+    html = html.replace("__HOME__", "../")
+    html = html.replace("__QUIZ__", f"../../quizzes/{slug}.html")
+    html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    return html
+
+
 def render_index(kids: list[dict], rounds: list[dict]) -> str:
     cards = []
     for k in kids:
@@ -1715,12 +2306,15 @@ def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> st
     for r in mine:
         n = counts.get(r["slug"], 0)
         cards.append(
-            f'''      <a class="card" href="../quizzes/{r["slug"]}.html?name={kid["name"]}">
+            f'''      <div class="card">
         <div class="label">{r["shortLabel"]}</div>
         <h2>{r["topic"] or r["heading"]}</h2>
         <div class="meta">{n}문제</div>
-        <span class="go">시험 시작</span>
-      </a>'''
+        <div class="actions">
+          <a class="go study" href="{r["slug"]}/study.html">✨ 외우기</a>
+          <a class="go test" href="../quizzes/{r["slug"]}.html">시험 보기</a>
+        </div>
+      </div>'''
         )
     rounds_json = json.dumps(
         [
@@ -1786,6 +2380,15 @@ def build_all() -> None:
         out = ROOT / "quizzes" / f"{slug}.html"
         out.write_text(html, encoding="utf-8")
         print(f"Wrote {out} ({len(items)} words)")
+        if kid_name:
+            kslug = kid_slug(kid_name)
+            study_items = load_items(data, f"../../icons/{slug}", icons_dir)
+            sdir = ROOT / kslug / slug
+            sdir.mkdir(parents=True, exist_ok=True)
+            study_html = render_study(r, study_items, {"name": kid_name, "slug": kslug})
+            sout = sdir / "study.html"
+            sout.write_text(study_html, encoding="utf-8")
+            print(f"Wrote {sout} ({len(study_items)} words)")
     kids = load_kids(cfg)
     index = render_index(kids, cfg["rounds"])
     (ROOT / "index.html").write_text(index, encoding="utf-8")
