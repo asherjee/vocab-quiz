@@ -228,7 +228,7 @@
       });
       schedulePendingPoll(data);
       let entries = data.entries || [];
-      entries = entries.filter((e) => e.type !== "skip" && e.type !== "void" && e.name !== "system");
+      entries = entries.filter((e) => e.type !== "skip" && e.type !== "void" && e.type !== "studied" && e.name !== "system");
       if (filterName) entries = entries.filter((e) => e.name === filterName);
       entries = entries.slice(-20).reverse();
       log.innerHTML = entries.length ? entries.map(renderEntry).join("") : "아직 기록이 없어요.";

@@ -37,6 +37,17 @@
       "kid": "Joy"
     },
     {
+      "slug": "unit14",
+      "heading": "Unit 14",
+      "shortLabel": "Unit 14",
+      "topic": "Unit 14",
+      "kid": "Ian",
+      "name_mode": "select",
+      "names": [
+        "Ian"
+      ]
+    },
+    {
       "slug": "unit15",
       "heading": "Unit 15",
       "shortLabel": "Unit 15",

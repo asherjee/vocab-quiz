@@ -523,6 +523,11 @@ __CREDIT_JS__
     const everTaken = {};
     let rewardedToday = 0;
     let reviewToday = false;
+    // Rounds marked "studied" (already studied before they were added) are past rounds:
+    // practice, not a new rewarded test. They never lock a round today or use a reward slot.
+    entries.forEach((e) => {
+      if (e.name === NAME && e.type === "studied" && e.round && (e.date || "") <= today) everTaken[e.round] = true;
+    });
     mine.forEach((e) => {
       if (typeof creditIsTodayReview === "function" && creditIsTodayReview(e.round)) {
         if (e.date === today) reviewToday = true;

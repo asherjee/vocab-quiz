@@ -230,6 +230,14 @@ def kid_round_labels(name: str, cfg: dict[str, Any] | None = None) -> list[str] 
     return labels or None
 
 
+# A `studied` entry is a zero-credit marker: "this round was already studied
+# before it was added to the site". It counts as a past attempt (practice/review
+# eligible, never a new rewarded test) but is never earn/bonus: no credits, no
+# daily reward slot, no "taken today" lock.
+STUDIED_TYPE = "studied"
+PAST_ATTEMPT_TYPES = ("earn", STUDIED_TYPE)
+
+
 def ratio_of(first_score: str | None) -> float:
     m = re.match(r"^\s*(\d+)\s*/\s*(\d+)\s*$", str(first_score or ""))
     if not m or int(m.group(2)) == 0:
@@ -241,7 +249,7 @@ def attempts_before(data: dict[str, Any], name: str, day: str) -> dict[str, dict
     """Last attempt per (non-mix) round using only entries dated before `day`."""
     out: dict[str, dict[str, Any]] = {}
     for e in data.get("entries", []):
-        if e.get("name") != name or e.get("type") != "earn" or not e.get("round"):
+        if e.get("name") != name or e.get("type") not in PAST_ATTEMPT_TYPES or not e.get("round"):
             continue
         if is_mix_label(e["round"]):
             continue
@@ -281,24 +289,29 @@ def assigned_review(
 
 
 def round_taken_before(data: dict[str, Any], name: str, label: str, day: str) -> bool:
+    """True if `label` counts as an already-done round before taking it on `day`.
+
+    A real `earn` entry counts from the next day (the same day is the "once per
+    day" rule). A `studied` marker (the round was studied before it was put on
+    the site) counts from its own date, so the round is practice right away.
+    """
     for e in data.get("entries", []):
-        if (
-            e.get("name") == name
-            and e.get("round") == label
-            and e.get("type") == "earn"
-            and e.get("date", "") < day
-        ):
+        if e.get("name") != name or e.get("round") != label:
+            continue
+        if e.get("type") == "earn" and e.get("date", "") < day:
+            return True
+        if e.get("type") == STUDIED_TYPE and e.get("date", "") <= day:
             return True
     return False
 
 
 def round_taken_on_or_before(data: dict[str, Any], name: str, label: str, day: str) -> bool:
-    """True if this named round was taken on or before `day` (inclusive)."""
+    """True if this named round was taken (or marked studied) on or before `day`."""
     for e in data.get("entries", []):
         if (
             e.get("name") == name
             and e.get("round") == label
-            and e.get("type") == "earn"
+            and e.get("type") in PAST_ATTEMPT_TYPES
             and e.get("date", "") <= day
         ):
             return True
@@ -1641,6 +1654,60 @@ def cmd_box_given(args: argparse.Namespace, path: Path) -> int:
     return 0 if result.get("ok") else 1
 
 
+def mark_studied(
+    data: dict[str, Any],
+    *,
+    name: str,
+    round_label: str,
+    day: str,
+    note: str = "",
+) -> tuple[dict[str, Any], bool]:
+    """Register `round_label` as already studied for `name` (0 credits). Idempotent."""
+    for e in data.get("entries", []):
+        if e.get("name") == name and e.get("round") == round_label and e.get("type") == STUDIED_TYPE:
+            return e, False
+    ensure_child(data, name)
+    entry = add_entry(
+        data,
+        name=name,
+        typ=STUDIED_TYPE,
+        credits=0,
+        note=note or f"{round_label} 이미 공부한 회차 (복습용, 크레딧 없음)",
+        day=day,
+        time=now_seoul().strftime("%H:%M"),
+        round_label=round_label,
+        kind="studied",
+    )
+    return entry, True
+
+
+def cmd_studied(args: argparse.Namespace, path: Path) -> int:
+    data = load_ledger(path)
+    day = (args.date or today_seoul()).strip()
+    labels = kid_round_labels(args.name) or []
+    if labels and args.round not in labels:
+        print(f"경고: {args.round} 은(는) rounds.json 에 {args.name}의 회차로 없어요.", file=sys.stderr)
+    entry, created = mark_studied(
+        data, name=args.name, round_label=args.round, day=day, note=args.note or ""
+    )
+    if created:
+        save_ledger(data, path)
+    print_result("공부한 회차", {
+        "ok": True,
+        "created": created,
+        "reason": (
+            f"{args.name}의 {args.round}은(는) 이미 공부한 회차로 표시했어요. "
+            "처음 보는 시험이 아니라 연습이고, 다음 날부터 오늘의 복습에 들어가요. 크레딧은 없어요."
+            if created else f"이미 표시돼 있어요 (id {entry.get('id')})."
+        ),
+        "id": entry.get("id"),
+        "date": entry.get("date"),
+    })
+    if created and args.push and path == LEDGER_PATH:
+        git_push_ledger(path)
+    return 0
+
+
 def cmd_show(args: argparse.Namespace, path: Path) -> int:
     data = load_ledger(path)
     print(format_show(data, args.name))
@@ -1705,6 +1772,16 @@ def build_parser() -> argparse.ArgumentParser:
     bg.add_argument("--milestone", type=int, required=True)
     bg.add_argument("--date", default=None)
     bg.set_defaults(func=cmd_box_given)
+
+    st = sub.add_parser(
+        "studied",
+        help="Mark a round as already studied (0 credits): practice now, 오늘의 복습 from the next day",
+    )
+    st.add_argument("--name", required=True)
+    st.add_argument("--round", required=True)
+    st.add_argument("--date", default=None, help="YYYY-MM-DD (default: today, Seoul)")
+    st.add_argument("--note", default="")
+    st.set_defaults(func=cmd_studied)
 
     h = sub.add_parser("show", help="Show balances and recent entries")
     h.add_argument("--name", default=None)

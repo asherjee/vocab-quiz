@@ -429,6 +429,86 @@ def test_quiz_state_and_copy_js() -> None:
     check("크레딧은 장부를 불러온 뒤에 안내할게요" in out["noLedger"]["copy"]["startCount"], out["noLedger"]["copy"]["startCount"])
 
 
+def test_studied_round_is_review_only() -> None:
+    """A 'studied' marker makes a round a past round: practice, never new, review-eligible."""
+    labels = ["Unit 14", "Unit 15", "Unit 16"]
+    d = fresh()
+    rec(d, name="Ian", round_label="Unit 15", first_score=25, total=25, session_id="i15",
+        day="2026-12-07", kid_rounds=labels)
+    bal = d["children"]["Ian"]["balance"]
+    entry, created = L.mark_studied(d, name="Ian", round_label="Unit 14", day="2026-12-07")
+    check(created and entry["type"] == "studied" and entry["credits"] == 0, entry)
+    check(d["children"]["Ian"]["balance"] == bal, "studied marker never changes the balance")
+    again, created2 = L.mark_studied(d, name="Ian", round_label="Unit 14", day="2026-12-07")
+    check(created2 is False and again["id"] == entry["id"], "marking twice is idempotent")
+    check(L.lifetime_earned(d, "Ian") == bal, "studied marker adds no lifetime credits")
+    check(L.rewarded_rounds_today(d, "Ian", "2026-12-07") == ["Unit 15"], "no reward slot used")
+    # Unit 14 is a past round from the day it is marked, so it is practice today
+    check(L.round_taken_before(d, "Ian", "Unit 14", "2026-12-07"), "practice, not new, even today")
+    check(L.round_taken_on_or_before(d, "Ian", "Unit 14", "2026-12-07"), "review-format today")
+    check(not L.round_taken_before(d, "Ian", "Unit 16", "2026-12-07"), "other rounds stay new")
+    r = rec(d, name="Ian", round_label="Unit 14", first_score=25, total=25, session_id="i14",
+            day="2026-12-07", kid_rounds=labels)
+    check(r["kind"] == "practice" and r["total_awarded"] == 0, r)
+    check(d["children"]["Ian"]["balance"] == bal, "perfect Unit 14 earns nothing")
+    # not part of today's review (frozen at start of day), but the center from tomorrow
+    d2 = fresh()
+    rec(d2, name="Ian", round_label="Unit 15", first_score=25, total=25, session_id="j15",
+        day="2026-12-07", kid_rounds=labels)
+    L.mark_studied(d2, name="Ian", round_label="Unit 14", day="2026-12-07")
+    check(L.assigned_review(d2, "Ian", "2026-12-07", labels) is None, "no review today")
+    check(L.assigned_review(d2, "Ian", "2026-12-08", labels) == "Unit 14", "Unit 14 is the review center tomorrow")
+    pool = [{"english": "k%d" % i, "korean": "k", "round": "Unit 14"} for i in range(25)]
+    pool += [{"english": "f%d" % i, "korean": "f", "round": "Unit 15"} for i in range(25)]
+    plan = L.review_plan(d2, "Ian", "2026-12-08", labels, pool)
+    rounds = {w["round"] for w in plan}
+    check(len(plan) == 20 and rounds == {"Unit 14", "Unit 15"}, f"mixed review of both: {rounds} {len(plan)}")
+    # after Unit 14 is reviewed it goes to the back of the rotation
+    rec(d2, name="Ian", round_label="오늘의 복습", first_score=19, total=20, session_id="r1",
+        day="2026-12-08", kid_rounds=labels)
+    check(L.assigned_review(d2, "Ian", "2026-12-09", labels) == "Unit 15", "rotation moves on")
+
+
+def test_studied_round_js_parity() -> None:
+    node = shutil.which("node")
+    if not node:
+        print("        (node not found, skipping)")
+        return
+    import credit_js
+
+    labels = ["Unit 14", "Unit 15", "Unit 16"]
+    d = fresh()
+    rec(d, name="Ian", round_label="Unit 15", first_score=24, total=25, session_id="p15",
+        day="2026-12-07", kid_rounds=labels)
+    L.mark_studied(d, name="Ian", round_label="Unit 14", day="2026-12-07")
+    script = (
+        credit_js.CREDIT_JS + "\n"
+        "const entries = " + json.dumps(d["entries"], ensure_ascii=False) + ";\n"
+        "const labels = " + json.dumps(labels) + ";\n"
+        "function row(label, day) {\n"
+        "  const st = creditQuizState(entries, 'Ian', label, day, true);\n"
+        "  return {st: st, copy: creditStartCopy(st, {n: 25, nType: 18, nChoice: 7}).startCount,\n"
+        "    est: creditEstimateAward(entries, 'Ian', label, 25, 25, day, labels, true)};\n"
+        "}\n"
+        "console.log(JSON.stringify({\n"
+        "  u14: row('Unit 14', '2026-12-07'),\n"
+        "  u16: row('Unit 16', '2026-12-07'),\n"
+        "  rev: [creditAssignedReview(entries, 'Ian', '2026-12-07', labels),\n"
+        "        creditAssignedReview(entries, 'Ian', '2026-12-08', labels)],\n"
+        "}));\n"
+    )
+    out = json.loads(_run_node(script))
+    u14 = out["u14"]
+    check(u14["st"]["kind"] == "practice" and u14["st"]["reason"] == "practice", u14["st"])
+    check("이미 본 시험이라 연습이에요. 연습이라 크레딧은 없어요" in u14["copy"], u14["copy"])
+    check("맞히면 크레딧을 받아요" not in u14["copy"], u14["copy"])
+    check(not u14["est"]["credits"], f"no credit estimate for a studied round: {u14['est']}")
+    check(out["u16"]["st"]["kind"] == "new", out["u16"]["st"])
+    check(out["rev"] == [None, "Unit 14"], out["rev"])
+    py = [L.assigned_review(d, "Ian", day, labels) for day in ("2026-12-07", "2026-12-08")]
+    check(out["rev"] == py, f"js {out['rev']} vs py {py}")
+
+
 def run_tests() -> int:
     tests = [
         test_threshold_and_bonus,
@@ -471,6 +551,8 @@ def run_tests() -> int:
         test_is_review_includes_today,
         test_quiz_state_and_copy_js,
         test_apps_script_validation_and_sync,
+        test_studied_round_is_review_only,
+        test_studied_round_js_parity,
     ] + run_study_tests()
     passed = 0
     failed = 0

@@ -19,10 +19,20 @@
   function creditBareWord(w) {
     return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
   }
+  // "studied" = round already studied before it was put on the site (0 credits).
+  // It counts as a past attempt (practice / 오늘의 복습), never as earn/bonus.
+  function creditIsPastAttemptType(type) {
+    return type === "earn" || type === "studied";
+  }
+  function creditStudiedOnOrBefore(entries, name, roundLabel, day) {
+    return (entries || []).some((e) => (
+      e.name === name && e.type === "studied" && e.round === roundLabel && (!day || (e.date || "") <= day)
+    ));
+  }
   function creditRoundTakenOnOrBefore(entries, name, roundLabel, day) {
     if (!roundLabel) return false;
     return (entries || []).some((e) => {
-      if (e.name !== name || e.type !== "earn" || !e.round) return false;
+      if (e.name !== name || !creditIsPastAttemptType(e.type) || !e.round) return false;
       if (creditIsMix(e.round) || creditIsTodayReview(e.round)) return false;
       if (day && !((e.date || "") <= day)) return false;
       return e.round === roundLabel;
@@ -169,7 +179,7 @@
   function creditAttempts(entries, name, beforeDay) {
     const out = {};
     (entries || []).forEach((e) => {
-      if (e.name !== name || e.type !== "earn" || !e.round) return;
+      if (e.name !== name || !creditIsPastAttemptType(e.type) || !e.round) return;
       if (creditIsMix(e.round)) return;
       if (!((e.date || "") < beforeDay)) return;
       let label = e.round;
@@ -416,7 +426,7 @@
       return out;
     }
     const att = creditAttempts(entries, name, day);
-    if (roundLabel && att[roundLabel]) {
+    if (roundLabel && (att[roundLabel] || creditStudiedOnOrBefore(entries, name, roundLabel, day))) {
       out.credits = 0;
       out.reason = "practice";
       return out;

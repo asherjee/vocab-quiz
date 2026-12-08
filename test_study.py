@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 ROUNDS = [
     ("joy", "day33", "DAY 33", 30),
     ("joy", "day34", "DAY 34", 30),
+    ("ian", "unit14", "Unit 14", 25),
     ("ian", "unit15", "Unit 15", 25),
 ]
 

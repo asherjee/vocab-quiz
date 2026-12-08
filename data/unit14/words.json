@@ -1,0 +1,413 @@
+{
+  "unit": 14,
+  "title": "Unit 14",
+  "book_range": [
+    326,
+    350
+  ],
+  "shuffle_seed": 14,
+  "words": [
+    {
+      "no": 326,
+      "english": "kit",
+      "korean": "(도구·장비) 세트",
+      "card_korean": "(도구·장비) 세트",
+      "part-of-speech": "n.",
+      "emoji": "🧰"
+    },
+    {
+      "no": 327,
+      "english": "truth",
+      "korean": "사실, 진리",
+      "card_korean": "사실, 진리",
+      "part-of-speech": "n.",
+      "emoji": "✅"
+    },
+    {
+      "no": 328,
+      "english": "western",
+      "korean": "서쪽의 / 서양의",
+      "card_korean": "서쪽의; 서양의",
+      "part-of-speech": "adj.",
+      "emoji": "🌇"
+    },
+    {
+      "no": 329,
+      "english": "mood",
+      "korean": "기분, 분위기",
+      "card_korean": "기분, 분위기",
+      "part-of-speech": "n.",
+      "emoji": "😌"
+    },
+    {
+      "no": 330,
+      "english": "historic",
+      "korean": "역사적으로 중요한",
+      "card_korean": "역사적으로 중요한",
+      "part-of-speech": "adj.",
+      "emoji": "🏛️"
+    },
+    {
+      "no": 331,
+      "english": "gravity",
+      "korean": "중력",
+      "card_korean": "중력",
+      "part-of-speech": "n.",
+      "emoji": "🍎"
+    },
+    {
+      "no": 332,
+      "english": "whisker",
+      "korean": "(고양이 등의) 수염",
+      "card_korean": "(고양이 등의) 수염",
+      "part-of-speech": "n.",
+      "emoji": "🐱"
+    },
+    {
+      "no": 333,
+      "english": "forgive",
+      "korean": "용서하다",
+      "card_korean": "용서하다",
+      "part-of-speech": "v.",
+      "emoji": "🤗"
+    },
+    {
+      "no": 334,
+      "english": "sum",
+      "korean": "액수, 합계",
+      "card_korean": "액수, 합계",
+      "part-of-speech": "n.",
+      "emoji": "➕"
+    },
+    {
+      "no": 335,
+      "english": "gain",
+      "korean": "얻다",
+      "card_korean": "얻다",
+      "part-of-speech": "v.",
+      "emoji": "📈"
+    },
+    {
+      "no": 336,
+      "english": "quit",
+      "korean": "그만두다",
+      "card_korean": "그만두다",
+      "part-of-speech": "v.",
+      "emoji": "🚭"
+    },
+    {
+      "no": 337,
+      "english": "household",
+      "korean": "가정, 가족",
+      "card_korean": "가정, 가족",
+      "part-of-speech": "n.",
+      "emoji": "👨‍👩‍👧‍👦"
+    },
+    {
+      "no": 338,
+      "english": "cast",
+      "korean": "던지다 / 깁스",
+      "card_korean": "던지다; 깁스",
+      "part-of-speech": "v./n.",
+      "emoji": "🎣"
+    },
+    {
+      "no": 339,
+      "english": "popularity",
+      "korean": "인기",
+      "card_korean": "인기",
+      "part-of-speech": "n.",
+      "emoji": "🌟"
+    },
+    {
+      "no": 340,
+      "english": "customer",
+      "korean": "손님, 고객",
+      "card_korean": "손님, 고객",
+      "part-of-speech": "n.",
+      "emoji": "🛍️"
+    },
+    {
+      "no": 341,
+      "english": "fearless",
+      "korean": "용감한, 두려움이 없는",
+      "card_korean": "용감한, 두려움이 없는",
+      "part-of-speech": "adj.",
+      "emoji": "🦁"
+    },
+    {
+      "no": 342,
+      "english": "celebrity",
+      "korean": "유명인, 연예인",
+      "card_korean": "유명인, 연예인",
+      "part-of-speech": "n.",
+      "emoji": "📸"
+    },
+    {
+      "no": 343,
+      "english": "plumber",
+      "korean": "배관공",
+      "card_korean": "배관공",
+      "part-of-speech": "n.",
+      "emoji": "🚰"
+    },
+    {
+      "no": 344,
+      "english": "spring",
+      "korean": "봄 / 샘",
+      "card_korean": "봄; 샘",
+      "part-of-speech": "n.",
+      "emoji": "🌸"
+    },
+    {
+      "no": 345,
+      "english": "tide",
+      "korean": "조수(밀물과 썰물)",
+      "card_korean": "조수(밀물과 썰물)",
+      "part-of-speech": "n.",
+      "emoji": "🌊"
+    },
+    {
+      "no": 346,
+      "english": "architecture",
+      "korean": "건축(학)",
+      "card_korean": "건축(학)",
+      "part-of-speech": "n.",
+      "emoji": "📐"
+    },
+    {
+      "no": 347,
+      "english": "various",
+      "korean": "다양한, 여러 가지의",
+      "card_korean": "다양한, 여러 가지의",
+      "part-of-speech": "adj.",
+      "emoji": "🌈"
+    },
+    {
+      "no": 348,
+      "english": "mean",
+      "korean": "의미하다 / 비열한, 성질이 나쁜",
+      "card_korean": "의미하다; 비열한, 성질이 나쁜",
+      "part-of-speech": "v./adj.",
+      "emoji": "💭"
+    },
+    {
+      "no": 349,
+      "english": "pride",
+      "korean": "자부심",
+      "card_korean": "자부심",
+      "part-of-speech": "n.",
+      "emoji": "🏅"
+    },
+    {
+      "no": 350,
+      "english": "especially",
+      "korean": "특히",
+      "card_korean": "특히",
+      "part-of-speech": "adv.",
+      "emoji": "❗"
+    }
+  ],
+  "test_order": [
+    {
+      "number": 1,
+      "english": "kit",
+      "korean": "(도구·장비) 세트",
+      "test_korean": "(도구·장비) 세트",
+      "pos": "n.",
+      "no": 326
+    },
+    {
+      "number": 2,
+      "english": "especially",
+      "korean": "특히",
+      "test_korean": "특히",
+      "pos": "adv.",
+      "no": 350
+    },
+    {
+      "number": 3,
+      "english": "gravity",
+      "korean": "중력",
+      "test_korean": "중력",
+      "pos": "n.",
+      "no": 331
+    },
+    {
+      "number": 4,
+      "english": "cast",
+      "korean": "던지다 / 깁스",
+      "test_korean": "던지다; 깁스",
+      "pos": "v./n.",
+      "no": 338
+    },
+    {
+      "number": 5,
+      "english": "plumber",
+      "korean": "배관공",
+      "test_korean": "배관공",
+      "pos": "n.",
+      "no": 343
+    },
+    {
+      "number": 6,
+      "english": "household",
+      "korean": "가정, 가족",
+      "test_korean": "가정, 가족",
+      "pos": "n.",
+      "no": 337
+    },
+    {
+      "number": 7,
+      "english": "fearless",
+      "korean": "용감한, 두려움이 없는",
+      "test_korean": "용감한, 두려움이 없는",
+      "pos": "adj.",
+      "no": 341
+    },
+    {
+      "number": 8,
+      "english": "truth",
+      "korean": "사실, 진리",
+      "test_korean": "사실, 진리",
+      "pos": "n.",
+      "no": 327
+    },
+    {
+      "number": 9,
+      "english": "various",
+      "korean": "다양한, 여러 가지의",
+      "test_korean": "다양한, 여러 가지의",
+      "pos": "adj.",
+      "no": 347
+    },
+    {
+      "number": 10,
+      "english": "whisker",
+      "korean": "(고양이 등의) 수염",
+      "test_korean": "(고양이 등의) 수염",
+      "pos": "n.",
+      "no": 332
+    },
+    {
+      "number": 11,
+      "english": "customer",
+      "korean": "손님, 고객",
+      "test_korean": "손님, 고객",
+      "pos": "n.",
+      "no": 340
+    },
+    {
+      "number": 12,
+      "english": "popularity",
+      "korean": "인기",
+      "test_korean": "인기",
+      "pos": "n.",
+      "no": 339
+    },
+    {
+      "number": 13,
+      "english": "historic",
+      "korean": "역사적으로 중요한",
+      "test_korean": "역사적으로 중요한",
+      "pos": "adj.",
+      "no": 330
+    },
+    {
+      "number": 14,
+      "english": "pride",
+      "korean": "자부심",
+      "test_korean": "자부심",
+      "pos": "n.",
+      "no": 349
+    },
+    {
+      "number": 15,
+      "english": "quit",
+      "korean": "그만두다",
+      "test_korean": "그만두다",
+      "pos": "v.",
+      "no": 336
+    },
+    {
+      "number": 16,
+      "english": "western",
+      "korean": "서쪽의 / 서양의",
+      "test_korean": "서쪽의; 서양의",
+      "pos": "adj.",
+      "no": 328
+    },
+    {
+      "number": 17,
+      "english": "gain",
+      "korean": "얻다",
+      "test_korean": "얻다",
+      "pos": "v.",
+      "no": 335
+    },
+    {
+      "number": 18,
+      "english": "spring",
+      "korean": "봄 / 샘",
+      "test_korean": "봄; 샘",
+      "pos": "n.",
+      "no": 344
+    },
+    {
+      "number": 19,
+      "english": "sum",
+      "korean": "액수, 합계",
+      "test_korean": "액수, 합계",
+      "pos": "n.",
+      "no": 334
+    },
+    {
+      "number": 20,
+      "english": "forgive",
+      "korean": "용서하다",
+      "test_korean": "용서하다",
+      "pos": "v.",
+      "no": 333
+    },
+    {
+      "number": 21,
+      "english": "celebrity",
+      "korean": "유명인, 연예인",
+      "test_korean": "유명인, 연예인",
+      "pos": "n.",
+      "no": 342
+    },
+    {
+      "number": 22,
+      "english": "architecture",
+      "korean": "건축(학)",
+      "test_korean": "건축(학)",
+      "pos": "n.",
+      "no": 346
+    },
+    {
+      "number": 23,
+      "english": "mean",
+      "korean": "의미하다 / 비열한, 성질이 나쁜",
+      "test_korean": "의미하다; 비열한, 성질이 나쁜",
+      "pos": "v./adj.",
+      "no": 348
+    },
+    {
+      "number": 24,
+      "english": "tide",
+      "korean": "조수(밀물과 썰물)",
+      "test_korean": "조수(밀물과 썰물)",
+      "pos": "n.",
+      "no": 345
+    },
+    {
+      "number": 25,
+      "english": "mood",
+      "korean": "기분, 분위기",
+      "test_korean": "기분, 분위기",
+      "pos": "n.",
+      "no": 329
+    }
+  ]
+}
