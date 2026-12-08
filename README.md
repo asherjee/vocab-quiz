@@ -68,6 +68,8 @@ python3 ledger.py selftest
 
 ## 아이콘
 
+**아이콘은 암기 단어장(카드·외우기 페이지)에만 넣어요. 시험지(PDF·답안지)와 HTML 시험·복습·재시험 화면에는 이미지나 아이콘을 넣지 않아요** (`build.py` `render_quiz`가 퀴즈 데이터에서 `icon`을 제거하고, `make_printables.py`의 `make_test`와 `make_quiz.py`도 아이콘을 쓰지 않아요).
+
 아이콘은 [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0)를 사용합니다.
 
 ## 바로 기록 (Google Apps Script)

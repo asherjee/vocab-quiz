@@ -5,7 +5,7 @@ Rebuild everything from rounds.json + data/<slug>/:
   python3 build.py
 
 Every round also gets a per-kid study page at <kid>/<slug>/study.html.
-Future rounds added with --kid (or the Thu/Sun routine) get one automatically.
+Future rounds added with --kid (or the schedule routine: Joy Tue/Thu, Ian Wed/Sat) get one automatically.
 
 Add a new round, then rebuild:
   python3 build.py --from /workspace/vocab/day35 --slug day35 \\
@@ -1276,7 +1276,6 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     }
     .q.ok .q-num { background: var(--ok); }
     .q.bad .q-num { background: var(--bad); }
-    .q-icon { width: 36px; height: 36px; flex: 0 0 auto; object-fit: contain; }
     .q-ko {
       font-size: 1.2rem;
       font-weight: 600;
@@ -1502,7 +1501,6 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       </div>
     </section>
 
-    <footer class="note">아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
   <div class="toast" id="toast" role="status"></div>
 
@@ -1727,14 +1725,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
         en.textContent = w.english;
         top.appendChild(en);
       } else {
-        if (w.icon) {
-          const img = document.createElement("img");
-          img.className = "q-icon";
-          img.src = w.icon;
-          img.alt = "";
-          img.draggable = false;
-          top.appendChild(img);
-        }
+        // 시험에는 이미지/아이콘을 넣지 않아요 (아이콘은 암기 단어장에만).
         const ko = document.createElement("div");
         ko.className = "q-ko";
         ko.textContent = w.korean;
@@ -2333,7 +2324,7 @@ __CREDIT_JS__
           return;
         }
         DATA.words = picked.map((w) => ({
-          english: w.english, korean: w.korean, icon: w.icon, round: w.round
+          english: w.english, korean: w.korean, round: w.round
         }));
       } catch (err) {
         $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
@@ -2386,7 +2377,7 @@ def render_quiz(
     label = round_meta["shortLabel"]
     words = []
     for it in items:
-        row = dict(it)
+        row = {k: v for k, v in it.items() if k != "icon"}  # 시험에는 아이콘 없음
         row["round"] = label
         words.append(row)
     data = {
@@ -2401,7 +2392,7 @@ def render_quiz(
         "accessKey": access_key,
         "appsScriptUrl": apps_script_url_from_cfg(),
         "words": words,
-        "pool": pool if pool is not None else words,
+        "pool": [{k: v for k, v in w.items() if k != "icon"} for w in (pool if pool is not None else words)],
         "labels": labels or [label],
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
@@ -2427,9 +2418,8 @@ def build_pool(rounds_of_kid: list[dict]) -> list[dict]:
         data = json.loads((ROOT / "data" / slug / "words.json").read_text(encoding="utf-8"))
         items = load_items(data, f"../icons/{slug}", ROOT / "data" / slug / "icons")
         for it in items:
+            # 시험(퀴즈) 풀에는 아이콘을 넣지 않아요: 아이콘은 암기 단어장 전용.
             row = {"english": it["english"], "korean": it["korean"], "round": r["shortLabel"]}
-            if it.get("icon"):
-                row["icon"] = it["icon"]
             pool.append(row)
     return pool
 

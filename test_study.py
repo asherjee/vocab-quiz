@@ -136,4 +136,22 @@ def run_study_tests() -> list:
         test_study_page_has_flashcard_features,
         test_kid_pages_put_study_before_quiz,
         test_order_study_words_flags_first,
+        test_quizzes_have_no_icons,
     ]
+
+
+def test_quizzes_have_no_icons() -> None:
+    """Tests (incl. review) never show images/icons; only study pages do."""
+    quizzes = sorted((build.ROOT / "quizzes").glob("*.html"))
+    assert quizzes
+    for q in quizzes:
+        html = q.read_text(encoding="utf-8")
+        assert "q-icon" not in html, q.name
+        assert '"icon"' not in html, q.name
+        assert "../icons/" not in html, q.name
+        assert "Twemoji" not in html, q.name
+    for kid in ("ian", "joy"):
+        review = build.ROOT / kid / "review.html"
+        if review.is_file():
+            html = review.read_text(encoding="utf-8")
+            assert '"icon"' not in html and "q-icon" not in html, review.name
