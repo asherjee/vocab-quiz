@@ -597,12 +597,16 @@
         if (!ROUNDS.some(function(r){ return r.label === key; })) return;
         var badge = document.createElement("span");
         badge.hidden = true;
+        badge.className = "official-status-badge";
         anchor.appendChild(badge);
         indexLabels.set(key,badge);
       });
     }
-    function textFor(value) {
+    function textFor(value, data, label) {
       if (value === true) return "크레딧을 받을 수 있어요";
+      if (value === false && data && data.submitted && data.submitted[label] === false &&
+          !(typeof window.vocabWasSubmitted === "function" && window.vocabWasSubmitted(label)))
+        return "오늘 크레딧 한도 도달";
       if (value === false) return "크레딧을 받을 수 없어요";
       return "";
     }
@@ -614,8 +618,8 @@
     function annotate(data) {
       indexLabels.forEach(function(badge,label) {
         var value = statusValue(data,label);
-        badge.textContent = textFor(value);
-        badge.className = "badge " + (value === true ? "reward" : "none");
+        badge.textContent = textFor(value, data, label);
+        badge.className = "official-status-badge badge " + (value === true ? "reward" : "none");
         badge.hidden = typeof value !== "boolean";
       });
     }
@@ -640,7 +644,7 @@
             var b = data.today === null ? "오늘 크레딧 집계 중" : "오늘 +" + data.today.toLocaleString("ko-KR") + "개";
             if (m.balance.textContent !== a) m.balance.textContent = a;
             if (m.today.textContent !== b) m.today.textContent = b;
-            m.status.textContent = textFor(statusValue(data, DATA.shortLabel));
+            m.status.textContent = textFor(statusValue(data, DATA.shortLabel), data, DATA.shortLabel);
             m.card.hidden = false;
             m.card.style.display = "flex";
           });
@@ -724,7 +728,13 @@
         test.tabIndex = -1;
         test.style.opacity = ".5";
         test.style.cursor = "not-allowed";
-        if (!card.querySelector(".official-taken-note")) mark(card);
+        var labelBox = card.querySelector(".label");
+        var chip = labelBox && labelBox.querySelector(".official-status-badge");
+        if (chip) {
+          chip.textContent = message;
+          chip.className = "official-status-badge badge none";
+          chip.hidden = false;
+        } else if (labelBox) { mark(labelBox); }
       });
     }
     if (official) {
