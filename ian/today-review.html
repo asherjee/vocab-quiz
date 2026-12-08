@@ -418,7 +418,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="../boxes-config.js"></script>
-  <script src="../gem.js?v=ian-review-reopen"></script>
+  <script src="../gem.js?v=ian-review-credit"></script>
   <script src="./review-rounds.js?v=ian25"></script>
   <script>
   const DATA = {"heading":"오늘의 복습","shortLabel":"오늘의 복습","subjectLabel":"오늘의 복습","topic":"오늘의 복습","nameMode":"select","names":["Ian"],"kid":"Ian","kidSlug":"ian","review":true,"reviewSize":20,"labels":["Unit 14","Unit 15"],"pool":[],"web3forms":"https://api.web3forms.com/submit","accessKey":"54b35d3b-4e52-4630-808e-f6dc9e3220b0","appsScriptUrl":"https://script.google.com/macros/s/AKfycbxmopTO98qql2KP3VQNxBT6oMrhBdw-Hr8bm7H1KlNtbTedJpTJ8QUs3s0QH-CDFUsf/exec","words":[]};
@@ -1838,7 +1838,7 @@
         return;
       }
       const condition = complete ? " · 오늘 복습 완료"
-        : reviewRetry ? " · 다시 응시 가능 · 추가 크레딧 없음"
+        : reviewRetry ? " · 다시 응시 가능 · 크레딧을 받을 수 있어요"
         : rewarded === true ? " · 크레딧을 받을 수 있어요"
         : rewarded === false ? " · 오늘 크레딧 한도 도달" : " · 크레딧 확인 중";
       $("startCount").textContent = DATA.selectedLabels.join(" + ") + " · " + DATA.words.length + "문제" + condition;

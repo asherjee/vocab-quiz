@@ -683,20 +683,20 @@
         parent.before(block);
       }
     }
-    var reviewRetryKey = "vocab-review-retry:p1:2026-12-08";
+    var reviewRetryKey = "vocab-review-retry-reward:p1:2026-12-08";
     var reviewRetryUsed = false;
     function showJoyReview(data) {
       var r = data && data.review;
       if (!r) return;
       var used = reviewRetryUsed;
       try { used = used || localStorage.getItem(reviewRetryKey) === "1"; } catch (_) {}
-      if (slot === "p1" && r.day === "2026-12-08" && r.done && !used)
-        r = Object.assign({}, r, {done:false, canEarn:false, retry:true});
+      if (slot === "p1" && r.day === "2026-12-08" && r.canEarn && !r.done)
+        r = Object.assign({}, r, {done:used, canEarn:!used, retry:!used});
       window.vocabJoyReviewStatus = r;
       window.dispatchEvent(new CustomEvent("vocab-joy-review-state",{detail:r}));
       if (!joyReviewCard) return;
       joyReviewLabel.textContent = r.rounds.join(" + ") + " · " + r.total + "문제 · " +
-        (r.done ? "오늘 복습 완료" : r.retry ? "다시 응시 가능 · 추가 크레딧 없음" : r.canEarn ? "크레딧을 받을 수 있어요" : "오늘 크레딧 한도 도달");
+        (r.done ? "오늘 복습 완료" : r.retry ? "다시 응시 가능 · 크레딧을 받을 수 있어요" : r.canEarn ? "크레딧을 받을 수 있어요" : "오늘 크레딧 한도 도달");
       if (r.done) {
         joyReviewAction.removeAttribute("href");
         joyReviewAction.setAttribute("aria-disabled","true");
