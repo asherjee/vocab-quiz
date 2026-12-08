@@ -685,6 +685,7 @@ def test_near_perfect_bonus_js_parity() -> None:
 def run_tests() -> int:
     tests = [
         test_threshold_and_bonus,
+        test_parse_stamp_single_digit_hour,
         test_fail_locks_round_but_not_reward_slot,
         test_same_round_once_per_day,
         test_daily_reward_cap,
@@ -1589,6 +1590,22 @@ def test_credit_wording_is_either_or() -> None:
     except ValueError as exc:
         msg = str(exc)
         check("또는" in msg and " = " not in msg, msg)
+
+
+def test_parse_stamp_single_digit_hour() -> None:
+    check(L.parse_stamp("2026-12-08 8:07") == ("2026-12-08", "08:07"), L.parse_stamp("2026-12-08 8:07"))
+    check(L.parse_stamp("2026-12-08 8:07:50") == ("2026-12-08", "08:07"), "seconds")
+    check(L.parse_stamp("2026-12-08 08:07") == ("2026-12-08", "08:07"), "padded")
+    check(L.parse_stamp("2026-12-08") == ("2026-12-08", "00:00"), "date only")
+    import ledger_sync_sheet as S
+    csv_text = (
+        "received_at,name,round,first_score,total,attempts,date,finished_at,session_id,event,wrong_words_first,status\n"
+        "2026-12-08 8:07:50,Ian,Unit 15,23,25,1,2026-12-08 8:07,,fixture-session_id-006,first,example,new\n"
+    )
+    rows = S.pick_rows(S.parse_csv(csv_text))
+    check(len(rows) == 1, rows)
+    args = S.record_args(rows[0])
+    check(args[args.index("--date") + 1] == "2026-12-08 08:07", args)
 
 
 if __name__ == "__main__":

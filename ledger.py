@@ -104,10 +104,13 @@ def parse_stamp(value: str | None) -> tuple[str, str] | None:
     if not text:
         return None
     # Allow "2026-12-07" or "2026-12-07 11:14" or "2026-12-07 11:14:00"
-    m = re.match(r"^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2})(?::\d{2})?)?$", text)
+    # Google Sheets drops the leading zero of the hour ("2026-12-08 8:07:50"), so accept 1-2 digit hours.
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}):(\d{2})(?::\d{2})?)?$", text)
     if not m:
         raise SystemExit(f"날짜/시간 형식을 확인하세요: {value!r} (예: 2026-12-07 11:14)")
-    return m.group(1), (m.group(2) or "00:00")
+    if m.group(2) is None:
+        return m.group(1), "00:00"
+    return m.group(1), f"{int(m.group(2)):02d}:{m.group(3)}"
 
 
 def resolve_when(date_value: str | None, finished_at: str | None) -> tuple[str, str]:

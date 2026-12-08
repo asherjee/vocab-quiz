@@ -42,6 +42,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -128,6 +129,15 @@ def pick_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     return [chosen[sid] for sid in order]
 
 
+def pad_stamp(value: str) -> str:
+    """Sheets shows "2026-12-08 8:07"; ledger.py wants "2026-12-08 08:07"."""
+    text = (value or "").strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(?::\d{2})?$", text)
+    if not m:
+        return text
+    return f"{m.group(1)} {int(m.group(2)):02d}:{m.group(3)}"
+
+
 def record_args(row: dict[str, str]) -> list[str]:
     args = [
         "record",
@@ -145,9 +155,9 @@ def record_args(row: dict[str, str]) -> list[str]:
     if row.get("attempts"):
         args.extend(["--attempts", str(row["attempts"])])
     if row.get("date"):
-        args.extend(["--date", row["date"]])
+        args.extend(["--date", pad_stamp(row["date"])])
     if row.get("finished_at"):
-        args.extend(["--finished-at", row["finished_at"]])
+        args.extend(["--finished-at", pad_stamp(row["finished_at"])])
     if row.get("wrong_words_first"):
         args.extend(["--wrong-words", row["wrong_words_first"]])
     return args
