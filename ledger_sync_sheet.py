@@ -97,12 +97,23 @@ def is_pending(row: dict[str, str]) -> bool:
     return status in {"", "new"}
 
 
+def is_test_row(row: dict[str, str]) -> bool:
+    """Ignore name TEST and clearly marked probe sessions, never credit them."""
+    name = (row.get("name") or "").strip()
+    if name.upper() == "TEST":
+        return True
+    sid = (row.get("session_id") or "").strip().lower()
+    if sid.startswith("s-cafef00d-") or "00d00d00" in sid or "test-delete" in sid:
+        return True
+    return False
+
+
 def pick_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     """One row per session_id, preferring event=first."""
     chosen: dict[str, dict[str, str]] = {}
     order: list[str] = []
     for row in rows:
-        if not is_pending(row):
+        if not is_pending(row) or is_test_row(row):
             continue
         sid = (row.get("session_id") or "").strip()
         if not sid:

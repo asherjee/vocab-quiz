@@ -265,7 +265,8 @@ def test_apps_script_validation_and_sync() -> None:
 
     # empty apps script url is skipped; no live endpoints in generated pages
     unit = (site / "quizzes" / "unit15.html").read_text(encoding="utf-8")
-    check('"appsScriptUrl":""' in unit or '"appsScriptUrl": ""' in unit, "url must be empty")
+    script_url = "https://script.google.com/macros/s/AKfycbxmopTO98qql2KP3VQNxBT6oMrhBdw-Hr8bm7H1KlNtbTedJpTJ8QUs3s0QH-CDFUsf/exec"
+    check(script_url in unit, "quiz must include the Apps Script url")
     check("postAppsScript" in unit and "text/plain" in unit, "script sender")
     check("function postAppsScript" in unit, "helper present")
     # confirmed wording
@@ -293,6 +294,8 @@ def test_apps_script_validation_and_sync() -> None:
         "2026-12-07 16:00:01,Joy,DAY 33,30,30,1,2026-12-07 16:00,2026-12-07 16:01,sess-a,first,없음,new\n"
         "2026-12-07 16:02:00,Ian,Unit 15,20,25,2,2026-12-07 16:02,,sess-b,first,attack,recorded\n"
         "2026-12-07 16:03:00,Joy,DAY 34,24,30,1,2026-12-07 16:03,,sess-c,first,law,new\n"
+        "2026-12-07 16:04:00,TEST,DAY 33,0,30,1,2026-12-07 16:04,,sess-test,first,없음,new\n"
+        "2026-12-07 16:05:00,Joy,DAY 33,0,30,1,2026-12-07 16:05,,s-cafef00d-00d00d00,first,없음,new\n"
     )
     picked = S.pick_rows(S.parse_csv(csv_text))
     check([r["session_id"] for r in picked] == ["sess-a", "sess-c"], [r["session_id"] for r in picked])
