@@ -53,6 +53,9 @@ python3 ledger.py selftest
 
 이름 TEST는 무시합니다.
 
+크레딧 화면에는 보석 아이콘이 있고, 누적 획득(earn+bonus, 사용분은 빼지 않음)이 100단위를 넘을 때마다 축하가 열려요. `ledger.py record`의 RESULT에 `lifetime_earned`, `milestone_reached`가 들어갑니다.
+
+
 ## 복습 규칙
 
 - 이미 본 시험은 복습입니다. 그 아이의 "오늘의 복습"(그날 이전 기록 기준, 마지막 시도가 가장 오래된 시험; 같으면 마지막 1차 점수가 낮은 것, 그다음 오래된 시험)만 크레딧을 받습니다.

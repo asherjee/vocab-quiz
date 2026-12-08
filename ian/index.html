@@ -126,7 +126,7 @@
   </header>
   <div class="wrap">
     <div class="credit" id="creditBox">
-      <div class="label">내 크레딧</div>
+      <div class="label">내 크레딧 💎</div>
       <div class="big">…</div>
     </div>
     <div id="todayNote"></div>
@@ -148,12 +148,14 @@
         <li><strong>처음 보는 시험</strong>, <strong>오늘의 복습</strong>, <strong>섞어 풀기</strong>만 크레딧을 받아요. 다른 시험은 연습이에요(보상 없음).</li>
         <li>하루에 크레딧을 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
         <li>5 크레딧 = 500원 = 게임 10분이에요. 하루 게임은 30분까지고, 쓰는 것은 아빠가 도와줘요.</li>
+        <li>받은 크레딧을 100개씩 모으면 💎 보석 상자를 열어요. 쓴 크레딧은 달성 기록에서 빠지지 않아요.</li>
       </ul>
     </div>
-    <a class="home" href="../credits.html?name=Ian">내 크레딧 자세히 보기</a><br>
+    <a class="home" href="../credits.html?name=Ian">💎 내 크레딧 자세히 보기</a><br>
     <a class="home" href="../index.html">← 처음 화면</a>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
+  <script src="../gem.js"></script>
   <script>
   const NAME = "Ian";
   const ROUNDS = [{"label":"Unit 15","slug":"unit15","topic":"Unit 15","count":25}];
@@ -386,10 +388,20 @@
       return;
     }
     const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
-    credit.innerHTML = '<div class="label">내 크레딧</div>'
-      + '<div class="big">' + bal + ' 크레딧</div>'
-      + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
-      + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+    const earned = (typeof gemLifetimeEarned === "function")
+      ? gemLifetimeEarned(data.entries || [], NAME)
+      : 0;
+    credit.innerHTML = '<div class="label">내 크레딧 💎</div><div class="gem-slot"></div>';
+    if (typeof gemMountBalance === "function") {
+      gemMountBalance(credit.querySelector(".gem-slot"), {
+        name: NAME, balance: bal, earned: earned, showName: false, showBadges: true, size: "lg"
+      });
+    }
+    const more = document.createElement("a");
+    more.href = "../credits.html?name=" + encodeURIComponent(NAME);
+    more.textContent = "자세히 보기";
+    credit.appendChild(more);
+    if (typeof gemRevealMilestones === "function") gemRevealMilestones(NAME, earned);
 
     const today = creditTodaySeoul();
     const entries = data.entries || [];

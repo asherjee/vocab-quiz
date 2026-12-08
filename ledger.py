@@ -58,6 +58,7 @@ WON_PER_CREDIT = 100
 MIN_PER_CREDIT = 2
 DAILY_GAME_MIN_CAP = 30
 LEDGER_VERSION = 2
+MILESTONE = 100
 MIX_LABEL = "섞어 풀기"
 MIX_SIZE = 20
 ROUNDS_PATH = ROOT / "rounds.json"
@@ -535,6 +536,43 @@ def is_perfect(score: int, total: int) -> bool:
     return total > 0 and score == total
 
 
+def lifetime_earned(data: dict[str, Any], name: str) -> int:
+    """Sum of earn+bonus credits (spending and adjusts do not count)."""
+    total = 0
+    for e in data.get("entries") or []:
+        if e.get("name") != name:
+            continue
+        if e.get("type") not in {"earn", "bonus"}:
+            continue
+        c = int(e.get("credits") or 0)
+        if c > 0:
+            total += c
+    return total
+
+
+def milestones_up_to(earned: int) -> list[int]:
+    if earned < MILESTONE:
+        return []
+    return list(range(MILESTONE, (earned // MILESTONE) * MILESTONE + 1, MILESTONE))
+
+
+def next_milestone(earned: int) -> int:
+    return (earned // MILESTONE) * MILESTONE + MILESTONE
+
+
+def milestones_crossed(before: int, after: int) -> list[int]:
+    return [m for m in milestones_up_to(after) if m > before]
+
+
+def attach_milestones(result: dict[str, Any], data: dict[str, Any], name: str, before: int) -> dict[str, Any]:
+    after = lifetime_earned(data, name)
+    crossed = milestones_crossed(before, after)
+    result["lifetime_earned"] = after
+    result["milestones_reached"] = crossed
+    result["milestone_reached"] = crossed[-1] if crossed else None
+    return result
+
+
 def record_result(
     data: dict[str, Any],
     *,
@@ -583,12 +621,17 @@ def record_result(
     if is_test_name(name):
         result["ignored"] = True
         result["reason"] = "이름 TEST는 무시해요."
+        result["lifetime_earned"] = 0
+        result["milestones_reached"] = []
+        result["milestone_reached"] = None
         return result
 
     if not name:
         raise SystemExit("이름이 필요해요.")
     if not round_label:
         raise SystemExit("회차(--round)가 필요해요.")
+
+    before = lifetime_earned(data, name)
 
     dup = find_duplicate(
         data,
@@ -607,7 +650,7 @@ def record_result(
             "같은 시험 세션은 두 번 세지 않아요."
         )
         result["balance"] = int(ensure_child(data, name)["balance"])
-        return result
+        return attach_milestones(result, data, name, before)
 
     existing = first_round_entry_today(data, name, round_label, day)
     if existing:
@@ -617,7 +660,7 @@ def record_result(
             "나중에 다시 봐도 크레딧은 0이에요."
         )
         result["balance"] = int(ensure_child(data, name)["balance"])
-        return result
+        return attach_milestones(result, data, name, before)
 
     ensure_child(data, name)
 
@@ -631,7 +674,7 @@ def record_result(
             )
             result["kind"] = kind
             result["balance"] = int(data["children"][name]["balance"])
-            return result
+            return attach_milestones(result, data, name, before)
     elif round_taken_before(data, name, round_label, day):
         kind = "review"
     else:
@@ -665,7 +708,7 @@ def record_result(
                 "하루 보상 횟수(2회)는 쓰지 않았어요."
             )
             result["balance"] = int(data["children"][name]["balance"])
-            return result
+            return attach_milestones(result, data, name, before)
 
     if not qualifies(first_score, total):
         add_entry(
@@ -689,7 +732,7 @@ def record_result(
             "하루 보상 횟수(2회)는 쓰지 않았어요."
         )
         result["balance"] = int(data["children"][name]["balance"])
-        return result
+        return attach_milestones(result, data, name, before)
 
     rewarded = rewarded_rounds_today(data, name, day)
     if len(rewarded) >= MAX_REWARDED_PER_DAY:
@@ -714,7 +757,7 @@ def record_result(
             "크레딧은 0이고, 이 회차의 오늘 첫 제출로 기록했어요."
         )
         result["balance"] = int(data["children"][name]["balance"])
-        return result
+        return attach_milestones(result, data, name, before)
 
     add_entry(
         data,
@@ -755,7 +798,7 @@ def record_result(
     result["total_awarded"] = result["awarded"] + result["bonus"]
     result["reason"] = reason
     result["balance"] = int(data["children"][name]["balance"])
-    return result
+    return attach_milestones(result, data, name, before)
 
 
 def game_minutes_spent_today(data: dict[str, Any], name: str, day: str) -> int:
@@ -922,8 +965,11 @@ def format_show(data: dict[str, Any], name: str | None = None) -> str:
         return "\n".join(lines)
     for n in names:
         bal = int(children.get(n, {}).get("balance", 0))
+        earned = lifetime_earned(data, n)
+        nxt = next_milestone(earned)
         lines.append(
             f"{n}: {bal} 크레딧  =  {bal * WON_PER_CREDIT}원  =  게임 {bal * MIN_PER_CREDIT}분"
+            f"  (누적 획득 {earned}, 다음 보석 상자 {nxt}까지 {nxt - earned})"
         )
     entries = data.get("entries", [])
     if name:
@@ -962,6 +1008,9 @@ def print_result(kind: str, result: dict[str, Any]) -> None:
         "used_reward_slot",
         "kind",
         "assigned_review",
+        "lifetime_earned",
+        "milestone_reached",
+        "milestones_reached",
         "ok",
         "reason",
     ):

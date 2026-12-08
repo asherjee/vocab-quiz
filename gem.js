@@ -1,0 +1,350 @@
+/* Shared gem / milestone UI for vocab-quiz. Lifetime earned = earn+bonus only. */
+(function (global) {
+  "use strict";
+  var MILESTONE = 100;
+  var STYLE_ID = "gem-ui-styles";
+  var uid = 0;
+
+  function lifetimeEarned(entries, name) {
+    var total = 0;
+    (entries || []).forEach(function (e) {
+      if (e.name !== name) return;
+      if (e.type !== "earn" && e.type !== "bonus") return;
+      var c = Number(e.credits || 0);
+      if (c > 0) total += c;
+    });
+    return total;
+  }
+
+  function milestonesUpTo(earned) {
+    var out = [];
+    var m = MILESTONE;
+    while (m <= earned) {
+      out.push(m);
+      m += MILESTONE;
+    }
+    return out;
+  }
+
+  function nextMilestone(earned) {
+    return Math.floor(earned / MILESTONE) * MILESTONE + MILESTONE;
+  }
+
+  function storageKey(name, milestone) {
+    return "vocab-quiz-milestone:" + name + ":" + milestone;
+  }
+
+  function hasSeen(name, milestone) {
+    try {
+      return global.localStorage.getItem(storageKey(name, milestone)) === "1";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function markSeen(name, milestone) {
+    try {
+      global.localStorage.setItem(storageKey(name, milestone), "1");
+    } catch (err) {}
+  }
+
+  function injectStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css = [
+      ".gem-svg-wrap{display:inline-block;position:relative;vertical-align:middle;line-height:0;}",
+      ".gem-svg-wrap svg{display:block;width:100%;height:100%;overflow:visible;}",
+      ".gem-svg-wrap.sm{width:1.25em;height:1.25em;}",
+      ".gem-svg-wrap.md{width:2rem;height:2rem;}",
+      ".gem-svg-wrap.lg{width:3.4rem;height:3.4rem;}",
+      ".gem-shine-bar{position:absolute;top:-30%;left:-60%;width:40%;height:160%;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 100%);transform:rotate(20deg);pointer-events:none;animation:gem-shine 2.8s ease-in-out infinite;}",
+      "@keyframes gem-shine{0%{transform:translateX(0) rotate(20deg);opacity:.2;}45%{opacity:.95;}100%{transform:translateX(280%) rotate(20deg);opacity:.15;}}",
+      ".gem-hero{display:flex;align-items:center;justify-content:center;gap:12px;}",
+      ".gem-hero .big{margin:0;font-size:2.5rem;font-weight:800;color:#1E3A5F;letter-spacing:-.03em;line-height:1.1;}",
+      ".gem-hero .big span{font-size:1.05rem;font-weight:700;color:#5B6775;}",
+      ".gem-life{margin-top:8px;font-weight:700;color:#1E3A5F;}",
+      ".gem-progress{margin-top:12px;text-align:left;}",
+      ".gem-bar{height:12px;border-radius:999px;background:#E4EAF1;overflow:hidden;}",
+      ".gem-bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#7AD7F0,#3A7CFF 60%,#C99438);transition:width .5s ease;}",
+      ".gem-next{margin-top:6px;font-size:.95rem;font-weight:700;color:#5B6775;}",
+      ".gem-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}",
+      ".gem-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:800;background:#EEF3F9;color:#8A94A3;}",
+      ".gem-badge.on{background:#E7F6EE;color:#14643C;}",
+      ".gem-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,40,63,.55);display:flex;align-items:center;justify-content:center;padding:20px;}",
+      ".gem-modal{position:relative;background:#FFFEFB;border-radius:20px;padding:28px 22px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 16px 50px rgba(20,40,68,.28);}",
+      ".gem-modal .gem-svg-wrap{width:88px;height:88px;margin:0 auto 8px;}",
+      ".gem-msg{font-size:1.25rem;font-weight:800;color:#1E3A5F;line-height:1.4;margin:8px 0 16px;word-break:keep-all;}",
+      ".gem-ok{border:0;background:#1E3A5F;color:#fff;font-weight:800;font-size:1.05rem;font-family:inherit;border-radius:12px;padding:12px 22px;cursor:pointer;}",
+      ".gem-pop{position:fixed;left:0;top:0;width:12px;height:12px;pointer-events:none;z-index:10000;animation:gem-fall 1.6s ease-in forwards;}",
+      "@keyframes gem-fall{0%{transform:translate(var(--sx),-20px) rotate(0deg);opacity:1;}100%{transform:translate(var(--ex),110vh) rotate(240deg);opacity:0;}}",
+      "@media (prefers-reduced-motion:reduce){.gem-shine-bar{animation:none;opacity:.35;} .gem-pop{display:none;} .gem-bar>i{transition:none;}}",
+      ".credit-teaser{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:#FFF8E8;border:1px solid #E8C882;color:#1A2332;text-align:center;}",
+      ".credit-teaser .gem-hero{margin-bottom:6px;}",
+      ".credit-teaser .gem-hero .big{font-size:1.7rem;}",
+      ".credit-teaser strong{color:#1E3A5F;}"
+    ].join("");
+    var el = document.createElement("style");
+    el.id = STYLE_ID;
+    el.textContent = css;
+    document.head.appendChild(el);
+  }
+
+  function svgIcon(sizeClass) {
+    uid += 1;
+    var id = "g" + uid;
+    var wrap = document.createElement("span");
+    wrap.className = "gem-svg-wrap " + (sizeClass || "sm");
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML =
+      '<svg viewBox="0 0 64 64" focusable="false">' +
+      "<defs>" +
+      '<linearGradient id="' + id + 'a" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#F4FDFF"/>' +
+      '<stop offset="40%" stop-color="#7AD7F0"/>' +
+      '<stop offset="100%" stop-color="#2F6BFF"/>' +
+      "</linearGradient>" +
+      '<linearGradient id="' + id + 'b" x1="1" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#D6F6FF"/>' +
+      '<stop offset="100%" stop-color="#3A7CFF"/>' +
+      "</linearGradient>" +
+      '<linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#FFF6C2"/>' +
+      '<stop offset="100%" stop-color="#C99438"/>' +
+      "</linearGradient>" +
+      "</defs>" +
+      '<polygon points="32,4 56,22 32,60 8,22" fill="url(#' + id + 'a)" stroke="#1E3A5F" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<polygon points="32,4 44,22 32,60 20,22" fill="url(#' + id + 'b)" opacity=".85"/>' +
+      '<polygon points="8,22 32,22 20,22 8,22 32,4" fill="url(#' + id + 'c)" opacity=".9"/>' +
+      '<polygon points="8,22 56,22 32,4" fill="url(#' + id + 'c)" opacity=".75"/>' +
+      '<polygon points="32,4 20,22 32,26 44,22" fill="#fff" opacity=".35"/>' +
+      "</svg>" +
+      '<span class="gem-shine-bar"></span>';
+    return wrap;
+  }
+
+  function progressHtml(earned) {
+    var next = nextMilestone(earned);
+    var prev = next - MILESTONE;
+    var into = earned - prev;
+    if (into > MILESTONE) into = MILESTONE;
+    var left = next - earned;
+    var pct = Math.max(0, Math.min(100, (into / MILESTONE) * 100));
+    return (
+      '<div class="gem-progress">' +
+      '<div class="gem-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+      Math.round(pct) +
+      '"><i style="width:' +
+      pct +
+      '%"></i></div>' +
+      '<div class="gem-next">💎 다음 보석 상자까지 ' +
+      left +
+      "크레딧</div>" +
+      "</div>"
+    );
+  }
+
+  function badgesHtml(earned) {
+    var reached = milestonesUpTo(earned);
+    var next = nextMilestone(earned);
+    var show = reached.slice(-3);
+    if (show.indexOf(next) === -1) show = show.concat([next]);
+    if (!show.length) show = [MILESTONE];
+    return (
+      '<div class="gem-badges">' +
+      show
+        .map(function (m) {
+          var on = earned >= m;
+          return (
+            '<span class="gem-badge' +
+            (on ? " on" : "") +
+            '">💎 ' +
+            m +
+            (on ? " 달성" : "") +
+            "</span>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function balanceHtml(opts) {
+    injectStyles();
+    var name = opts.name || "";
+    var bal = Number(opts.balance || 0);
+    var earned = Number(opts.earned || 0);
+    var won = bal * 100;
+    var min = bal * 2;
+    var id = "gemtmp" + ++uid;
+    return (
+      '<div class="gem-balance">' +
+      (name && opts.showName ? '<div class="who">' + escapeHtml(name) + "</div>" : "") +
+      '<div class="gem-hero"><span id="' +
+      id +
+      '"></span><div class="big">' +
+      bal +
+      " <span>크레딧</span></div></div>" +
+      '<div class="eq">' +
+      won.toLocaleString("ko-KR") +
+      "원  ·  게임 " +
+      min +
+      "분</div>" +
+      '<div class="gem-life">누적 획득 💎 ' +
+      earned +
+      " 크레딧</div>" +
+      progressHtml(earned) +
+      (opts.showBadges === false ? "" : badgesHtml(earned)) +
+      "</div>"
+    );
+  }
+
+  function mountBalance(el, opts) {
+    if (!el) return;
+    injectStyles();
+    el.innerHTML = (opts.prefix || "") + balanceHtml(opts) + (opts.suffix || "");
+    var hero = el.querySelector(".gem-hero");
+    if (hero && hero.firstChild && hero.firstChild.tagName === "SPAN") {
+      hero.replaceChild(svgIcon(opts.size || "lg"), hero.firstChild);
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]);
+    });
+  }
+
+  function reducedMotion() {
+    return !!(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function spawnConfetti() {
+    if (reducedMotion()) return;
+    var marks = ["💎", "✨", "⭐", "💠"];
+    var n = 28;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement("div");
+      p.className = "gem-pop";
+      p.textContent = marks[i % marks.length];
+      var start = Math.random() * 100;
+      var end = start + (Math.random() * 40 - 20);
+      p.style.left = start + "vw";
+      p.style.fontSize = 14 + Math.random() * 16 + "px";
+      p.style.setProperty("--sx", "0px");
+      p.style.setProperty("--ex", end - start + "vw");
+      p.style.animationDelay = Math.random() * 0.4 + "s";
+      p.style.animationDuration = 1.3 + Math.random() * 0.8 + "s";
+      document.body.appendChild(p);
+      window.setTimeout(function (node) {
+        if (node && node.parentNode) node.parentNode.removeChild(node);
+      }, 2400, p);
+    }
+  }
+
+  function celebrate(name, milestone) {
+    injectStyles();
+    var old = document.getElementById("gemOverlay");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var overlay = document.createElement("div");
+    overlay.id = "gemOverlay";
+    overlay.className = "gem-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-label", "보석 상자 달성");
+    overlay.innerHTML =
+      '<div class="gem-modal">' +
+      '<div class="gem-icon-slot"></div>' +
+      '<p class="gem-msg">💎 대단해요! 누적 ' +
+      milestone +
+      "크레딧 달성!</p>" +
+      '<button type="button" class="gem-ok">좋아요!</button>' +
+      "</div>";
+    document.body.appendChild(overlay);
+    overlay.querySelector(".gem-icon-slot").appendChild(svgIcon("lg"));
+    overlay.querySelector(".gem-icon-slot").firstChild.className += " lg";
+    spawnConfetti();
+    function close() {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }
+    overlay.querySelector(".gem-ok").addEventListener("click", close);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    window.setTimeout(close, 5200);
+  }
+
+  function revealMilestones(name, earned) {
+    if (!name) return [];
+    var reached = milestonesUpTo(earned);
+    if (!reached.length) return [];
+    var unseen = reached.filter(function (m) {
+      return !hasSeen(name, m);
+    });
+    if (!unseen.length) return [];
+    var show = unseen[unseen.length - 1];
+    unseen.forEach(function (m) {
+      markSeen(name, m);
+    });
+    celebrate(name, show);
+    return unseen;
+  }
+
+  function teaserHtml(opts) {
+    injectStyles();
+    var earned = Number(opts.earned || 0);
+    var pending = Number(opts.pending || 0);
+    var next = nextMilestone(earned);
+    var parts = [];
+    parts.push('<div class="credit-teaser">');
+    parts.push('<div class="gem-hero"><span class="gem-emoji-slot"></span></div>');
+    if (pending > 0) {
+      parts.push(
+        "<p>이번 1차 점수로 최대 <strong>💎 " +
+          pending +
+          " 크레딧</strong>을 받을 수 있어요.</p>"
+      );
+      if (earned + pending >= next && earned < next) {
+        parts.push(
+          "<p>기록이 되면 <strong>💎 누적 " +
+            next +
+            "크레딧</strong> 보석 상자를 열 수도 있어요! 선생님(아빠)이 기록하면 축하가 열려요.</p>"
+        );
+      } else {
+        parts.push(
+          "<p>지금 누적 획득은 💎 " +
+            earned +
+            " 크레딧이고, 다음 보석 상자까지 " +
+            (next - earned) +
+            "크레딧 남았어요.</p>"
+        );
+      }
+    } else {
+      parts.push(
+        "<p>지금 누적 획득은 💎 " +
+          earned +
+          " 크레딧이에요. 다음 보석 상자까지 " +
+          (next - earned) +
+          "크레딧 남았어요.</p>"
+      );
+    }
+    parts.push(progressHtml(earned));
+    parts.push("</div>");
+    return parts.join("");
+  }
+
+  function mountTeaser(el, opts) {
+    if (!el) return;
+    el.innerHTML = teaserHtml(opts);
+    var slot = el.querySelector(".gem-emoji-slot");
+    if (slot) slot.parentNode.replaceChild(svgIcon("md"), slot);
+  }
+
+  global.gemLifetimeEarned = lifetimeEarned;
+  global.gemMilestonesUpTo = milestonesUpTo;
+  global.gemNextMilestone = nextMilestone;
+  global.gemBalanceHtml = balanceHtml;
+  global.gemMountBalance = mountBalance;
+  global.gemRevealMilestones = revealMilestones;
+  global.gemCelebrate = celebrate;
+  global.gemMountTeaser = mountTeaser;
+  global.gemInjectStyles = injectStyles;
+  global.GEM_MILESTONE = MILESTONE;
+})(typeof window !== "undefined" ? window : this);

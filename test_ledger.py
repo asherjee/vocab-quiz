@@ -83,6 +83,7 @@ def run_tests() -> int:
         test_wrong_words_strips_choice_marker,
         test_review_format_ratio_and_distractors,
         test_review_format_js_parity,
+        test_lifetime_earned_and_milestones,
     ]
     passed = 0
     failed = 0
@@ -650,6 +651,48 @@ def test_review_format_js_parity() -> None:
     js = _json.loads(res.stdout)
     for day in days:
         check(js[day] == py[day], f"{day} js/py differ\n js={js[day][:3]}\n py={py[day][:3]}")
+
+
+
+
+def test_lifetime_earned_and_milestones() -> None:
+    check(L.milestones_up_to(0) == [] and L.milestones_up_to(99) == [] and L.milestones_up_to(100) == [100], "up to")
+    check(L.milestones_up_to(200) == [100, 200] and L.next_milestone(0) == 100 and L.next_milestone(100) == 200, "next")
+    check(L.milestones_crossed(99, 100) == [100], "cross 100")
+    check(L.milestones_crossed(100, 105) == [], "already at 100")
+    check(L.milestones_crossed(96, 104) == [100], "96+8")
+    check(L.milestones_crossed(196, 204) == [200], "196+8")
+    check(L.milestones_crossed(95, 205) == [100, 200], "jump two")
+    d = fresh()
+    # 12 perfect new rounds on different days = 8*12 = 96
+    labels = ["DAY 33", "DAY 34", "DAY 35"]
+    day0 = 1
+    # use unique session and days; only 2 rewarded per day so 1/day
+    for i in range(12):
+        rec(d, name="Joy", round_label="DAY 33", first_score=30, total=30,
+            session_id=f"ms-{i}", day=f"2026-11-{i+1:02d}", kid_rounds=labels)
+        # same-round once per day, so use same label different days — that's 8*12=96
+    check(L.lifetime_earned(d, "Joy") == 96, L.lifetime_earned(d, "Joy"))
+    # spend should not reduce lifetime earned
+    L.spend_credits(d, name="Joy", game_min=10, day="2026-12-01", time="12:00")
+    check(L.lifetime_earned(d, "Joy") == 96, "spend ignored")
+    L.adjust_credits(d, name="Joy", credits=20, note="gift", day="2026-12-01", time="12:01")
+    check(L.lifetime_earned(d, "Joy") == 96, "adjust ignored")
+    r = rec(d, name="Joy", round_label="DAY 34", first_score=24, total=30,
+            session_id="ms-cross", day="2026-12-02", kid_rounds=labels)
+    check(r["total_awarded"] == 5, r)
+    check(r["lifetime_earned"] == 101, r)
+    check(r["milestone_reached"] == 100, r)
+    check(r["milestones_reached"] == [100], r)
+    # next award does not re-cross 100
+    r2 = rec(d, name="Joy", round_label="DAY 35", first_score=30, total=30,
+             session_id="ms-after", day="2026-12-03", kid_rounds=labels)
+    check(r2["lifetime_earned"] == 109 and r2["milestone_reached"] is None, r2)
+    # Ian independent
+    check(L.lifetime_earned(d, "Ian") == 0, "ian")
+    # TEST has milestone fields but ignored
+    r3 = rec(d, name="TEST", first_score=30, total=30, session_id="tms")
+    check(r3["ignored"] is True and r3["milestone_reached"] is None, r3)
 
 
 

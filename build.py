@@ -160,7 +160,7 @@ INDEX_TEMPLATE = r'''<!DOCTYPE html>
 __CARDS__
     </div>
     <p style="text-align:center;margin-top:22px;">
-      <a href="credits.html" style="color:#1E3A5F;font-weight:700;text-decoration:none;">크레딧 장부 보기</a>
+      <a href="credits.html" style="color:#1E3A5F;font-weight:700;text-decoration:none;">💎 크레딧 장부 보기</a>
     </p>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
@@ -297,7 +297,7 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
   </header>
   <div class="wrap">
     <div class="credit" id="creditBox">
-      <div class="label">내 크레딧</div>
+      <div class="label">내 크레딧 💎</div>
       <div class="big">…</div>
     </div>
     <div id="todayNote"></div>
@@ -314,12 +314,14 @@ __CARDS__
         <li><strong>처음 보는 시험</strong>, <strong>오늘의 복습</strong>, <strong>섞어 풀기</strong>만 크레딧을 받아요. 다른 시험은 연습이에요(보상 없음).</li>
         <li>하루에 크레딧을 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
         <li>5 크레딧 = 500원 = 게임 10분이에요. 하루 게임은 30분까지고, 쓰는 것은 아빠가 도와줘요.</li>
+        <li>받은 크레딧을 100개씩 모으면 💎 보석 상자를 열어요. 쓴 크레딧은 달성 기록에서 빠지지 않아요.</li>
       </ul>
     </div>
-    <a class="home" href="../credits.html?name=__NAME__">내 크레딧 자세히 보기</a><br>
+    <a class="home" href="../credits.html?name=__NAME__">💎 내 크레딧 자세히 보기</a><br>
     <a class="home" href="../index.html">← 처음 화면</a>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
+  <script src="../gem.js"></script>
   <script>
   const NAME = "__NAME__";
   const ROUNDS = __ROUNDS_JSON__;
@@ -382,10 +384,20 @@ __CREDIT_JS__
       return;
     }
     const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
-    credit.innerHTML = '<div class="label">내 크레딧</div>'
-      + '<div class="big">' + bal + ' 크레딧</div>'
-      + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
-      + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+    const earned = (typeof gemLifetimeEarned === "function")
+      ? gemLifetimeEarned(data.entries || [], NAME)
+      : 0;
+    credit.innerHTML = '<div class="label">내 크레딧 💎</div><div class="gem-slot"></div>';
+    if (typeof gemMountBalance === "function") {
+      gemMountBalance(credit.querySelector(".gem-slot"), {
+        name: NAME, balance: bal, earned: earned, showName: false, showBadges: true, size: "lg"
+      });
+    }
+    const more = document.createElement("a");
+    more.href = "../credits.html?name=" + encodeURIComponent(NAME);
+    more.textContent = "자세히 보기";
+    credit.appendChild(more);
+    if (typeof gemRevealMilestones === "function") gemRevealMilestones(NAME, earned);
 
     const today = creditTodaySeoul();
     const entries = data.entries || [];
@@ -821,6 +833,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
         <p>정말 잘했어요. 수고했어요!</p>
       </div>
       <div class="mail-status" id="mailStatusQuiz"></div>
+      <div id="creditTeaserQuiz"></div>
       <div class="btn-row after-grade" id="afterActions" style="display:none;">
         <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
         <button type="button" class="btn btn-primary" id="btnToSummary">결과 보기</button>
@@ -837,6 +850,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
         <h2 style="margin:0 0 12px;color:var(--navy);">시험 결과</h2>
         <ul class="summary-list" id="summaryList"></ul>
         <div class="mail-status" id="mailStatusSummary"></div>
+        <div id="creditTeaserSummary"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
           <button type="button" class="btn btn-ghost" id="btnRestart">처음부터 다시</button>
@@ -850,6 +864,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   </div>
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="../gem.js"></script>
   <script>
   const DATA = __DATA__;
 
@@ -1239,6 +1254,25 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     }
   }
 
+  async function showCreditTeaser() {
+    if (typeof gemMountTeaser !== "function" || !state.name) return;
+    let earned = 0;
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        earned = gemLifetimeEarned(data.entries || [], state.name);
+      }
+    } catch (err) {}
+    let pending = 0;
+    if (state.firstTotal && state.firstScore != null && state.firstScore * 10 >= state.firstTotal * 8) {
+      pending = 5 + (state.firstScore === state.firstTotal ? 3 : 0);
+    }
+    const opts = { earned: earned, pending: pending };
+    gemMountTeaser($("creditTeaserQuiz"), opts);
+    gemMountTeaser($("creditTeaserSummary"), opts);
+  }
+
   function showResults(result) {
     $("quizHelp").style.display = "none";
     $("scoreBanner").classList.add("show");
@@ -1273,6 +1307,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
 
     if (state.round === 1) {
       sendResult(allCorrect);
+      showCreditTeaser();
     } else if (allCorrect) {
       sendResult(true);
     }
