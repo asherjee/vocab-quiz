@@ -642,6 +642,16 @@
     return list.filter((p) => p.name === name);
   }
   function creditPendingStatusText(p) {
+    if (p && p.confirmed) {
+      if (p.expected == null) {
+        return "받아 두었어요 ✅ 크레딧은 곧 반영돼요 (확인 중)";
+      }
+      const n = Number(p.expected || 0);
+      if (n > 0) {
+        return "받아 두었어요 ✅ 크레딧은 곧 반영돼요 (예상 +" + n + ")";
+      }
+      return "받아 두었어요 ✅ 이번 시험은 크레딧이 없을 거예요.";
+    }
     if (!p || p.expected == null) {
       return "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
     }
@@ -653,6 +663,16 @@
   }
   function creditPendingListText(p) {
     const round = (p && p.round) ? p.round : "시험";
+    if (p && p.confirmed) {
+      if (p.expected == null) {
+        return "받아 둠 ✅ " + round + " · 확인 중 · 곧 반영돼요";
+      }
+      const n = Number(p.expected || 0);
+      if (n > 0) {
+        return "받아 둠 ✅ " + round + " · 예상 +" + n + " · 곧 반영돼요";
+      }
+      return "받아 둠 ✅ " + round + " · 크레딧 없음 예정";
+    }
     if (!p || p.expected == null) {
       return "기록 중 ⏳ " + round + " · 확인 중 · 보통 15분 안에 들어와요";
     }
@@ -661,6 +681,18 @@
       return "기록 중 ⏳ " + round + " · 예상 +" + n + " · 보통 15분 안에 들어와요";
     }
     return "기록 중 ⏳ " + round + " · 크레딧 없음 예정";
+  }
+  function creditMarkPendingConfirmed(sessionId) {
+    const list = creditLoadPending();
+    let found = null;
+    list.forEach((p) => {
+      if (p.session_id === sessionId) {
+        p.confirmed = true;
+        found = p;
+      }
+    });
+    if (found) creditSavePending(list);
+    return found;
   }
 
   function esc(s) {

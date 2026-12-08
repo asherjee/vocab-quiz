@@ -1900,12 +1900,53 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     } catch (err) {}
   }
 
+  function appsScriptPayload(event, mailPayload) {
+    return {
+      event: event,
+      round: mailPayload.round,
+      name: mailPayload.name,
+      date: mailPayload.date,
+      first_score: String(state.firstScore),
+      total: String(mailPayload.total),
+      wrong_words_first: mailPayload.wrong_words_first,
+      attempts: mailPayload.attempts,
+      finished_at: mailPayload.finished_at,
+      session_id: mailPayload.session_id,
+      result_line: mailPayload.result_line
+    };
+  }
+
+  async function postAppsScript(event, mailPayload) {
+    const url = String((DATA && DATA.appsScriptUrl) || "").trim();
+    if (!url) return false;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(appsScriptPayload(event, mailPayload))
+      });
+      if (!res.ok) return false;
+      const text = await res.text();
+      try {
+        const body = JSON.parse(text);
+        return !!(body && (body.ok === true || body.status === "ok" || body.status === "duplicate"));
+      } catch (err) {
+        return true;
+      }
+    } catch (err) {
+      return false;
+    }
+  }
+
   async function sendResult(finished) {
-    if (!DATA.web3forms || !DATA.accessKey) return { ok: false, reason: "no-endpoint" };
+    const hasMail = !!(DATA.web3forms && DATA.accessKey);
+    const hasScript = !!(DATA.appsScriptUrl && String(DATA.appsScriptUrl).trim());
+    if (!hasMail && !hasScript) return { ok: false, reason: "no-endpoint" };
     if (finished && state.sentFinish) return { ok: true, skipped: true };
     if (!finished && state.sentFirst) return { ok: true, skipped: true };
-    setMailStatus("wait", "결과를 보내는 중이에요…");
+    if (hasMail) setMailStatus("wait", "결과를 보내는 중이에요…");
     const kind = finished ? "finish" : "first";
+    const event = finished ? "done" : "first";
     const payload = buildMailPayload(finished);
     const post = (typeof gemPostMail === "function")
       ? gemPostMail
@@ -1929,7 +1970,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       setMailStatus("ok", "선생님(아빠)께 결과 보냈어요!");
     };
     // Persist first so a closed tab or failed network can resend on the next page load.
-    if (typeof gemQueueMail === "function") gemQueueMail(kind, payload);
+    if (hasMail && typeof gemQueueMail === "function") gemQueueMail(kind, payload);
     if (typeof creditMakePending === "function" && state.firstScore != null && state.firstTotal && !state.pendingStored) {
       const rec = creditMakePending({
         entries: state.ledgerEntries || [],
@@ -1945,25 +1986,40 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       state.pendingStored = true;
       showPendingCreditNote(rec);
     }
+    const scriptP = hasScript
+      ? postAppsScript(event, payload).then((ok) => {
+          if (ok && typeof creditMarkPendingConfirmed === "function") {
+            const rec = creditMarkPendingConfirmed(payload.session_id);
+            if (rec) showPendingCreditNote(rec);
+          }
+          return ok;
+        }).catch(() => false)
+      : Promise.resolve(false);
     const markBad = () => {
       setMailStatus("bad", "결과를 바로 보내지 못했어요. 다시 시도하고 있어요. ‘결과 복사’로도 보낼 수 있어요.");
     };
-    try {
-      await tryOnce();
-      markOk();
-      return { ok: true };
-    } catch (err) {
-      markBad();
-      for (let i = 0; i < 2; i++) {
-        await new Promise((r) => setTimeout(r, 600 * (i + 1)));
-        try {
-          await tryOnce();
-          markOk();
-          return { ok: true };
-        } catch (e2) {}
+    let mailResult = { ok: true, skipped: !hasMail };
+    if (hasMail) {
+      try {
+        await tryOnce();
+        markOk();
+        mailResult = { ok: true };
+      } catch (err) {
+        markBad();
+        mailResult = { ok: false, error: String(err) };
+        for (let i = 0; i < 2; i++) {
+          await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+          try {
+            await tryOnce();
+            markOk();
+            mailResult = { ok: true };
+            break;
+          } catch (e2) {}
+        }
       }
-      return { ok: false, error: String(err) };
     }
+    try { await scriptP; } catch (e3) {}
+    return mailResult;
   }
 
   async function showCreditTeaser() {
@@ -2298,6 +2354,13 @@ def kid_slug(name: str) -> str:
     return (name or "").strip().lower()
 
 
+def apps_script_url_from_cfg() -> str:
+    try:
+        return str((load_rounds().get("apps_script_url") or "")).strip()
+    except Exception:
+        return ""
+
+
 def render_quiz(
     round_meta: dict,
     items: list[dict],
@@ -2323,6 +2386,7 @@ def render_quiz(
         "kidSlug": kid_slug(kid) if kid else "",
         "web3forms": endpoint,
         "accessKey": access_key,
+        "appsScriptUrl": apps_script_url_from_cfg(),
         "words": words,
         "pool": pool if pool is not None else words,
         "labels": labels or [label],
@@ -2374,6 +2438,7 @@ def render_review(kid: dict, rounds_of_kid: list[dict], endpoint: str, access_ke
         "pool": pool,
         "web3forms": endpoint,
         "accessKey": access_key,
+        "appsScriptUrl": apps_script_url_from_cfg(),
         "words": [],
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

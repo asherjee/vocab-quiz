@@ -191,6 +191,117 @@ def test_pending_credits_js() -> None:
     check("api.web3forms.com" not in script and "api.web3forms.com" not in script2, "tests must not hit mail")
 
 
+
+def test_apps_script_validation_and_sync() -> None:
+    node = shutil.which("node")
+    if not node:
+        print("        (node not found, skipping)")
+        return
+    site = Path(__file__).resolve().parent
+    gs = (site / "apps_script" / "Code.gs").read_text(encoding="utf-8")
+    check("OnlyCurrentDoc" in gs, "missing @OnlyCurrentDoc")
+    check("UrlFetch" not in gs and "GmailApp" not in gs and "DriveApp" not in gs, "unexpected scopes")
+    start = gs.find("/* PORTABLE_START */")
+    end = gs.find("/* PORTABLE_END */")
+    check(start != -1 and end != -1, "portable markers")
+    config_part = gs[gs.find("var CONFIG"): start]
+    portable = gs[start:end]
+    now_script = (
+        "const now = Date.now();\n"
+        "const d = new Date(now + 9*60*60*1000);\n"  # we'll use Python-provided stamp instead
+        "function stampFromMs(ms) { return 'PLACEHOLDER'; }\n"
+    )
+    # Python builds a Seoul stamp
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("Asia/Seoul"))
+    stamp = now.strftime("%Y-%m-%d %H:%M")
+    old = (now - timedelta(hours=25)).strftime("%Y-%m-%d %H:%M")
+    now_ms = int(now.timestamp() * 1000)
+    good = {
+        "event": "first",
+        "name": "Joy",
+        "round": "DAY 33",
+        "first_score": "30",
+        "total": "30",
+        "attempts": "1",
+        "date": stamp,
+        "finished_at": "",
+        "session_id": "2d3c4b5a-6f71-4a89-8bcd-0123456789ab",
+        "wrong_words_first": "없음",
+        "result_line": "should not be echoed",
+    }
+    cases = [
+        ("good", good, True),
+        ("good-frac", {**good, "first_score": "24/30", "wrong_words_first": "mayor, official(선택)"}, True),
+        ("review", {**good, "round": "오늘의 복습", "first_score": "18", "total": "20"}, True),
+        ("bad-name", {**good, "name": "TEST"}, False),
+        ("ian-day33", {**good, "name": "Ian"}, False),
+        ("bad-round", {**good, "round": "DAY 99"}, False),
+        ("bad-total", {**good, "total": "29"}, False),
+        ("score-high", {**good, "first_score": "31"}, False),
+        ("old-date", {**good, "date": old}, False),
+        ("bad-session", {**good, "session_id": "abc"}, False),
+        ("unknown-word", {**good, "wrong_words_first": "notaword"}, False),
+        ("ian-unit", {**good, "name": "Ian", "round": "Unit 15", "first_score": "25", "total": "25",
+                      "wrong_words_first": "attack"}, True),
+        ("fallback-sid", {**good, "session_id": "s-abc123-def456"}, True),
+    ]
+    script = (
+        config_part + "\n" + portable + "\n"
+        "const nowMs = " + str(now_ms) + ";\n"
+        "const cases = " + json.dumps(cases, ensure_ascii=False) + ";\n"
+        "const out = cases.map(([key, data, expect]) => {\n"
+        "  const r = validatePayload(data, CONFIG, nowMs);\n"
+        "  return {key, ok: !!r.ok, expect, error: r.error || '', echoed: JSON.stringify(r).indexOf('should not be echoed') !== -1};\n"
+        "});\n"
+        "console.log(JSON.stringify(out));\n"
+    )
+    raw = _run_node(script)
+    check(bool(raw), "no node output")
+    for row in json.loads(raw):
+        check(row["ok"] is row["expect"], row)
+        check(row["echoed"] is False, "must not echo result_line")
+
+    # empty apps script url is skipped; no live endpoints in generated pages
+    unit = (site / "quizzes" / "unit15.html").read_text(encoding="utf-8")
+    check('"appsScriptUrl":""' in unit or '"appsScriptUrl": ""' in unit, "url must be empty")
+    check("postAppsScript" in unit and "text/plain" in unit, "script sender")
+    check("function postAppsScript" in unit, "helper present")
+    # confirmed wording
+    import credit_js
+    script2 = (
+        "const mem = {};\n"
+        "global.localStorage = { getItem: (k) => (k in mem ? mem[k] : null),\n"
+        "  setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };\n"
+        + credit_js.CREDIT_JS + "\n"
+        "creditSavePending([]);\n"
+        "creditUpsertPending({name:'Joy', round:'DAY 33', session_id:'s-ok', first_score:30, total:30, expected:8, date:'2026-12-07', created_at: Date.now()});\n"
+        "const rec = creditMarkPendingConfirmed('s-ok');\n"
+        "console.log(JSON.stringify({confirmed: rec.confirmed, status: creditPendingStatusText(rec), list: creditPendingListText(rec)}));\n"
+    )
+    info = json.loads(_run_node(script2))
+    check(info["confirmed"] is True, info)
+    check("받아 두었어요 ✅" in info["status"] and "예상 +8" in info["status"], info["status"])
+    check("받아 둠 ✅" in info["list"], info["list"])
+
+    # sync helper
+    import ledger_sync_sheet as S
+    csv_text = (
+        "received_at,name,round,first_score,total,attempts,date,finished_at,session_id,event,wrong_words_first,status\n"
+        "2026-12-07 16:00:00,Joy,DAY 33,30,30,1,2026-12-07 16:00,,sess-a,done,없음,new\n"
+        "2026-12-07 16:00:01,Joy,DAY 33,30,30,1,2026-12-07 16:00,2026-12-07 16:01,sess-a,first,없음,new\n"
+        "2026-12-07 16:02:00,Ian,Unit 15,20,25,2,2026-12-07 16:02,,sess-b,first,attack,recorded\n"
+        "2026-12-07 16:03:00,Joy,DAY 34,24,30,1,2026-12-07 16:03,,sess-c,first,law,new\n"
+    )
+    picked = S.pick_rows(S.parse_csv(csv_text))
+    check([r["session_id"] for r in picked] == ["sess-a", "sess-c"], [r["session_id"] for r in picked])
+    check(picked[0]["event"] == "first", picked[0])
+    args = S.record_args(picked[1])
+    check("--round" in args and "DAY 34" in args and "--session-id" in args and "sess-c" in args, args)
+    check("api.web3forms.com" not in script and "api.web3forms.com" not in script2, "no live mail")
+
+
 def run_tests() -> int:
     tests = [
         test_threshold_and_bonus,
@@ -230,6 +341,7 @@ def run_tests() -> int:
         test_credit_wording_is_either_or,
         test_box_given_and_unclaimed,
         test_pending_credits_js,
+        test_apps_script_validation_and_sync,
     ] + run_study_tests()
     passed = 0
     failed = 0
