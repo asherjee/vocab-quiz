@@ -13,6 +13,17 @@ Earning is based only on a result's FIRST attempt:
   - name TEST is ignored entirely
   - 1차 and 완료 emails of one session are deduped by session_id, message_id,
     or (round, name, first_score, date)
+  - a round the child has already taken before that day is a REVIEW. A review
+    earns only if it is that child's assigned "오늘의 복습" for that date
+    (oldest last attempt among the child's rounds that were taken before
+    that day; tie: lower last first-attempt ratio, then older round).
+    A round never taken before that day is NEW and earns normally.
+  - "섞어 풀기" (mixed review) earns like any test (80% / perfect bonus),
+    once per day, counts toward the daily 2; only open when the child has
+    at least 2 rounds.
+  - the assignment is frozen at the start of the day: it only looks at
+    ledger entries dated BEFORE the test date, so the page and the ledger
+    always agree.
 
 Spending (dad / bot only):
   - 1 credit = 100원 = 2 minutes of game time
@@ -46,7 +57,10 @@ SPEND_UNIT_CREDITS = 5
 WON_PER_CREDIT = 100
 MIN_PER_CREDIT = 2
 DAILY_GAME_MIN_CAP = 30
-LEDGER_VERSION = 1
+LEDGER_VERSION = 2
+MIX_LABEL = "섞어 풀기"
+MIX_SIZE = 20
+ROUNDS_PATH = ROOT / "rounds.json"
 
 
 def now_seoul() -> datetime:
@@ -102,6 +116,183 @@ def parse_score(first_score: str | int, total: str | int | None) -> tuple[int, i
 
 def is_test_name(name: str) -> bool:
     return name.strip().upper() == "TEST"
+
+
+def is_mix_label(label: str) -> bool:
+    return re.sub(r"\s+", "", label or "") == "섞어풀기"
+
+
+def parse_wrong_words(value: Any) -> list[str]:
+    """'a, b, c' / '없음' / list -> clean list of words."""
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple)):
+        raw = [str(x) for x in value]
+    else:
+        raw = re.split(r"[,\n;]", str(value))
+    out: list[str] = []
+    for w in raw:
+        w = w.strip()
+        if not w or w in {"없음", "-", "none", "None"}:
+            continue
+        if w not in out:
+            out.append(w)
+    return out
+
+
+def load_rounds_config(path: Path | None = None) -> dict[str, Any]:
+    p = path or ROUNDS_PATH
+    if not p.is_file():
+        return {"rounds": []}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def kid_round_labels(name: str, cfg: dict[str, Any] | None = None) -> list[str] | None:
+    """Round labels (shortLabel) of a child in config order (older first).
+
+    Returns None when the child is not in rounds.json at all (rules that need
+    the rotation are then switched off).
+    """
+    cfg = cfg if cfg is not None else load_rounds_config()
+    want = name.strip().lower()
+    labels = [
+        r["shortLabel"]
+        for r in cfg.get("rounds", [])
+        if (r.get("kid") or "").strip().lower() == want
+    ]
+    return labels or None
+
+
+def ratio_of(first_score: str | None) -> float:
+    m = re.match(r"^\s*(\d+)\s*/\s*(\d+)\s*$", str(first_score or ""))
+    if not m or int(m.group(2)) == 0:
+        return 0.0
+    return int(m.group(1)) / int(m.group(2))
+
+
+def attempts_before(data: dict[str, Any], name: str, day: str) -> dict[str, dict[str, Any]]:
+    """Last attempt per (non-mix) round using only entries dated before `day`."""
+    out: dict[str, dict[str, Any]] = {}
+    for e in data.get("entries", []):
+        if e.get("name") != name or e.get("type") != "earn" or not e.get("round"):
+            continue
+        if is_mix_label(e["round"]):
+            continue
+        if not (e.get("date", "") < day):
+            continue
+        dt = e.get("datetime") or e.get("date", "")
+        cur = out.get(e["round"])
+        if cur is None or dt >= cur["dt"]:
+            out[e["round"]] = {
+                "dt": dt,
+                "date": e.get("date", ""),
+                "ratio": ratio_of(e.get("first_score")),
+            }
+    return out
+
+
+def assigned_review(
+    data: dict[str, Any], name: str, day: str, labels: list[str]
+) -> str | None:
+    """Today's review round for `name` (deterministic, frozen at start of `day`)."""
+    att = attempts_before(data, name, day)
+    best: tuple[tuple[str, float, int], str] | None = None
+    for idx, label in enumerate(labels):
+        a = att.get(label)
+        if not a:
+            continue  # never taken before today -> a new round, not a review
+        key = (a["date"], a["ratio"], idx)
+        if best is None or key < best[0]:
+            best = (key, label)
+    return best[1] if best else None
+
+
+def round_taken_before(data: dict[str, Any], name: str, label: str, day: str) -> bool:
+    for e in data.get("entries", []):
+        if (
+            e.get("name") == name
+            and e.get("round") == label
+            and e.get("type") == "earn"
+            and e.get("date", "") < day
+        ):
+            return True
+    return False
+
+
+# ---- mixed review plan (mirrors the JS in build.py exactly) ----
+
+def fnv1a32(text: str) -> int:
+    h = 2166136261
+    for ch in text:
+        h ^= ord(ch)
+        h = (h * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def mulberry32(seed: int):
+    a = seed & 0xFFFFFFFF
+
+    def rnd() -> float:
+        nonlocal a
+        a = (a + 0x6D2B79F5) & 0xFFFFFFFF
+        t = (((a ^ (a >> 15)) * (1 | a)) & 0xFFFFFFFF)
+        t = (((t + (((t ^ (t >> 7)) * (61 | t)) & 0xFFFFFFFF)) & 0xFFFFFFFF) ^ t)
+        return ((t ^ (t >> 14)) & 0xFFFFFFFF) / 4294967296
+
+    return rnd
+
+
+def mix_plan(
+    data: dict[str, Any],
+    name: str,
+    day: str,
+    labels: list[str],
+    pool: list[dict[str, Any]],
+    size: int = MIX_SIZE,
+) -> list[dict[str, Any]]:
+    """Pick the day's mixed-review words. pool items: {english, round}."""
+    n = len(labels)
+    if n < 2:
+        return []
+    att = attempts_before(data, name, day)
+    order = sorted(
+        range(n), key=lambda i: (att[labels[i]]["date"] if labels[i] in att else "", i)
+    )
+    rank = {labels[i]: r for r, i in enumerate(order)}
+    wrong_count: dict[str, int] = {}
+    for e in data.get("entries", []):
+        if e.get("name") != name or e.get("type") != "earn":
+            continue
+        if not (e.get("date", "") < day):
+            continue
+        for w in e.get("wrong_words") or []:
+            k = str(w).strip().lower()
+            if k:
+                wrong_count[k] = wrong_count.get(k, 0) + 1
+    d = n - 1
+    items = [w for w in pool if w.get("round") in rank]
+    weights = [
+        d
+        + 3 * d * min(wrong_count.get(str(w["english"]).strip().lower(), 0), 3)
+        + 2 * (n - 1 - rank[w["round"]])
+        for w in items
+    ]
+    rnd = mulberry32(fnv1a32(f"{name}|{day}|mix"))
+    picked: list[dict[str, Any]] = []
+    remaining = list(range(len(items)))
+    for _ in range(min(size, len(items))):
+        total = sum(weights[i] for i in remaining)
+        t = rnd() * total
+        acc = 0
+        chosen = remaining[-1]
+        for i in remaining:
+            acc += weights[i]
+            if t < acc:
+                chosen = i
+                break
+        picked.append(items[chosen])
+        remaining.remove(chosen)
+    return picked
 
 
 def empty_ledger() -> dict[str, Any]:
@@ -160,6 +351,9 @@ def add_entry(
     attempts: int | None = None,
     session_id: str | None = None,
     message_id: str | None = None,
+    total: int | None = None,
+    wrong_words: list[str] | None = None,
+    kind: str | None = None,
 ) -> dict[str, Any]:
     child = ensure_child(data, name)
     child["balance"] = int(child["balance"]) + int(credits)
@@ -179,6 +373,12 @@ def add_entry(
         entry["first_score"] = first_score
     if attempts is not None:
         entry["attempts"] = int(attempts)
+    if total is not None:
+        entry["total"] = int(total)
+    if kind:
+        entry["kind"] = kind
+    if wrong_words is not None and typ == "earn":
+        entry["wrong_words"] = list(wrong_words)
     if session_id:
         entry["session_id"] = session_id
     if message_id:
@@ -262,13 +462,20 @@ def record_result(
     time: str,
     session_id: str = "",
     message_id: str = "",
+    wrong_words: Any = None,
+    kid_rounds: list[str] | None = None,
 ) -> dict[str, Any]:
     name = name.strip()
     round_label = round_label.strip()
+    if is_mix_label(round_label):
+        round_label = MIX_LABEL
     session_id = (session_id or "").strip()
     message_id = (message_id or "").strip()
     score_label = f"{first_score}/{total}"
     note = f"{round_label} 1차 {score_label}"
+    wrongs = parse_wrong_words(wrong_words)
+    if kid_rounds is None and not is_test_name(name):
+        kid_rounds = kid_round_labels(name)
 
     result: dict[str, Any] = {
         "ignored": False,
@@ -284,6 +491,8 @@ def record_result(
         "balance": None,
         "used_round_slot": False,
         "used_reward_slot": False,
+        "kind": "",
+        "assigned_review": None,
     }
 
     if is_test_name(name):
@@ -326,7 +535,52 @@ def record_result(
         return result
 
     ensure_child(data, name)
+
+    extra = dict(total=total, wrong_words=wrongs)
+    is_mix = round_label == MIX_LABEL
+    if is_mix:
+        kind = "mix"
+        if kid_rounds is not None and len(kid_rounds) < 2:
+            result["reason"] = (
+                "섞어 풀기는 시험이 2개 이상일 때 열려요. 이번 결과는 기록하지 않았어요."
+            )
+            result["kind"] = kind
+            result["balance"] = int(data["children"][name]["balance"])
+            return result
+    elif round_taken_before(data, name, round_label, day):
+        kind = "review"
+    else:
+        kind = "new"
+    result["kind"] = kind
     result["used_round_slot"] = True
+    extra["kind"] = kind
+
+    if kind == "review" and kid_rounds is not None:
+        assigned = assigned_review(data, name, day, kid_rounds)
+        result["assigned_review"] = assigned
+        if assigned != round_label:
+            add_entry(
+                data,
+                name=name,
+                typ="earn",
+                credits=0,
+                note=note + " (복습 보상 없음)",
+                day=day,
+                time=time,
+                round_label=round_label,
+                first_score=score_label,
+                attempts=attempts,
+                session_id=session_id,
+                message_id=message_id,
+                **extra,
+            )
+            result["reason"] = (
+                f"{round_label}은 이미 본 시험이라 복습이에요. 오늘의 복습은 "
+                f"{assigned or '없음'}이라서 크레딧은 0이에요 (연습으로만 기록). "
+                "하루 보상 횟수(2회)는 쓰지 않았어요."
+            )
+            result["balance"] = int(data["children"][name]["balance"])
+            return result
 
     if not qualifies(first_score, total):
         add_entry(
@@ -342,6 +596,7 @@ def record_result(
             attempts=attempts,
             session_id=session_id,
             message_id=message_id,
+            **extra,
         )
         result["reason"] = (
             f"1차 {score_label}는 80% 미만이라 크레딧이 없어요. "
@@ -366,6 +621,7 @@ def record_result(
             attempts=attempts,
             session_id=session_id,
             message_id=message_id,
+            **extra,
         )
         result["reason"] = (
             f"1차 {score_label}는 80% 이상이지만, 오늘 보상은 이미 "
@@ -388,10 +644,12 @@ def record_result(
         attempts=attempts,
         session_id=session_id,
         message_id=message_id,
+        **extra,
     )
     result["awarded"] = REWARD_CREDITS
     result["used_reward_slot"] = True
-    reason = f"1차 {score_label}로 80% 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
+    kind_ko = {"new": "새 시험", "review": "오늘의 복습", "mix": "섞어 풀기"}[kind]
+    reason = f"{kind_ko} 1차 {score_label}로 80% 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
     if is_perfect(first_score, total):
         add_entry(
             data,
@@ -617,6 +875,8 @@ def print_result(kind: str, result: dict[str, Any]) -> None:
         "duplicate",
         "used_round_slot",
         "used_reward_slot",
+        "kind",
+        "assigned_review",
         "ok",
         "reason",
     ):
@@ -673,6 +933,7 @@ def cmd_record(args: argparse.Namespace, path: Path) -> int:
         time=time,
         session_id=args.session_id or "",
         message_id=args.message_id or "",
+        wrong_words=args.wrong_words,
     )
     if not result.get("ignored") and not result.get("duplicate"):
         # Save even 0-credit first submissions so the round is locked for the day.
@@ -731,6 +992,33 @@ def cmd_adjust(args: argparse.Namespace, path: Path) -> int:
     return 1
 
 
+def cmd_plan(args: argparse.Namespace, path: Path) -> int:
+    """Show today's assigned review and mixed-review words for a child."""
+    import build  # same folder; only imported for this command
+
+    data = load_ledger(path)
+    day = args.date or today_seoul()
+    cfg = load_rounds_config()
+    labels = kid_round_labels(args.name, cfg) or []
+    review = assigned_review(data, args.name, day, labels) if labels else None
+    print(f"{args.name} {day}")
+    print(f"  rounds: {', '.join(labels) or '-'}")
+    print(f"  오늘의 복습: {review or '(없음)'}")
+    if len(labels) < 2:
+        print("  섞어 풀기: 곧 열려요 (시험이 2개 이상일 때)")
+        return 0
+    pool: list[dict[str, Any]] = []
+    for r in cfg.get("rounds", []):
+        if r["shortLabel"] not in labels or (r.get("kid") or "").lower() != args.name.lower():
+            continue
+        words = json.loads((ROOT / "data" / r["slug"] / "words.json").read_text(encoding="utf-8"))
+        for item in build.load_items(words, f"../icons/{r['slug']}", ROOT / "data" / r["slug"] / "icons"):
+            pool.append({"english": item["english"], "round": r["shortLabel"]})
+    picked = mix_plan(data, args.name, day, labels, pool)
+    print(f"  섞어 풀기 ({len(picked)}개): " + ", ".join(w["english"] for w in picked))
+    return 0
+
+
 def cmd_show(args: argparse.Namespace, path: Path) -> int:
     data = load_ledger(path)
     print(format_show(data, args.name))
@@ -753,6 +1041,11 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--finished-at", default=None)
     r.add_argument("--session-id", default="")
     r.add_argument("--message-id", default="")
+    r.add_argument(
+        "--wrong-words",
+        default="",
+        help='First-attempt wrong words, comma separated (the email field wrong_words_first; "없음" ok)',
+    )
     r.set_defaults(func=cmd_record)
 
     s = sub.add_parser("spend", help="Spend credits on game time (dad only)")
@@ -767,6 +1060,11 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--credits", type=int, required=True)
     a.add_argument("--note", default="")
     a.set_defaults(func=cmd_adjust)
+
+    pl = sub.add_parser("plan", help="Show today's assigned review and mixed words")
+    pl.add_argument("--name", required=True)
+    pl.add_argument("--date", default=None)
+    pl.set_defaults(func=cmd_plan)
 
     h = sub.add_parser("show", help="Show balances and recent entries")
     h.add_argument("--name", default=None)

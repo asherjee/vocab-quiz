@@ -1,0 +1,112 @@
+"""Browser-side credit helpers shared by kid pages and the mixed-review page.
+
+These mirror ledger.py exactly (assigned_review, mix_plan, mulberry32, fnv1a32).
+test_ledger.py runs this code under node and compares with the Python version.
+"""
+
+CREDIT_JS = r"""
+  function creditIsMix(label) {
+    return String(label || "").replace(/\s+/g, "") === "섞어풀기";
+  }
+  function creditRatio(s) {
+    const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(s || ""));
+    if (!m || Number(m[2]) === 0) return 0;
+    return Number(m[1]) / Number(m[2]);
+  }
+  function creditAttempts(entries, name, beforeDay) {
+    const out = {};
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.type !== "earn" || !e.round) return;
+      if (creditIsMix(e.round)) return;
+      if (!((e.date || "") < beforeDay)) return;
+      const dt = e.datetime || e.date || "";
+      const cur = out[e.round];
+      if (!cur || dt >= cur.dt) out[e.round] = { dt: dt, date: e.date || "", ratio: creditRatio(e.first_score) };
+    });
+    return out;
+  }
+  function creditAssignedReview(entries, name, day, labels) {
+    const att = creditAttempts(entries, name, day);
+    let best = null;
+    labels.forEach((label, idx) => {
+      const a = att[label];
+      if (!a) return;
+      const key = [a.date, a.ratio, idx];
+      let better = false;
+      if (!best) better = true;
+      else if (key[0] !== best.key[0]) better = key[0] < best.key[0];
+      else if (key[1] !== best.key[1]) better = key[1] < best.key[1];
+      else better = key[2] < best.key[2];
+      if (better) best = { label: label, key: key };
+    });
+    return best ? best.label : null;
+  }
+  function creditFnv1a32(text) {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function creditMulberry32(seed) {
+    let a = seed | 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function creditMixPlan(pool, labels, entries, name, day, size) {
+    const n = labels.length;
+    if (n < 2) return [];
+    const att = creditAttempts(entries, name, day);
+    const order = labels.map((l, i) => i).sort((x, y) => {
+      const dx = att[labels[x]] ? att[labels[x]].date : "";
+      const dy = att[labels[y]] ? att[labels[y]].date : "";
+      if (dx !== dy) return dx < dy ? -1 : 1;
+      return x - y;
+    });
+    const rank = {};
+    order.forEach((i, r) => { rank[labels[i]] = r; });
+    const wrongCount = {};
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.type !== "earn") return;
+      if (!((e.date || "") < day)) return;
+      (e.wrong_words || []).forEach((w) => {
+        const k = String(w).trim().toLowerCase();
+        if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
+      });
+    });
+    const d = n - 1;
+    const items = pool.filter((w) => Object.prototype.hasOwnProperty.call(rank, w.round));
+    const weights = items.map((w) =>
+      d + 3 * d * Math.min(wrongCount[String(w.english).trim().toLowerCase()] || 0, 3) + 2 * (n - 1 - rank[w.round])
+    );
+    const rnd = creditMulberry32(creditFnv1a32(name + "|" + day + "|mix"));
+    const picked = [];
+    let remaining = items.map((w, i) => i);
+    const count = Math.min(size, items.length);
+    for (let k = 0; k < count; k++) {
+      let total = 0;
+      remaining.forEach((i) => { total += weights[i]; });
+      const t = rnd() * total;
+      let acc = 0;
+      let chosen = remaining[remaining.length - 1];
+      for (let j = 0; j < remaining.length; j++) {
+        acc += weights[remaining[j]];
+        if (t < acc) { chosen = remaining[j]; break; }
+      }
+      picked.push(items[chosen]);
+      remaining = remaining.filter((i) => i !== chosen);
+    }
+    return picked;
+  }
+  function creditTodaySeoul() {
+    const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+    const parts = {};
+    fmt.formatToParts(new Date()).forEach((p) => { if (p.type !== "literal") parts[p.type] = p.value; });
+    return parts.year + "-" + parts.month + "-" + parts.day;
+  }
+"""

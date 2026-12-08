@@ -4,11 +4,19 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import tempfile
 import traceback
 from pathlib import Path
 
 import ledger as L
+
+# Explicit rotation fixtures so tests never depend on rounds.json.
+KID_ROUNDS = {
+    "Joy": ["DAY 33", "DAY 34", "DAY 35"],
+    "Ian": ["Unit 15", "Unit 16"],
+}
 
 
 class Fail(Exception):
@@ -42,6 +50,8 @@ def rec(data, **kw):
         message_id="",
     )
     defaults.update(kw)
+    if "kid_rounds" not in defaults:
+        defaults["kid_rounds"] = KID_ROUNDS.get(defaults["name"])
     return L.record_result(data, **defaults)
 
 
@@ -58,6 +68,18 @@ def run_tests() -> int:
         test_spend_units_and_cap,
         test_cannot_go_below_zero,
         test_cli_roundtrip,
+        test_new_round_earns_even_when_review_exists,
+        test_non_assigned_review_earns_zero,
+        test_assigned_review_earns,
+        test_rotation_advances,
+        test_tiebreak_lower_score_then_older_round,
+        test_assignment_frozen_within_day,
+        test_review_uses_round_slot_not_reward_slot,
+        test_mix_earns_once_per_day_and_counts_toward_cap,
+        test_mix_needs_two_rounds,
+        test_wrong_words_stored,
+        test_mix_plan_deterministic_and_weighted,
+        test_js_parity_with_node,
     ]
     passed = 0
     failed = 0
@@ -310,6 +332,232 @@ def test_cli_roundtrip() -> None:
         check(data["children"]["Joy"]["balance"] == 5, "cli dedupe")
         rc3 = L.main(["--ledger", str(path), "show", "--name", "Joy"])
         check(rc3 == 0, "show")
+
+
+def _two_rounds_done(d, day1="2026-12-01", day2="2026-12-02"):
+    rec(d, round_label="DAY 33", first_score=27, total=30, session_id="n33", day=day1)
+    rec(d, round_label="DAY 34", first_score=27, total=30, session_id="n34", day=day2)
+
+
+def test_new_round_earns_even_when_review_exists() -> None:
+    d = fresh()
+    _two_rounds_done(d)
+    # 12-03: DAY 35 is brand new -> earns normally
+    r = rec(d, round_label="DAY 35", first_score=24, total=30, session_id="n35", day="2026-12-03")
+    check(r["kind"] == "new" and r["total_awarded"] == 5, r)
+
+
+def test_non_assigned_review_earns_zero() -> None:
+    d = fresh()
+    _two_rounds_done(d)  # DAY 33 last 12-01 (oldest), DAY 34 last 12-02
+    check(L.assigned_review(d, "Joy", "2026-12-03", KID_ROUNDS["Joy"]) == "DAY 33", "assigned DAY 33")
+    before = d["children"]["Joy"]["balance"]
+    r = rec(d, round_label="DAY 34", first_score=30, total=30, session_id="r34", day="2026-12-03")
+    check(r["kind"] == "review" and r["total_awarded"] == 0, f"non-assigned review: {r}")
+    check(r["assigned_review"] == "DAY 33", r)
+    check(d["children"]["Joy"]["balance"] == before, "balance unchanged")
+    check(r["used_round_slot"] is True and r["used_reward_slot"] is False, r)
+    check("복습 보상 없음" in d["entries"][-1]["note"], d["entries"][-1]["note"])
+
+
+def test_assigned_review_earns() -> None:
+    d = fresh()
+    _two_rounds_done(d)
+    before = d["children"]["Joy"]["balance"]
+    r = rec(d, round_label="DAY 33", first_score=30, total=30, session_id="a33", day="2026-12-03")
+    check(r["kind"] == "review" and r["total_awarded"] == 8, f"assigned perfect review: {r}")
+    check(d["children"]["Joy"]["balance"] == before + 8, "balance +8")
+    # below 80% on the assigned review: 0, but it still counts as that round's day slot
+    d2 = fresh()
+    _two_rounds_done(d2)
+    r = rec(d2, round_label="DAY 33", first_score=20, total=30, session_id="a33b", day="2026-12-03")
+    check(r["total_awarded"] == 0 and r["used_reward_slot"] is False, r)
+
+
+def test_rotation_advances() -> None:
+    d = fresh()
+    labels = KID_ROUNDS["Joy"]
+    rec(d, round_label="DAY 33", first_score=27, total=30, session_id="s1", day="2026-12-01")
+    rec(d, round_label="DAY 34", first_score=27, total=30, session_id="s2", day="2026-12-02")
+    rec(d, round_label="DAY 35", first_score=27, total=30, session_id="s3", day="2026-12-03")
+    check(L.assigned_review(d, "Joy", "2026-12-04", labels) == "DAY 33", "d4 -> DAY 33")
+    r = rec(d, round_label="DAY 33", first_score=27, total=30, session_id="s4", day="2026-12-04")
+    check(r["total_awarded"] == 5, r)
+    check(L.assigned_review(d, "Joy", "2026-12-05", labels) == "DAY 34", "d5 -> DAY 34")
+    rec(d, round_label="DAY 34", first_score=27, total=30, session_id="s5", day="2026-12-05")
+    check(L.assigned_review(d, "Joy", "2026-12-06", labels) == "DAY 35", "d6 -> DAY 35")
+    rec(d, round_label="DAY 35", first_score=27, total=30, session_id="s6", day="2026-12-06")
+    check(L.assigned_review(d, "Joy", "2026-12-07", labels) == "DAY 33", "d7 wraps to DAY 33")
+    # a round first taken today is never the assigned review
+    d2 = fresh()
+    rec(d2, round_label="DAY 33", first_score=27, total=30, session_id="x", day="2026-12-01")
+    check(L.assigned_review(d2, "Joy", "2026-12-01", labels) is None, "nothing taken before day 1")
+    check(L.assigned_review(d2, "Joy", "2026-12-02", labels) == "DAY 33", "only DAY 33 taken")
+
+
+def test_tiebreak_lower_score_then_older_round() -> None:
+    d = fresh()
+    # same last date; DAY 34 had a lower score -> assigned
+    rec(d, round_label="DAY 33", first_score=27, total=30, session_id="t1", day="2026-12-01")
+    rec(d, round_label="DAY 34", first_score=21, total=30, session_id="t2", day="2026-12-01")
+    check(L.assigned_review(d, "Joy", "2026-12-02", KID_ROUNDS["Joy"]) == "DAY 34", "lower score wins")
+    # equal ratio -> older round (earlier in config) wins
+    d2 = fresh()
+    rec(d2, round_label="DAY 34", first_score=27, total=30, session_id="u1", day="2026-12-01")
+    rec(d2, round_label="DAY 33", first_score=27, total=30, session_id="u2", day="2026-12-01")
+    check(L.assigned_review(d2, "Joy", "2026-12-02", KID_ROUNDS["Joy"]) == "DAY 33", "older round wins")
+
+
+def test_assignment_frozen_within_day() -> None:
+    d = fresh()
+    _two_rounds_done(d)
+    # today: do the assigned DAY 33 first, then DAY 34 (not assigned today)
+    rec(d, round_label="DAY 33", first_score=27, total=30, session_id="f1", day="2026-12-03")
+    check(L.assigned_review(d, "Joy", "2026-12-03", KID_ROUNDS["Joy"]) == "DAY 33", "still DAY 33 all day")
+    r = rec(d, round_label="DAY 34", first_score=30, total=30, session_id="f2", day="2026-12-03")
+    check(r["total_awarded"] == 0 and r["kind"] == "review", r)
+
+
+def test_review_uses_round_slot_not_reward_slot() -> None:
+    d = fresh()
+    _two_rounds_done(d)
+    rec(d, round_label="DAY 34", first_score=30, total=30, session_id="p1", day="2026-12-03")  # practice, 0
+    # both reward slots are still free: assigned review + mix
+    r1 = rec(d, round_label="DAY 33", first_score=27, total=30, session_id="p2", day="2026-12-03")
+    r2 = rec(d, round_label="섞어 풀기", first_score=18, total=20, session_id="p3", day="2026-12-03")
+    check(r1["total_awarded"] == 5 and r2["total_awarded"] == 5, (r1, r2))
+
+
+def test_mix_earns_once_per_day_and_counts_toward_cap() -> None:
+    d = fresh()
+    _two_rounds_done(d)
+    m1 = rec(d, round_label="섞어 풀기", first_score=20, total=20, session_id="m1", day="2026-12-03")
+    check(m1["kind"] == "mix" and m1["total_awarded"] == 8, m1)
+    m2 = rec(d, round_label="섞어풀기", first_score=20, total=20, session_id="m2", day="2026-12-03")
+    check(m2["total_awarded"] == 0, f"mix twice same day: {m2}")
+    # mix + assigned review = two rewards; a third rewarded test is blocked
+    r = rec(d, round_label="DAY 33", first_score=27, total=30, session_id="m3", day="2026-12-03")
+    check(r["total_awarded"] == 5, r)
+    new = rec(d, round_label="DAY 35", first_score=30, total=30, session_id="m4", day="2026-12-03")
+    check(new["total_awarded"] == 0 and "2회" in new["reason"], new)
+    # next day mix earns again
+    m3 = rec(d, round_label="섞어 풀기", first_score=18, total=20, session_id="m5", day="2026-12-04")
+    check(m3["total_awarded"] == 5, m3)
+    # failing mix locks mix for the day without using a reward slot
+    d2 = fresh()
+    _two_rounds_done(d2)
+    f = rec(d2, round_label="섞어 풀기", first_score=10, total=20, session_id="mf1", day="2026-12-03")
+    check(f["total_awarded"] == 0 and f["used_reward_slot"] is False, f)
+    f2 = rec(d2, round_label="섞어 풀기", first_score=20, total=20, session_id="mf2", day="2026-12-03")
+    check(f2["total_awarded"] == 0, f2)
+
+
+def test_mix_needs_two_rounds() -> None:
+    d = fresh()
+    r = rec(d, name="Ian", round_label="섞어 풀기", first_score=20, total=20, session_id="i1",
+            day="2026-12-03", kid_rounds=["Unit 15"])
+    check(r["total_awarded"] == 0 and d["entries"] == [], r)
+    check("2개 이상" in r["reason"], r["reason"])
+
+
+def test_wrong_words_stored() -> None:
+    d = fresh()
+    r = rec(d, first_score=27, total=30, session_id="w1", wrong_words="mayor, 'union', 없음")
+    e = [x for x in d["entries"] if x["type"] == "earn"][0]
+    check(e["wrong_words"] == ["mayor", "'union'"], e)
+    check(e["total"] == 30 and e["kind"] == "new", e)
+    r = rec(d, round_label="DAY 34", first_score=30, total=30, session_id="w2", wrong_words="없음")
+    e2 = [x for x in d["entries"] if x.get("round") == "DAY 34" and x["type"] == "earn"][0]
+    check(e2["wrong_words"] == [], e2)
+    check(L.parse_wrong_words("a,b; c\nd, a") == ["a", "b", "c", "d"], "parse")
+
+
+def _pool():
+    pool = []
+    for label, words in (("DAY 33", ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10",
+                                      "a11", "a12", "a13", "a14", "a15"]),
+                         ("DAY 34", ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10",
+                                      "b11", "b12", "b13", "b14", "b15"])):
+        for w in words:
+            pool.append({"english": w, "korean": w + "뜻", "round": label})
+    return pool
+
+
+def test_mix_plan_deterministic_and_weighted() -> None:
+    labels = ["DAY 33", "DAY 34"]
+    pool = _pool()
+    d = fresh()
+    rec(d, round_label="DAY 33", first_score=20, total=30, session_id="p1", day="2026-12-01",
+        wrong_words="a1,a2,a3,a4,a5", kid_rounds=labels)
+    rec(d, round_label="DAY 34", first_score=27, total=30, session_id="p2", day="2026-12-02",
+        wrong_words="b1", kid_rounds=labels)
+    day = "2026-12-03"
+    a = L.mix_plan(d, "Joy", day, labels, pool)
+    b = L.mix_plan(d, "Joy", day, labels, pool)
+    check([w["english"] for w in a] == [w["english"] for w in b], "same day -> same set")
+    check(len(a) == 20 and len({w["english"] for w in a}) == 20, "20 unique words")
+    other = L.mix_plan(d, "Joy", "2026-12-04", labels, pool)
+    check([w["english"] for w in a] != [w["english"] for w in other], "different day -> different set")
+    # weighting: wrong words show up far more often than chance across many days
+    hits = 0
+    runs = 60
+    for i in range(runs):
+        plan = L.mix_plan(d, "Joy", f"2027-01-{(i % 28) + 1:02d}-{i}", labels, pool)
+        hits += sum(1 for w in plan if w["english"] in {"a1", "a2", "a3", "a4", "a5"})
+    # chance would be 5/30*20 = 3.33 per run; weighting should clearly exceed that
+    check(hits / runs > 4.5, f"wrong words weighted: {hits / runs:.2f} per run")
+    # entries from the test day itself must not change the day's set (frozen)
+    d2 = json.loads(json.dumps(d))
+    L.record_result(d2, name="Joy", round_label="DAY 34", first_score=30, total=30, attempts=1,
+                    day=day, time="09:00", session_id="later", wrong_words="b2,b3", kid_rounds=labels)
+    c = L.mix_plan(d2, "Joy", day, labels, pool)
+    check([w["english"] for w in a] == [w["english"] for w in c], "frozen during the day")
+
+
+def test_js_parity_with_node() -> None:
+    node = shutil.which("node")
+    if not node:
+        print("        (node not found, skipping)")
+        return
+    import credit_js
+
+    labels = ["DAY 33", "DAY 34", "DAY 35"]
+    pool = _pool()
+    pool += [{"english": "c%d" % i, "korean": "c", "round": "DAY 35"} for i in range(1, 16)]
+    d = fresh()
+    rec(d, round_label="DAY 33", first_score=21, total=30, session_id="j1", day="2026-12-01",
+        wrong_words="a1,a2,a3", kid_rounds=labels)
+    rec(d, round_label="DAY 34", first_score=27, total=30, session_id="j2", day="2026-12-01",
+        wrong_words="b4", kid_rounds=labels)
+    rec(d, round_label="DAY 35", first_score=24, total=30, session_id="j3", day="2026-12-02",
+        wrong_words="c1,c2", kid_rounds=labels)
+    rec(d, round_label="섞어 풀기", first_score=15, total=20, session_id="j4", day="2026-12-03",
+        wrong_words="a1,c3", kid_rounds=labels)
+    days = ["2026-12-02", "2026-12-03", "2026-12-04", "2026-12-09", "2027-02-28"]
+    script = (
+        "const entries = " + json.dumps(d["entries"], ensure_ascii=False) + ";\n"
+        "const pool = " + json.dumps(pool, ensure_ascii=False) + ";\n"
+        "const labels = " + json.dumps(labels) + ";\n"
+        + credit_js.CREDIT_JS +
+        "const out = [];\n"
+        "for (const day of " + json.dumps(days) + ") {\n"
+        "  out.push({day, review: creditAssignedReview(entries, 'Joy', day, labels),\n"
+        "    mix: creditMixPlan(pool, labels, entries, 'Joy', day, 20).map(w => w.english)});\n"
+        "}\n"
+        "console.log(JSON.stringify(out));\n"
+    )
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / "parity.js"
+        f.write_text(script, encoding="utf-8")
+        res = subprocess.run([node, str(f)], capture_output=True, text=True, timeout=30)
+    check(res.returncode == 0, res.stderr)
+    js = json.loads(res.stdout)
+    for row in js:
+        day = row["day"]
+        py_review = L.assigned_review(d, "Joy", day, labels)
+        py_mix = [w["english"] for w in L.mix_plan(d, "Joy", day, labels, pool)]
+        check(row["review"] == py_review, f"{day}: review js={row['review']} py={py_review}")
+        check(row["mix"] == py_mix, f"{day}: mix differs\n js={row['mix']}\n py={py_mix}")
 
 
 if __name__ == "__main__":

@@ -16,6 +16,8 @@
       --ink: #1A2332;
       --muted: #5B6775;
       --line: #D0D7E2;
+      --ok: #14643C;
+      --ok-bg: #E7F6EE;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -51,8 +53,18 @@
     .credit .big { font-size: 2.4rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
     .credit .eq { margin-top: 4px; font-weight: 700; color: var(--navy-deep); }
     .credit a { display: inline-block; margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    .today-note {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    h3.section { margin: 22px 0 10px; color: var(--navy); font-size: 1.05rem; }
     .list { display: grid; gap: 14px; }
-    a.card {
+    .card {
       display: block;
       background: var(--paper);
       border: 1px solid var(--line);
@@ -63,9 +75,23 @@
       box-shadow: 0 8px 28px rgba(20, 40, 68, 0.08);
     }
     a.card:hover { border-color: var(--navy); }
-    a.card .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
-    a.card h2 { margin: 4px 0 6px; color: var(--navy); font-size: 1.45rem; }
-    a.card .meta { color: var(--muted); font-weight: 600; }
+    .card.featured { border: 3px solid var(--gold); background: #FFFBF1; }
+    .card.disabled { opacity: 0.7; }
+    .card .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+    .card h2 { margin: 4px 0 6px; color: var(--navy); font-size: 1.45rem; }
+    .card .meta { color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .badge.reward { background: var(--ok-bg); color: var(--ok); }
+    .badge.none { background: #EEF1F5; color: var(--muted); }
+    .badge.done { background: #E8EEF9; color: var(--navy); }
     .go {
       display: inline-block;
       margin-top: 12px;
@@ -75,12 +101,14 @@
       padding: 10px 16px;
       border-radius: 10px;
     }
+    .go.gold { background: var(--gold); color: #fff; }
+    .go.grey { background: #8A94A3; }
     .rules {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 18px 20px;
-      margin-top: 16px;
+      margin-top: 22px;
       color: var(--ink);
     }
     .rules h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.15rem; }
@@ -101,19 +129,24 @@
       <div class="label">내 크레딧</div>
       <div class="big">…</div>
     </div>
-    <div class="list">
+    <div id="todayNote"></div>
+    <div id="plan">
+      <h3 class="section">시험 목록</h3>
+      <div class="list">
       <a class="card" href="../quizzes/unit15.html?name=Ian">
         <div class="label">Unit 15</div>
         <h2>Unit 15</h2>
         <div class="meta">25문제</div>
         <span class="go">시험 시작</span>
       </a>
+      </div>
     </div>
     <div class="rules">
       <h2>크레딧은 이렇게 모여요</h2>
       <ul>
         <li>처음 본 점수가 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
-        <li>하루에 점수를 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
+        <li><strong>처음 보는 시험</strong>, <strong>오늘의 복습</strong>, <strong>섞어 풀기</strong>만 크레딧을 받아요. 다른 시험은 연습이에요(보상 없음).</li>
+        <li>하루에 크레딧을 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
         <li>5 크레딧 = 500원 = 게임 10분이에요. 하루 게임은 30분까지고, 쓰는 것은 아빠가 도와줘요.</li>
       </ul>
     </div>
@@ -123,22 +156,226 @@
   </div>
   <script>
   const NAME = "Ian";
-  async function loadCredits() {
-    const el = document.getElementById("creditBox");
+  const ROUNDS = [{"label":"Unit 15","slug":"unit15","topic":"Unit 15","count":25}];
+  const MIX = {"available":false,"size":20};
+
+  function creditIsMix(label) {
+    return String(label || "").replace(/\s+/g, "") === "섞어풀기";
+  }
+  function creditRatio(s) {
+    const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(s || ""));
+    if (!m || Number(m[2]) === 0) return 0;
+    return Number(m[1]) / Number(m[2]);
+  }
+  function creditAttempts(entries, name, beforeDay) {
+    const out = {};
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.type !== "earn" || !e.round) return;
+      if (creditIsMix(e.round)) return;
+      if (!((e.date || "") < beforeDay)) return;
+      const dt = e.datetime || e.date || "";
+      const cur = out[e.round];
+      if (!cur || dt >= cur.dt) out[e.round] = { dt: dt, date: e.date || "", ratio: creditRatio(e.first_score) };
+    });
+    return out;
+  }
+  function creditAssignedReview(entries, name, day, labels) {
+    const att = creditAttempts(entries, name, day);
+    let best = null;
+    labels.forEach((label, idx) => {
+      const a = att[label];
+      if (!a) return;
+      const key = [a.date, a.ratio, idx];
+      let better = false;
+      if (!best) better = true;
+      else if (key[0] !== best.key[0]) better = key[0] < best.key[0];
+      else if (key[1] !== best.key[1]) better = key[1] < best.key[1];
+      else better = key[2] < best.key[2];
+      if (better) best = { label: label, key: key };
+    });
+    return best ? best.label : null;
+  }
+  function creditFnv1a32(text) {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function creditMulberry32(seed) {
+    let a = seed | 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function creditMixPlan(pool, labels, entries, name, day, size) {
+    const n = labels.length;
+    if (n < 2) return [];
+    const att = creditAttempts(entries, name, day);
+    const order = labels.map((l, i) => i).sort((x, y) => {
+      const dx = att[labels[x]] ? att[labels[x]].date : "";
+      const dy = att[labels[y]] ? att[labels[y]].date : "";
+      if (dx !== dy) return dx < dy ? -1 : 1;
+      return x - y;
+    });
+    const rank = {};
+    order.forEach((i, r) => { rank[labels[i]] = r; });
+    const wrongCount = {};
+    (entries || []).forEach((e) => {
+      if (e.name !== name || e.type !== "earn") return;
+      if (!((e.date || "") < day)) return;
+      (e.wrong_words || []).forEach((w) => {
+        const k = String(w).trim().toLowerCase();
+        if (k) wrongCount[k] = (wrongCount[k] || 0) + 1;
+      });
+    });
+    const d = n - 1;
+    const items = pool.filter((w) => Object.prototype.hasOwnProperty.call(rank, w.round));
+    const weights = items.map((w) =>
+      d + 3 * d * Math.min(wrongCount[String(w.english).trim().toLowerCase()] || 0, 3) + 2 * (n - 1 - rank[w.round])
+    );
+    const rnd = creditMulberry32(creditFnv1a32(name + "|" + day + "|mix"));
+    const picked = [];
+    let remaining = items.map((w, i) => i);
+    const count = Math.min(size, items.length);
+    for (let k = 0; k < count; k++) {
+      let total = 0;
+      remaining.forEach((i) => { total += weights[i]; });
+      const t = rnd() * total;
+      let acc = 0;
+      let chosen = remaining[remaining.length - 1];
+      for (let j = 0; j < remaining.length; j++) {
+        acc += weights[remaining[j]];
+        if (t < acc) { chosen = remaining[j]; break; }
+      }
+      picked.push(items[chosen]);
+      remaining = remaining.filter((i) => i !== chosen);
+    }
+    return picked;
+  }
+  function creditTodaySeoul() {
+    const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+    const parts = {};
+    fmt.formatToParts(new Date()).forEach((p) => { if (p.type !== "literal") parts[p.type] = p.value; });
+    return parts.year + "-" + parts.month + "-" + parts.day;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+  function quizHref(r) { return "../quizzes/" + r.slug + ".html?name=" + encodeURIComponent(NAME); }
+  function roundCard(r, state) {
+    let badge = "";
+    let cls = "card";
+    let btn = "시험 시작";
+    let btnCls = "go";
+    if (state === "review") {
+      cls += " featured";
+      badge = '<span class="badge reward">오늘의 복습 · 크레딧 받아요</span>';
+      btn = "복습 시작";
+      btnCls = "go gold";
+    } else if (state === "new") {
+      badge = '<span class="badge reward">처음 보는 시험 · 크레딧 받아요</span>';
+    } else if (state === "done") {
+      badge = '<span class="badge done">오늘 완료</span>';
+      btnCls = "go grey";
+      btn = "연습하기";
+    } else {
+      badge = '<span class="badge none">보상 없음 (연습)</span>';
+      btnCls = "go grey";
+      btn = "연습하기";
+    }
+    return '<a class="' + cls + '" href="' + quizHref(r) + '">'
+      + '<div class="label">' + esc(r.label) + badge + '</div>'
+      + '<h2>' + esc(r.topic || r.label) + '</h2>'
+      + '<div class="meta">' + r.count + '문제</div>'
+      + '<span class="' + btnCls + '">' + btn + '</span></a>';
+  }
+  function mixCard(state) {
+    if (!MIX.available) {
+      return '<div class="card disabled"><div class="label">섞어 풀기<span class="badge none">곧 열려요</span></div>'
+        + '<h2>섞어 풀기</h2><div class="meta">시험이 2개 이상 생기면 열려요.</div></div>';
+    }
+    const href = "mix.html?name=" + encodeURIComponent(NAME);
+    if (state === "done") {
+      return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge done">오늘 완료</span></div>'
+        + '<h2>섞어 풀기</h2><div class="meta">' + MIX.size + '문제 · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
+    }
+    return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge reward">크레딧 받아요</span></div>'
+      + '<h2>섞어 풀기</h2><div class="meta">지난 시험 단어를 섞어서 ' + MIX.size + '문제예요.</div><span class="go gold">시작하기</span></a>';
+  }
+  async function load() {
+    const credit = document.getElementById("creditBox");
+    let data;
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
-      el.innerHTML = '<div class="label">내 크레딧</div>'
-        + '<div class="big">' + bal + ' 크레딧</div>'
-        + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
-        + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+      data = await res.json();
     } catch (err) {
-      el.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+      credit.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+      return;
     }
+    const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
+    credit.innerHTML = '<div class="label">내 크레딧</div>'
+      + '<div class="big">' + bal + ' 크레딧</div>'
+      + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
+      + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+
+    const today = creditTodaySeoul();
+    const entries = data.entries || [];
+    const mine = entries.filter((e) => e.name === NAME && e.type === "earn");
+    const labels = ROUNDS.map((r) => r.label);
+    const takenToday = {};
+    const everTaken = {};
+    let rewardedToday = 0;
+    let mixToday = false;
+    mine.forEach((e) => {
+      if (creditIsMix(e.round)) {
+        if (e.date === today) mixToday = true;
+      } else {
+        everTaken[e.round] = true;
+        if (e.date === today) takenToday[e.round] = true;
+      }
+      if (e.date === today && Number(e.credits || 0) > 0) rewardedToday += 1;
+    });
+    const assigned = creditAssignedReview(entries, NAME, today, labels);
+
+    if (rewardedToday >= 2) {
+      document.getElementById("todayNote").innerHTML = '<div class="today-note">오늘 크레딧 받는 시험을 두 개 다 했어요! 더 풀어도 연습이에요.</div>';
+    }
+
+    let html = "";
+    // 1) today's review
+    html += '<h3 class="section">오늘의 복습</h3><div class="list">';
+    const rev = ROUNDS.find((r) => r.label === assigned);
+    if (rev) {
+      html += roundCard(rev, takenToday[rev.label] ? "done" : "review");
+    } else {
+      html += '<div class="card disabled"><div class="label">오늘의 복습</div><h2>오늘은 복습할 시험이 없어요</h2>'
+        + '<div class="meta">처음 보는 시험을 풀면 크레딧을 받아요.</div></div>';
+    }
+    html += "</div>";
+    // 2) mixed review
+    html += '<h3 class="section">섞어 풀기</h3><div class="list">' + mixCard(mixToday ? "done" : "open") + "</div>";
+    // 3) other rounds
+    const others = ROUNDS.filter((r) => !rev || r.label !== rev.label);
+    if (others.length) {
+      html += '<h3 class="section">다른 시험</h3><div class="list">';
+      others.forEach((r) => {
+        let state = "practice";
+        if (takenToday[r.label]) state = "done";
+        else if (!everTaken[r.label]) state = "new";
+        html += roundCard(r, state);
+      });
+      html += "</div>";
+    }
+    document.getElementById("plan").innerHTML = html;
   }
-  loadCredits();
+  load();
   </script>
 </body>
 </html>

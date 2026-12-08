@@ -39,6 +39,8 @@ python3 ledger.py record --round "DAY 33" --name Joy \
   --first-score 22 --total 30 --attempts 2 \
   --date "2000-01-02 09:00" --session-id "<session_id>" --message-id "<email-id>"
 
+python3 ledger.py record ... --wrong-words "example, sample"   # 1차에서 틀린 단어(메일의 wrong_words_first)
+python3 ledger.py plan --name Joy [--date 2026-12-08]       # 오늘의 복습 / 섞어 풀기 단어 확인
 python3 ledger.py spend --name Joy --game-min 20
 python3 ledger.py spend --name Ian --won 1000
 python3 ledger.py adjust --name Joy --credits 5 --note "수동 조정"
@@ -50,6 +52,12 @@ python3 ledger.py selftest
 ```
 
 이름 TEST는 무시합니다.
+
+## 복습 규칙
+
+- 이미 본 시험은 복습입니다. 그 아이의 "오늘의 복습"(그날 이전 기록 기준, 마지막 시도가 가장 오래된 시험; 같으면 마지막 1차 점수가 낮은 것, 그다음 오래된 시험)만 크레딧을 받습니다.
+- "섞어 풀기"(`/joy/mix.html`)는 시험이 2개 이상일 때 열리고, 하루 한 번 보상 대상입니다.
+- 오늘의 복습·섞어 풀기 단어는 하루 동안 고정입니다(그날 이전 기록만 사용). 화면(`credit_js.py`)과 `ledger.py`는 같은 알고리즘이며 `test_ledger.py`가 node로 비교합니다.
 
 ## 아이콘
 

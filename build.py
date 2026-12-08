@@ -57,6 +57,9 @@ def load_items(data: dict, icon_web_prefix: str, icons_dir: Path) -> list[dict]:
     return items
 
 
+from credit_js import CREDIT_JS  # noqa: E402
+
+
 INDEX_TEMPLATE = r'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -184,6 +187,8 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
       --ink: #1A2332;
       --muted: #5B6775;
       --line: #D0D7E2;
+      --ok: #14643C;
+      --ok-bg: #E7F6EE;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -219,8 +224,18 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
     .credit .big { font-size: 2.4rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
     .credit .eq { margin-top: 4px; font-weight: 700; color: var(--navy-deep); }
     .credit a { display: inline-block; margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    .today-note {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    h3.section { margin: 22px 0 10px; color: var(--navy); font-size: 1.05rem; }
     .list { display: grid; gap: 14px; }
-    a.card {
+    .card {
       display: block;
       background: var(--paper);
       border: 1px solid var(--line);
@@ -231,9 +246,23 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
       box-shadow: 0 8px 28px rgba(20, 40, 68, 0.08);
     }
     a.card:hover { border-color: var(--navy); }
-    a.card .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
-    a.card h2 { margin: 4px 0 6px; color: var(--navy); font-size: 1.45rem; }
-    a.card .meta { color: var(--muted); font-weight: 600; }
+    .card.featured { border: 3px solid var(--gold); background: #FFFBF1; }
+    .card.disabled { opacity: 0.7; }
+    .card .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+    .card h2 { margin: 4px 0 6px; color: var(--navy); font-size: 1.45rem; }
+    .card .meta { color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .badge.reward { background: var(--ok-bg); color: var(--ok); }
+    .badge.none { background: #EEF1F5; color: var(--muted); }
+    .badge.done { background: #E8EEF9; color: var(--navy); }
     .go {
       display: inline-block;
       margin-top: 12px;
@@ -243,12 +272,14 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
       padding: 10px 16px;
       border-radius: 10px;
     }
+    .go.gold { background: var(--gold); color: #fff; }
+    .go.grey { background: #8A94A3; }
     .rules {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 18px 20px;
-      margin-top: 16px;
+      margin-top: 22px;
       color: var(--ink);
     }
     .rules h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.15rem; }
@@ -269,14 +300,19 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
       <div class="label">내 크레딧</div>
       <div class="big">…</div>
     </div>
-    <div class="list">
+    <div id="todayNote"></div>
+    <div id="plan">
+      <h3 class="section">시험 목록</h3>
+      <div class="list">
 __CARDS__
+      </div>
     </div>
     <div class="rules">
       <h2>크레딧은 이렇게 모여요</h2>
       <ul>
         <li>처음 본 점수가 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
-        <li>하루에 점수를 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
+        <li><strong>처음 보는 시험</strong>, <strong>오늘의 복습</strong>, <strong>섞어 풀기</strong>만 크레딧을 받아요. 다른 시험은 연습이에요(보상 없음).</li>
+        <li>하루에 크레딧을 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
         <li>5 크레딧 = 500원 = 게임 10분이에요. 하루 게임은 30분까지고, 쓰는 것은 아빠가 도와줘요.</li>
       </ul>
     </div>
@@ -286,22 +322,121 @@ __CARDS__
   </div>
   <script>
   const NAME = "__NAME__";
-  async function loadCredits() {
-    const el = document.getElementById("creditBox");
+  const ROUNDS = __ROUNDS_JSON__;
+  const MIX = __MIX_JSON__;
+__CREDIT_JS__
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+  function quizHref(r) { return "../quizzes/" + r.slug + ".html?name=" + encodeURIComponent(NAME); }
+  function roundCard(r, state) {
+    let badge = "";
+    let cls = "card";
+    let btn = "시험 시작";
+    let btnCls = "go";
+    if (state === "review") {
+      cls += " featured";
+      badge = '<span class="badge reward">오늘의 복습 · 크레딧 받아요</span>';
+      btn = "복습 시작";
+      btnCls = "go gold";
+    } else if (state === "new") {
+      badge = '<span class="badge reward">처음 보는 시험 · 크레딧 받아요</span>';
+    } else if (state === "done") {
+      badge = '<span class="badge done">오늘 완료</span>';
+      btnCls = "go grey";
+      btn = "연습하기";
+    } else {
+      badge = '<span class="badge none">보상 없음 (연습)</span>';
+      btnCls = "go grey";
+      btn = "연습하기";
+    }
+    return '<a class="' + cls + '" href="' + quizHref(r) + '">'
+      + '<div class="label">' + esc(r.label) + badge + '</div>'
+      + '<h2>' + esc(r.topic || r.label) + '</h2>'
+      + '<div class="meta">' + r.count + '문제</div>'
+      + '<span class="' + btnCls + '">' + btn + '</span></a>';
+  }
+  function mixCard(state) {
+    if (!MIX.available) {
+      return '<div class="card disabled"><div class="label">섞어 풀기<span class="badge none">곧 열려요</span></div>'
+        + '<h2>섞어 풀기</h2><div class="meta">시험이 2개 이상 생기면 열려요.</div></div>';
+    }
+    const href = "mix.html?name=" + encodeURIComponent(NAME);
+    if (state === "done") {
+      return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge done">오늘 완료</span></div>'
+        + '<h2>섞어 풀기</h2><div class="meta">' + MIX.size + '문제 · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
+    }
+    return '<a class="card" href="' + href + '"><div class="label">섞어 풀기<span class="badge reward">크레딧 받아요</span></div>'
+      + '<h2>섞어 풀기</h2><div class="meta">지난 시험 단어를 섞어서 ' + MIX.size + '문제예요.</div><span class="go gold">시작하기</span></a>';
+  }
+  async function load() {
+    const credit = document.getElementById("creditBox");
+    let data;
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
-      el.innerHTML = '<div class="label">내 크레딧</div>'
-        + '<div class="big">' + bal + ' 크레딧</div>'
-        + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
-        + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+      data = await res.json();
     } catch (err) {
-      el.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+      credit.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+      return;
     }
+    const bal = (data.children && data.children[NAME] && data.children[NAME].balance) || 0;
+    credit.innerHTML = '<div class="label">내 크레딧</div>'
+      + '<div class="big">' + bal + ' 크레딧</div>'
+      + '<div class="eq">' + (bal * 100).toLocaleString("ko-KR") + "원  ·  게임 " + (bal * 2) + "분</div>"
+      + '<a href="../credits.html?name=' + encodeURIComponent(NAME) + '">자세히 보기</a>';
+
+    const today = creditTodaySeoul();
+    const entries = data.entries || [];
+    const mine = entries.filter((e) => e.name === NAME && e.type === "earn");
+    const labels = ROUNDS.map((r) => r.label);
+    const takenToday = {};
+    const everTaken = {};
+    let rewardedToday = 0;
+    let mixToday = false;
+    mine.forEach((e) => {
+      if (creditIsMix(e.round)) {
+        if (e.date === today) mixToday = true;
+      } else {
+        everTaken[e.round] = true;
+        if (e.date === today) takenToday[e.round] = true;
+      }
+      if (e.date === today && Number(e.credits || 0) > 0) rewardedToday += 1;
+    });
+    const assigned = creditAssignedReview(entries, NAME, today, labels);
+
+    if (rewardedToday >= 2) {
+      document.getElementById("todayNote").innerHTML = '<div class="today-note">오늘 크레딧 받는 시험을 두 개 다 했어요! 더 풀어도 연습이에요.</div>';
+    }
+
+    let html = "";
+    // 1) today's review
+    html += '<h3 class="section">오늘의 복습</h3><div class="list">';
+    const rev = ROUNDS.find((r) => r.label === assigned);
+    if (rev) {
+      html += roundCard(rev, takenToday[rev.label] ? "done" : "review");
+    } else {
+      html += '<div class="card disabled"><div class="label">오늘의 복습</div><h2>오늘은 복습할 시험이 없어요</h2>'
+        + '<div class="meta">처음 보는 시험을 풀면 크레딧을 받아요.</div></div>';
+    }
+    html += "</div>";
+    // 2) mixed review
+    html += '<h3 class="section">섞어 풀기</h3><div class="list">' + mixCard(mixToday ? "done" : "open") + "</div>";
+    // 3) other rounds
+    const others = ROUNDS.filter((r) => !rev || r.label !== rev.label);
+    if (others.length) {
+      html += '<h3 class="section">다른 시험</h3><div class="list">';
+      others.forEach((r) => {
+        let state = "practice";
+        if (takenToday[r.label]) state = "done";
+        else if (!everTaken[r.label]) state = "new";
+        html += roundCard(r, state);
+      });
+      html += "</div>";
+    }
+    document.getElementById("plan").innerHTML = html;
   }
-  loadCredits();
+  load();
   </script>
 </body>
 </html>
@@ -766,7 +901,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   }
 
   function setNavLinks() {
-    const name = state.name || queryName();
+    const name = state.name || queryName() || DATA.kid || "";
     const credits = name
       ? "../credits.html?name=" + encodeURIComponent(name)
       : "../credits.html";
@@ -786,7 +921,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   function buildNameField() {
     const box = $("nameBlock");
     box.replaceChildren();
-    const preset = queryName();
+    const preset = queryName() || (DATA.mix ? DATA.kid : "");
     if (preset) {
       const shown = document.createElement("div");
       shown.className = "preset-name";
@@ -842,7 +977,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     $("kicker").textContent = DATA.shortLabel;
     $("heading").textContent = DATA.topic || DATA.heading;
     $("headerSub").textContent = "영어 단어 시험";
-    $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+    if (!DATA.mix) $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
   }
 
   function startRound(items, label) {
@@ -973,9 +1108,10 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     const round = DATA.shortLabel;
     const line = resultLine(when);
     state.copyText = line;
+    const subjectLabel = DATA.subjectLabel || round;
     const subject = finished
-      ? "[단어시험] " + round + " " + name + " 완료"
-      : "[단어시험] " + round + " " + name + " 1차 " + first_score;
+      ? "[단어시험] " + subjectLabel + " " + name + " 완료"
+      : "[단어시험] " + subjectLabel + " " + name + " 1차 " + first_score;
     const payload = {
       access_key: DATA.accessKey,
       subject: subject,
@@ -1212,9 +1348,29 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     }
   });
 
+__CREDIT_JS__
+
+  async function prepareMix() {
+    $("btnStart").disabled = true;
+    $("startCount").textContent = "오늘의 섞어 풀기를 준비하고 있어요…";
+    try {
+      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const ledger = await res.json();
+      const day = creditTodaySeoul();
+      const picked = creditMixPlan(DATA.pool, DATA.labels, ledger.entries || [], DATA.kid, day, DATA.mixSize || 20);
+      DATA.words = picked.map((w) => ({ english: w.english, korean: w.korean, icon: w.icon }));
+      $("startCount").textContent = "오늘의 섞어 풀기는 " + DATA.words.length + "문제예요. 하루 동안 같은 단어로 나와요.";
+      $("btnStart").disabled = false;
+    } catch (err) {
+      $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
+    }
+  }
+
   setHeader();
   buildNameField();
   setNavLinks();
+  if (DATA.mix) prepareMix();
   </script>
 </body>
 </html>
@@ -1242,6 +1398,56 @@ def render_quiz(round_meta: dict, items: list[dict], endpoint: str, access_key: 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     html = QUIZ_TEMPLATE.replace("__HEADING__", round_meta["heading"])
     html = html.replace("__DATA__", payload)
+    html = html.replace("__CREDIT_JS__", CREDIT_JS)
+    return html
+
+
+MIX_SIZE = 20
+MIX_LABEL = "섞어 풀기"
+
+
+def kid_rounds_of(cfg: dict, kid: dict) -> list[dict]:
+    return [r for r in cfg["rounds"] if (r.get("kid") or "") == kid["name"]]
+
+
+def build_pool(rounds_of_kid: list[dict]) -> list[dict]:
+    """All words of a child's rounds (config order, then words.json order)."""
+    pool: list[dict] = []
+    for r in rounds_of_kid:
+        slug = r["slug"]
+        data = json.loads((ROOT / "data" / slug / "words.json").read_text(encoding="utf-8"))
+        items = load_items(data, f"../icons/{slug}", ROOT / "data" / slug / "icons")
+        for it in items:
+            row = {"english": it["english"], "korean": it["korean"], "round": r["shortLabel"]}
+            if it.get("icon"):
+                row["icon"] = it["icon"]
+            pool.append(row)
+    return pool
+
+
+def render_mix(kid: dict, rounds_of_kid: list[dict], endpoint: str, access_key: str) -> str:
+    pool = build_pool(rounds_of_kid)
+    data = {
+        "heading": MIX_LABEL,
+        "shortLabel": MIX_LABEL,
+        "subjectLabel": "섞어풀기",
+        "topic": MIX_LABEL,
+        "nameMode": "select",
+        "names": [kid["name"]],
+        "kid": kid["name"],
+        "kidSlug": kid["slug"],
+        "mix": True,
+        "mixSize": MIX_SIZE,
+        "labels": [r["shortLabel"] for r in rounds_of_kid],
+        "pool": pool,
+        "web3forms": endpoint,
+        "accessKey": access_key,
+        "words": [],
+    }
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    html = QUIZ_TEMPLATE.replace("__HEADING__", f"{MIX_LABEL} ({kid['name']})")
+    html = html.replace("__DATA__", payload)
+    html = html.replace("__CREDIT_JS__", CREDIT_JS)
     return html
 
 
@@ -1294,9 +1500,30 @@ def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> st
         <span class="go">시험 시작</span>
       </a>'''
         )
+    rounds_json = json.dumps(
+        [
+            {
+                "label": r["shortLabel"],
+                "slug": r["slug"],
+                "topic": r.get("topic") or r["heading"],
+                "count": counts.get(r["slug"], 0),
+            }
+            for r in mine
+        ],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    total_words = sum(counts.get(r["slug"], 0) for r in mine)
+    mix_json = json.dumps(
+        {"available": len(mine) >= 2, "size": min(MIX_SIZE, total_words)},
+        separators=(",", ":"),
+    )
     html = KID_TEMPLATE.replace("__NAME__", kid["name"])
     html = html.replace("__SLUG__", kid["slug"])
     html = html.replace("__CARDS__", "\n".join(cards) if cards else "      <p>아직 시험이 없어요.</p>")
+    html = html.replace("__ROUNDS_JSON__", rounds_json)
+    html = html.replace("__MIX_JSON__", mix_json)
+    html = html.replace("__CREDIT_JS__", CREDIT_JS)
     return html
 
 
@@ -1342,6 +1569,15 @@ def build_all() -> None:
         page = render_kid_page(k, cfg["rounds"], counts)
         (kdir / "index.html").write_text(page, encoding="utf-8")
         print(f"Wrote {kdir / 'index.html'}")
+        mine = kid_rounds_of(cfg, k)
+        mix_path = kdir / "mix.html"
+        if len(mine) >= 2:
+            mix_path.write_text(render_mix(k, mine, endpoint, access_key), encoding="utf-8")
+            print(f"Wrote {mix_path} ({len(mine)} rounds)")
+        else:
+            if mix_path.exists():
+                mix_path.unlink()
+            print(f"Skipped {mix_path} (needs >=2 rounds, has {len(mine)})")
 
 
 def add_round(args: argparse.Namespace) -> None:
