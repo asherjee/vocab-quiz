@@ -42,7 +42,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import subprocess
+import os
+import tempfile
 import sys
 import uuid
 from copy import deepcopy
@@ -52,7 +53,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-LEDGER_PATH = ROOT / "data" / "ledger.json"
+LEDGER_PATH = Path.home() / ".vocab-quiz-private" / "ledger.json"
 SEOUL = ZoneInfo("Asia/Seoul")
 
 REWARD_CREDITS = 5
@@ -630,10 +631,18 @@ def load_ledger(path: Path | None = None) -> dict[str, Any]:
 
 def save_ledger(data: dict[str, Any], path: Path | None = None) -> None:
     p = path or LEDGER_PATH
-    p.parent.mkdir(parents=True, exist_ok=True)
+    p.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     data["version"] = LEDGER_VERSION
     data["updated_at"] = stamp_from_dt(now_seoul())
-    p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=p.parent, delete=False) as out:
+            tmp = Path(out.name)
+            out.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        os.replace(tmp, p)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 def ensure_child(data: dict[str, Any], name: str) -> dict[str, Any]:
@@ -1353,29 +1362,6 @@ def print_result(kind: str, result: dict[str, Any]) -> None:
     print("RESULT " + json.dumps(result, ensure_ascii=False, default=str))
 
 
-def git_push_ledger(path: Path | None = None) -> None:
-    target = path or LEDGER_PATH
-    rel = str(target.relative_to(ROOT)) if target.is_relative_to(ROOT) else str(target)
-    subprocess.run(["git", "add", "--", rel], cwd=ROOT, check=True)
-    porcelain = subprocess.run(
-        ["git", "status", "--porcelain", "--", rel],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    if not porcelain:
-        print("ledger.json 에 커밋할 변경이 없어요.")
-        return
-    subprocess.run(
-        ["git", "commit", "-m", "Update credit ledger."],
-        cwd=ROOT,
-        check=True,
-    )
-    subprocess.run(["git", "push", "origin", "HEAD"], cwd=ROOT, check=True)
-    print("ledger.json 을 올렸어요.")
-
-
 def cmd_record(args: argparse.Namespace, path: Path) -> int:
     data = load_ledger(path)
     score, total = parse_score(args.first_score, args.total)
@@ -1413,8 +1399,6 @@ def cmd_record(args: argparse.Namespace, path: Path) -> int:
     elif result.get("used_round_slot"):
         save_ledger(data, path)
     print_result("기록", result)
-    if args.push and path == LEDGER_PATH:
-        git_push_ledger(path)
     return 0
 
 
@@ -1434,8 +1418,6 @@ def cmd_spend(args: argparse.Namespace, path: Path) -> int:
     print_result("사용", result)
     if result.get("ok"):
         save_ledger(data, path)
-        if args.push and path == LEDGER_PATH:
-            git_push_ledger(path)
         return 0
     return 1
 
@@ -1454,8 +1436,6 @@ def cmd_adjust(args: argparse.Namespace, path: Path) -> int:
     print_result("조정", result)
     if result.get("ok"):
         save_ledger(data, path)
-        if args.push and path == LEDGER_PATH:
-            git_push_ledger(path)
         return 0
     return 1
 
@@ -1564,8 +1544,6 @@ def cmd_void(args: argparse.Namespace, path: Path) -> int:
     if result.get("ok") and result.get("voided"):
         save_ledger(data, path)
     print_result("취소", result)
-    if args.push and path == LEDGER_PATH and result.get("ok") and result.get("voided"):
-        git_push_ledger(path)
     return 0 if result.get("ok") else 1
 
 
@@ -1615,8 +1593,6 @@ def cmd_skip(args: argparse.Namespace, path: Path) -> int:
         "session_id": sid,
         "note": args.note,
     })
-    if args.push and path == LEDGER_PATH:
-        git_push_ledger(path)
     return 0
 
 
@@ -1717,8 +1693,6 @@ def cmd_box_given(args: argparse.Namespace, path: Path) -> int:
     if result.get("ok") and not result.get("already") and not result.get("ignored"):
         save_ledger(data, path)
     print_result("상자전달", result)
-    if args.push and path == LEDGER_PATH and result.get("ok") and not result.get("already") and not result.get("ignored"):
-        git_push_ledger(path)
     return 0 if result.get("ok") else 1
 
 
@@ -1771,8 +1745,6 @@ def cmd_studied(args: argparse.Namespace, path: Path) -> int:
         "id": entry.get("id"),
         "date": entry.get("date"),
     })
-    if created and args.push and path == LEDGER_PATH:
-        git_push_ledger(path)
     return 0
 
 
@@ -1785,7 +1757,7 @@ def cmd_show(args: argparse.Namespace, path: Path) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Vocab quiz credit ledger")
     p.add_argument("--ledger", default=str(LEDGER_PATH), help="Path to ledger.json")
-    p.add_argument("--push", action="store_true", help="Commit data/ledger.json and push")
+    p.add_argument("--push", action="store_true", help=argparse.SUPPRESS)
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("record", help="Record a quiz result (first attempt rules)")
@@ -1855,7 +1827,7 @@ def build_parser() -> argparse.ArgumentParser:
     h.add_argument("--name", default=None)
     h.set_defaults(func=cmd_show)
 
-    sub.add_parser("push", help="Commit data/ledger.json and push")
+    sub.add_parser("push", help=argparse.SUPPRESS)
     sub.add_parser("selftest", help="Run built-in rule tests")
     return p
 
@@ -1864,10 +1836,11 @@ def main(argv: list[str] | None = None) -> int:
     # Allow `ledger.py --push` with a subcommand: put --push anywhere.
     p = build_parser()
     args = p.parse_args(argv)
-    path = Path(args.ledger)
-    if args.cmd == "push":
-        git_push_ledger(path if path != LEDGER_PATH else LEDGER_PATH)
-        return 0
+    if args.push or args.cmd == "push":
+        p.error("크레딧 장부 공개 업로드는 중지됐어요. --push 없이 비공개 장부를 사용해 주세요.")
+    path = Path(args.ledger).expanduser().resolve()
+    if path.is_relative_to(ROOT.resolve()):
+        p.error("크레딧 장부는 공개 사이트 폴더 밖에 저장해 주세요.")
     if args.cmd == "selftest":
         from test_ledger import run_tests
 

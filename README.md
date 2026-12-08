@@ -36,7 +36,7 @@ python3 build.py
 
 ## 크레딧 장부
 
-결과는 메일로 온 뒤, 보호자가 `ledger.py`로 기록하고 사용합니다.
+공개 사이트는 성적·오답·크레딧 장부를 제공하지 않습니다. 보호자만 접근하는 장부를 사이트 폴더 밖에 보관하고 `ledger.py`로 관리합니다. 기본 장부는 `~/.vocab-quiz-private/ledger.json`입니다. 기존 기록을 먼저 비공개로 보존한 뒤 전환하세요. 기존 집계에서 `--push`를 제거하고 이전 복사본이 공개 장부를 다시 올리지 않게 중지하세요.
 
 ```bash
 python3 ledger.py record --round "DAY 33" --name Joy \
@@ -50,17 +50,17 @@ python3 ledger.py spend --name Ian --won 1000
 python3 ledger.py adjust --name Joy --credits 5 --note "수동 조정"
 python3 ledger.py show
 python3 ledger.py show --name Joy
-python3 ledger.py --push record ...    # 기록 후 ledger.json 커밋/푸시
-python3 ledger.py push                 # 이미 저장된 ledger.json만 푸시
 python3 ledger.py selftest
 ```
 
 이름 TEST는 무시합니다.
 
-크레딧 화면에는 보석 아이콘이 있고, 누적 획득(earn+bonus, 사용분은 빼지 않음)이 300단위(300, 600, …)를 넘을 때마다 보석 상자가 열려요. 상자 선물은 크레딧을 쓰지 않으며, 조이는 다이소 또는 올리브영 5천원권, 이안은 포켓몬 카드 확장팩 3팩입니다(설정은 `rounds.json`의 `boxes`). `ledger.py record`의 RESULT에 `lifetime_earned`, `milestone_reached`, `milestones_reached`, `milestone_reward`가 들어갑니다. 전달 후 `python3 ledger.py --push box-given --name Ian --milestone 300`으로 기록합니다.
+크레딧 화면에는 보석 아이콘이 있고, 누적 획득(earn+bonus, 사용분은 빼지 않음)이 300단위(300, 600, …)를 넘을 때마다 보석 상자가 열려요. 상자 선물은 크레딧을 쓰지 않으며, 조이는 다이소 또는 올리브영 5천원권, 이안은 포켓몬 카드 확장팩 3팩입니다(설정은 `rounds.json`의 `boxes`). `ledger.py record`의 RESULT에 `lifetime_earned`, `milestone_reached`, `milestones_reached`, `milestone_reward`가 들어갑니다. 전달 후 `python3 ledger.py box-given --name Ian --milestone 300`으로 기록합니다.
 
 
 ## 복습 규칙
+
+공개 사이트에서는 기록 기반 복습과 크레딧 조회가 중지되어 있습니다. 비공개 장부에서 기존 계산 규칙은 유지됩니다.
 
 - "오늘의 복습"(`/joy/review.html`, `/ian/review.html`)은 이전에 본 시험이 있을 때 열립니다. `studied`로 표시한 회차는 표시한 당일부터 복습에 들어갑니다. 중심 회차는 그날 이전 기록(그리고 당일 `studied` 표시) 기준, 마지막 시도가 가장 오래된 시험(같으면 마지막 1차 점수가 낮은 것, 그다음 오래된 시험)이고, 그 회차 단어에 다른 회차 단어가 섞입니다(약 20문제, 회차가 하나면 그 회차 전부). 90% 기준(내림, 예: 25문제면 22개 이상)이면 5 크레딧, 만점이면 +3, 하나만 틀리면 +2 보너스입니다.
 - 처음 보는 시험은 80% 기준(내림, 예: 22문제면 17개 이상)이면 5 크레딧, 만점이면 +3, 하나만 틀리면 +2 보너스입니다. 이미 본 다른 회차를 다시 보면 연습입니다. 하루 보상은 두 개까지입니다.

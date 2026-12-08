@@ -17,7 +17,7 @@ Row id for dedupe: session_id + "::" + event
   e.g. parsed.session_id, parsed.event
   JSON-like pointers after CSV parse: rows[i].session_id, rows[i].event
 
-Fields to pass to `python3 ledger.py --push record`:
+Fields to pass to `python3 ledger.py record`:
     --name              name
     --round             round
     --first-score       first_score   (integer; also pass --total)
@@ -45,6 +45,8 @@ import json
 import re
 import subprocess
 import sys
+
+from ledger import LEDGER_PATH
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -168,10 +170,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--csv", help="CSV file or - for stdin")
     p.add_argument("--content", help="Raw CSV content (e.g. sheets_read_range ranges[0].content)")
     p.add_argument("--dry-run", action="store_true", help="Print commands only")
-    p.add_argument("--push", action="store_true", help="Pass --push to ledger.py")
-    p.add_argument("--ledger", default=str(ROOT / "data" / "ledger.json"))
+    p.add_argument("--push", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument("--ledger", default=str(LEDGER_PATH))
     p.add_argument("--run", action="store_true", help="Actually call ledger.py record")
     args = p.parse_args(argv)
+    if args.push:
+        p.error("장부는 비공개로만 저장합니다. --push를 지워 주세요.")
     if args.csv:
         text = sys.stdin.read() if args.csv == "-" else Path(args.csv).read_text(encoding="utf-8")
     elif args.content:
@@ -182,8 +186,6 @@ def main(argv: list[str] | None = None) -> int:
     selected = pick_rows(parse_csv(text))
     for row in selected:
         cmd = ["python3", str(ROOT / "ledger.py"), "--ledger", args.ledger]
-        if args.push:
-            cmd.append("--push")
         cmd.extend(record_args(row))
         if args.dry_run or not args.run:
             print(" ".join(cmd))

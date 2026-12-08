@@ -934,7 +934,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       data = await res.json();
     } catch (err) {
-      credit.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+      credit.innerHTML = '<div class="label">내 크레딧</div><div class="eq">크레딧 기록은 비공개예요. 시험은 바로 시작할 수 있어요.</div>';
       renderPendingLines([]);
       return;
     }

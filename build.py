@@ -492,7 +492,7 @@ __CREDIT_JS__
       if (!res.ok) throw new Error("HTTP " + res.status);
       data = await res.json();
     } catch (err) {
-      credit.innerHTML = '<div class="label">내 크레딧</div><div class="eq">지금은 불러오지 못했어요. 시험은 바로 시작할 수 있어요.</div>';
+      credit.innerHTML = '<div class="label">내 크레딧</div><div class="eq">크레딧 기록은 비공개예요. 시험은 바로 시작할 수 있어요.</div>';
       renderPendingLines([]);
       return;
     }
@@ -1990,7 +1990,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     };
     // Persist first so a closed tab or failed network can resend on the next page load.
     if (hasMail && typeof gemQueueMail === "function") gemQueueMail(kind, payload);
-    if (typeof creditMakePending === "function" && state.firstScore != null && state.firstTotal && !state.pendingStored) {
+    if (typeof creditMakePending === "function" && state.firstScore != null && state.firstTotal && !state.pendingStored && state.ledgerLoaded) {
       const rec = creditMakePending({
         entries: state.ledgerEntries || [],
         ledgerLoaded: !!state.ledgerLoaded,
@@ -2042,7 +2042,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   }
 
   async function showCreditTeaser() {
-    if (typeof gemMountTeaser !== "function" || !state.name) return;
+    if (typeof gemMountTeaser !== "function" || !state.name || !state.ledgerLoaded) return;
     let earned = 0;
     try {
       const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
@@ -2320,6 +2320,10 @@ __CREDIT_JS__
     state.ledgerLoaded = ledgerLoaded;
     const day = creditTodaySeoul();
     if (DATA.review) {
+      if (!ledgerLoaded) {
+        $("startCount").textContent = "개인별 복습은 비공개 기록이 연결될 때까지 쉬어요. 회차별 시험과 외우기는 그대로 이용할 수 있어요.";
+        return;
+      }
       try {
         const picked = creditReviewPlan(DATA.pool, DATA.labels, entries, DATA.kid, day, DATA.reviewSize || 20);
         if (!picked.length) {
