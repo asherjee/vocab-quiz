@@ -337,7 +337,85 @@
     if (slot) slot.parentNode.replaceChild(svgIcon("md"), slot);
   }
 
-  global.gemLifetimeEarned = lifetimeEarned;
+
+  var MAIL_QUEUE_KEY = "vocab-quiz-mail-queue";
+
+  function loadMailQueue() {
+    try {
+      var raw = global.localStorage.getItem(MAIL_QUEUE_KEY);
+      var q = raw ? JSON.parse(raw) : [];
+      return Array.isArray(q) ? q : [];
+    } catch (err) {
+      return [];
+    }
+  }
+  function saveMailQueue(q) {
+    try {
+      global.localStorage.setItem(MAIL_QUEUE_KEY, JSON.stringify(q));
+    } catch (err) {}
+  }
+  function queueMail(kind, payload) {
+    var q = loadMailQueue().filter(function (item) {
+      return !(item.kind === kind && item.payload && payload && item.payload.session_id === payload.session_id);
+    });
+    q.push({ kind: kind, payload: payload, tries: 0, queued_at: Date.now() });
+    saveMailQueue(q);
+  }
+  function dropMail(kind, sessionId) {
+    saveMailQueue(
+      loadMailQueue().filter(function (item) {
+        return !(item.kind === kind && item.payload && item.payload.session_id === sessionId);
+      })
+    );
+  }
+  function postMail(payload) {
+    return fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json().catch(function () { return {}; });
+    }).then(function (body) {
+      if (body && body.message && /error/i.test(String(body.message)) && body.success !== true && body.success !== "true") {
+        throw new Error(body.message);
+      }
+      return body;
+    });
+  }
+  function flushMailQueue() {
+    var q = loadMailQueue();
+    if (!q.length) return Promise.resolve();
+    var left = [];
+    var chain = Promise.resolve();
+    q.forEach(function (item) {
+      chain = chain.then(function () {
+        return postMail(item.payload).catch(function () {
+          item.tries = (item.tries || 0) + 1;
+          left.push(item);
+        });
+      });
+    });
+    return chain.then(function () {
+      saveMailQueue(left);
+    });
+  }
+  function bootMailQueue() {
+    flushMailQueue();
+    if (global.addEventListener) {
+      global.addEventListener("online", function () { flushMailQueue(); });
+      global.addEventListener("pageshow", function () { flushMailQueue(); });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") flushMailQueue();
+      });
+    }
+  }
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootMailQueue);
+    else bootMailQueue();
+  }
+
+    global.gemLifetimeEarned = lifetimeEarned;
   global.gemMilestonesUpTo = milestonesUpTo;
   global.gemNextMilestone = nextMilestone;
   global.gemBalanceHtml = balanceHtml;
@@ -346,5 +424,9 @@
   global.gemCelebrate = celebrate;
   global.gemMountTeaser = mountTeaser;
   global.gemInjectStyles = injectStyles;
+  global.gemQueueMail = queueMail;
+  global.gemDropMail = dropMail;
+  global.gemPostMail = postMail;
+  global.gemFlushMailQueue = flushMailQueue;
   global.GEM_MILESTONE = MILESTONE;
 })(typeof window !== "undefined" ? window : this);

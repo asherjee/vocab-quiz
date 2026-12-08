@@ -84,6 +84,11 @@ def run_tests() -> int:
         test_review_format_ratio_and_distractors,
         test_review_format_js_parity,
         test_lifetime_earned_and_milestones,
+        test_dedupe_message_id_across_names,
+        test_skip_blocks_later_record,
+        test_record_from_finish_email_fields,
+        test_quiz_name_locked_to_kid,
+        test_void_clears_lifetime_and_daily_slot,
     ]
     passed = 0
     failed = 0
@@ -694,6 +699,105 @@ def test_lifetime_earned_and_milestones() -> None:
     r3 = rec(d, name="TEST", first_score=30, total=30, session_id="tms")
     check(r3["ignored"] is True and r3["milestone_reached"] is None, r3)
 
+
+def test_dedupe_message_id_across_names() -> None:
+    d = fresh()
+    r1 = rec(
+        d, name="Ian", round_label="Unit 15", first_score=25, total=25,
+        session_id="s-ian", message_id="mid-shared",
+    )
+    check(r1["total_awarded"] == 8, r1)
+    r2 = rec(
+        d, name="Joy", round_label="Unit 15", first_score=25, total=25,
+        session_id="s-joy", message_id="mid-shared",
+    )
+    check(r2.get("duplicate") is True, r2)
+    check(d["children"]["Joy"]["balance"] == 0, "Joy must not be credited")
+    check(d["children"]["Ian"]["balance"] == 8, "Ian stays at 8")
+
+
+def test_skip_blocks_later_record() -> None:
+    d = fresh()
+    L.add_entry(
+        d, name="system", typ="skip", credits=0,
+        note="localhost test, do not credit",
+        day="2026-12-07", time="13:59",
+        session_id="fixture-session_id-007",
+        message_id="fixture-message_id-000",
+    )
+    check("system" not in d["children"], "skip must not create a child")
+    for name in ("Joy", "Ian"):
+        r = rec(
+            d, name=name, round_label="Unit 15", first_score=25, total=25,
+            session_id="fixture-session_id-007",
+            message_id="fixture-message_id-000",
+        )
+        check(r.get("duplicate") is True, (name, r))
+        check(d["children"][name]["balance"] == 0, name + " not credited")
+
+
+def test_record_from_finish_email_fields() -> None:
+    # A first-try perfect sends only the 완료 email, which already carries first_score.
+    d = fresh()
+    r = rec(
+        d, name="Ian", round_label="Unit 15", first_score=25, total=25,
+        attempts=1, day="2026-12-07", time="13:59",
+        session_id="fin-only", message_id="mid-fin",
+        wrong_words=[],
+    )
+    check(r.get("duplicate") is not True and r["total_awarded"] == 8, r)
+    check(r["first_score"] == "25/25", r)
+
+
+def test_quiz_name_locked_to_kid() -> None:
+    site = Path(__file__).resolve().parent
+    unit = (site / "quizzes" / "unit15.html").read_text(encoding="utf-8")
+    check('"kid":"Ian"' in unit or '"kid": "Ian"' in unit, "unit15 should be assigned to Ian")
+    check("function assignedName()" in unit, "assignedName missing")
+    check("const assigned = assignedName();" in unit, "queryName must prefer assigned name")
+    # A kid-assigned page must not expose a hidden/overridable name input
+    # whose value can be preset from ?name= or autofill.
+    check('hidden.id = "nameInput"' not in unit, "hidden name input should not be built")
+    check("assignedName() || state.name" in unit or "assignedName() || state.name" in unit, "payload uses assigned name")
+    joy = (site / "quizzes" / "day33.html").read_text(encoding="utf-8")
+    check('"kid":"Joy"' in joy or '"kid": "Joy"' in joy, "day33 should be assigned to Joy")
+    check("function assignedName()" in joy, "assignedName missing on Joy quiz")
+
+
+
+
+def test_void_clears_lifetime_and_daily_slot() -> None:
+    d = fresh()
+    r = rec(
+        d, name="Joy", round_label="DAY 33", first_score=30, total=30,
+        session_id="sess-void", message_id="mid-void",
+    )
+    check(r["total_awarded"] == 8, r)
+    check(L.lifetime_earned(d, "Joy") == 8, "before void")
+    check(L.rewarded_rounds_today(d, "Joy", "2026-12-07") == ["DAY 33"], "slot before")
+    out = L.void_entries(d, message_id="mid-void", note="테스트 취소")
+    check(out["voided"] >= 2, out)
+    check(d["children"]["Joy"]["balance"] == 0, d["children"])
+    check(L.lifetime_earned(d, "Joy") == 0, L.lifetime_earned(d, "Joy"))
+    check(L.rewarded_rounds_today(d, "Joy", "2026-12-07") == [], "daily slot restored")
+    check(L.first_round_entry_today(d, "Joy", "DAY 33", "2026-12-07") is None, "round lock cleared")
+    # same message later, any name, is rejected
+    r2 = rec(
+        d, name="Ian", round_label="Unit 15", first_score=25, total=25,
+        session_id="sess-void", message_id="mid-void",
+    )
+    check(r2.get("duplicate") is True, r2)
+    check(d["children"]["Ian"]["balance"] == 0, "Ian not credited after void-dedupe")
+    # A later real result (new message) on the same day can still earn.
+    r3 = rec(
+        d, name="Joy", round_label="DAY 34", first_score=30, total=30,
+        session_id="sess-new", message_id="mid-new",
+    )
+    check(r3["total_awarded"] == 8, r3)
+    check(L.lifetime_earned(d, "Joy") == 8, "new result counts")
+    # void again is a no-op
+    out2 = L.void_entries(d, message_id="mid-void")
+    check(out2["voided"] == 0 and out2.get("already"), out2)
 
 
 if __name__ == "__main__":

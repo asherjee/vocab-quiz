@@ -164,7 +164,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       const children = data.children || {};
-      const names = filterName ? [filterName] : Object.keys(children);
+      const names = filterName ? [filterName] : Object.keys(children).filter((n) => n !== "system");
       if (filterName) {
         document.getElementById("title").textContent = filterName + "의 크레딧";
         document.getElementById("sub").textContent = "시험을 잘 보면 크레딧이 쌓여요.";
@@ -181,6 +181,7 @@
         gemRevealMilestones(n, earned);
       });
       let entries = data.entries || [];
+      entries = entries.filter((e) => e.type !== "skip" && e.type !== "void" && e.name !== "system");
       if (filterName) entries = entries.filter((e) => e.name === filterName);
       entries = entries.slice(-20).reverse();
       log.innerHTML = entries.length ? entries.map(renderEntry).join("") : "아직 기록이 없어요.";

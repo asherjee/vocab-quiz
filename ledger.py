@@ -441,18 +441,30 @@ def add_entry(
     wrong_words: list[str] | None = None,
     kind: str | None = None,
 ) -> dict[str, Any]:
-    child = ensure_child(data, name)
-    child["balance"] = int(child["balance"]) + int(credits)
-    entry = {
-        "id": uuid.uuid4().hex[:12],
-        "datetime": f"{day} {time}",
-        "date": day,
-        "name": name,
-        "type": typ,
-        "credits": int(credits),
-        "balance_after": child["balance"],
-        "note": note,
-    }
+    if typ == "skip":
+        entry = {
+            "id": uuid.uuid4().hex[:12],
+            "datetime": f"{day} {time}",
+            "date": day,
+            "name": name or "system",
+            "type": typ,
+            "credits": 0,
+            "balance_after": 0,
+            "note": note,
+        }
+    else:
+        child = ensure_child(data, name)
+        child["balance"] = int(child["balance"]) + int(credits)
+        entry = {
+            "id": uuid.uuid4().hex[:12],
+            "datetime": f"{day} {time}",
+            "date": day,
+            "name": name,
+            "type": typ,
+            "credits": int(credits),
+            "balance_after": child["balance"],
+            "note": note,
+        }
     if round_label:
         entry["round"] = round_label
     if first_score:
@@ -959,8 +971,8 @@ def format_show(data: dict[str, Any], name: str | None = None) -> str:
     lines: list[str] = []
     lines.append(f"업데이트: {data.get('updated_at', '-')} (Asia/Seoul)")
     children = data.get("children", {})
-    names = [name] if name else list(children.keys())
-    if name and name not in children:
+    names = [name] if name else [n for n in children.keys() if n not in {"system", "SKIP", ""}]
+    if name and name not in children and name not in {"system", "SKIP"}:
         lines.append(f"{name}: 기록 없음")
         return "\n".join(lines)
     for n in names:
@@ -974,6 +986,7 @@ def format_show(data: dict[str, Any], name: str | None = None) -> str:
     entries = data.get("entries", [])
     if name:
         entries = [e for e in entries if e.get("name") == name]
+    entries = [e for e in entries if e.get("type") not in {"skip", "void"}]
     recent = list(reversed(entries[-20:])) if entries else []
     lines.append("")
     lines.append("최근 기록" + (f" ({name})" if name else "") + ":")
@@ -1153,6 +1166,134 @@ def cmd_plan(args: argparse.Namespace, path: Path) -> int:
     return 0
 
 
+
+def void_entries(
+    data: dict[str, Any],
+    *,
+    message_id: str = "",
+    session_id: str = "",
+    note: str = "",
+) -> dict[str, Any]:
+    mid = (message_id or "").strip()
+    sid = (session_id or "").strip()
+    if not mid and not sid:
+        raise SystemExit("--message-id 또는 --session-id 가 필요해요.")
+    found = []
+    for e in data.get("entries", []):
+        if mid and e.get("message_id") == mid:
+            found.append(e)
+        elif sid and e.get("session_id") == sid:
+            found.append(e)
+    active = [e for e in found if e.get("type") not in {"void", "skip"}]
+    if not found:
+        return {"ok": False, "voided": 0, "reason": "해당 메일/세션 기록이 없어요."}
+    if not active:
+        return {
+            "ok": True,
+            "voided": 0,
+            "already": True,
+            "reason": "이미 취소된 기록이에요.",
+            "message_id": mid,
+            "session_id": sid,
+        }
+    touched: dict[str, int] = {}
+    for e in active:
+        name = (e.get("name") or "").strip()
+        cred = int(e.get("credits") or 0)
+        e["voided_type"] = e.get("type")
+        e["voided_credits"] = cred
+        e["type"] = "void"
+        e["credits"] = 0
+        extra = (note or "기록 취소").strip()
+        prev = (e.get("note") or "").strip()
+        e["note"] = (prev + " [취소: " + extra + "]").strip() if prev else ("취소: " + extra)
+        if name and name not in {"system", "SKIP"} and name in data.get("children", {}):
+            child = data["children"][name]
+            child["balance"] = int(child.get("balance") or 0) - cred
+            e["balance_after"] = child["balance"]
+            touched[name] = int(child["balance"])
+        else:
+            e["balance_after"] = 0
+    data["updated_at"] = now_seoul().strftime("%Y-%m-%d %H:%M")
+    return {
+        "ok": True,
+        "voided": len(active),
+        "already": False,
+        "balances": touched,
+        "reason": f"{len(active)}건을 취소해서 잔액과 누적 획득에서 빼 두었어요.",
+        "message_id": mid,
+        "session_id": sid,
+    }
+
+
+
+def cmd_void(args: argparse.Namespace, path: Path) -> int:
+    data = load_ledger(path)
+    result = void_entries(
+        data,
+        message_id=args.message_id,
+        session_id=args.session_id,
+        note=args.note,
+    )
+    if result.get("ok") and result.get("voided"):
+        save_ledger(data, path)
+    print_result("취소", result)
+    if args.push and path == LEDGER_PATH and result.get("ok") and result.get("voided"):
+        git_push_ledger(path)
+    return 0 if result.get("ok") else 1
+
+
+def cmd_skip(args: argparse.Namespace, path: Path) -> int:
+    """Register a message/session as already handled so it will not be recorded later."""
+    data = load_ledger(path)
+    mid = (args.message_id or "").strip()
+    sid = (args.session_id or "").strip()
+    if not mid and not sid:
+        raise SystemExit("--message-id 또는 --session-id 가 필요해요.")
+    dup = find_duplicate(
+        data,
+        session_id=sid,
+        message_id=mid,
+        name="",
+        round_label="",
+        first_score_label="",
+        day="",
+    )
+    if dup:
+        print_result("건너뜀", {
+            "ok": True,
+            "duplicate": True,
+            "reason": f"이미 있는 기록이에요 (id {dup.get('id')}, {dup.get('note')}).",
+            "message_id": mid,
+            "session_id": sid,
+        })
+        return 0
+    day, time = today_seoul(), now_seoul().strftime("%H:%M")
+    add_entry(
+        data,
+        name="system",
+        typ="skip",
+        credits=0,
+        note=(args.note or "기록하지 않음").strip(),
+        day=day,
+        time=time,
+        session_id=sid or None,
+        message_id=mid or None,
+    )
+    save_ledger(data, path)
+    print_result("건너뜀", {
+        "ok": True,
+        "duplicate": False,
+        "reason": "이 메일/세션은 이후 record 에서 중복으로 무시돼요.",
+        "message_id": mid,
+        "session_id": sid,
+        "note": args.note,
+    })
+    if args.push and path == LEDGER_PATH:
+        git_push_ledger(path)
+    return 0
+
+
 def cmd_show(args: argparse.Namespace, path: Path) -> int:
     data = load_ledger(path)
     print(format_show(data, args.name))
@@ -1199,6 +1340,18 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument("--name", required=True)
     pl.add_argument("--date", default=None)
     pl.set_defaults(func=cmd_plan)
+
+    vd = sub.add_parser("void", help="Undo a recorded result without an adjust (clears lifetime and daily slot)")
+    vd.add_argument("--message-id", default="")
+    vd.add_argument("--session-id", default="")
+    vd.add_argument("--note", default="기록 취소")
+    vd.set_defaults(func=cmd_void)
+
+    sk = sub.add_parser("skip", help="Mark a message/session as already handled (no credits)")
+    sk.add_argument("--message-id", default="")
+    sk.add_argument("--session-id", default="")
+    sk.add_argument("--note", default="기록하지 않음")
+    sk.set_defaults(func=cmd_skip)
 
     h = sub.add_parser("show", help="Show balances and recent entries")
     h.add_argument("--name", default=None)

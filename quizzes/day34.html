@@ -483,7 +483,15 @@
     sentFinish: false
   };
 
+  function assignedName() {
+    return (DATA.kid || "").trim();
+  }
+
   function queryName() {
+    // A round assigned to a child always uses that child's name.
+    // Ignore ?name=, autofill, and anything stored in the browser.
+    const assigned = assignedName();
+    if (assigned) return assigned;
     try {
       const q = new URLSearchParams(location.search).get("name");
       return q ? q.trim() : "";
@@ -518,17 +526,12 @@
   function buildNameField() {
     const box = $("nameBlock");
     box.replaceChildren();
-    const preset = queryName() || (DATA.mix ? DATA.kid : "");
+    const preset = queryName();
     if (preset) {
       const shown = document.createElement("div");
       shown.className = "preset-name";
       shown.textContent = "이름: " + preset;
       box.appendChild(shown);
-      const hidden = document.createElement("input");
-      hidden.type = "hidden";
-      hidden.id = "nameInput";
-      hidden.value = preset;
-      box.appendChild(hidden);
       return;
     }
     const label = document.createElement("label");
@@ -566,6 +569,8 @@
   }
 
   function readName() {
+    const assigned = assignedName();
+    if (assigned) return assigned;
     const el = $("nameInput");
     return el ? el.value.trim() : "";
   }
@@ -728,7 +733,7 @@
     const firstTotal = state.firstTotal || DATA.words.length;
     const firstScore = state.firstScore == null ? 0 : state.firstScore;
     const wrong = state.firstWrong;
-    const name = state.name || "이름 없음";
+    const name = assignedName() || state.name || "이름 없음";
     const bits = [
       DATA.shortLabel,
       when.date,
@@ -740,16 +745,12 @@
     return bits.join(" | ");
   }
 
-  async function sendResult(finished) {
-    if (!DATA.web3forms || !DATA.accessKey) return { ok: false, reason: "no-endpoint" };
-    if (finished && state.sentFinish) return { ok: true, skipped: true };
-    if (!finished && state.sentFirst) return { ok: true, skipped: true };
-    setMailStatus("wait", "결과를 보내는 중이에요…");
+  function buildMailPayload(finished) {
     const when = nowSeoulParts();
     const firstTotal = state.firstTotal || DATA.words.length;
     const firstScore = state.firstScore == null ? 0 : state.firstScore;
     const first_score = firstScore + "/" + firstTotal;
-    const name = state.name || "이름 없음";
+    const name = assignedName() || state.name || "이름 없음";
     const round = DATA.shortLabel;
     const line = resultLine(when);
     state.copyText = line;
@@ -757,7 +758,7 @@
     const subject = finished
       ? "[단어시험] " + subjectLabel + " " + name + " 완료"
       : "[단어시험] " + subjectLabel + " " + name + " 1차 " + first_score;
-    const payload = {
+    return {
       access_key: DATA.accessKey,
       subject: subject,
       from_name: "단어시험",
@@ -773,25 +774,55 @@
       result_line: line,
       session_id: state.sessionId || ""
     };
-    try {
-      const res = await fetch(DATA.web3forms, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const body = await res.json().catch(() => ({}));
-      const success = body && (body.success === true || body.success === "true" || res.status === 200);
-      if (!success && body && body.message && /error/i.test(String(body.message))) {
+  }
+
+  async function sendResult(finished) {
+    if (!DATA.web3forms || !DATA.accessKey) return { ok: false, reason: "no-endpoint" };
+    if (finished && state.sentFinish) return { ok: true, skipped: true };
+    if (!finished && state.sentFirst) return { ok: true, skipped: true };
+    setMailStatus("wait", "결과를 보내는 중이에요…");
+    const kind = finished ? "finish" : "first";
+    const payload = buildMailPayload(finished);
+    const post = (typeof gemPostMail === "function")
+      ? gemPostMail
+      : (body) => fetch(DATA.web3forms, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(body)
+        }).then((res) => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json().catch(() => ({})); });
+    const tryOnce = () => post(payload).then((body) => {
+      if (body && body.message && /error/i.test(String(body.message)) && body.success !== true && body.success !== "true") {
         throw new Error(body.message);
       }
-      if (finished) state.sentFinish = true;
+    });
+    const markOk = () => {
+      if (finished) { state.sentFinish = true; state.sentFirst = true; }
       else state.sentFirst = true;
-      if (finished) state.sentFirst = true;
+      if (typeof gemDropMail === "function") {
+        gemDropMail(kind, payload.session_id);
+        if (finished) gemDropMail("first", payload.session_id);
+      }
       setMailStatus("ok", "선생님(아빠)께 결과 보냈어요!");
+    };
+    // Persist first so a closed tab or failed network can resend on the next page load.
+    if (typeof gemQueueMail === "function") gemQueueMail(kind, payload);
+    const markBad = () => {
+      setMailStatus("bad", "결과를 바로 보내지 못했어요. 다시 시도하고 있어요. ‘결과 복사’로도 보낼 수 있어요.");
+    };
+    try {
+      await tryOnce();
+      markOk();
       return { ok: true };
     } catch (err) {
-      setMailStatus("bad", "결과를 보내지 못했어요. 아래 ‘결과 복사’로 보내 주세요.");
+      markBad();
+      for (let i = 0; i < 2; i++) {
+        await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+        try {
+          await tryOnce();
+          markOk();
+          return { ok: true };
+        } catch (e2) {}
+      }
       return { ok: false, error: String(err) };
     }
   }
