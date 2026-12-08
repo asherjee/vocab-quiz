@@ -406,6 +406,7 @@ def test_quiz_state_and_copy_js() -> None:
     check(out["fresh"]["isReview"] is False, out["fresh"])
     check(out["fresh"]["state"]["reason"] == "new", out["fresh"]["state"])
     check("30문제 중 24개 이상 맞히면 크레딧을 받아요. 6개까지 틀려도 통과예요" in out["fresh"]["copy"]["startCount"], out["fresh"]["copy"]["startCount"])
+    check("다 맞히면 +3, 하나만 틀리면 +2 보너스예요" in out["fresh"]["copy"]["startCount"], out["fresh"]["copy"]["startCount"])
 
     check(out["cap"]["isReview"] is False, out["cap"])
     check(out["cap"]["state"]["reason"] == "cap" and out["cap"]["state"]["mixed"] is False, out["cap"]["state"])
@@ -456,15 +457,33 @@ def test_studied_round_is_review_only() -> None:
     rec(d2, name="Ian", round_label="Unit 15", first_score=25, total=25, session_id="j15",
         day="2026-12-07", kid_rounds=labels)
     L.mark_studied(d2, name="Ian", round_label="Unit 14", day="2026-12-07")
-    check(L.assigned_review(d2, "Ian", "2026-12-07", labels) is None, "no review today")
-    check(L.assigned_review(d2, "Ian", "2026-12-08", labels) == "Unit 14", "Unit 14 is the review center tomorrow")
+    # studied opens 오늘의 복습 today, and a same-day earn (Unit 15) is mixed in
+    check(L.assigned_review(d2, "Ian", "2026-12-07", labels) == "Unit 14", "studied opens review today")
+    check(L.assigned_review(d2, "Ian", "2026-12-08", labels) == "Unit 14", "still Unit 14 tomorrow until reviewed")
     pool = [{"english": "k%d" % i, "korean": "k", "round": "Unit 14"} for i in range(25)]
     pool += [{"english": "f%d" % i, "korean": "f", "round": "Unit 15"} for i in range(25)]
+    plan_today = L.review_plan(d2, "Ian", "2026-12-07", labels, pool)
+    rounds_today = {w["round"] for w in plan_today}
+    check(len(plan_today) == 20 and rounds_today == {"Unit 14", "Unit 15"},
+          f"today mix of both: {rounds_today} {len(plan_today)}")
     plan = L.review_plan(d2, "Ian", "2026-12-08", labels, pool)
     rounds = {w["round"] for w in plan}
     check(len(plan) == 20 and rounds == {"Unit 14", "Unit 15"}, f"mixed review of both: {rounds} {len(plan)}")
-    # after Unit 14 is reviewed it goes to the back of the rotation
-    rec(d2, name="Ian", round_label="오늘의 복습", first_score=19, total=20, session_id="r1",
+    # Joy took two new rounds today and has no studied marker: still no review today
+    rec(d2, name="Joy", round_label="DAY 33", first_score=30, total=30, session_id="j33", day="2026-12-07")
+    rec(d2, name="Joy", round_label="DAY 34", first_score=30, total=30, session_id="j34", day="2026-12-07")
+    check(L.assigned_review(d2, "Joy", "2026-12-07", KID_ROUNDS["Joy"]) is None, "Joy review unchanged")
+    # recording today's review earns at the 90% line; one wrong is +2
+    before = d2["children"]["Ian"]["balance"]
+    rrev = rec(d2, name="Ian", round_label="오늘의 복습", first_score=19, total=20, session_id="r0",
+               day="2026-12-07", kid_rounds=labels)
+    check(rrev["kind"] == "review" and rrev["awarded"] == 5 and rrev["bonus"] == 2
+          and rrev["total_awarded"] == 7, rrev)
+    check(rrev["assigned_review"] == "Unit 14", rrev)
+    check(d2["children"]["Ian"]["balance"] == before + 7, "Ian +7 for one-wrong review")
+    # tomorrow uses the normal rotation (both last attempts are 12-07; Unit 14 has the lower ratio)
+    check(L.assigned_review(d2, "Ian", "2026-12-08", labels) == "Unit 14", "normal rotation tomorrow")
+    rec(d2, name="Ian", round_label="오늘의 복습", first_score=20, total=20, session_id="r1",
         day="2026-12-08", kid_rounds=labels)
     check(L.assigned_review(d2, "Ian", "2026-12-09", labels) == "Unit 15", "rotation moves on")
 
@@ -504,9 +523,54 @@ def test_studied_round_js_parity() -> None:
     check("맞히면 크레딧을 받아요" not in u14["copy"], u14["copy"])
     check(not u14["est"]["credits"], f"no credit estimate for a studied round: {u14['est']}")
     check(out["u16"]["st"]["kind"] == "new", out["u16"]["st"])
-    check(out["rev"] == [None, "Unit 14"], out["rev"])
+    check(out["rev"] == ["Unit 14", "Unit 14"], out["rev"])
     py = [L.assigned_review(d, "Ian", day, labels) for day in ("2026-12-07", "2026-12-08")]
     check(out["rev"] == py, f"js {out['rev']} vs py {py}")
+
+
+def test_near_perfect_bonus_js_parity() -> None:
+    node = shutil.which("node")
+    if not node:
+        print("        (node not found, skipping)")
+        return
+    import credit_js
+
+    labels = KID_ROUNDS["Joy"]
+    d = fresh()
+    rec(d, round_label="DAY 33", first_score=27, total=30, session_id="b33", day="2026-12-01")
+    rec(d, round_label="DAY 34", first_score=27, total=30, session_id="b34", day="2026-12-01")
+    cases = [
+        ("DAY 35", 30, 30, "2026-12-07", 8),   # perfect new
+        ("DAY 35", 29, 30, "2026-12-07", 7),   # one wrong new
+        ("DAY 35", 28, 30, "2026-12-07", 5),   # pass, no bonus
+        ("DAY 35", 23, 30, "2026-12-07", 0),   # below 80%
+        ("오늘의 복습", 20, 20, "2026-12-02", 8),
+        ("오늘의 복습", 19, 20, "2026-12-02", 7),
+        ("오늘의 복습", 18, 20, "2026-12-02", 5),
+        ("오늘의 복습", 17, 20, "2026-12-02", 0),
+        ("DAY 33", 30, 30, "2026-12-02", 0),   # practice stays 0
+    ]
+    script = (
+        credit_js.CREDIT_JS + "\n"
+        "const entries = " + __import__("json").dumps(d["entries"], ensure_ascii=False) + ";\n"
+        "const labels = " + __import__("json").dumps(labels) + ";\n"
+        "const cases = " + __import__("json").dumps(cases) + ";\n"
+        "const out = cases.map((c) => creditEstimateAward(entries, 'Joy', c[0], c[1], c[2], c[3], labels, true));\n"
+        "console.log(JSON.stringify({out, bonus: [creditFirstTryBonus(30,30), creditFirstTryBonus(29,30), creditFirstTryBonus(28,30)]}));\n"
+    )
+    raw = _run_node(script)
+    js = __import__("json").loads(raw)
+    check(js["bonus"] == [3, 2, 0], js["bonus"])
+    for i, (label, score, total, day, expect) in enumerate(cases):
+        got = js["out"][i]["credits"]
+        check(got == expect, f"js {label} {score}/{total}: {js['out'][i]}")
+        # Python record path should match the estimate for a fresh clone
+        d2 = fresh()
+        d2["entries"] = [dict(e) for e in d["entries"]]
+        d2["children"]["Joy"]["balance"] = sum(e["credits"] for e in d["entries"] if e["name"]=="Joy")
+        r = rec(d2, name="Joy", round_label=label, first_score=score, total=total,
+                session_id="est%d" % i, day=day, kid_rounds=labels)
+        check(r["total_awarded"] == expect, f"py {label} {score}/{total}: {r}")
 
 
 def run_tests() -> int:
@@ -553,6 +617,7 @@ def run_tests() -> int:
         test_apps_script_validation_and_sync,
         test_studied_round_is_review_only,
         test_studied_round_js_parity,
+        test_near_perfect_bonus_js_parity,
     ] + run_study_tests()
     passed = 0
     failed = 0
@@ -611,6 +676,19 @@ def test_threshold_and_bonus() -> None:
     d7 = fresh()
     r = rec(d7, first_score=16, total=22, session_id="n16")
     check(r["total_awarded"] == 0, f"16/22 should be 0: {r}")
+
+    # 29/30 = exactly one wrong -> 5 + 2 bonus (does not change past entries)
+    d8 = fresh()
+    r = rec(d8, first_score=29, total=30, session_id="s-one")
+    check(r["awarded"] == 5 and r["bonus"] == 2 and r["total_awarded"] == 7, f"29/30: {r}")
+    check(d8["children"]["Joy"]["balance"] == 7, "one-wrong balance 7")
+    check([e["type"] for e in d8["entries"]] == ["earn", "bonus"], "earn+near-perfect bonus")
+    check(d8["entries"][1]["note"] == "DAY 33 하나만 틀린 보너스", d8["entries"][1]["note"])
+    check(d8["entries"][1]["credits"] == 2, d8["entries"][1])
+    # 28/30 = two wrong, pass but no bonus
+    d9 = fresh()
+    r = rec(d9, first_score=28, total=30, session_id="s-two")
+    check(r["awarded"] == 5 and r["bonus"] == 0 and r["total_awarded"] == 5, f"28/30: {r}")
 
 
 def test_fail_locks_round_but_not_reward_slot() -> None:

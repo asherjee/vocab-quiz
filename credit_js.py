@@ -84,7 +84,7 @@ CREDIT_JS = r"""
     n = Number(n) || 0;
     const m = review ? creditReviewNeeded(n) : creditNewNeeded(n);
     const k = Math.max(0, n - m);
-    return n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. " + k + "개까지 틀려도 통과예요.";
+    return n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. " + k + "개까지 틀려도 통과예요. 다 맞히면 +3, 하나만 틀리면 +2 보너스예요.";
   }
   function creditStartCopy(state, opts) {
     opts = opts || {};
@@ -181,12 +181,27 @@ CREDIT_JS = r"""
     if (!m || Number(m[2]) === 0) return 0;
     return Number(m[1]) / Number(m[2]);
   }
+  function creditHasStudiedOnOrBefore(entries, name, day) {
+    return (entries || []).some((e) => (
+      e.name === name && e.type === "studied" && (!day || (e.date || "") <= day)
+    ));
+  }
   function creditAttempts(entries, name, beforeDay) {
     const out = {};
+    const includeTodayEarns = creditHasStudiedOnOrBefore(entries, name, beforeDay);
     (entries || []).forEach((e) => {
       if (e.name !== name || !creditIsPastAttemptType(e.type) || !e.round) return;
       if (creditIsMix(e.round)) return;
-      if (!((e.date || "") < beforeDay)) return;
+      const d = e.date || "";
+      if (e.type === "studied") {
+        if (!(d <= beforeDay)) return;
+      } else if (d < beforeDay) {
+        // earn from a previous day
+      } else if (includeTodayEarns && d <= beforeDay && !creditIsTodayReview(e.round)) {
+        // same-day named-round earn, mixed into a review opened by a studied marker
+      } else {
+        return;
+      }
       let label = e.round;
       if (creditIsTodayReview(e.round)) {
         label = (e.assigned || e.review_of || "").trim();
@@ -370,6 +385,14 @@ CREDIT_JS = r"""
     });
   }
 
+  function creditFirstTryBonus(score, total) {
+    score = Number(score);
+    total = Number(total);
+    if (!(total > 0) || !Number.isFinite(score)) return 0;
+    if (score === total) return 3;
+    if (score === total - 1) return 2;
+    return 0;
+  }
   function creditEstimateAward(entries, name, roundLabel, firstScore, total, day, labels, ledgerLoaded) {
     name = String(name || "").trim();
     roundLabel = String(roundLabel || "").trim();
@@ -426,7 +449,7 @@ CREDIT_JS = r"""
         out.reason = "cap";
         return out;
       }
-      out.credits = 5 + (firstScore === total ? 3 : 0);
+      out.credits = 5 + creditFirstTryBonus(firstScore, total);
       out.reason = "review";
       return out;
     }
@@ -446,7 +469,7 @@ CREDIT_JS = r"""
       out.reason = "cap";
       return out;
     }
-    out.credits = 5 + (firstScore === total ? 3 : 0);
+    out.credits = 5 + creditFirstTryBonus(firstScore, total);
     out.reason = "new";
     return out;
   }

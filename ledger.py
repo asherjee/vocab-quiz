@@ -3,13 +3,19 @@
 
 Earning is based only on a result's FIRST attempt:
   - a NEW round (never taken before that day): first-attempt >= floor(0.8 * total)
-    (80% rounded down, e.g. 22 questions need 17) -> 5; perfect -> +3 bonus (8 total)
+    (80% rounded down, e.g. 22 questions need 17) -> 5; perfect -> +3 bonus (8 total);
+    exactly one wrong -> +2 bonus (7 total)
   - "오늘의 복습" (the daily composite review): first-attempt >= floor(0.9 * total)
-    (90% rounded down, e.g. 25 questions need 22) -> 5; perfect -> +3 bonus. Open when the child has at least one past round.
+    (90% rounded down, e.g. 25 questions need 22) -> 5; perfect -> +3 bonus (8 total);
+    exactly one wrong -> +2 bonus (7 total). Open when the child has at least one past
+    round, including a `studied` marker dated on or before that day.
     The word list is the assigned review round plus a mix from other past
     rounds (~20 questions, or all words if only one past round). Assignment
-    uses only entries dated BEFORE that Seoul day (oldest last attempt;
-    tie: lower last first-attempt ratio, then older round).
+    uses entries dated BEFORE that Seoul day, plus `studied` markers dated
+    on or before it (oldest last attempt; tie: lower last first-attempt
+    ratio, then older round). If a studied marker is already in effect,
+    same-day named-round earns can be mixed in; same-day 오늘의 복습 is
+    ignored so the assignment stays frozen.
   - retaking any other already-taken named round is practice (0 credits)
   - per child per Seoul day: at most 2 rewarded tests (typically a new
     round + 오늘의 복습)
@@ -51,6 +57,7 @@ SEOUL = ZoneInfo("Asia/Seoul")
 
 REWARD_CREDITS = 5
 PERFECT_BONUS = 3
+NEAR_PERFECT_BONUS = 2  # exactly one wrong on the first try
 MAX_REWARDED_PER_DAY = 2
 SPEND_UNIT_CREDITS = 5
 WON_PER_CREDIT = 100
@@ -245,15 +252,48 @@ def ratio_of(first_score: str | None) -> float:
     return int(m.group(1)) / int(m.group(2))
 
 
+def has_studied_on_or_before(data: dict[str, Any], name: str, day: str) -> bool:
+    """True if this child has a `studied` marker dated on or before `day`."""
+    for e in data.get("entries", []):
+        if (
+            e.get("name") == name
+            and e.get("type") == STUDIED_TYPE
+            and e.get("date", "") <= day
+        ):
+            return True
+    return False
+
+
 def attempts_before(data: dict[str, Any], name: str, day: str) -> dict[str, dict[str, Any]]:
-    """Last attempt per (non-mix) round using only entries dated before `day`."""
+    """Last attempt per (non-mix) round for review assignment on `day`.
+
+    Earn entries count from the next day (frozen at the start of `day`).
+    A `studied` marker counts from its own date, so a round marked studied
+    today can open 오늘의 복습 today. If a studied marker is already in
+    effect, same-day named-round earns are also included as mix-ins.
+    Same-day 오늘의 복습 is still ignored so the assignment stays frozen.
+    """
     out: dict[str, dict[str, Any]] = {}
+    include_today_earns = has_studied_on_or_before(data, name, day)
     for e in data.get("entries", []):
         if e.get("name") != name or e.get("type") not in PAST_ATTEMPT_TYPES or not e.get("round"):
             continue
         if is_mix_label(e["round"]):
             continue
-        if not (e.get("date", "") < day):
+        typ = e.get("type")
+        date = e.get("date", "")
+        if typ == STUDIED_TYPE:
+            if not (date <= day):
+                continue
+        elif date < day:
+            pass
+        elif (
+            include_today_earns
+            and date <= day
+            and not is_today_review_label(e["round"])
+        ):
+            pass
+        else:
             continue
         if is_today_review_label(e["round"]):
             label = (e.get("assigned") or e.get("review_of") or "").strip()
@@ -754,6 +794,20 @@ def is_perfect(score: int, total: int) -> bool:
     return total > 0 and score == total
 
 
+def missed_one(score: int, total: int) -> bool:
+    """Exactly one wrong on a completed first try."""
+    return total > 0 and score == total - 1
+
+
+def first_try_bonus(score: int, total: int) -> int:
+    """Bonus on a passing first try: +3 if perfect, +2 if exactly one wrong."""
+    if is_perfect(score, total):
+        return PERFECT_BONUS
+    if missed_one(score, total):
+        return NEAR_PERFECT_BONUS
+    return 0
+
+
 def lifetime_earned(data: dict[str, Any], name: str) -> int:
     """Sum of earn+bonus credits (spending and adjusts do not count)."""
     total = 0
@@ -1034,13 +1088,20 @@ def record_result(
     kind_ko = {"new": "새 시험", "review": "오늘의 복습"}.get(kind, kind)
     threshold_label = "90% 기준(내림)" if kind == "review" else "80% 기준(내림)"
     reason = f"{kind_ko} 1차 {score_label}로 {threshold_label} 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
-    if is_perfect(first_score, total):
+    bonus = first_try_bonus(first_score, total)
+    if bonus:
+        if is_perfect(first_score, total):
+            bonus_note = f"{round_label} 만점 보너스"
+            bonus_reason = f" 만점이라 보너스 {bonus} 크레딧을 더 받아요."
+        else:
+            bonus_note = f"{round_label} 하나만 틀린 보너스"
+            bonus_reason = f" 하나만 틀려서 보너스 {bonus} 크레딧을 더 받아요."
         add_entry(
             data,
             name=name,
             typ="bonus",
-            credits=PERFECT_BONUS,
-            note=f"{round_label} 만점 보너스",
+            credits=bonus,
+            note=bonus_note,
             day=day,
             time=time,
             round_label=round_label,
@@ -1049,8 +1110,8 @@ def record_result(
             session_id=session_id,
             message_id=message_id,
         )
-        result["bonus"] = PERFECT_BONUS
-        reason += f" 만점이라 보너스 {PERFECT_BONUS} 크레딧을 더 받아요."
+        result["bonus"] = bonus
+        reason += bonus_reason
     result["total_awarded"] = result["awarded"] + result["bonus"]
     result["reason"] = reason
     result["balance"] = int(data["children"][name]["balance"])
