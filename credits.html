@@ -105,7 +105,7 @@
         <li>하루에 크레딧을 받는 시험은 <strong>두 개까지</strong>예요.</li>
         <li>같은 시험은 하루에 한 번만 세요. 나중에 다시 풀어도 그날은 크레딧이 더 안 올라요.</li>
         <li>80점을 못 넘겨도, 그 시험은 오늘 다시 점수를 받을 수 없어요. 다른 시험을 보면 받을 수 있어요.</li>
-        <li>받은 크레딧을 <strong>100개씩</strong> 모으면 💎 보석 상자를 열어요. 쓴 크레딧은 달성 기록에서 빠지지 않아요.</li>
+        <li>받은 크레딧을 <strong>300개씩</strong> 모으면 💎 보석 상자를 열어요. 조이는 다이소 또는 올리브영 5천원권, 이안은 포켓몬 카드 확장팩 3팩이에요. 상자 선물은 크레딧을 쓰지 않아요. 열리면 아빠한테 보여 주세요.</li>
       </ul>
       <h2 style="margin-top:18px;">크레딧은 이렇게 써요</h2>
       <ul>
@@ -123,9 +123,10 @@
     </div>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
+  <script src="boxes-config.js"></script>
   <script src="gem.js"></script>
   <script>
-  const TYPES = { earn: "받음", bonus: "보너스", spend: "사용", adjust: "조정" };
+  const TYPES = { earn: "받음", bonus: "보너스", spend: "사용", adjust: "조정", box_given: "보석 상자" };
   const params = new URLSearchParams(location.search);
   const filterName = (params.get("name") || "").trim();
 
@@ -134,10 +135,10 @@
     return name.toLowerCase() + "/";
   }
 
-  function renderBalanceCard(name, bal, earned) {
+  function renderBalanceCard(name, bal, earned, given) {
     const card = document.createElement("div");
     card.className = "card balance";
-    gemMountBalance(card, { name: name, balance: bal, earned: earned, showName: true, showBadges: true, size: "lg" });
+    gemMountBalance(card, { name: name, balance: bal, earned: earned, given: given || [], showName: true, showBadges: true, size: "lg" });
     return card;
   }
 
@@ -147,12 +148,13 @@
     const sign = credits > 0 ? "+" + credits : String(credits);
     const typ = TYPES[e.type] || e.type;
     const who = filterName ? "" : (e.name ? e.name + " · " : "");
+    const amt = e.type === "box_given" ? "✅" : (credits > 0 ? ("💎 " + sign) : sign);
     return `<div class="entry">
       <div>
         <div>${e.note || typ}</div>
         <div class="meta">${e.datetime || e.date || ""} · ${who}${typ}</div>
       </div>
-      <div class="amt ${cls}">${credits > 0 ? ("💎 " + sign) : sign}</div>
+      <div class="amt ${cls}">${amt}</div>
     </div>`;
   }
 
@@ -177,7 +179,8 @@
       shown.forEach((n) => {
         const bal = (children[n] && children[n].balance) || 0;
         const earned = gemLifetimeEarned(data.entries || [], n);
-        box.appendChild(renderBalanceCard(n, bal, earned));
+        const given = (typeof gemGivenBoxes === "function") ? gemGivenBoxes(data.entries || [], n) : [];
+        box.appendChild(renderBalanceCard(n, bal, earned, given));
         gemRevealMilestones(n, earned);
       });
       let entries = data.entries || [];

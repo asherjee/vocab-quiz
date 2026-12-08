@@ -90,6 +90,7 @@ def run_tests() -> int:
         test_quiz_name_locked_to_kid,
         test_void_clears_lifetime_and_daily_slot,
         test_credit_wording_is_either_or,
+        test_box_given_and_unclaimed,
     ]
     passed = 0
     failed = 0
@@ -662,43 +663,73 @@ def test_review_format_js_parity() -> None:
 
 
 def test_lifetime_earned_and_milestones() -> None:
-    check(L.milestones_up_to(0) == [] and L.milestones_up_to(99) == [] and L.milestones_up_to(100) == [100], "up to")
-    check(L.milestones_up_to(200) == [100, 200] and L.next_milestone(0) == 100 and L.next_milestone(100) == 200, "next")
-    check(L.milestones_crossed(99, 100) == [100], "cross 100")
-    check(L.milestones_crossed(100, 105) == [], "already at 100")
-    check(L.milestones_crossed(96, 104) == [100], "96+8")
-    check(L.milestones_crossed(196, 204) == [200], "196+8")
-    check(L.milestones_crossed(95, 205) == [100, 200], "jump two")
+    check(L.box_step() == 300, L.box_step())
+    check(L.milestones_up_to(0) == [] and L.milestones_up_to(299) == [] and L.milestones_up_to(300) == [300], "up to")
+    check(L.milestones_up_to(600) == [300, 600] and L.next_milestone(0) == 300 and L.next_milestone(300) == 600, "next")
+    check(L.milestones_crossed(299, 300) == [300], "cross 300")
+    check(L.milestones_crossed(300, 305) == [], "already at 300")
+    check(L.milestones_crossed(296, 304) == [300], "296+8")
+    check(L.milestones_crossed(596, 604) == [600], "596+8")
+    check(L.milestones_crossed(295, 605) == [300, 600], "jump two")
     d = fresh()
     # 12 perfect new rounds on different days = 8*12 = 96
     labels = ["DAY 33", "DAY 34", "DAY 35"]
-    day0 = 1
-    # use unique session and days; only 2 rewarded per day so 1/day
     for i in range(12):
         rec(d, name="Joy", round_label="DAY 33", first_score=30, total=30,
             session_id=f"ms-{i}", day=f"2026-11-{i+1:02d}", kid_rounds=labels)
-        # same-round once per day, so use same label different days — that's 8*12=96
     check(L.lifetime_earned(d, "Joy") == 96, L.lifetime_earned(d, "Joy"))
     # spend should not reduce lifetime earned
     L.spend_credits(d, name="Joy", game_min=10, day="2026-12-01", time="12:00")
     check(L.lifetime_earned(d, "Joy") == 96, "spend ignored")
     L.adjust_credits(d, name="Joy", credits=20, note="gift", day="2026-12-01", time="12:01")
     check(L.lifetime_earned(d, "Joy") == 96, "adjust ignored")
+    # seed 200 more lifetime (not a spend/adjust) so 96+200=296, then a 5-credit award crosses 300
+    L.add_entry(d, name="Joy", typ="earn", credits=200, note="seed", day="2026-12-01", time="10:00")
+    check(L.lifetime_earned(d, "Joy") == 296, L.lifetime_earned(d, "Joy"))
     r = rec(d, name="Joy", round_label="DAY 34", first_score=24, total=30,
             session_id="ms-cross", day="2026-12-02", kid_rounds=labels)
     check(r["total_awarded"] == 5, r)
-    check(r["lifetime_earned"] == 101, r)
-    check(r["milestone_reached"] == 100, r)
-    check(r["milestones_reached"] == [100], r)
-    # next award does not re-cross 100
+    check(r["lifetime_earned"] == 301, r)
+    check(r["milestone_reached"] == 300, r)
+    check(r["milestones_reached"] == [300], r)
+    check(r["milestone_reward"] == "다이소 또는 올리브영 5천원권", r)
+    # next award does not re-cross 300
     r2 = rec(d, name="Joy", round_label="DAY 35", first_score=30, total=30,
              session_id="ms-after", day="2026-12-03", kid_rounds=labels)
-    check(r2["lifetime_earned"] == 109 and r2["milestone_reached"] is None, r2)
+    check(r2["lifetime_earned"] == 309 and r2["milestone_reached"] is None and r2["milestone_reward"] is None, r2)
     # Ian independent
     check(L.lifetime_earned(d, "Ian") == 0, "ian")
     # TEST has milestone fields but ignored
     r3 = rec(d, name="TEST", first_score=30, total=30, session_id="tms")
-    check(r3["ignored"] is True and r3["milestone_reached"] is None, r3)
+    check(r3["ignored"] is True and r3["milestone_reached"] is None and r3["milestone_reward"] is None, r3)
+
+
+def test_box_given_and_unclaimed() -> None:
+    check(L.box_reward("Joy") == "다이소 또는 올리브영 5천원권", L.box_reward("Joy"))
+    check(L.box_reward("Ian", short=True) == "포켓몬 카드 3팩", L.box_reward("Ian", short=True))
+    d = fresh()
+    L.add_entry(d, name="Ian", typ="earn", credits=300, note="seed", day="2026-12-01", time="10:00")
+    check(L.lifetime_earned(d, "Ian") == 300, L.lifetime_earned(d, "Ian"))
+    check(L.unclaimed_boxes(d, "Ian") == [(300, "포켓몬 카드 확장팩 3팩")], L.unclaimed_boxes(d, "Ian"))
+    text = L.format_show(d, "Ian")
+    check("다음 보석 상자(포켓몬 카드 3팩) 600까지 300" in text, text)
+    check("미수령 보석 상자: 300 (포켓몬 카드 확장팩 3팩)" in text, text)
+    bal = int(d["children"]["Ian"]["balance"])
+    r = L.mark_box_given(d, name="Ian", milestone=300, day="2026-12-07", time="14:00")
+    check(r["ok"] is True and not r.get("already"), r)
+    check(int(d["children"]["Ian"]["balance"]) == bal, "balance unchanged")
+    check(L.lifetime_earned(d, "Ian") == 300, "lifetime unchanged")
+    check(L.unclaimed_boxes(d, "Ian") == [], L.unclaimed_boxes(d, "Ian"))
+    text2 = L.format_show(d, "Ian")
+    check("미수령 보석 상자: 없음" in text2, text2)
+    r2 = L.mark_box_given(d, name="Ian", milestone=300, day="2026-12-07", time="14:01")
+    check(r2.get("duplicate") is True or r2.get("already") is True, r2)
+    r3 = L.mark_box_given(d, name="Ian", milestone=600, day="2026-12-07", time="14:02")
+    check(r3["ok"] is False and "아직" in (r3.get("reason") or ""), r3)
+    r4 = L.mark_box_given(d, name="Ian", milestone=100, day="2026-12-07", time="14:03")
+    check(r4["ok"] is False and "300" in (r4.get("reason") or ""), r4)
+    # a box_given entry must not look like an earn in lifetime or daily cap
+    check(L.rewarded_rounds_today(d, "Ian", "2026-12-07") == [], "box is not a rewarded test")
 
 
 def test_dedupe_message_id_across_names() -> None:

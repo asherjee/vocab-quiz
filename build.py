@@ -30,6 +30,18 @@ def save_rounds(cfg: dict) -> None:
     ROUNDS_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def write_boxes_config(cfg: dict) -> None:
+    """Write the boxes section of rounds.json for the browser (one source of truth)."""
+    boxes = cfg.get("boxes") or {"step": 300, "rewards": {}}
+    body = (
+        "/* Generated from rounds.json boxes — edit rounds.json, then rebuild. */\n"
+        "window.VOCAB_BOXES = "
+        + json.dumps(boxes, ensure_ascii=False)
+        + ";\n"
+    )
+    (ROOT / "boxes-config.js").write_text(body, encoding="utf-8")
+
+
 def load_items(data: dict, icon_web_prefix: str, icons_dir: Path) -> list[dict]:
     meaning: dict[str, str] = {}
     for row in data.get("test_order") or []:
@@ -314,13 +326,14 @@ __CARDS__
         <li><strong>처음 보는 시험</strong>, <strong>오늘의 복습</strong>, <strong>섞어 풀기</strong>만 크레딧을 받아요. 다른 시험은 연습이에요(보상 없음).</li>
         <li>하루에 크레딧을 받는 시험은 두 개까지, 같은 시험은 하루에 한 번만 세요.</li>
         <li>5 크레딧은 500원 또는 게임 10분이에요. 쓰는 것은 아빠가 도와줘요.</li>
-        <li>받은 크레딧을 100개씩 모으면 💎 보석 상자를 열어요. 쓴 크레딧은 달성 기록에서 빠지지 않아요.</li>
+        <li>받은 크레딧을 300개씩 모으면 💎 보석 상자를 열어요. 상자 선물은 크레딧을 쓰지 않아요. 열리면 아빠한테 보여 주세요.</li>
       </ul>
     </div>
     <a class="home" href="../credits.html?name=__NAME__">💎 내 크레딧 자세히 보기</a><br>
     <a class="home" href="../index.html">← 처음 화면</a>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
+  <script src="../boxes-config.js"></script>
   <script src="../gem.js"></script>
   <script>
   const NAME = "__NAME__";
@@ -388,9 +401,12 @@ __CREDIT_JS__
       ? gemLifetimeEarned(data.entries || [], NAME)
       : 0;
     credit.innerHTML = '<div class="label">내 크레딧 💎</div><div class="gem-slot"></div>';
+    const given = (typeof gemGivenBoxes === "function")
+      ? gemGivenBoxes(data.entries || [], NAME)
+      : [];
     if (typeof gemMountBalance === "function") {
       gemMountBalance(credit.querySelector(".gem-slot"), {
-        name: NAME, balance: bal, earned: earned, showName: false, showBadges: true, size: "lg"
+        name: NAME, balance: bal, earned: earned, given: given, showName: false, showBadges: true, size: "lg"
       });
     }
     const more = document.createElement("a");
@@ -864,6 +880,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   </div>
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="../boxes-config.js"></script>
   <script src="../gem.js"></script>
   <script>
   const DATA = __DATA__;
@@ -1299,7 +1316,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     if (state.firstTotal && state.firstScore != null && state.firstScore * 10 >= state.firstTotal * 8) {
       pending = 5 + (state.firstScore === state.firstTotal ? 3 : 0);
     }
-    const opts = { earned: earned, pending: pending };
+    const opts = { name: state.name || (DATA.kid || ""), earned: earned, pending: pending };
     gemMountTeaser($("creditTeaserQuiz"), opts);
     gemMountTeaser($("creditTeaserSummary"), opts);
   }
@@ -1745,6 +1762,7 @@ def copy_icons(slug: str) -> Path:
 
 def build_all() -> None:
     cfg = load_rounds()
+    write_boxes_config(cfg)
     endpoint = cfg.get("web3forms") or "https://api.web3forms.com/submit"
     access_key = cfg.get("access_key") or ""
     (ROOT / "quizzes").mkdir(exist_ok=True)

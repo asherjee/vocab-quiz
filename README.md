@@ -53,7 +53,7 @@ python3 ledger.py selftest
 
 이름 TEST는 무시합니다.
 
-크레딧 화면에는 보석 아이콘이 있고, 누적 획득(earn+bonus, 사용분은 빼지 않음)이 100단위를 넘을 때마다 축하가 열려요. `ledger.py record`의 RESULT에 `lifetime_earned`, `milestone_reached`가 들어갑니다.
+크레딧 화면에는 보석 아이콘이 있고, 누적 획득(earn+bonus, 사용분은 빼지 않음)이 300단위(300, 600, …)를 넘을 때마다 보석 상자가 열려요. 상자 선물은 크레딧을 쓰지 않으며, 조이는 다이소 또는 올리브영 5천원권, 이안은 포켓몬 카드 확장팩 3팩입니다(설정은 `rounds.json`의 `boxes`). `ledger.py record`의 RESULT에 `lifetime_earned`, `milestone_reached`, `milestones_reached`, `milestone_reward`가 들어갑니다. 전달 후 `python3 ledger.py --push box-given --name Ian --milestone 300`으로 기록합니다.
 
 
 ## 복습 규칙

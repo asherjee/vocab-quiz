@@ -69,7 +69,7 @@ def format_credit_or(credits: int) -> str:
 
 def format_credit_balance(credits: int) -> str:
     return f"{int(credits)} 크레딧 ({format_credit_or(credits)})"
-MILESTONE = 100
+MILESTONE = 300  # fallback; actual step comes from rounds.json boxes.step
 MIX_LABEL = "섞어 풀기"
 MIX_SIZE = 20
 ROUNDS_PATH = ROOT / "rounds.json"
@@ -162,6 +162,50 @@ def load_rounds_config(path: Path | None = None) -> dict[str, Any]:
     if not p.is_file():
         return {"rounds": []}
     return json.loads(p.read_text(encoding="utf-8"))
+
+
+def box_config(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+    cfg = cfg if cfg is not None else load_rounds_config()
+    boxes = cfg.get("boxes") or {}
+    step = int(boxes.get("step") or MILESTONE or 300)
+    if step <= 0:
+        step = 300
+    rewards = boxes.get("rewards") or {}
+    return {"step": step, "rewards": rewards}
+
+
+def box_step(cfg: dict[str, Any] | None = None) -> int:
+    return int(box_config(cfg)["step"])
+
+
+def box_reward(name: str, *, short: bool = False, cfg: dict[str, Any] | None = None) -> str:
+    rewards = box_config(cfg).get("rewards") or {}
+    row = rewards.get(name) or {}
+    if not isinstance(row, dict):
+        row = {"label": str(row), "short": str(row)}
+    if short:
+        return (row.get("short") or row.get("label") or "보석 상자").strip()
+    return (row.get("label") or row.get("short") or "보석 상자").strip()
+
+
+def given_boxes(data: dict[str, Any], name: str) -> list[int]:
+    out: list[int] = []
+    for e in data.get("entries", []):
+        if e.get("name") != name or e.get("type") != "box_given":
+            continue
+        try:
+            m = int(e.get("milestone") or 0)
+        except (TypeError, ValueError):
+            continue
+        if m and m not in out:
+            out.append(m)
+    return out
+
+
+def unclaimed_boxes(data: dict[str, Any], name: str) -> list[tuple[int, str]]:
+    given = set(given_boxes(data, name))
+    reward = box_reward(name)
+    return [(m, reward) for m in milestones_up_to(lifetime_earned(data, name)) if m not in given]
 
 
 def kid_round_labels(name: str, cfg: dict[str, Any] | None = None) -> list[str] | None:
@@ -451,6 +495,8 @@ def add_entry(
     total: int | None = None,
     wrong_words: list[str] | None = None,
     kind: str | None = None,
+    milestone: int | None = None,
+    reward: str | None = None,
 ) -> dict[str, Any]:
     if typ == "skip":
         entry = {
@@ -492,6 +538,10 @@ def add_entry(
         entry["session_id"] = session_id
     if message_id:
         entry["message_id"] = message_id
+    if milestone is not None:
+        entry["milestone"] = int(milestone)
+    if reward:
+        entry["reward"] = reward
     data.setdefault("entries", []).append(entry)
     return entry
 
@@ -573,14 +623,16 @@ def lifetime_earned(data: dict[str, Any], name: str) -> int:
     return total
 
 
-def milestones_up_to(earned: int) -> list[int]:
-    if earned < MILESTONE:
+def milestones_up_to(earned: int, step: int | None = None) -> list[int]:
+    step = int(step or box_step())
+    if step <= 0 or earned < step:
         return []
-    return list(range(MILESTONE, (earned // MILESTONE) * MILESTONE + 1, MILESTONE))
+    return list(range(step, (earned // step) * step + 1, step))
 
 
-def next_milestone(earned: int) -> int:
-    return (earned // MILESTONE) * MILESTONE + MILESTONE
+def next_milestone(earned: int, step: int | None = None) -> int:
+    step = int(step or box_step())
+    return (earned // step) * step + step
 
 
 def milestones_crossed(before: int, after: int) -> list[int]:
@@ -593,6 +645,7 @@ def attach_milestones(result: dict[str, Any], data: dict[str, Any], name: str, b
     result["lifetime_earned"] = after
     result["milestones_reached"] = crossed
     result["milestone_reached"] = crossed[-1] if crossed else None
+    result["milestone_reward"] = box_reward(name) if result["milestone_reached"] else None
     return result
 
 
@@ -647,6 +700,7 @@ def record_result(
         result["lifetime_earned"] = 0
         result["milestones_reached"] = []
         result["milestone_reached"] = None
+        result["milestone_reward"] = None
         return result
 
     if not name:
@@ -990,10 +1044,17 @@ def format_show(data: dict[str, Any], name: str | None = None) -> str:
         bal = int(children.get(n, {}).get("balance", 0))
         earned = lifetime_earned(data, n)
         nxt = next_milestone(earned)
+        short = box_reward(n, short=True)
         lines.append(
             f"{n}: {format_credit_balance(bal)}"
-            f"  (누적 획득 {earned}, 다음 보석 상자 {nxt}까지 {nxt - earned})"
+            f"  (누적 획득 {earned}, 다음 보석 상자({short}) {nxt}까지 {nxt - earned})"
         )
+        unclaimed = unclaimed_boxes(data, n)
+        if unclaimed:
+            bits = ", ".join(f"{m} ({lab})" for m, lab in unclaimed)
+            lines.append(f"  미수령 보석 상자: {bits}")
+        else:
+            lines.append("  미수령 보석 상자: 없음")
     entries = data.get("entries", [])
     if name:
         entries = [e for e in entries if e.get("name") == name]
@@ -1035,6 +1096,7 @@ def print_result(kind: str, result: dict[str, Any]) -> None:
         "lifetime_earned",
         "milestone_reached",
         "milestones_reached",
+        "milestone_reward",
         "ok",
         "reason",
     ):
@@ -1305,6 +1367,108 @@ def cmd_skip(args: argparse.Namespace, path: Path) -> int:
     return 0
 
 
+def mark_box_given(
+    data: dict[str, Any],
+    *,
+    name: str,
+    milestone: int,
+    day: str | None = None,
+    time: str | None = None,
+) -> dict[str, Any]:
+    name = (name or "").strip()
+    if not name:
+        raise SystemExit("이름이 필요해요.")
+    if is_test_name(name):
+        return {"ok": False, "ignored": True, "reason": "이름 TEST는 무시해요.", "name": name}
+    step = box_step()
+    try:
+        milestone = int(milestone)
+    except (TypeError, ValueError):
+        return {"ok": False, "reason": "상자 숫자는 300, 600처럼 넣으세요.", "name": name}
+    if milestone <= 0 or milestone % step != 0:
+        return {
+            "ok": False,
+            "reason": f"보석 상자는 {step} 단위예요 (예: {step}, {step * 2}).",
+            "name": name,
+            "milestone": milestone,
+        }
+    earned = lifetime_earned(data, name)
+    if earned < milestone:
+        return {
+            "ok": False,
+            "reason": (
+                f"{name}의 누적 획득은 {earned} 크레딧이라 "
+                f"{milestone} 상자를 아직 열 수 없어요."
+            ),
+            "name": name,
+            "milestone": milestone,
+            "lifetime_earned": earned,
+            "balance": int(ensure_child(data, name)["balance"]),
+        }
+    if milestone in given_boxes(data, name):
+        return {
+            "ok": True,
+            "already": True,
+            "duplicate": True,
+            "reason": f"{name}의 {milestone} 보석 상자는 이미 전달했다고 기록되어 있어요.",
+            "name": name,
+            "milestone": milestone,
+            "reward": box_reward(name),
+            "balance": int(ensure_child(data, name)["balance"]),
+        }
+    day = day or today_seoul()
+    time = time or now_seoul().strftime("%H:%M")
+    reward = box_reward(name)
+    child = ensure_child(data, name)
+    before = int(child["balance"])
+    add_entry(
+        data,
+        name=name,
+        typ="box_given",
+        credits=0,
+        note=f"보석 상자 {milestone} 전달: {reward}",
+        day=day,
+        time=time,
+        milestone=milestone,
+        reward=reward,
+    )
+    if int(child["balance"]) != before:
+        child["balance"] = before  # safety: never deduct for a box reward
+    return {
+        "ok": True,
+        "already": False,
+        "duplicate": False,
+        "reason": f"{name}에게 {milestone} 보석 상자 보상({reward})을 전달했다고 기록했어요. 크레딧은 그대로예요.",
+        "name": name,
+        "milestone": milestone,
+        "reward": reward,
+        "balance": int(child["balance"]),
+        "lifetime_earned": earned,
+    }
+
+
+def cmd_box_given(args: argparse.Namespace, path: Path) -> int:
+    data = load_ledger(path)
+    day, time = (None, None)
+    if getattr(args, "date", None):
+        parsed = parse_stamp(args.date)
+        if parsed:
+            day, time = parsed
+    result = mark_box_given(
+        data,
+        name=args.name,
+        milestone=args.milestone,
+        day=day,
+        time=time,
+    )
+    if result.get("ok") and not result.get("already") and not result.get("ignored"):
+        save_ledger(data, path)
+    print_result("상자전달", result)
+    if args.push and path == LEDGER_PATH and result.get("ok") and not result.get("already") and not result.get("ignored"):
+        git_push_ledger(path)
+    return 0 if result.get("ok") else 1
+
+
 def cmd_show(args: argparse.Namespace, path: Path) -> int:
     data = load_ledger(path)
     print(format_show(data, args.name))
@@ -1363,6 +1527,12 @@ def build_parser() -> argparse.ArgumentParser:
     sk.add_argument("--session-id", default="")
     sk.add_argument("--note", default="기록하지 않음")
     sk.set_defaults(func=cmd_skip)
+
+    bg = sub.add_parser("box-given", help="Mark a gem-box reward as given in person (no credit change)")
+    bg.add_argument("--name", required=True)
+    bg.add_argument("--milestone", type=int, required=True)
+    bg.add_argument("--date", default=None)
+    bg.set_defaults(func=cmd_box_given)
 
     h = sub.add_parser("show", help="Show balances and recent entries")
     h.add_argument("--name", default=None)

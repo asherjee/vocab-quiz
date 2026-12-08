@@ -1,9 +1,34 @@
 /* Shared gem / milestone UI for vocab-quiz. Lifetime earned = earn+bonus only. */
 (function (global) {
   "use strict";
-  var MILESTONE = 100;
+  var MILESTONE = 300;
   var STYLE_ID = "gem-ui-styles";
   var uid = 0;
+
+  function boxConfig() {
+    var cfg = global.VOCAB_BOXES || {};
+    var step = Number(cfg.step || MILESTONE || 300);
+    if (!step || step < 1) step = 300;
+    return { step: step, rewards: cfg.rewards || {} };
+  }
+  function boxStep() {
+    return boxConfig().step;
+  }
+  function boxReward(name, kind) {
+    var row = (boxConfig().rewards || {})[name] || {};
+    if (typeof row === "string") row = { label: row, short: row };
+    if (kind === "short") return row.short || row.label || "보석 상자";
+    return row.label || row.short || "보석 상자";
+  }
+  function givenBoxes(entries, name) {
+    var out = [];
+    (entries || []).forEach(function (e) {
+      if (e.name !== name || e.type !== "box_given") return;
+      var m = Number(e.milestone || 0);
+      if (m && out.indexOf(m) === -1) out.push(m);
+    });
+    return out;
+  }
 
   function lifetimeEarned(entries, name) {
     var total = 0;
@@ -18,20 +43,23 @@
 
   function milestonesUpTo(earned) {
     var out = [];
-    var m = MILESTONE;
+    var step = boxStep();
+    var m = step;
     while (m <= earned) {
       out.push(m);
-      m += MILESTONE;
+      m += step;
     }
     return out;
   }
 
   function nextMilestone(earned) {
-    return Math.floor(earned / MILESTONE) * MILESTONE + MILESTONE;
+    var step = boxStep();
+    return Math.floor(earned / step) * step + step;
   }
 
   function storageKey(name, milestone) {
-    return "vocab-quiz-milestone:" + name + ":" + milestone;
+    // New key prefix so any old 100-credit flags are ignored.
+    return "vocab-quiz-box:" + name + ":" + milestone;
   }
 
   function hasSeen(name, milestone) {
@@ -69,8 +97,14 @@
       ".gem-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}",
       ".gem-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:800;background:#EEF3F9;color:#8A94A3;}",
       ".gem-badge.on{background:#E7F6EE;color:#14643C;}",
+      ".gem-box-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;text-align:left;}",
+      ".gem-box{border-radius:12px;padding:8px 12px;background:#EEF3F9;color:#3C4A5A;font-weight:700;font-size:.95rem;line-height:1.35;}",
+      ".gem-box.on{background:#E7F6EE;}",
+      ".gem-box .st{display:block;font-size:.85rem;font-weight:800;margin-top:2px;}",
+      ".gem-box.pending .st{color:#9A5B12;}",
+      ".gem-box.given .st{color:#14643C;}",
       ".gem-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,40,63,.55);display:flex;align-items:center;justify-content:center;padding:20px;}",
-      ".gem-modal{position:relative;background:#FFFEFB;border-radius:20px;padding:28px 22px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 16px 50px rgba(20,40,68,.28);}",
+      ".gem-modal{position:relative;background:#FFFEFB;border-radius:20px;padding:28px 22px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 16px 50px rgba(20,40,68,.28);}",
       ".gem-modal .gem-svg-wrap{width:88px;height:88px;margin:0 auto 8px;}",
       ".gem-msg{font-size:1.25rem;font-weight:800;color:#1E3A5F;line-height:1.4;margin:8px 0 16px;word-break:keep-all;}",
       ".gem-ok{border:0;background:#1E3A5F;color:#fff;font-weight:800;font-size:1.05rem;font-family:inherit;border-radius:12px;padding:12px 22px;cursor:pointer;}",
@@ -121,13 +155,16 @@
     return wrap;
   }
 
-  function progressHtml(earned) {
+  function progressHtml(earned, name) {
+    var step = boxStep();
     var next = nextMilestone(earned);
-    var prev = next - MILESTONE;
+    var prev = next - step;
     var into = earned - prev;
-    if (into > MILESTONE) into = MILESTONE;
+    if (into > step) into = step;
     var left = next - earned;
-    var pct = Math.max(0, Math.min(100, (into / MILESTONE) * 100));
+    var pct = Math.max(0, Math.min(100, (into / step) * 100));
+    var short = name ? boxReward(name, "short") : "";
+    var label = short ? "다음 보석 상자(" + short + ")까지 " : "다음 보석 상자까지 ";
     return (
       '<div class="gem-progress">' +
       '<div class="gem-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
@@ -135,31 +172,35 @@
       '"><i style="width:' +
       pct +
       '%"></i></div>' +
-      '<div class="gem-next">💎 다음 보석 상자까지 ' +
+      '<div class="gem-next">💎 ' +
+      label +
       left +
       "크레딧</div>" +
       "</div>"
     );
   }
 
-  function badgesHtml(earned) {
+  function badgesHtml(earned, name, given) {
     var reached = milestonesUpTo(earned);
-    var next = nextMilestone(earned);
-    var show = reached.slice(-3);
-    if (show.indexOf(next) === -1) show = show.concat([next]);
-    if (!show.length) show = [MILESTONE];
+    if (!reached.length) return "";
+    var givenSet = {};
+    (given || []).forEach(function (m) { givenSet[Number(m)] = true; });
+    var short = name ? boxReward(name, "short") : "보석 상자";
     return (
-      '<div class="gem-badges">' +
-      show
+      '<div class="gem-box-list">' +
+      reached
         .map(function (m) {
-          var on = earned >= m;
+          var got = !!givenSet[m];
           return (
-            '<span class="gem-badge' +
-            (on ? " on" : "") +
+            '<div class="gem-box on ' +
+            (got ? "given" : "pending") +
             '">💎 ' +
             m +
-            (on ? " 달성" : "") +
-            "</span>"
+            " · " +
+            escapeHtml(short) +
+            '<span class="st">' +
+            (got ? "아빠한테 받았어요 ✅" : "아직 안 받음") +
+            "</span></div>"
           );
         })
         .join("") +
@@ -191,8 +232,8 @@
       '<div class="gem-life">누적 획득 💎 ' +
       earned +
       " 크레딧</div>" +
-      progressHtml(earned) +
-      (opts.showBadges === false ? "" : badgesHtml(earned)) +
+      progressHtml(earned, name) +
+      (opts.showBadges === false ? "" : badgesHtml(earned, name, opts.given || [])) +
       "</div>"
     );
   }
@@ -248,13 +289,16 @@
     overlay.id = "gemOverlay";
     overlay.className = "gem-overlay";
     overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-label", "보석 상자 달성");
+    overlay.setAttribute("aria-label", "보석 상자 열기");
+    var short = boxReward(name, "short");
     overlay.innerHTML =
       '<div class="gem-modal">' +
       '<div class="gem-icon-slot"></div>' +
-      '<p class="gem-msg">💎 대단해요! 누적 ' +
+      '<p class="gem-msg">💎 보석 상자 열기! 누적 ' +
       milestone +
-      "크레딧 달성!</p>" +
+      "크레딧 달성! 보상: " +
+      escapeHtml(short) +
+      " — 아빠한테 보여주세요</p>" +
       '<button type="button" class="gem-ok">좋아요!</button>' +
       "</div>";
     document.body.appendChild(overlay);
@@ -291,7 +335,10 @@
     injectStyles();
     var earned = Number(opts.earned || 0);
     var pending = Number(opts.pending || 0);
+    var name = opts.name || "";
     var next = nextMilestone(earned);
+    var short = name ? boxReward(name, "short") : "";
+    var nextLabel = short ? "다음 보석 상자(" + short + ")" : "다음 보석 상자";
     var parts = [];
     parts.push('<div class="credit-teaser">');
     parts.push('<div class="gem-hero"><span class="gem-emoji-slot"></span></div>');
@@ -305,13 +352,17 @@
         parts.push(
           "<p>기록이 되면 <strong>💎 누적 " +
             next +
-            "크레딧</strong> 보석 상자를 열 수도 있어요! 선생님(아빠)이 기록하면 축하가 열려요.</p>"
+            "크레딧</strong> 보석 상자를 열 수도 있어요! 보상: " +
+            escapeHtml(short || "보석 상자") +
+            ". 선생님(아빠)이 기록하면 축하가 열려요.</p>"
         );
       } else {
         parts.push(
           "<p>지금 누적 획득은 💎 " +
             earned +
-            " 크레딧이고, 다음 보석 상자까지 " +
+            " 크레딧이고, " +
+            nextLabel +
+            "까지 " +
             (next - earned) +
             "크레딧 남았어요.</p>"
         );
@@ -320,12 +371,14 @@
       parts.push(
         "<p>지금 누적 획득은 💎 " +
           earned +
-          " 크레딧이에요. 다음 보석 상자까지 " +
+          " 크레딧이에요. " +
+          nextLabel +
+          "까지 " +
           (next - earned) +
           "크레딧 남았어요.</p>"
       );
     }
-    parts.push(progressHtml(earned));
+    parts.push(progressHtml(earned, name));
     parts.push("</div>");
     return parts.join("");
   }
@@ -415,7 +468,10 @@
     else bootMailQueue();
   }
 
-    global.gemLifetimeEarned = lifetimeEarned;
+    global.gemGivenBoxes = givenBoxes;
+  global.gemBoxReward = boxReward;
+  global.gemBoxStep = boxStep;
+  global.gemLifetimeEarned = lifetimeEarned;
   global.gemMilestonesUpTo = milestonesUpTo;
   global.gemNextMilestone = nextMilestone;
   global.gemBalanceHtml = balanceHtml;
@@ -428,5 +484,5 @@
   global.gemDropMail = dropMail;
   global.gemPostMail = postMail;
   global.gemFlushMailQueue = flushMailQueue;
-  global.GEM_MILESTONE = MILESTONE;
+  global.GEM_MILESTONE = boxStep();
 })(typeof window !== "undefined" ? window : this);
