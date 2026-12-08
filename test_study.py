@@ -128,6 +128,22 @@ def test_review_pages_replace_mix() -> None:
     check("섞어 풀기" not in credits, "mix leftover on credits")
 
 
+def test_quiz_answer_inputs_disable_suggestions() -> None:
+    """Answer inputs stay type=text but turn off autocomplete/autocorrect/spellcheck."""
+    pages = sorted((build.ROOT / "quizzes").glob("*.html")) + [
+        build.ROOT / k / "review.html" for k in ("ian", "joy")
+    ]
+    for page in pages:
+        if not page.is_file():
+            continue
+        html = page.read_text(encoding="utf-8")
+        i = html.index('input.className = "answer"')
+        block = html[i - 120 : i + 900]
+        for needle in ('input.type = "text"', '"autocomplete", "off"', '"autocorrect", "off"',
+                       '"autocapitalize", "off"', '"spellcheck", "false"', '"data-gramm", "false"'):
+            assert needle in block, (page.name, needle)
+
+
 def run_study_tests() -> list:
     return [
         test_review_pages_replace_mix,
@@ -137,6 +153,7 @@ def run_study_tests() -> list:
         test_kid_pages_put_study_before_quiz,
         test_order_study_words_flags_first,
         test_quizzes_have_no_icons,
+        test_quiz_answer_inputs_disable_suggestions,
     ]
 
 

@@ -1766,6 +1766,9 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
         input.setAttribute("autocorrect", "off");
         input.setAttribute("autocapitalize", "off");
         input.setAttribute("spellcheck", "false");
+        input.setAttribute("data-gramm", "false");
+        input.setAttribute("data-gramm_editor", "false");
+        input.setAttribute("data-enable-grammarly", "false");
         input.setAttribute("inputmode", "text");
         input.setAttribute("lang", "en");
         input.setAttribute("enterkeyhint", i === items.length - 1 ? "done" : "next");
