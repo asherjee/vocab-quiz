@@ -305,22 +305,27 @@ KID_TEMPLATE = r'''<!DOCTYPE html>
     .go.gold { background: var(--gold); color: #fff; }
     .go.grey { background: #8A94A3; }
     .card .actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-top: 14px;
-      flex-wrap: wrap;
     }
     .card .actions .go {
-      flex: 1 1 140px;
       margin-top: 0;
       text-align: center;
       text-decoration: none;
     }
     .card .actions .go.study {
+      grid-column: 1 / -1;
       background: var(--gold);
       color: #fff;
       font-size: 1.08rem;
       box-shadow: 0 6px 16px rgba(201, 148, 56, 0.35);
+    }
+    .card .actions .go.practice {
+      border: 1px solid var(--navy);
+      background: var(--paper);
+      color: var(--navy);
     }
     .card .actions .go.test { background: var(--navy); color: #fff; }
     .rules {
@@ -383,41 +388,27 @@ __CREDIT_JS__
   function roundCard(r, state) {
     let badge = "";
     let cls = "card";
-    let btn = "시험 보기";
-    let btnCls = "go";
     if (state === "review") {
       cls += " featured";
-      badge = '<span class="badge reward">오늘의 복습 · 크레딧 받아요</span>';
-      btn = "복습 시작";
-      btnCls = "go gold";
+      badge = '<span class="badge reward">복습 대상 · 시험에서 크레딧 받아요</span>';
     } else if (state === "new") {
       badge = '<span class="badge reward">처음 보는 시험 · 크레딧 받아요</span>';
     } else if (state === "done") {
       badge = '<span class="badge done">오늘 완료</span>';
-      btnCls = "go grey";
-      btn = "연습하기";
     } else if (state === "capped") {
-      badge = '<span class="badge none">오늘은 한도예요 · 연습</span>';
-      btnCls = "go grey";
-      btn = "연습하기";
+      badge = '<span class="badge none">오늘 크레딧 한도 도달</span>';
     } else {
-      badge = '<span class="badge none">보상 없음 (연습)</span>';
-      btnCls = "go grey";
-      btn = "연습하기";
+      badge = '<span class="badge none">이 회차 시험은 보상 없음</span>';
     }
-    const mixed = (state !== "new" && state !== "capped");
-    const fmt = mixed ? " · 한→영 쓰기 + 영→한 고르기" : "";
-    let extra = "";
-    if (state === "done" || state === "practice") extra = " · 연습이라 크레딧은 없어요";
-    else if (state === "capped") extra = " · 오늘은 크레딧 한도라 연습이에요";
     const studyHref = r.slug + "/study.html";
     return '<div class="' + cls + '">'
       + '<div class="label">' + esc(r.label) + badge + '</div>'
       + '<h2>' + esc(r.topic || r.label) + '</h2>'
-      + '<div class="meta">' + r.count + '문제' + fmt + extra + '</div>'
+      + '<div class="meta">' + r.count + '문제</div>'
       + '<div class="actions">'
+      + '<a class="go practice" href="../quizzes/' + r.slug + '-practice.html">연습하기</a>'
+      + '<a class="go test" href="' + quizHref(r) + '">시험보기</a>'
       + '<a class="go study" href="' + studyHref + '">✨ 외우기</a>'
-      + '<a class="' + btnCls + ' test" href="' + quizHref(r) + '">' + btn + '</a>'
       + "</div></div>";
   }
   function reviewCard(rev, done, capped) {
@@ -764,7 +755,8 @@ STUDY_TEMPLATE = r'''<!DOCTYPE html>
     </div>
     <div class="nav">
       <a href="__HOME__">← __KID__의 시험</a>
-      <a href="__QUIZ__">시험 보기</a>
+      <a href="__PRACTICE__">연습하기</a>
+      <a href="__QUIZ__">시험보기</a>
     </div>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
@@ -1505,8 +1497,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   </div>
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="../boxes-config.js"></script>
-  <script src="../gem.js"></script>
+  __QUIZ_SCRIPTS__
   <script>
   const DATA = __DATA__;
 
@@ -1681,7 +1672,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   function setHeader() {
     $("kicker").textContent = DATA.shortLabel;
     $("heading").textContent = DATA.topic || DATA.heading;
-    $("headerSub").textContent = "영어 단어 시험";
+    $("headerSub").textContent = DATA.practice ? "영어 단어 연습" : "영어 단어 시험";
     $("startCount").textContent = DATA.review
       ? "오늘의 복습을 준비하고 있어요…"
       : "시험을 준비하고 있어요…";
@@ -1745,7 +1736,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
         box.className = "q-choices";
         box.setAttribute("role", "group");
         box.setAttribute("aria-label", (i + 1) + "번 뜻 고르기");
-        (w.choices || []).forEach((opt) => {
+        shuffle(w.choices || []).forEach((opt) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "q-choice";
@@ -1936,6 +1927,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   }
 
   async function postAppsScript(event, mailPayload) {
+    if (DATA.practice) return false;
     const url = String((DATA && DATA.appsScriptUrl) || "").trim();
     if (!url) return false;
     try {
@@ -1958,6 +1950,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
   }
 
   async function sendResult(finished) {
+    if (DATA.practice) return { ok: true, skipped: true };
     const hasMail = !!(DATA.web3forms && DATA.accessKey);
     const hasScript = !!(DATA.appsScriptUrl && String(DATA.appsScriptUrl).trim());
     if (!hasMail && !hasScript) return { ok: false, reason: "no-endpoint" };
@@ -2102,6 +2095,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     }
     $("scoreBanner").scrollIntoView({ behavior: "smooth", block: "start" });
 
+    if (DATA.practice) return;
     if (state.round === 1) {
       sendResult(allCorrect).then(() => {
         if (state.pendingStored && !resultPendingTimer) {
@@ -2221,7 +2215,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
       const el = $(id);
       if (el) { el.className = "mail-status"; el.textContent = ""; }
     });
-    startRound(DATA.words, "1차 시험");
+    startRound(DATA.words, DATA.practice ? "연습 문제" : "1차 시험");
   });
 
   $("btnSubmit").addEventListener("click", () => {
@@ -2248,7 +2242,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
 
   $("btnRestart").addEventListener("click", () => {
     showScreen("screen-start");
-    $("headerSub").textContent = "영어 단어 시험";
+    $("headerSub").textContent = DATA.practice ? "영어 단어 연습" : "영어 단어 시험";
     const el = $("nameInput");
     if (el && el.tagName === "INPUT") el.focus();
   });
@@ -2302,6 +2296,15 @@ __CREDIT_JS__
 
   async function prepareQuiz() {
     $("btnStart").disabled = true;
+    if (DATA.practice) {
+      const hero = document.querySelector(".hero");
+      if (hero) hero.textContent = "한글 뜻을 보고 영어 단어를 써 보세요. 연습 결과는 전송되지 않아요.";
+      $("startCount").textContent = DATA.words.length + "문제 · 시험 기록과 크레딧에 반영되지 않아요.";
+      $("btnStart").textContent = "연습 시작";
+      $("btnSubmit").textContent = "채점하기";
+      $("btnStart").disabled = !DATA.words.length;
+      return;
+    }
     $("startCount").textContent = DATA.review
       ? "오늘의 복습을 준비하고 있어요…"
       : "시험을 준비하고 있어요…";
@@ -2380,6 +2383,8 @@ def render_quiz(
     access_key: str,
     pool: list[dict] | None = None,
     labels: list[str] | None = None,
+    *,
+    practice: bool = False,
 ) -> str:
     kid = (round_meta.get("kid") or "").strip()
     label = round_meta["shortLabel"]
@@ -2403,10 +2408,22 @@ def render_quiz(
         "pool": [{k: v for k, v in w.items() if k != "icon"} for w in (pool if pool is not None else words)],
         "labels": labels or [label],
     }
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    html = QUIZ_TEMPLATE.replace("__HEADING__", round_meta["heading"])
-    html = html.replace("__DATA__", payload)
-    html = html.replace("__CREDIT_JS__", CREDIT_JS)
+    if practice:
+        for field in ("web3forms", "accessKey", "appsScriptUrl", "pool", "labels"):
+            data.pop(field, None)
+        data["practice"] = True
+    return render_quiz_template(data, round_meta["heading"], practice=practice)
+
+
+def render_quiz_template(data: dict, heading: str, *, practice: bool = False) -> str:
+    html = QUIZ_TEMPLATE.replace("__HEADING__", heading + (" · 연습하기" if practice else ""))
+    html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    scripts = '<script src="../boxes-config.js"></script>\n  <script src="../gem.js"></script>'
+    html = html.replace("__QUIZ_SCRIPTS__", "" if practice else scripts)
+    html = html.replace("__CREDIT_JS__", "" if practice else CREDIT_JS)
+    if practice:
+        html = re.sub(r"<a [^>]*data-credits-link[^>]*>[^<]*</a>", "", html)
+        html = html.replace(">시험 결과</h2>", ">연습 결과</h2>")
     return html
 
 
@@ -2455,6 +2472,7 @@ def render_review(kid: dict, rounds_of_kid: list[dict], endpoint: str, access_ke
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     html = QUIZ_TEMPLATE.replace("__HEADING__", f"{REVIEW_LABEL} ({kid['name']})")
     html = html.replace("__DATA__", payload)
+    html = html.replace("__QUIZ_SCRIPTS__", '<script src="../boxes-config.js"></script>\n  <script src="../gem.js"></script>')
     html = html.replace("__CREDIT_JS__", CREDIT_JS)
     return html
 
@@ -2576,6 +2594,7 @@ def render_study(round_info: dict, items: list[dict], kid: dict) -> str:
     html = html.replace("__KID__", kid["name"])
     html = html.replace("__HOME__", "../")
     html = html.replace("__QUIZ__", f"../../quizzes/{slug}.html")
+    html = html.replace("__PRACTICE__", f"../../quizzes/{slug}-practice.html")
     html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     return html
 
@@ -2606,8 +2625,9 @@ def render_kid_page(kid: dict, rounds: list[dict], counts: dict[str, int]) -> st
         <h2>{r["topic"] or r["heading"]}</h2>
         <div class="meta">{n}문제</div>
         <div class="actions">
+          <a class="go practice" href="../quizzes/{r["slug"]}-practice.html">연습하기</a>
+          <a class="go test" href="../quizzes/{r["slug"]}.html">시험보기</a>
           <a class="go study" href="{r["slug"]}/study.html">✨ 외우기</a>
-          <a class="go test" href="../quizzes/{r["slug"]}.html">시험 보기</a>
         </div>
       </div>'''
         )
@@ -2681,6 +2701,10 @@ def build_all() -> None:
         out.write_text(html, encoding="utf-8")
         print(f"Wrote {out} ({len(items)} words)")
         if kid_name:
+            practice = render_quiz(r, items, "", "", practice=True)
+            pout = ROOT / "quizzes" / f"{slug}-practice.html"
+            pout.write_text(practice, encoding="utf-8")
+            print(f"Wrote {pout} ({len(items)} practice words)")
             kslug = kid_slug(kid_name)
             study_items = load_items(data, f"../../icons/{slug}", icons_dir)
             sdir = ROOT / kslug / slug

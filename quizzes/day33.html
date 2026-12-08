@@ -593,7 +593,7 @@
   function setHeader() {
     $("kicker").textContent = DATA.shortLabel;
     $("heading").textContent = DATA.topic || DATA.heading;
-    $("headerSub").textContent = "영어 단어 시험";
+    $("headerSub").textContent = DATA.practice ? "영어 단어 연습" : "영어 단어 시험";
     $("startCount").textContent = DATA.review
       ? "오늘의 복습을 준비하고 있어요…"
       : "시험을 준비하고 있어요…";
@@ -657,7 +657,7 @@
         box.className = "q-choices";
         box.setAttribute("role", "group");
         box.setAttribute("aria-label", (i + 1) + "번 뜻 고르기");
-        (w.choices || []).forEach((opt) => {
+        shuffle(w.choices || []).forEach((opt) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "q-choice";
@@ -848,6 +848,7 @@
   }
 
   async function postAppsScript(event, mailPayload) {
+    if (DATA.practice) return false;
     const url = String((DATA && DATA.appsScriptUrl) || "").trim();
     if (!url) return false;
     try {
@@ -870,6 +871,7 @@
   }
 
   async function sendResult(finished) {
+    if (DATA.practice) return { ok: true, skipped: true };
     const hasMail = !!(DATA.web3forms && DATA.accessKey);
     const hasScript = !!(DATA.appsScriptUrl && String(DATA.appsScriptUrl).trim());
     if (!hasMail && !hasScript) return { ok: false, reason: "no-endpoint" };
@@ -1014,6 +1016,7 @@
     }
     $("scoreBanner").scrollIntoView({ behavior: "smooth", block: "start" });
 
+    if (DATA.practice) return;
     if (state.round === 1) {
       sendResult(allCorrect).then(() => {
         if (state.pendingStored && !resultPendingTimer) {
@@ -1133,7 +1136,7 @@
       const el = $(id);
       if (el) { el.className = "mail-status"; el.textContent = ""; }
     });
-    startRound(DATA.words, "1차 시험");
+    startRound(DATA.words, DATA.practice ? "연습 문제" : "1차 시험");
   });
 
   $("btnSubmit").addEventListener("click", () => {
@@ -1160,7 +1163,7 @@
 
   $("btnRestart").addEventListener("click", () => {
     showScreen("screen-start");
-    $("headerSub").textContent = "영어 단어 시험";
+    $("headerSub").textContent = DATA.practice ? "영어 단어 연습" : "영어 단어 시험";
     const el = $("nameInput");
     if (el && el.tagName === "INPUT") el.focus();
   });
@@ -1817,6 +1820,15 @@
 
   async function prepareQuiz() {
     $("btnStart").disabled = true;
+    if (DATA.practice) {
+      const hero = document.querySelector(".hero");
+      if (hero) hero.textContent = "한글 뜻을 보고 영어 단어를 써 보세요. 연습 결과는 전송되지 않아요.";
+      $("startCount").textContent = DATA.words.length + "문제 · 시험 기록과 크레딧에 반영되지 않아요.";
+      $("btnStart").textContent = "연습 시작";
+      $("btnSubmit").textContent = "채점하기";
+      $("btnStart").disabled = !DATA.words.length;
+      return;
+    }
     $("startCount").textContent = DATA.review
       ? "오늘의 복습을 준비하고 있어요…"
       : "시험을 준비하고 있어요…";

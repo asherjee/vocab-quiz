@@ -118,22 +118,27 @@
     .go.gold { background: var(--gold); color: #fff; }
     .go.grey { background: #8A94A3; }
     .card .actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-top: 14px;
-      flex-wrap: wrap;
     }
     .card .actions .go {
-      flex: 1 1 140px;
       margin-top: 0;
       text-align: center;
       text-decoration: none;
     }
     .card .actions .go.study {
+      grid-column: 1 / -1;
       background: var(--gold);
       color: #fff;
       font-size: 1.08rem;
       box-shadow: 0 6px 16px rgba(201, 148, 56, 0.35);
+    }
+    .card .actions .go.practice {
+      border: 1px solid var(--navy);
+      background: var(--paper);
+      color: var(--navy);
     }
     .card .actions .go.test { background: var(--navy); color: #fff; }
     .rules {
@@ -171,8 +176,9 @@
         <h2>Politics</h2>
         <div class="meta">30문제</div>
         <div class="actions">
+          <a class="go practice" href="../quizzes/day33-practice.html">연습하기</a>
+          <a class="go test" href="../quizzes/day33.html">시험보기</a>
           <a class="go study" href="day33/study.html">✨ 외우기</a>
-          <a class="go test" href="../quizzes/day33.html">시험 보기</a>
         </div>
       </div>
       <div class="card">
@@ -180,8 +186,9 @@
         <h2>Law & Order</h2>
         <div class="meta">30문제</div>
         <div class="actions">
+          <a class="go practice" href="../quizzes/day34-practice.html">연습하기</a>
+          <a class="go test" href="../quizzes/day34.html">시험보기</a>
           <a class="go study" href="day34/study.html">✨ 외우기</a>
-          <a class="go test" href="../quizzes/day34.html">시험 보기</a>
         </div>
       </div>
       <div class="card">
@@ -189,8 +196,9 @@
         <h2>History</h2>
         <div class="meta">30문제</div>
         <div class="actions">
+          <a class="go practice" href="../quizzes/day35-practice.html">연습하기</a>
+          <a class="go test" href="../quizzes/day35.html">시험보기</a>
           <a class="go study" href="day35/study.html">✨ 외우기</a>
-          <a class="go test" href="../quizzes/day35.html">시험 보기</a>
         </div>
       </div>
       </div>
@@ -825,41 +833,27 @@
   function roundCard(r, state) {
     let badge = "";
     let cls = "card";
-    let btn = "시험 보기";
-    let btnCls = "go";
     if (state === "review") {
       cls += " featured";
-      badge = '<span class="badge reward">오늘의 복습 · 크레딧 받아요</span>';
-      btn = "복습 시작";
-      btnCls = "go gold";
+      badge = '<span class="badge reward">복습 대상 · 시험에서 크레딧 받아요</span>';
     } else if (state === "new") {
       badge = '<span class="badge reward">처음 보는 시험 · 크레딧 받아요</span>';
     } else if (state === "done") {
       badge = '<span class="badge done">오늘 완료</span>';
-      btnCls = "go grey";
-      btn = "연습하기";
     } else if (state === "capped") {
-      badge = '<span class="badge none">오늘은 한도예요 · 연습</span>';
-      btnCls = "go grey";
-      btn = "연습하기";
+      badge = '<span class="badge none">오늘 크레딧 한도 도달</span>';
     } else {
-      badge = '<span class="badge none">보상 없음 (연습)</span>';
-      btnCls = "go grey";
-      btn = "연습하기";
+      badge = '<span class="badge none">이 회차 시험은 보상 없음</span>';
     }
-    const mixed = (state !== "new" && state !== "capped");
-    const fmt = mixed ? " · 한→영 쓰기 + 영→한 고르기" : "";
-    let extra = "";
-    if (state === "done" || state === "practice") extra = " · 연습이라 크레딧은 없어요";
-    else if (state === "capped") extra = " · 오늘은 크레딧 한도라 연습이에요";
     const studyHref = r.slug + "/study.html";
     return '<div class="' + cls + '">'
       + '<div class="label">' + esc(r.label) + badge + '</div>'
       + '<h2>' + esc(r.topic || r.label) + '</h2>'
-      + '<div class="meta">' + r.count + '문제' + fmt + extra + '</div>'
+      + '<div class="meta">' + r.count + '문제</div>'
       + '<div class="actions">'
+      + '<a class="go practice" href="../quizzes/' + r.slug + '-practice.html">연습하기</a>'
+      + '<a class="go test" href="' + quizHref(r) + '">시험보기</a>'
       + '<a class="go study" href="' + studyHref + '">✨ 외우기</a>'
-      + '<a class="' + btnCls + ' test" href="' + quizHref(r) + '">' + btn + '</a>'
       + "</div></div>";
   }
   function reviewCard(rev, done, capped) {

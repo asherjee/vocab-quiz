@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -71,8 +72,12 @@ def test_kid_pages_put_study_before_quiz() -> None:
     for kid in ("joy", "ian"):
         html = (ROOT / kid / "index.html").read_text(encoding="utf-8")
         check("✨ 외우기" in html, f"{kid} missing 외우기")
-        # static fallback and JS both put study first
-        check(html.find("✨ 외우기") < html.find("시험 보기"), f"{kid} button order")
+        static = html.split("function roundCard", 1)[0]
+        dynamic = html.split("function roundCard", 1)[1].split("function reviewCard", 1)[0]
+        for source in (static, dynamic):
+            check(0 <= source.find("연습하기") < source.find("시험보기") < source.find("✨ 외우기"), f"{kid} button order")
+            check('-practice.html' in source, "practice link")
+        check("grid-template-columns: repeat(2, minmax(0, 1fr));" in static, "parallel links")
         check('class="go study"' in html, "study button class")
         review_fn = html[html.find("function reviewCard"): html.find("async function load")]
         check("외우기" not in review_fn, "review card should not have 외우기")
@@ -151,6 +156,7 @@ def run_study_tests() -> list:
         test_study_pages_have_no_web3forms,
         test_study_page_has_flashcard_features,
         test_kid_pages_put_study_before_quiz,
+        test_generated_practice_uses_own_round_with_no_result_endpoint,
         test_order_study_words_flags_first,
         test_quizzes_have_no_icons,
         test_quiz_answer_inputs_disable_suggestions,
@@ -172,3 +178,16 @@ def test_quizzes_have_no_icons() -> None:
         if review.is_file():
             html = review.read_text(encoding="utf-8")
             assert '"icon"' not in html and "q-icon" not in html, review.name
+
+
+def test_generated_practice_uses_own_round_with_no_result_endpoint() -> None:
+    for kid, slug, _label, n in ROUNDS:
+        practice_html = (ROOT / "quizzes" / f"{slug}-practice.html").read_text(encoding="utf-8")
+        official_html = (ROOT / "quizzes" / f"{slug}.html").read_text(encoding="utf-8")
+        get_data = lambda html: json.loads(re.search(r"const DATA = (.*?);\n", html).group(1))
+        practice, official = get_data(practice_html), get_data(official_html)
+        check(practice["practice"] is True and "practice" not in official, f"{slug} independent modes")
+        check(practice["words"] == official["words"] and len(practice["words"]) == n, f"{slug} same round contents")
+        check(not any(k in practice for k in ("web3forms", "accessKey", "appsScriptUrl")), "practice no credentials/endpoints")
+        check('src="../gem.js"' not in practice_html and 'src="../gem.js"' in official_html, "practice cannot flush a queued official result")
+        check("반영되지 않아요" in practice_html, "practice notice")
