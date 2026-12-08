@@ -145,6 +145,13 @@ def test_threshold_and_bonus() -> None:
     d5 = fresh()
     r = rec(d5, name="Ian", round_label="Unit 15", first_score=19, total=25, session_id="u19")
     check(r["total_awarded"] == 0, f"19/25 should be 0: {r}")
+    # 22 questions: floor(0.8*22)=17 passes, 16 fails
+    d6 = fresh()
+    r = rec(d6, first_score=17, total=22, session_id="n17")
+    check(r["kind"] == "new" and r["total_awarded"] == 5, f"17/22: {r}")
+    d7 = fresh()
+    r = rec(d7, first_score=16, total=22, session_id="n16")
+    check(r["total_awarded"] == 0, f"16/22 should be 0: {r}")
 
 
 def test_fail_locks_round_but_not_reward_slot() -> None:
@@ -493,7 +500,10 @@ def test_today_review_needs_past_round() -> None:
 
 
 def test_today_review_threshold_90() -> None:
-    check(L.qualifies(24, 30) is True and L.qualifies(23, 30) is False, "new 80%")
+    check(L.new_needed(22) == 17 and L.new_needed(25) == 20 and L.new_needed(13) == 10, "floor 0.8")
+    check(L.qualifies(24, 30) is True and L.qualifies(23, 30) is False, "new 80% of 30")
+    check(L.qualifies(17, 22) is True and L.qualifies(16, 22) is False, "new 80% floor of 22")
+    check(L.qualifies(20, 25) is True and L.qualifies(19, 25) is False, "new 80% of 25")
     check(L.review_needed(25) == 22 and L.review_needed(20) == 18 and L.review_needed(10) == 9, "floor 0.9")
     check(L.qualifies(18, 20, review=True) is True and L.qualifies(17, 20, review=True) is False, "review 90% of 20")
     check(L.qualifies(22, 25, review=True) is True and L.qualifies(21, 25, review=True) is False, "review 90% floor of 25")

@@ -16,6 +16,11 @@ CREDIT_JS = r"""
     if (total <= 0) return 0;
     return Math.floor((total * 9) / 10);
   }
+  function creditNewNeeded(total) {
+    total = Number(total) || 0;
+    if (total <= 0) return 0;
+    return Math.floor((total * 8) / 10);
+  }
   function creditBareWord(w) {
     return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
   }

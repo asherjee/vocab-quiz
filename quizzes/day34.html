@@ -580,7 +580,7 @@
     $("kicker").textContent = DATA.shortLabel;
     $("heading").textContent = DATA.topic || DATA.heading;
     $("headerSub").textContent = "영어 단어 시험";
-    if (!DATA.mix) $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+    if (!DATA.review) $("startCount").textContent = newRoundStartMessage();
   }
 
   function startRound(items, label) {
@@ -1061,6 +1061,11 @@
     if (total <= 0) return 0;
     return Math.floor((total * 9) / 10);
   }
+  function creditNewNeeded(total) {
+    total = Number(total) || 0;
+    if (total <= 0) return 0;
+    return Math.floor((total * 8) / 10);
+  }
   function creditBareWord(w) {
     return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
   }
@@ -1295,6 +1300,24 @@
   }
 
 
+  function neededCorrect(n, review) {
+    if (review) {
+      return (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
+    }
+    return (typeof creditNewNeeded === "function") ? creditNewNeeded(n) : Math.floor((n * 8) / 10);
+  }
+
+  function passLine(n, review) {
+    const m = neededCorrect(n, review);
+    const k = Math.max(0, n - m);
+    return n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. " + k + "개까지 틀려도 통과예요.";
+  }
+
+  function newRoundStartMessage() {
+    const n = (DATA.words || []).length;
+    return "모두 " + n + "문제예요. " + passLine(n, false);
+  }
+
   function applyReviewCopy() {
     const hero = document.querySelector(".hero");
     if (hero) hero.innerHTML = "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요.";
@@ -1304,11 +1327,8 @@
     let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
     if (DATA.review) {
       const n = DATA.words.length;
-      const m = (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
-      const k = Math.max(0, n - m);
       msg = "오늘의 복습은 " + n + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. "
-        + n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. "
-        + k + "개까지 틀려도 통과예요. 하루 동안 같은 단어로 나와요.";
+        + passLine(n, true) + " 하루 동안 같은 단어로 나와요.";
     }
     $("startCount").textContent = msg;
   }
@@ -1351,7 +1371,7 @@
       );
       applyReviewCopy();
     } else {
-      $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+      $("startCount").textContent = newRoundStartMessage();
     }
     $("btnStart").disabled = false;
   }

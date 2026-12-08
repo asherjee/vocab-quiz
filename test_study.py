@@ -108,10 +108,14 @@ def test_review_pages_replace_mix() -> None:
         index = (ROOT / kid / "index.html").read_text(encoding="utf-8")
         check("섞어 풀기" not in index, f"mix card on {kid} index")
         check("90% 기준(내림)" in index, f"90% on {kid} index")
+        check("80% 기준(내림)" in index, f"80% on {kid} index")
         check("review.html" in index, f"review link on {kid} index")
+    unit = (ROOT / "quizzes" / "unit15.html").read_text(encoding="utf-8")
+    check("function creditNewNeeded" in unit, "new needed helper")
+    check("개 이상 맞히면 크레딧" in unit and "개까지 틀려도 통과" in unit, "new-round start copy")
     credits = (ROOT / "credits.html").read_text(encoding="utf-8")
     check("오늘의 복습" in credits and "90% 기준(내림)" in credits, "credits 90%")
-    check("처음 보는 시험" in credits and "80점" in credits, "credits 80%")
+    check("처음 보는 시험" in credits and "80% 기준(내림)" in credits, "credits 80%")
     check("섞어 풀기" not in credits, "mix leftover on credits")
 
 

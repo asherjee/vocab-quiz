@@ -345,7 +345,7 @@ __CARDS__
     <div class="rules">
       <h2>크레딧은 이렇게 모여요</h2>
       <ul>
-        <li>처음 보는 시험은 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
+        <li>처음 보는 시험은 80% 기준(내림)으로 통과하면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
         <li>오늘의 복습은 90% 기준(내림)으로 통과하면 5 크레딧, 만점이면 8 크레딧이에요. 중심 회차에 다른 회차 단어가 조금 섞여요.</li>
         <li>이미 본 다른 시험을 다시 보면 연습이에요(보상 없음). 하루에 크레딧을 받는 시험은 두 개까지예요.</li>
         <li>5 크레딧은 500원 또는 게임 10분이에요. 쓰는 것은 아빠가 도와줘요.</li>
@@ -1588,7 +1588,7 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
     $("kicker").textContent = DATA.shortLabel;
     $("heading").textContent = DATA.topic || DATA.heading;
     $("headerSub").textContent = "영어 단어 시험";
-    if (!DATA.mix) $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+    if (!DATA.review) $("startCount").textContent = newRoundStartMessage();
   }
 
   function startRound(items, label) {
@@ -2059,6 +2059,24 @@ QUIZ_TEMPLATE = r'''<!DOCTYPE html>
 
 __CREDIT_JS__
 
+  function neededCorrect(n, review) {
+    if (review) {
+      return (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
+    }
+    return (typeof creditNewNeeded === "function") ? creditNewNeeded(n) : Math.floor((n * 8) / 10);
+  }
+
+  function passLine(n, review) {
+    const m = neededCorrect(n, review);
+    const k = Math.max(0, n - m);
+    return n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. " + k + "개까지 틀려도 통과예요.";
+  }
+
+  function newRoundStartMessage() {
+    const n = (DATA.words || []).length;
+    return "모두 " + n + "문제예요. " + passLine(n, false);
+  }
+
   function applyReviewCopy() {
     const hero = document.querySelector(".hero");
     if (hero) hero.innerHTML = "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요.";
@@ -2068,11 +2086,8 @@ __CREDIT_JS__
     let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
     if (DATA.review) {
       const n = DATA.words.length;
-      const m = (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
-      const k = Math.max(0, n - m);
       msg = "오늘의 복습은 " + n + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. "
-        + n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. "
-        + k + "개까지 틀려도 통과예요. 하루 동안 같은 단어로 나와요.";
+        + passLine(n, true) + " 하루 동안 같은 단어로 나와요.";
     }
     $("startCount").textContent = msg;
   }
@@ -2115,7 +2130,7 @@ __CREDIT_JS__
       );
       applyReviewCopy();
     } else {
-      $("startCount").textContent = "모두 " + DATA.words.length + "문제예요.";
+      $("startCount").textContent = newRoundStartMessage();
     }
     $("btnStart").disabled = false;
   }

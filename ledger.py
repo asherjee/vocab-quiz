@@ -2,8 +2,8 @@
 """Family vocab-quiz credit ledger (Asia/Seoul).
 
 Earning is based only on a result's FIRST attempt:
-  - a NEW round (never taken before that day): first-attempt >= 80% -> 5
-    credits; perfect -> +3 bonus (8 total)
+  - a NEW round (never taken before that day): first-attempt >= floor(0.8 * total)
+    (80% rounded down, e.g. 22 questions need 17) -> 5; perfect -> +3 bonus (8 total)
   - "오늘의 복습" (the daily composite review): first-attempt >= floor(0.9 * total)
     (90% rounded down, e.g. 25 questions need 22) -> 5; perfect -> +3 bonus. Open when the child has at least one past round.
     The word list is the assigned review round plus a mix from other past
@@ -707,15 +707,20 @@ def review_needed(total: int) -> int:
     return (total * 9) // 10
 
 
+def new_needed(total: int) -> int:
+    """Minimum correct answers for a new round: floor(0.8 * total), integer math."""
+    if total <= 0:
+        return 0
+    return (total * 8) // 10
+
+
 def qualifies(score: int, total: int, *, review: bool = False) -> bool:
-    """New rounds: first-attempt >= 80% via score*10 >= total*8 (requirement
-    rounds up when 0.8*total is not an integer). 오늘의 복습: score >=
+    """New rounds: score >= floor(0.8 * total). 오늘의 복습: score >=
     floor(0.9 * total). Integer math only."""
     if total <= 0:
         return False
-    if review:
-        return score >= review_needed(total)
-    return score * 10 >= total * 8
+    need = review_needed(total) if review else new_needed(total)
+    return score >= need
 
 
 def is_perfect(score: int, total: int) -> bool:
@@ -932,7 +937,7 @@ def record_result(
     extra["kind"] = kind
 
     is_review = kind == "review"
-    threshold_label = "90% 기준(내림)" if is_review else "80%"
+    threshold_label = "90% 기준(내림)" if is_review else "80% 기준(내림)"
     if not qualifies(first_score, total, review=is_review):
         add_entry(
             data,
@@ -1000,7 +1005,7 @@ def record_result(
     result["awarded"] = REWARD_CREDITS
     result["used_reward_slot"] = True
     kind_ko = {"new": "새 시험", "review": "오늘의 복습"}.get(kind, kind)
-    threshold_label = "90% 기준(내림)" if kind == "review" else "80%"
+    threshold_label = "90% 기준(내림)" if kind == "review" else "80% 기준(내림)"
     reason = f"{kind_ko} 1차 {score_label}로 {threshold_label} 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
     if is_perfect(first_score, total):
         add_entry(
