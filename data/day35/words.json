@@ -1,0 +1,493 @@
+{
+  "day": 35,
+  "title": "History",
+  "book_range": [
+    1021,
+    1050
+  ],
+  "shuffle_seed": 35,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "sacred",
+      "korean": "신성한, 성스러운, 종교적인",
+      "test_korean": "신성한, 성스러운; 종교적인",
+      "pos": "adj.",
+      "no": 1042
+    },
+    {
+      "number": 2,
+      "english": "able",
+      "korean": "유능한, 재능 있는, ~할 수 있는",
+      "test_korean": "유능한, 재능 있는; ~할 수 있는",
+      "pos": "adj.",
+      "no": 1027
+    },
+    {
+      "number": 3,
+      "english": "settle",
+      "korean": "정착하다, 해결하다, 합의를 보다",
+      "test_korean": "정착하다; 해결하다, 합의를 보다",
+      "pos": "v.",
+      "no": 1046
+    },
+    {
+      "number": 4,
+      "english": "empire",
+      "korean": "제국",
+      "test_korean": "제국",
+      "pos": "n.",
+      "no": 1023
+    },
+    {
+      "number": 5,
+      "english": "decade",
+      "korean": "십 년, 십 년간",
+      "test_korean": "십 년, 십 년간",
+      "pos": "n.",
+      "no": 1024
+    },
+    {
+      "number": 6,
+      "english": "gradual",
+      "korean": "점진적인, 점차적인",
+      "test_korean": "점진적인, 점차적인",
+      "pos": "adj.",
+      "no": 1048
+    },
+    {
+      "number": 7,
+      "english": "custom",
+      "korean": "풍습, 관습, (-s) 관세, 세관",
+      "test_korean": "풍습, 관습; (-s) 관세, 세관",
+      "pos": "n.",
+      "no": 1028
+    },
+    {
+      "number": 8,
+      "english": "rid",
+      "korean": "없애다, 제거하다",
+      "test_korean": "없애다, 제거하다",
+      "pos": "v.",
+      "no": 1035
+    },
+    {
+      "number": 9,
+      "english": "go by",
+      "korean": "(시간이) 지나다, (옆을) 지나가다",
+      "test_korean": "(시간이) 지나다; (옆을) 지나가다",
+      "pos": "phr.",
+      "no": 1050
+    },
+    {
+      "number": 10,
+      "english": "myth",
+      "korean": "신화, (근거 없는) 통념, 허구",
+      "test_korean": "신화; (근거 없는) 통념, 허구",
+      "pos": "n.",
+      "no": 1021
+    },
+    {
+      "number": 11,
+      "english": "origin",
+      "korean": "유래, 기원",
+      "test_korean": "유래, 기원",
+      "pos": "n.",
+      "no": 1026
+    },
+    {
+      "number": 12,
+      "english": "look for",
+      "korean": "~을 찾다, 구하다",
+      "test_korean": "~을 찾다, 구하다",
+      "pos": "phr.",
+      "no": 1040
+    },
+    {
+      "number": 13,
+      "english": "antique",
+      "korean": "골동품인, 고미술의 / 골동품, 고미술품",
+      "test_korean": "골동품인, 고미술의; 골동품, 고미술품",
+      "pos": "adj./n.",
+      "no": 1043
+    },
+    {
+      "number": 14,
+      "english": "revolution",
+      "korean": "혁명",
+      "test_korean": "혁명",
+      "pos": "n.",
+      "no": 1036
+    },
+    {
+      "number": 15,
+      "english": "ruin",
+      "korean": "(-s) 유적, 폐허, 파괴 / 파괴하다, 망치다",
+      "test_korean": "(-s) 유적, 폐허; 파괴; 파괴하다; 망치다",
+      "pos": "n./v.",
+      "no": 1033
+    },
+    {
+      "number": 16,
+      "english": "remains",
+      "korean": "유적, (죽은 사람·동물의) 유해, 나머지",
+      "test_korean": "유적; (죽은 사람·동물의) 유해; 나머지",
+      "pos": "n.",
+      "no": 1032
+    },
+    {
+      "number": 17,
+      "english": "modern",
+      "korean": "근대의, 현대의",
+      "test_korean": "근대의, 현대의",
+      "pos": "adj.",
+      "no": 1041
+    },
+    {
+      "number": 18,
+      "english": "separate",
+      "korean": "분리하다 / 분리된",
+      "test_korean": "분리하다; 분리된",
+      "pos": "v./adj.",
+      "no": 1037
+    },
+    {
+      "number": 19,
+      "english": "legend",
+      "korean": "전설",
+      "test_korean": "전설",
+      "pos": "n.",
+      "no": 1022
+    },
+    {
+      "number": 20,
+      "english": "civilization",
+      "korean": "문명",
+      "test_korean": "문명",
+      "pos": "n.",
+      "no": 1039
+    },
+    {
+      "number": 21,
+      "english": "ancient",
+      "korean": "고대의, 아주 오래된",
+      "test_korean": "고대의; 아주 오래된",
+      "pos": "adj.",
+      "no": 1029
+    },
+    {
+      "number": 22,
+      "english": "prior",
+      "korean": "사전의, 앞의, 우선하는, 중요한",
+      "test_korean": "사전의, 앞의; 우선하는, 중요한",
+      "pos": "adj.",
+      "no": 1034
+    },
+    {
+      "number": 23,
+      "english": "minority",
+      "korean": "소수 민족, 소수",
+      "test_korean": "소수 민족; 소수",
+      "pos": "n.",
+      "no": 1030
+    },
+    {
+      "number": 24,
+      "english": "evaluate",
+      "korean": "평가하다",
+      "test_korean": "평가하다",
+      "pos": "v.",
+      "no": 1047
+    },
+    {
+      "number": 25,
+      "english": "end up",
+      "korean": "결국 ~하게 되다",
+      "test_korean": "결국 ~하게 되다",
+      "pos": "phr.",
+      "no": 1049
+    },
+    {
+      "number": 26,
+      "english": "consider",
+      "korean": "여기다, 생각하다, 숙고하다, 고려하다",
+      "test_korean": "여기다, 생각하다; 숙고하다, 고려하다",
+      "pos": "v.",
+      "no": 1044
+    },
+    {
+      "number": 27,
+      "english": "dynasty",
+      "korean": "왕조, 왕가, (왕조의) 지배, 통치 기간",
+      "test_korean": "왕조, 왕가; (왕조의) 지배, 통치 기간",
+      "pos": "n.",
+      "no": 1025
+    },
+    {
+      "number": 28,
+      "english": "generation",
+      "korean": "세대, 동시대의 사람들, 발생",
+      "test_korean": "세대, 동시대의 사람들; 발생",
+      "pos": "n.",
+      "no": 1045
+    },
+    {
+      "number": 29,
+      "english": "previous",
+      "korean": "이전의, 앞의",
+      "test_korean": "이전의, 앞의",
+      "pos": "adj.",
+      "no": 1031
+    },
+    {
+      "number": 30,
+      "english": "conserve",
+      "korean": "보존하다, 보호하다",
+      "test_korean": "보존하다, 보호하다",
+      "pos": "v.",
+      "no": 1038
+    }
+  ],
+  "words": [
+    {
+      "no": 1021,
+      "english": "myth",
+      "korean": "신화, (근거 없는) 통념, 허구",
+      "card_korean": "신화, (근거 없는) 통념, 허구",
+      "part-of-speech": "n.",
+      "emoji": "🐉"
+    },
+    {
+      "no": 1022,
+      "english": "legend",
+      "korean": "전설",
+      "card_korean": "전설",
+      "part-of-speech": "n.",
+      "emoji": "📜"
+    },
+    {
+      "no": 1023,
+      "english": "empire",
+      "korean": "제국",
+      "card_korean": "제국",
+      "part-of-speech": "n.",
+      "emoji": "👑"
+    },
+    {
+      "no": 1024,
+      "english": "decade",
+      "korean": "십 년, 십 년간",
+      "card_korean": "십 년, 십 년간",
+      "part-of-speech": "n.",
+      "emoji": "🔟"
+    },
+    {
+      "no": 1025,
+      "english": "dynasty",
+      "korean": "왕조, 왕가, (왕조의) 지배, 통치 기간",
+      "card_korean": "왕조, 왕가, (왕조의) 지배, 통치 기간",
+      "part-of-speech": "n.",
+      "emoji": "🏯"
+    },
+    {
+      "no": 1026,
+      "english": "origin",
+      "korean": "유래, 기원",
+      "card_korean": "유래, 기원",
+      "part-of-speech": "n.",
+      "emoji": "🌱"
+    },
+    {
+      "no": 1027,
+      "english": "able",
+      "korean": "유능한, 재능 있는, ~할 수 있는",
+      "card_korean": "유능한, 재능 있는, ~할 수 있는",
+      "part-of-speech": "adj.",
+      "emoji": "💪"
+    },
+    {
+      "no": 1028,
+      "english": "custom",
+      "korean": "풍습, 관습, (-s) 관세, 세관",
+      "card_korean": "풍습, 관습, (-s) 관세, 세관",
+      "part-of-speech": "n.",
+      "emoji": "🎎"
+    },
+    {
+      "no": 1029,
+      "english": "ancient",
+      "korean": "고대의, 아주 오래된",
+      "card_korean": "고대의, 아주 오래된",
+      "part-of-speech": "adj.",
+      "emoji": "🏺"
+    },
+    {
+      "no": 1030,
+      "english": "minority",
+      "korean": "소수 민족, 소수",
+      "card_korean": "소수 민족, 소수",
+      "part-of-speech": "n.",
+      "emoji": "👥"
+    },
+    {
+      "no": 1031,
+      "english": "previous",
+      "korean": "이전의, 앞의",
+      "card_korean": "이전의, 앞의",
+      "part-of-speech": "adj.",
+      "emoji": "⏮"
+    },
+    {
+      "no": 1032,
+      "english": "remains",
+      "korean": "유적, (죽은 사람·동물의) 유해, 나머지",
+      "card_korean": "유적, (죽은 사람·동물의) 유해, 나머지",
+      "part-of-speech": "n.",
+      "emoji": "🦴"
+    },
+    {
+      "no": 1033,
+      "english": "ruin",
+      "korean": "(-s) 유적, 폐허, 파괴 / 파괴하다, 망치다",
+      "card_korean": "(-s) 유적, 폐허, 파괴; 파괴하다, 망치다",
+      "part-of-speech": "n./v.",
+      "emoji": "🏚"
+    },
+    {
+      "no": 1034,
+      "english": "prior",
+      "korean": "사전의, 앞의, 우선하는, 중요한",
+      "card_korean": "사전의, 앞의, 우선하는, 중요한",
+      "part-of-speech": "adj.",
+      "emoji": "☝"
+    },
+    {
+      "no": 1035,
+      "english": "rid",
+      "korean": "없애다, 제거하다",
+      "card_korean": "없애다, 제거하다",
+      "part-of-speech": "v.",
+      "emoji": "🗑"
+    },
+    {
+      "no": 1036,
+      "english": "revolution",
+      "korean": "혁명",
+      "card_korean": "혁명",
+      "part-of-speech": "n.",
+      "emoji": "✊"
+    },
+    {
+      "no": 1037,
+      "english": "separate",
+      "korean": "분리하다 / 분리된",
+      "card_korean": "분리하다; 분리된",
+      "part-of-speech": "v./adj.",
+      "emoji": "✂"
+    },
+    {
+      "no": 1038,
+      "english": "conserve",
+      "korean": "보존하다, 보호하다",
+      "card_korean": "보존하다, 보호하다",
+      "part-of-speech": "v.",
+      "emoji": "🌳"
+    },
+    {
+      "no": 1039,
+      "english": "civilization",
+      "korean": "문명",
+      "card_korean": "문명",
+      "part-of-speech": "n.",
+      "emoji": "🏛"
+    },
+    {
+      "no": 1040,
+      "english": "look for",
+      "korean": "~을 찾다, 구하다",
+      "card_korean": "~을 찾다, 구하다",
+      "part-of-speech": "phr.",
+      "emoji": "🔍"
+    },
+    {
+      "no": 1041,
+      "english": "modern",
+      "korean": "근대의, 현대의",
+      "card_korean": "근대의, 현대의",
+      "part-of-speech": "adj.",
+      "emoji": "🏙"
+    },
+    {
+      "no": 1042,
+      "english": "sacred",
+      "korean": "신성한, 성스러운, 종교적인",
+      "card_korean": "신성한, 성스러운, 종교적인",
+      "part-of-speech": "adj.",
+      "emoji": "🙏"
+    },
+    {
+      "no": 1043,
+      "english": "antique",
+      "korean": "골동품인, 고미술의 / 골동품, 고미술품",
+      "card_korean": "골동품인, 고미술의; 골동품, 고미술품",
+      "part-of-speech": "adj./n.",
+      "emoji": "🕰"
+    },
+    {
+      "no": 1044,
+      "english": "consider",
+      "korean": "여기다, 생각하다, 숙고하다, 고려하다",
+      "card_korean": "여기다, 생각하다, 숙고하다, 고려하다",
+      "part-of-speech": "v.",
+      "emoji": "🤔"
+    },
+    {
+      "no": 1045,
+      "english": "generation",
+      "korean": "세대, 동시대의 사람들, 발생",
+      "card_korean": "세대, 동시대의 사람들, 발생",
+      "part-of-speech": "n.",
+      "emoji": "👪"
+    },
+    {
+      "no": 1046,
+      "english": "settle",
+      "korean": "정착하다, 해결하다, 합의를 보다",
+      "card_korean": "정착하다, 해결하다, 합의를 보다",
+      "part-of-speech": "v.",
+      "emoji": "🏠"
+    },
+    {
+      "no": 1047,
+      "english": "evaluate",
+      "korean": "평가하다",
+      "card_korean": "평가하다",
+      "part-of-speech": "v.",
+      "emoji": "📝"
+    },
+    {
+      "no": 1048,
+      "english": "gradual",
+      "korean": "점진적인, 점차적인",
+      "card_korean": "점진적인, 점차적인",
+      "part-of-speech": "adj.",
+      "emoji": "📈"
+    },
+    {
+      "no": 1049,
+      "english": "end up",
+      "korean": "결국 ~하게 되다",
+      "card_korean": "결국 ~하게 되다",
+      "part-of-speech": "phr.",
+      "emoji": "🏁"
+    },
+    {
+      "no": 1050,
+      "english": "go by",
+      "korean": "(시간이) 지나다, (옆을) 지나가다",
+      "card_korean": "(시간이) 지나다, (옆을) 지나가다",
+      "part-of-speech": "phr.",
+      "emoji": "⏳"
+    }
+  ]
+}

@@ -57,6 +57,17 @@
         "Ian"
       ],
       "kid": "Ian"
+    },
+    {
+      "slug": "day35",
+      "heading": "DAY 35 History",
+      "shortLabel": "DAY 35",
+      "topic": "History",
+      "kid": "Joy",
+      "name_mode": "select",
+      "names": [
+        "Joy"
+      ]
     }
   ],
   "boxes": {
