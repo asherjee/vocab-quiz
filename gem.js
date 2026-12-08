@@ -491,21 +491,33 @@
 (function () {
   "use strict";
   var callbackName = "vocabPublicCreditBadgeV1";
-  document.addEventListener("DOMContentLoaded", function () {
-    if (typeof DATA === "undefined" || DATA.practice || !["ian", "joy"].includes(DATA.kidSlug)) return;
+  document.addEventListener("DOMContentLoaded", async function () {
+    var hasExam = typeof DATA !== "undefined" && !DATA.practice && ["ian","joy"].includes(DATA.kidSlug);
+    var hasIndex = !hasExam && typeof NAME !== "undefined" &&
+      ["Ian","Joy"].includes(NAME) && typeof ROUNDS !== "undefined" && Array.isArray(ROUNDS);
+    if (!hasExam && !hasIndex) return;
+    var configUrl, slug = hasExam ? DATA.kidSlug : NAME.toLowerCase();
+    try {
+      if (hasExam) configUrl = DATA.appsScriptUrl;
+      else {
+        var res = await fetch("../rounds.json", {cache:"no-cache"});
+        if (!res.ok) return;
+        configUrl = (await res.json()).apps_script_url;
+      }
+    } catch (_) { return; }
     var start = document.getElementById("screen-start");
     var quiz = document.getElementById("creditTeaserQuiz");
     var summary = document.getElementById("creditTeaserSummary");
-    if (!start || !quiz || !summary) return;
+    if (hasExam && (!start || !quiz || !summary)) return;
     var endpoint;
-    try { endpoint = new URL(DATA.appsScriptUrl); } catch (_) { return; }
+    try { endpoint = new URL(configUrl); } catch (_) { return; }
     if (endpoint.origin !== "https://script.google.com" || !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint.pathname)) return;
     endpoint.search = "";
     endpoint.hash = "";
     endpoint.searchParams.set("view", "credit-badge-v1");
-    endpoint.searchParams.set("kid", DATA.kidSlug);
+    endpoint.searchParams.set("kid", slug);
     endpoint.searchParams.set("format", "script");
-    var mounts = [start, quiz, summary].map(function (anchor, index) {
+    var mounts = (hasExam ? [start, quiz, summary] : []).map(function (anchor, index) {
       var card = document.createElement("div");
       card.hidden = true;
       card.setAttribute("aria-live", "polite");
@@ -514,11 +526,42 @@
       var balance = document.createElement("span");
       var today = document.createElement("strong");
       today.style.cssText = "font-size:1.28rem;color:#115c39";
-      card.append(balance, today);
+      var status = document.createElement("span");
+      status.style.fontWeight = "700";
+      card.append(balance, today, status);
       if (index === 0) anchor.prepend(card);
       else anchor.after(card);
-      return {card:card,balance:balance,today:today};
+      return {card:card,balance:balance,today:today,status:status};
     });
+    // Existing slots only; never reorder or rename any cards or buttons.
+    var indexLabels = new Map();
+    if (hasIndex) {
+      document.querySelectorAll("#plan .card .label").forEach(function(anchor) {
+        var key = anchor.textContent.trim();
+        if (!ROUNDS.some(function(r){ return r.label === key; })) return;
+        var badge = document.createElement("span");
+        badge.hidden = true;
+        anchor.appendChild(badge);
+        indexLabels.set(key,badge);
+      });
+    }
+    function textFor(value) {
+      if (value === true) return "크레딧을 받을 수 있어요";
+      if (value === false) return "크레딧을 받을 수 없어요";
+      return "";
+    }
+    function statusValue(data,label) {
+      return data && data.canEarn && Object.prototype.hasOwnProperty.call(data.canEarn,label)
+        ? data.canEarn[label] : undefined;
+    }
+    function annotate(data) {
+      indexLabels.forEach(function(badge,label) {
+        var value = statusValue(data,label);
+        badge.textContent = textFor(value);
+        badge.className = "badge " + (value === true ? "reward" : "none");
+        badge.hidden = typeof value !== "boolean";
+      });
+    }
     var inFlight = false;
     function refresh() {
       if (inFlight || document.hidden) return;
@@ -539,12 +582,14 @@
             var b = "오늘 +" + data.today.toLocaleString("ko-KR") + "개";
             if (m.balance.textContent !== a) m.balance.textContent = a;
             if (m.today.textContent !== b) m.today.textContent = b;
+            m.status.textContent = textFor(statusValue(data, DATA.shortLabel));
             m.card.hidden = false;
             m.card.style.display = "flex";
           });
         } else {
           mounts.forEach(function(m) { m.card.hidden = true; m.card.style.display = "none"; });
         }
+        annotate(data && data.ok === true ? data : null);
         clear();
       };
       endpoint.searchParams.set("_", String(Date.now()));
