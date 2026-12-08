@@ -4,8 +4,8 @@
 Earning is based only on a result's FIRST attempt:
   - a NEW round (never taken before that day): first-attempt >= 80% -> 5
     credits; perfect -> +3 bonus (8 total)
-  - "오늘의 복습" (the daily composite review): first-attempt >= 90% -> 5;
-    perfect -> +3 bonus. Open when the child has at least one past round.
+  - "오늘의 복습" (the daily composite review): first-attempt >= floor(0.9 * total)
+    (90% rounded down, e.g. 25 questions need 22) -> 5; perfect -> +3 bonus. Open when the child has at least one past round.
     The word list is the assigned review round plus a mix from other past
     rounds (~20 questions, or all words if only one past round). Assignment
     uses only entries dated BEFORE that Seoul day (oldest last attempt;
@@ -700,12 +700,22 @@ def rewarded_rounds_today(data: dict[str, Any], name: str, day: str) -> list[str
     return seen
 
 
+def review_needed(total: int) -> int:
+    """Minimum correct answers for 오늘의 복습: floor(0.9 * total), integer math."""
+    if total <= 0:
+        return 0
+    return (total * 9) // 10
+
+
 def qualifies(score: int, total: int, *, review: bool = False) -> bool:
-    """80% for a new round, 90% for 오늘의 복습. Integer compare, no floats."""
+    """New rounds: first-attempt >= 80% via score*10 >= total*8 (requirement
+    rounds up when 0.8*total is not an integer). 오늘의 복습: score >=
+    floor(0.9 * total). Integer math only."""
     if total <= 0:
         return False
-    need = 9 if review else 8
-    return score * 10 >= total * need
+    if review:
+        return score >= review_needed(total)
+    return score * 10 >= total * 8
 
 
 def is_perfect(score: int, total: int) -> bool:
@@ -922,14 +932,14 @@ def record_result(
     extra["kind"] = kind
 
     is_review = kind == "review"
-    threshold_pct = 90 if is_review else 80
+    threshold_label = "90% 기준(내림)" if is_review else "80%"
     if not qualifies(first_score, total, review=is_review):
         add_entry(
             data,
             name=name,
             typ="earn",
             credits=0,
-            note=note + f" ({threshold_pct}% 미만, 크레딧 없음)",
+            note=note + f" ({threshold_label} 미만, 크레딧 없음)",
             day=day,
             time=time,
             round_label=round_label,
@@ -940,7 +950,7 @@ def record_result(
             **extra,
         )
         result["reason"] = (
-            f"1차 {score_label}는 {threshold_pct}% 미만이라 크레딧이 없어요. "
+            f"1차 {score_label}는 {threshold_label} 미만이라 크레딧이 없어요. "
             f"오늘 {round_label}은 더 이상 점수를 받을 수 없지만, "
             "하루 보상 횟수(2회)는 쓰지 않았어요."
         )
@@ -990,8 +1000,8 @@ def record_result(
     result["awarded"] = REWARD_CREDITS
     result["used_reward_slot"] = True
     kind_ko = {"new": "새 시험", "review": "오늘의 복습"}.get(kind, kind)
-    threshold_pct = 90 if kind == "review" else 80
-    reason = f"{kind_ko} 1차 {score_label}로 {threshold_pct}% 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
+    threshold_label = "90% 기준(내림)" if kind == "review" else "80%"
+    reason = f"{kind_ko} 1차 {score_label}로 {threshold_label} 이상이라 {REWARD_CREDITS} 크레딧을 받아요."
     if is_perfect(first_score, total):
         add_entry(
             data,

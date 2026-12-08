@@ -1056,6 +1056,11 @@
   function creditIsTodayReview(label) {
     return String(label || "").replace(/\s+/g, "") === "오늘의복습";
   }
+  function creditReviewNeeded(total) {
+    total = Number(total) || 0;
+    if (total <= 0) return 0;
+    return Math.floor((total * 9) / 10);
+  }
   function creditBareWord(w) {
     return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
   }
@@ -1297,7 +1302,14 @@
     const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
     const nType = (DATA.words || []).length - nChoice;
     let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
-    if (DATA.review) msg = "오늘의 복습은 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. 90점 이상이면 크레딧을 받아요. 하루 동안 같은 단어로 나와요.";
+    if (DATA.review) {
+      const n = DATA.words.length;
+      const m = (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
+      const k = Math.max(0, n - m);
+      msg = "오늘의 복습은 " + n + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. "
+        + n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. "
+        + k + "개까지 틀려도 통과예요. 하루 동안 같은 단어로 나와요.";
+    }
     $("startCount").textContent = msg;
   }
 

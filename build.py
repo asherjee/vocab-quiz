@@ -346,7 +346,7 @@ __CARDS__
       <h2>크레딧은 이렇게 모여요</h2>
       <ul>
         <li>처음 보는 시험은 80점 이상이면 5 크레딧, 처음부터 만점이면 8 크레딧을 받아요.</li>
-        <li>오늘의 복습은 90점 이상이면 5 크레딧, 만점이면 8 크레딧이에요. 중심 회차에 다른 회차 단어가 조금 섞여요.</li>
+        <li>오늘의 복습은 90% 기준(내림)으로 통과하면 5 크레딧, 만점이면 8 크레딧이에요. 중심 회차에 다른 회차 단어가 조금 섞여요.</li>
         <li>이미 본 다른 시험을 다시 보면 연습이에요(보상 없음). 하루에 크레딧을 받는 시험은 두 개까지예요.</li>
         <li>5 크레딧은 500원 또는 게임 10분이에요. 쓰는 것은 아빠가 도와줘요.</li>
         <li>받은 크레딧을 300개씩 모으면 💎 보석 상자를 열어요. 상자 선물은 크레딧을 쓰지 않아요. 열리면 아빠한테 보여 주세요.</li>
@@ -406,8 +406,8 @@ __CREDIT_JS__
     const href = "review.html";
     const others = ROUNDS.length > 1;
     const meta = others
-      ? esc(rev.label) + "을 중심으로 다른 회차 단어도 조금 섞여요. 한→영 쓰기 + 영→한 고르기 · 90점 이상이면 크레딧"
-      : esc(rev.label) + " 단어를 다시 봐요. 한→영 쓰기 + 영→한 고르기 · 90점 이상이면 크레딧";
+      ? esc(rev.label) + "을 중심으로 다른 회차 단어도 조금 섞여요. 한→영 쓰기 + 영→한 고르기 · 90% 기준(내림)이면 크레딧"
+      : esc(rev.label) + " 단어를 다시 봐요. 한→영 쓰기 + 영→한 고르기 · 90% 기준(내림)이면 크레딧";
     if (done) {
       return '<a class="card" href="' + href + '"><div class="label">오늘의 복습<span class="badge done">오늘 완료</span></div>'
         + '<h2>' + esc(rev.label) + '</h2><div class="meta">' + meta + ' · 오늘은 이미 했어요</div><span class="go grey">연습하기</span></a>';
@@ -2066,7 +2066,14 @@ __CREDIT_JS__
     const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
     const nType = (DATA.words || []).length - nChoice;
     let msg = "모두 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요.";
-    if (DATA.review) msg = "오늘의 복습은 " + DATA.words.length + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. 90점 이상이면 크레딧을 받아요. 하루 동안 같은 단어로 나와요.";
+    if (DATA.review) {
+      const n = DATA.words.length;
+      const m = (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
+      const k = Math.max(0, n - m);
+      msg = "오늘의 복습은 " + n + "문제예요. 쓰기 " + nType + "개, 고르기 " + nChoice + "개예요. "
+        + n + "문제 중 " + m + "개 이상 맞히면 크레딧을 받아요. "
+        + k + "개까지 틀려도 통과예요. 하루 동안 같은 단어로 나와요.";
+    }
     $("startCount").textContent = msg;
   }
 

@@ -494,12 +494,22 @@ def test_today_review_needs_past_round() -> None:
 
 def test_today_review_threshold_90() -> None:
     check(L.qualifies(24, 30) is True and L.qualifies(23, 30) is False, "new 80%")
+    check(L.review_needed(25) == 22 and L.review_needed(20) == 18 and L.review_needed(10) == 9, "floor 0.9")
     check(L.qualifies(18, 20, review=True) is True and L.qualifies(17, 20, review=True) is False, "review 90% of 20")
+    check(L.qualifies(22, 25, review=True) is True and L.qualifies(21, 25, review=True) is False, "review 90% floor of 25")
     check(L.qualifies(27, 30, review=True) is True and L.qualifies(26, 30, review=True) is False, "review 90% of 30")
     d = fresh()
     _two_rounds_done(d)
     mid = rec(d, round_label="오늘의 복습", first_score=18, total=20, session_id="t90", day="2026-12-03")
     check(mid["total_awarded"] == 5 and mid["bonus"] == 0, mid)
+    d25 = fresh()
+    _two_rounds_done(d25)
+    fail25 = rec(d25, round_label="오늘의 복습", first_score=21, total=25, session_id="t25f", day="2026-12-03")
+    check(fail25["total_awarded"] == 0 and fail25["used_reward_slot"] is False, fail25)
+    d25b = fresh()
+    _two_rounds_done(d25b)
+    pass25 = rec(d25b, round_label="오늘의 복습", first_score=22, total=25, session_id="t25p", day="2026-12-03")
+    check(pass25["total_awarded"] == 5 and pass25["bonus"] == 0, pass25)
     # a new round still uses 80%
     d2 = fresh()
     r = rec(d2, round_label="DAY 33", first_score=24, total=30, session_id="n80")

@@ -11,6 +11,11 @@ CREDIT_JS = r"""
   function creditIsTodayReview(label) {
     return String(label || "").replace(/\s+/g, "") === "오늘의복습";
   }
+  function creditReviewNeeded(total) {
+    total = Number(total) || 0;
+    if (total <= 0) return 0;
+    return Math.floor((total * 9) / 10);
+  }
   function creditBareWord(w) {
     return String(w || "").trim().replace(/\s*\(선택\)\s*$/g, "").trim();
   }
