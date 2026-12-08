@@ -538,7 +538,15 @@
       var step = Number(window.GEM_MILESTONE || 300);
       var validGoal = Number.isSafeInteger(x.boxTarget) && Number.isSafeInteger(x.boxLeft) &&
         x.boxTarget >= step && x.boxTarget % step === 0 && x.boxLeft >= 1 && x.boxLeft <= step;
-      return {ok:true,balance:x.balance,today:x.day===date?x.today:null,
+      var reviewState = null;
+      var r = x.review;
+      if (slot === "p2" && x.day === date && r && typeof r.done === "boolean" &&
+          typeof r.canEarn === "boolean" && !(r.done && r.canEarn) && Array.isArray(r.rounds) &&
+          r.rounds.length >= 1 && r.rounds.length <= 2 && r.rounds.every(function(k){return /^DAY [0-9]{1,4}$/.test(k);}) &&
+          r.total === r.rounds.length * 30) {
+        reviewState = {day:x.day,done:r.done,canEarn:r.canEarn,rounds:r.rounds,total:r.total};
+      }
+      return {ok:true,balance:x.balance,today:x.day===date?x.today:null,review:reviewState,
         canEarn:eligibility,submitted:submitted,boxEarned:validGoal?x.boxTarget-x.boxLeft:null,
         boxTarget:validGoal?x.boxTarget:null};
     }
@@ -640,6 +648,46 @@
       return data && data.canEarn && Object.prototype.hasOwnProperty.call(data.canEarn,label)
         ? data.canEarn[label] : undefined;
     }
+    var joyReviewCard, joyReviewLabel, joyReviewAction;
+    if (hasIndex && NAME === "Joy") {
+      var parent = document.getElementById("plan");
+      if (parent) {
+        var block = document.createElement("section");
+        var heading = document.createElement("h3");
+        heading.className = "section";
+        heading.textContent = "오늘의 복습";
+        joyReviewCard = document.createElement("div");
+        joyReviewCard.className = "card";
+        joyReviewLabel = document.createElement("div");
+        joyReviewLabel.className = "label";
+        joyReviewLabel.textContent = "복습 회차와 크레딧 확인 중";
+        joyReviewAction = document.createElement("a");
+        joyReviewAction.href = "./today-review.html";
+        joyReviewAction.className = "go gold";
+        joyReviewAction.textContent = "복습 시작";
+        joyReviewCard.append(joyReviewLabel, joyReviewAction);
+        block.append(heading,joyReviewCard);
+        parent.before(block);
+      }
+    }
+    function showJoyReview(data) {
+      var r = data && data.review;
+      if (!r) return;
+      window.vocabJoyReviewStatus = r;
+      window.dispatchEvent(new CustomEvent("vocab-joy-review-state",{detail:r}));
+      if (!joyReviewCard) return;
+      joyReviewLabel.textContent = r.rounds.join(" + ") + " · " + r.total + "문제 · " +
+        (r.done ? "오늘 복습 완료" : r.canEarn ? "크레딧을 받을 수 있어요" : "오늘 크레딧 한도 도달");
+      if (r.done) {
+        joyReviewAction.removeAttribute("href");
+        joyReviewAction.setAttribute("aria-disabled","true");
+        joyReviewAction.textContent = "오늘 복습 완료";
+      } else {
+        joyReviewAction.href = "./today-review.html";
+        joyReviewAction.removeAttribute("aria-disabled");
+        joyReviewAction.textContent = "복습 시작";
+      }
+    }
     function annotate(data) {
       indexLabels.forEach(function(badge,label) {
         var value = statusValue(data,label);
@@ -663,6 +711,7 @@
       window[callbackName] = function (response) {
         var data = readDisplay(response);
         showHomeCredit(data);
+        showJoyReview(data);
         if (data && data.ok === true) {
           mounts.forEach(function(m) {
             var a = "크레딧 " + data.balance.toLocaleString("ko-KR") + "개";
