@@ -190,7 +190,7 @@
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
   <script>
-  const DATA = {"kid":"Ian","kidSlug":"ian","slug":"unit14","round":"Unit 14","topic":"Unit 14","quiz":"../../quizzes/unit14.html","ledger":"../../data/ledger.json","words":[{"english":"kit","korean":"(도구·장비) 세트","icon":"../../icons/unit14/kit.png"},{"english":"truth","korean":"사실, 진리","icon":"../../icons/unit14/truth.png"},{"english":"western","korean":"서쪽의; 서양의","icon":"../../icons/unit14/western.png"},{"english":"mood","korean":"기분, 분위기","icon":"../../icons/unit14/mood.png"},{"english":"historic","korean":"역사적으로 중요한","icon":"../../icons/unit14/historic.png"},{"english":"gravity","korean":"중력","icon":"../../icons/unit14/gravity.png"},{"english":"whisker","korean":"(고양이 등의) 수염","icon":"../../icons/unit14/whisker.png"},{"english":"forgive","korean":"용서하다","icon":"../../icons/unit14/forgive.png"},{"english":"sum","korean":"액수, 합계","icon":"../../icons/unit14/sum.png"},{"english":"gain","korean":"얻다","icon":"../../icons/unit14/gain.png"},{"english":"quit","korean":"그만두다","icon":"../../icons/unit14/quit.png"},{"english":"household","korean":"가정, 가족","icon":"../../icons/unit14/household.png"},{"english":"cast","korean":"던지다; 깁스","icon":"../../icons/unit14/cast.png"},{"english":"popularity","korean":"인기","icon":"../../icons/unit14/popularity.png"},{"english":"customer","korean":"손님, 고객","icon":"../../icons/unit14/customer.png"},{"english":"fearless","korean":"용감한, 두려움이 없는","icon":"../../icons/unit14/fearless.png"},{"english":"celebrity","korean":"유명인, 연예인","icon":"../../icons/unit14/celebrity.png"},{"english":"plumber","korean":"배관공","icon":"../../icons/unit14/plumber.png"},{"english":"spring","korean":"봄; 샘","icon":"../../icons/unit14/spring.png"},{"english":"tide","korean":"조수(밀물과 썰물)","icon":"../../icons/unit14/tide.png"},{"english":"architecture","korean":"건축(학)","icon":"../../icons/unit14/architecture.png"},{"english":"various","korean":"다양한, 여러 가지의","icon":"../../icons/unit14/various.png"},{"english":"mean","korean":"의미하다; 비열한, 성질이 나쁜","icon":"../../icons/unit14/mean.png"},{"english":"pride","korean":"자부심","icon":"../../icons/unit14/pride.png"},{"english":"especially","korean":"특히","icon":"../../icons/unit14/especially.png"}]};
+  const DATA = {"kid":"Ian","kidSlug":"ian","slug":"unit14","round":"Unit 14","topic":"Unit 14","quiz":"../../quizzes/unit14.html","words":[{"english":"kit","korean":"(도구·장비) 세트","icon":"../../content/icons/unit14/kit.png"},{"english":"truth","korean":"사실, 진리","icon":"../../content/icons/unit14/truth.png"},{"english":"western","korean":"서쪽의; 서양의","icon":"../../content/icons/unit14/western.png"},{"english":"mood","korean":"기분, 분위기","icon":"../../content/icons/unit14/mood.png"},{"english":"historic","korean":"역사적으로 중요한","icon":"../../content/icons/unit14/historic.png"},{"english":"gravity","korean":"중력","icon":"../../content/icons/unit14/gravity.png"},{"english":"whisker","korean":"(고양이 등의) 수염","icon":"../../content/icons/unit14/whisker.png"},{"english":"forgive","korean":"용서하다","icon":"../../content/icons/unit14/forgive.png"},{"english":"sum","korean":"액수, 합계","icon":"../../content/icons/unit14/sum.png"},{"english":"gain","korean":"얻다","icon":"../../content/icons/unit14/gain.png"},{"english":"quit","korean":"그만두다","icon":"../../content/icons/unit14/quit.png"},{"english":"household","korean":"가정, 가족","icon":"../../content/icons/unit14/household.png"},{"english":"cast","korean":"던지다; 깁스","icon":"../../content/icons/unit14/cast.png"},{"english":"popularity","korean":"인기","icon":"../../content/icons/unit14/popularity.png"},{"english":"customer","korean":"손님, 고객","icon":"../../content/icons/unit14/customer.png"},{"english":"fearless","korean":"용감한, 두려움이 없는","icon":"../../content/icons/unit14/fearless.png"},{"english":"celebrity","korean":"유명인, 연예인","icon":"../../content/icons/unit14/celebrity.png"},{"english":"plumber","korean":"배관공","icon":"../../content/icons/unit14/plumber.png"},{"english":"spring","korean":"봄; 샘","icon":"../../content/icons/unit14/spring.png"},{"english":"tide","korean":"조수(밀물과 썰물)","icon":"../../content/icons/unit14/tide.png"},{"english":"architecture","korean":"건축(학)","icon":"../../content/icons/unit14/architecture.png"},{"english":"various","korean":"다양한, 여러 가지의","icon":"../../content/icons/unit14/various.png"},{"english":"mean","korean":"의미하다; 비열한, 성질이 나쁜","icon":"../../content/icons/unit14/mean.png"},{"english":"pride","korean":"자부심","icon":"../../content/icons/unit14/pride.png"},{"english":"especially","korean":"특히","icon":"../../content/icons/unit14/especially.png"}],"review":false,"root":"../../"};
 
   function bareWord(value) {
     return String(value || "").replace(/\s*\(선택\)\s*$/, "").trim();
@@ -253,24 +253,6 @@
       u.rate = 0.85;
       window.speechSynthesis.speak(u);
     } catch (err) {}
-  }
-
-  function uniqueWrongs(entries) {
-    const out = [];
-    const seen = {};
-    const rows = (entries || []).slice().reverse();
-    rows.forEach((e) => {
-      if (e.name !== DATA.kid || e.type !== "earn") return;
-      if ((e.round || "") !== DATA.round) return;
-      (e.wrong_words || []).forEach((w) => {
-        const b = bareWord(w);
-        const key = b.toLowerCase();
-        if (!b || seen[key]) return;
-        seen[key] = true;
-        out.push(b);
-      });
-    });
-    return out;
   }
 
   const state = {
@@ -474,14 +456,28 @@
     saveProgress(state);
   }
 
+  // 오답 이력은 공개 사이트에서 읽지 않는다(비공개). 순서는 단어장 순서 그대로.
   async function loadWrongs() {
+    return [];
+  }
+
+  // 오늘의 복습 외우기: 서버가 정한 오늘의 복습 단어만 남긴다.
+  async function filterReviewWords() {
+    if (!DATA.review) return true;
     try {
-      const res = await fetch(DATA.ledger, { cache: "no-store" });
-      if (!res.ok) return [];
-      const data = await res.json();
-      return uniqueWrongs(data.entries || []);
+      const app = await import(DATA.root + "assets/app.js");
+      const status = await app.getStatus(DATA.kidSlug);
+      const want = new URLSearchParams(location.search).get("part") || "오늘의 복습";
+      const part = status.review.find((p) => p.label === want);
+      if (!part) return false;
+      const items = await app.reviewItems(DATA.kid, part, status.day);
+      const keep = new Set(items.map((w) => w.english));
+      DATA.words = DATA.words.filter((w) => keep.has(w.english));
+      DATA.slug = "review-" + status.day + "-" + part.label;
+      document.getElementById("title").textContent = part.label;
+      return DATA.words.length > 0;
     } catch (err) {
-      return [];
+      return false;
     }
   }
 
@@ -497,6 +493,10 @@
   });
 
   (async function init() {
+    if (!(await filterReviewWords())) {
+      document.getElementById("title").textContent = "오늘은 복습할 단어가 없어요";
+      return;
+    }
     const wrongs = await loadWrongs();
     startFresh(wrongs);
     showMode(false);

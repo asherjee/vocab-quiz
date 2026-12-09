@@ -1,0 +1,100 @@
+// 아이 화면용 공개 API: 결과 제출(즉시 크레딧 응답)과 상태 조회(집계만).
+import * as C from "../../engine/credit.js";
+import { CONFIG, WORDS } from "./generated/content.js";
+import { withKid, loadKid, logSubmission } from "./db.js";
+
+const DATE_WINDOW_MS = 36 * 3600 * 1000; // 첫 시도 시각은 최근 36시간 안
+const FUTURE_GRACE_MS = 10 * 60 * 1000;
+const MAX_ATTEMPTS = 20;
+
+export const json = (obj, status = 200, headers = {}) =>
+  new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", ...headers } });
+
+const kidBySlugOrName = (v) => CONFIG.kids.find((k) => k.slug === String(v || "").toLowerCase() || k.name === v);
+
+// 서울 시각 문자열 → epoch ms
+function seoulMs(stamp) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(String(stamp || "").trim());
+  if (!m) return null;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) - 9 * 3600 * 1000;
+}
+
+export function isSessionId(v) {
+  const s = String(v || "").trim();
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s) ||
+    (/^s-[0-9a-f]+-[0-9a-f]+$/i.test(s) && s.length >= 8 && s.length <= 80);
+}
+
+// 이전 Apps Script validatePayload 를 옮김. 통과하면 정규화된 값, 아니면 null.
+export function validate(body, entries, nowMs = Date.now()) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const kid = CONFIG.kids.find((k) => k.name === String(body.name || "").trim());
+  if (!kid) return null;
+  const round = C.normalizeRound(body.round);
+  const dateMs = seoulMs(body.date);
+  if (dateMs == null || dateMs < nowMs - DATE_WINDOW_MS || dateMs > nowMs + FUTURE_GRACE_MS) return null;
+  const when = C.parseStamp(body.date);
+
+  const total = Number(body.total);
+  const scoreText = String(body.first_score ?? "").trim();
+  const sm = /^(\d+)(?:\s*\/\s*(\d+))?$/.exec(scoreText);
+  if (!sm || !Number.isInteger(total) || total <= 0) return null;
+  if (sm[2] != null && Number(sm[2]) !== total) return null;
+  const score = Number(sm[1]);
+  if (score > total) return null;
+
+  // 회차별 문제 수 / 알고 있는 단어
+  const kidRounds = C.kidRounds(CONFIG, kid.name).filter((r) => !r.released || r.released <= when.day);
+  let known;
+  if (C.isReviewLabel(round)) {
+    const part = C.reviewParts(CONFIG, entries, kid.name, when.day).find((p) => p.label === round);
+    const slugs = part ? part.rounds : kidRounds.map((r) => r.slug);
+    known = slugs.flatMap((s) => (WORDS[s] || []).map((w) => w.english));
+    if (total > known.length) return null;
+  } else {
+    const r = kidRounds.find((x) => x.shortLabel === round);
+    if (!r || (WORDS[r.slug] || []).length !== total) return null;
+    known = WORDS[r.slug].map((w) => w.english);
+  }
+
+  const attempts = body.attempts == null || body.attempts === "" ? 1 : Number(body.attempts);
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > MAX_ATTEMPTS) return null;
+  if (!isSessionId(body.session_id)) return null;
+  const wrongs = C.parseWrongWords(body.wrong_words_first);
+  if (wrongs.length > total || wrongs.some((w) => !known.includes(w))) return null;
+
+  return { name: kid.name, round, firstScore: score, total, attempts, day: when.day, time: when.time,
+    sessionId: String(body.session_id).trim(), wrongWords: wrongs };
+}
+
+export async function handleSubmit(request, env) {
+  const raw = await request.text();
+  if (raw.length > 20000) return json({ ok: false, error: "too large" }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ ok: false, error: "bad json" }, 400); }
+  const name = String(body && body.name || "").trim();
+  if (C.isTestName(name)) return json({ ok: true, ignored: true, reason: "TEST" });
+
+  let invalid = false;
+  const out = await withKid(env.DB, name, async (entries) => {
+    const input = validate(body, entries);
+    if (!input) { invalid = true; return {}; }
+    const { result, add } = C.recordResult(entries, CONFIG, input);
+    const all = entries.concat(add);
+    return { add, result, status: C.kidStatus(all, CONFIG, input.name, C.seoulParts().day) };
+  }).catch((err) => ({ error: String(err.message || err) }));
+
+  await logSubmission(env.DB, body && body.session_id, body && body.event, raw,
+    invalid ? "invalid" : out.error ? "error" : out.result.duplicate ? "duplicate" : "ok").catch(() => {});
+  if (invalid) return json({ ok: false, error: "invalid" }, 422);
+  if (out.error) return json({ ok: false, error: out.error }, 503);
+  return json({ ok: true, result: out.result, status: out.status });
+}
+
+export async function handleStatus(url, env) {
+  const kid = kidBySlugOrName(url.searchParams.get("kid"));
+  if (!kid) return json({ ok: false, error: "unknown kid" }, 404);
+  const { entries } = await loadKid(env.DB, kid.name);
+  return json({ ok: true, status: C.kidStatus(entries, CONFIG, kid.name, C.seoulParts().day) },
+    200, { "cache-control": "no-store" });
+}

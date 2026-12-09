@@ -1,0 +1,54 @@
+name = "vocab-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+[triggers]
+crons = ["0 15 * * *"]   # 매일 00:00 KST 백업
+
+[vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = "https://asherjee.github.io"
+ADMIN_EMAILS = "tommy.harkor@gmail.com"
+ACCESS_TEAM_DOMAIN = ""   # 예: <팀이름>.cloudflareaccess.com  (Zero Trust 설정 후 채움)
+ACCESS_AUD = ""           # Access 애플리케이션의 AUD 태그
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vocab-ledger"
+database_id = "00000000-0000-0000-0000-000000000000"   # wrangler d1 create 후 채움
+migrations_dir = "migrations"
+
+# ---- 스테이징 (운영 장부와 분리된 D1) ----
+[env.staging]
+name = "vocab-api-staging"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+ALLOWED_ORIGINS = "https://asherjee.github.io,http://localhost:8000"
+ADMIN_EMAILS = "tommy.harkor@gmail.com"
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "vocab-ledger-staging"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# ---- 로컬 개발 (wrangler dev --env dev) ----
+[env.dev]
+name = "vocab-api-dev"
+
+[env.dev.vars]
+ENVIRONMENT = "dev"
+ALLOWED_ORIGINS = "http://localhost:8000,http://127.0.0.1:8000"
+ADMIN_EMAILS = "dev@localhost"
+DEV_ADMIN_EMAIL = "dev@localhost"
+
+[[env.dev.d1_databases]]
+binding = "DB"
+database_name = "vocab-ledger-dev"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"

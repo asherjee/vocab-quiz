@@ -1,0 +1,79 @@
+{
+  "email": "tommy.harkor@gmail.com",
+  "web3forms": "https://api.web3forms.com/submit",
+  "access_key": "54b35d3b-4e52-4630-808e-f6dc9e3220b0",
+  "api_url": "",
+  "kids": [
+    {
+      "name": "Joy",
+      "slug": "joy",
+      "review": {
+        "count": 2,
+        "words": "all"
+      }
+    },
+    {
+      "name": "Ian",
+      "slug": "ian",
+      "review": {
+        "count": 2,
+        "words": "alternate-halves"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "slug": "day33",
+      "kid": "Joy",
+      "heading": "DAY 33 Politics",
+      "shortLabel": "DAY 33",
+      "topic": "Politics",
+      "released": null
+    },
+    {
+      "slug": "day34",
+      "kid": "Joy",
+      "heading": "DAY 34 Law & Order",
+      "shortLabel": "DAY 34",
+      "topic": "Law & Order",
+      "released": null
+    },
+    {
+      "slug": "unit14",
+      "kid": "Ian",
+      "heading": "Unit 14",
+      "shortLabel": "Unit 14",
+      "topic": "Unit 14",
+      "released": null
+    },
+    {
+      "slug": "unit15",
+      "kid": "Ian",
+      "heading": "Unit 15",
+      "shortLabel": "Unit 15",
+      "topic": "Unit 15",
+      "released": "2026-12-07"
+    },
+    {
+      "slug": "day35",
+      "kid": "Joy",
+      "heading": "DAY 35 History",
+      "shortLabel": "DAY 35",
+      "topic": "History",
+      "released": "2026-12-08"
+    }
+  ],
+  "boxes": {
+    "step": 300,
+    "rewards": {
+      "Joy": {
+        "label": "다이소 또는 올리브영 5천원권",
+        "short": "5천원권"
+      },
+      "Ian": {
+        "label": "포켓몬 카드 확장팩 3팩",
+        "short": "포켓몬 카드 3팩"
+      }
+    }
+  }
+}

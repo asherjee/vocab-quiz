@@ -302,6 +302,9 @@
       text-align: center;
     }
     .credit-pending.show { display: block; }
+    .credit-pending.ok { background: var(--ok-bg); color: var(--ok); }
+    .credit-pending.bad { background: var(--bad-bg); color: var(--bad); }
+    .credit-pending .credit-big { font-size: 1.4rem; font-weight: 800; }
     .summary-list { margin: 0; padding: 0; list-style: none; }
     .summary-list li {
       display: flex;
@@ -364,7 +367,7 @@
           <button type="button" class="btn btn-primary" id="btnStart">시작하기</button>
         </div>
         <p style="margin:16px 0 0;color:var(--muted);font-size:0.95rem;" id="startCount"></p>
-        
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
         <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
@@ -390,7 +393,7 @@
       <div class="btn-row after-grade" id="afterActions" style="display:none;">
         <button type="button" class="btn btn-gold" id="btnRetest">틀린 단어 다시 풀기</button>
         <button type="button" class="btn btn-primary" id="btnToSummary">결과 보기</button>
-        
+        <a class="btn btn-ghost" data-credits-link href="../credits.html">내 크레딧 보기</a>
       </div>
       <div id="questionList"></div>
       <div class="sticky-actions" id="quizActions">
@@ -409,7 +412,7 @@
           <button type="button" class="btn btn-primary" id="btnCopy">결과 복사</button>
           <button type="button" class="btn btn-ghost" id="btnRestart">처음부터 다시</button>
         </div>
-        
+        <a class="home" data-credits-link href="../credits.html">내 크레딧 보기</a>
         <a class="home" data-kid-home href="../index.html">← 시험 목록</a>
       </div>
     </section>
@@ -417,9 +420,10 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
 
-  
-  <script>
-  const DATA = {"heading":"Unit 15","shortLabel":"Unit 15","topic":"Unit 15","nameMode":"select","names":["Ian"],"kid":"Ian","kidSlug":"ian","words":[{"english":"attack","korean":"공격; 공격하다","round":"Unit 15"},{"english":"smooth","korean":"부드러운, 매끄한","round":"Unit 15"},{"english":"flesh","korean":"살, 고기","round":"Unit 15"},{"english":"vehicle","korean":"탈것, 운송 수단","round":"Unit 15"},{"english":"countless","korean":"셀 수 없는","round":"Unit 15"},{"english":"brief","korean":"짧은","round":"Unit 15"},{"english":"hunger","korean":"배고픔, 굶주림","round":"Unit 15"},{"english":"agree","korean":"동의하다","round":"Unit 15"},{"english":"homeland","korean":"고국, 조국","round":"Unit 15"},{"english":"stand","korean":"참다, 견디다; 가판대","round":"Unit 15"},{"english":"elementary","korean":"초등의, 초급의","round":"Unit 15"},{"english":"activity","korean":"활동, 운동","round":"Unit 15"},{"english":"protect","korean":"보호하다","round":"Unit 15"},{"english":"interest","korean":"관심, 흥미; 이자","round":"Unit 15"},{"english":"engine","korean":"엔진","round":"Unit 15"},{"english":"memory","korean":"기억(력)","round":"Unit 15"},{"english":"instead","korean":"대신에","round":"Unit 15"},{"english":"handy","korean":"편리한, 유용한","round":"Unit 15"},{"english":"flatten","korean":"납작하게 하다, 평평하게 하다","round":"Unit 15"},{"english":"nation","korean":"국가","round":"Unit 15"},{"english":"hidden","korean":"숨겨진, 비밀의","round":"Unit 15"},{"english":"depress","korean":"우울하게 하다","round":"Unit 15"},{"english":"grade","korean":"성적, 점수; 학년","round":"Unit 15"},{"english":"grassy","korean":"풀로 덮인, 풀이 우거진","round":"Unit 15"},{"english":"university","korean":"대학","round":"Unit 15"}],"practice":true};
+  <script src="../assets/gem.js"></script>
+  <script type="module">
+  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today } from "../assets/app.js";
+  const DATA = {"heading":"Unit 15","shortLabel":"Unit 15","subjectLabel":"Unit 15","topic":"Unit 15","kid":"Ian","kidSlug":"ian","nameMode":"select","names":["Ian"],"words":[{"english":"attack","korean":"공격; 공격하다","round":"Unit 15"},{"english":"smooth","korean":"부드러운, 매끄한","round":"Unit 15"},{"english":"flesh","korean":"살, 고기","round":"Unit 15"},{"english":"vehicle","korean":"탈것, 운송 수단","round":"Unit 15"},{"english":"countless","korean":"셀 수 없는","round":"Unit 15"},{"english":"brief","korean":"짧은","round":"Unit 15"},{"english":"hunger","korean":"배고픔, 굶주림","round":"Unit 15"},{"english":"agree","korean":"동의하다","round":"Unit 15"},{"english":"homeland","korean":"고국, 조국","round":"Unit 15"},{"english":"stand","korean":"참다, 견디다; 가판대","round":"Unit 15"},{"english":"elementary","korean":"초등의, 초급의","round":"Unit 15"},{"english":"activity","korean":"활동, 운동","round":"Unit 15"},{"english":"protect","korean":"보호하다","round":"Unit 15"},{"english":"interest","korean":"관심, 흥미; 이자","round":"Unit 15"},{"english":"engine","korean":"엔진","round":"Unit 15"},{"english":"memory","korean":"기억(력)","round":"Unit 15"},{"english":"instead","korean":"대신에","round":"Unit 15"},{"english":"handy","korean":"편리한, 유용한","round":"Unit 15"},{"english":"flatten","korean":"납작하게 하다, 평평하게 하다","round":"Unit 15"},{"english":"nation","korean":"국가","round":"Unit 15"},{"english":"hidden","korean":"숨겨진, 비밀의","round":"Unit 15"},{"english":"depress","korean":"우울하게 하다","round":"Unit 15"},{"english":"grade","korean":"성적, 점수; 학년","round":"Unit 15"},{"english":"grassy","korean":"풀로 덮인, 풀이 우거진","round":"Unit 15"},{"english":"university","korean":"대학","round":"Unit 15"}],"practice":true,"review":false,"practiceHref":"unit15-practice.html"};
 
   const $ = (id) => document.getElementById(id);
 
@@ -492,9 +496,7 @@
     copyText: "",
     sentFirst: false,
     sentFinish: false,
-    pendingStored: false,
-    ledgerEntries: [],
-    ledgerLoaded: false
+    shownCredit: false
   };
 
   function assignedName() {
@@ -788,199 +790,63 @@
     };
   }
 
-  function showPendingCreditNote(rec) {
-    const text = (typeof creditPendingStatusText === "function")
-      ? creditPendingStatusText(rec)
-      : "크레딧 기록 중 ⏳ 보통 15분 안에 들어와요 (확인 중)";
+  // ---------- 결과 전송: 서버(즉시 크레딧) + 메일 백업 ----------
+
+  function setCreditBox(html, kind) {
     ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
       const el = $(id);
       if (!el) return;
-      el.className = "credit-pending show";
-      el.textContent = text;
+      el.className = "credit-pending show" + (kind ? " " + kind : "");
+      el.innerHTML = html;
     });
   }
 
-  function clearPendingCreditNote() {
-    ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
-      const el = $(id);
-      if (!el) return;
-      el.className = "credit-pending";
-      el.textContent = "";
-    });
-  }
-
-  let resultPendingTimer = null;
-  async function pollPendingOnResult() {
-    if (typeof creditReconcilePending !== "function" || !state.sessionId) return;
-    try {
-      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      const left = creditReconcilePending(data.entries || []);
-      const still = left.some((p) => p.session_id === state.sessionId);
-      if (!still && creditPendingHasSession(data.entries || [], state.sessionId)) {
-        ["creditPendingQuiz", "creditPendingSummary"].forEach((id) => {
-          const el = $(id);
-          if (!el) return;
-          el.className = "credit-pending show";
-          el.textContent = "크레딧 기록이 반영됐어요 ✅ 잔액은 크레딧 페이지에서 볼 수 있어요.";
-        });
-        if (resultPendingTimer) { clearInterval(resultPendingTimer); resultPendingTimer = null; }
-      }
-    } catch (err) {}
-  }
-
-  function appsScriptPayload(event, mailPayload) {
+  function serverPayload(event, mail) {
     return {
-      event: event,
-      round: mailPayload.round,
-      name: mailPayload.name,
-      date: mailPayload.date,
-      first_score: String(state.firstScore),
-      total: String(mailPayload.total),
-      wrong_words_first: mailPayload.wrong_words_first,
-      attempts: mailPayload.attempts,
-      finished_at: mailPayload.finished_at,
-      session_id: mailPayload.session_id,
-      result_line: mailPayload.result_line
+      event: event, round: mail.round, name: mail.name, date: mail.date,
+      first_score: String(state.firstScore), total: String(mail.total),
+      wrong_words_first: mail.wrong_words_first, attempts: mail.attempts,
+      finished_at: mail.finished_at, session_id: mail.session_id
     };
   }
 
-  async function postAppsScript(event, mailPayload) {
-    if (DATA.practice) return false;
-    const url = String((DATA && DATA.appsScriptUrl) || "").trim();
-    if (!url) return false;
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(appsScriptPayload(event, mailPayload))
-      });
-      if (!res.ok) return false;
-      const text = await res.text();
-      try {
-        const body = JSON.parse(text);
-        return !!(body && (body.ok === true || body.status === "ok" || body.status === "duplicate"));
-      } catch (err) {
-        return true;
-      }
-    } catch (err) {
-      return false;
+  // 서버 응답으로 크레딧 결과를 바로 보여 준다.
+  function showCreditResult(body) {
+    if (body.queued) {
+      setCreditBox("크레딧 반영 대기 중 ⏳ 인터넷이 연결되면 자동으로 다시 보내요.", "wait");
+      return;
+    }
+    if (!body.ok) {
+      setCreditBox("크레딧 기록이 안 됐어요. 아빠께 결과를 알려 주세요. (" + String(body.error || "") + ")", "bad");
+      return;
+    }
+    const r = body.result || {};
+    const st = body.status || {};
+    const bal = "지금 잔액 <strong>" + Number(st.balance ?? r.balance ?? 0).toLocaleString("ko-KR") + "</strong> 크레딧 · 오늘 +" + Number(st.today ?? r.today ?? 0);
+    let head;
+    if (r.duplicate) head = "이미 기록된 시험이에요.";
+    else if (r.totalAwarded > 0) head = "<span class=\"credit-big\">+" + r.totalAwarded + " 크레딧!</span> " + (r.reason || "");
+    else head = (r.reason || "이번에는 크레딧이 없어요.");
+    setCreditBox(head + "<br>" + bal, r.totalAwarded > 0 ? "ok" : "");
+    if (r.totalAwarded > 0 && Array.isArray(r.milestonesReached) && r.milestonesReached.length && typeof window.gemCelebrate === "function") {
+      try { window.gemCelebrate(state.name, r.milestonesReached[r.milestonesReached.length - 1]); } catch (err) {}
     }
   }
 
   async function sendResult(finished) {
-    if (DATA.practice) return { ok: true, skipped: true };
-    const hasMail = !!(DATA.web3forms && DATA.accessKey);
-    const hasScript = !!(DATA.appsScriptUrl && String(DATA.appsScriptUrl).trim());
-    if (!hasMail && !hasScript) return { ok: false, reason: "no-endpoint" };
-    if (finished && state.sentFinish) return { ok: true, skipped: true };
-    if (!finished && state.sentFirst) return { ok: true, skipped: true };
-    if (hasMail) setMailStatus("wait", "결과를 보내는 중이에요…");
-    const kind = finished ? "finish" : "first";
-    const event = finished ? "done" : "first";
-    const payload = buildMailPayload(finished);
-    const post = (typeof gemPostMail === "function")
-      ? gemPostMail
-      : (body) => fetch(DATA.web3forms, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(body)
-        }).then((res) => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json().catch(() => ({})); });
-    const tryOnce = () => post(payload).then((body) => {
-      if (body && body.message && /error/i.test(String(body.message)) && body.success !== true && body.success !== "true") {
-        throw new Error(body.message);
-      }
-    });
-    const markOk = () => {
-      if (finished) { state.sentFinish = true; state.sentFirst = true; }
-      else state.sentFirst = true;
-      if (typeof gemDropMail === "function") {
-        gemDropMail(kind, payload.session_id);
-        if (finished) gemDropMail("first", payload.session_id);
-      }
-      setMailStatus("ok", "선생님(아빠)께 결과 보냈어요!");
-    };
-    // Persist first so a closed tab or failed network can resend on the next page load.
-    if (hasMail && typeof gemQueueMail === "function") gemQueueMail(kind, payload);
-    if (typeof creditMakePending === "function" && state.firstScore != null && state.firstTotal && !state.pendingStored && state.ledgerLoaded) {
-      const rec = creditMakePending({
-        entries: state.ledgerEntries || [],
-        ledgerLoaded: !!state.ledgerLoaded,
-        name: assignedName() || state.name,
-        round: DATA.shortLabel,
-        firstScore: state.firstScore,
-        total: state.firstTotal,
-        day: (typeof creditTodaySeoul === "function") ? creditTodaySeoul() : "",
-        labels: DATA.labels || [],
-        session_id: payload.session_id
-      });
-      state.pendingStored = true;
-      showPendingCreditNote(rec);
-    }
-    const scriptP = hasScript
-      ? postAppsScript(event, payload).then((ok) => {
-          if (ok && typeof creditMarkPendingConfirmed === "function") {
-            const rec = creditMarkPendingConfirmed(payload.session_id);
-            if (rec) showPendingCreditNote(rec);
-          }
-          return ok;
-        }).catch(() => false)
-      : Promise.resolve(false);
-    const markBad = () => {
-      setMailStatus("bad", "결과를 바로 보내지 못했어요. 다시 시도하고 있어요. ‘결과 복사’로도 보낼 수 있어요.");
-    };
-    let mailResult = { ok: true, skipped: !hasMail };
-    if (hasMail) {
-      try {
-        await tryOnce();
-        markOk();
-        mailResult = { ok: true };
-      } catch (err) {
-        markBad();
-        mailResult = { ok: false, error: String(err) };
-        for (let i = 0; i < 2; i++) {
-          await new Promise((r) => setTimeout(r, 600 * (i + 1)));
-          try {
-            await tryOnce();
-            markOk();
-            mailResult = { ok: true };
-            break;
-          } catch (e2) {}
-        }
-      }
-    }
-    try { await scriptP; } catch (e3) {}
-    return mailResult;
-  }
-
-  async function showCreditTeaser() {
-    if (typeof gemMountTeaser !== "function" || !state.name || !state.ledgerLoaded) return;
-    let earned = 0;
-    try {
-      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        earned = gemLifetimeEarned(data.entries || [], state.name);
-      }
-    } catch (err) {}
-    let pending = 0;
-    if (typeof creditEstimateAward === "function" && state.firstTotal && state.firstScore != null) {
-      const est = creditEstimateAward(
-        state.ledgerEntries || [],
-        state.name || (DATA.kid || ""),
-        DATA.shortLabel,
-        state.firstScore,
-        state.firstTotal,
-        creditTodaySeoul(),
-        DATA.labels || [],
-        state.ledgerLoaded !== false
-      );
-      if (!est.unsure && Number(est.credits || 0) > 0) pending = Number(est.credits);
-    }
-    const opts = { name: state.name || (DATA.kid || ""), earned: earned, pending: pending };
-    gemMountTeaser($("creditTeaserQuiz"), opts);
-    gemMountTeaser($("creditTeaserSummary"), opts);
+    if (DATA.practice) return;
+    if (finished && state.sentFinish) return;
+    if (!finished && state.sentFirst) return;
+    if (finished) { state.sentFinish = true; state.sentFirst = true; } else state.sentFirst = true;
+    const mail = buildMailPayload(finished);
+    if (!finished) setCreditBox("크레딧 확인 중…", "wait");
+    const server = submitResult(serverPayload(finished ? "done" : "first", mail));
+    setMailStatus("wait", "결과를 보내는 중이에요…");
+    sendMail(mail).then((ok) => setMailStatus(ok ? "ok" : "bad",
+      ok ? "아빠께 결과 메일도 보냈어요!" : "메일은 나중에 다시 보낼게요. ‘결과 복사’로도 보낼 수 있어요."));
+    const body = await server;
+    // 1차 결과(또는 한 번에 다 맞혀 끝난 경우)의 응답만 화면에 보여 준다
+    if (!state.shownCredit) { state.shownCredit = true; showCreditResult(body); }
   }
 
   function showResults(result) {
@@ -1016,17 +882,8 @@
     $("scoreBanner").scrollIntoView({ behavior: "smooth", block: "start" });
 
     if (DATA.practice) return;
-    if (state.round === 1) {
-      sendResult(allCorrect).then(() => {
-        if (state.pendingStored && !resultPendingTimer) {
-          resultPendingTimer = setInterval(pollPendingOnResult, 60000);
-          pollPendingOnResult();
-        }
-      });
-      showCreditTeaser();
-    } else if (allCorrect) {
-      sendResult(true);
-    }
+    if (state.round === 1) sendResult(allCorrect);
+    else if (allCorrect) sendResult(true);
   }
 
   function buildSummary() {
@@ -1192,86 +1049,88 @@
   });
 
 
+  // ---------- 시작 준비: 상태를 불러와 잠금·문항 형식·안내 문구 결정 ----------
 
-  function neededCorrect(n, review) {
-    if (review) {
-      return (typeof creditReviewNeeded === "function") ? creditReviewNeeded(n) : Math.floor((n * 9) / 10);
-    }
-    return (typeof creditNewNeeded === "function") ? creditNewNeeded(n) : Math.floor((n * 8) / 10);
+  function setStartCopy(mixed, n, nChoice, line) {
+    const hero = document.querySelector(".hero");
+    if (hero) hero.innerHTML = mixed
+      ? "한→영 쓰기와 영→한 고르기가 섞여 있어요.<br>순서는 매번 섞여요."
+      : "한글 뜻을 보고 영어 단어를 써 보세요.<br>순서는 매번 섞여요.";
+    $("quizHelp").textContent = mixed
+      ? "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 고르기 문제는 영어를 보고 한글 뜻을 고르세요."
+      : "한글 뜻을 보고 영어 단어를 쓰세요.";
+    const split = mixed ? " 쓰기 " + (n - nChoice) + "개, 고르기 " + nChoice + "개예요." : "";
+    $("startCount").textContent = (DATA.review ? "오늘의 복습은 " : "모두 ") + n + "문제예요." + split + (line ? " " + line : "");
   }
 
-  function applyQuizCopy(qstate) {
-    const nChoice = (DATA.words || []).filter((w) => w.qtype === "choice").length;
-    const nType = (DATA.words || []).length - nChoice;
-    const copy = creditStartCopy(qstate, {
-      n: (DATA.words || []).length,
-      nType: nType,
-      nChoice: nChoice
-    });
+  function lockToday() {
     const hero = document.querySelector(".hero");
-    if (hero) hero.innerHTML = copy.hero;
-    $("quizHelp").textContent = copy.help;
-    $("startCount").textContent = copy.startCount;
+    if (hero) hero.textContent = "오늘은 이미 이 시험을 제출했어요. 내일 다시 볼 수 있어요.";
+    $("startCount").textContent = "연습하기로는 언제든 다시 풀 수 있어요.";
+    $("btnStart").textContent = "연습하러 가기";
+    // 시작 버튼을 새 버튼으로 바꿔 시험 시작 동작을 떼어 낸다
+    const btn = $("btnStart").cloneNode(true);
+    btn.disabled = false;
+    btn.addEventListener("click", () => { location.href = DATA.practiceHref; });
+    $("btnStart").replaceWith(btn);
   }
 
   async function prepareQuiz() {
     $("btnStart").disabled = true;
+    flushQueue();
+    flushMail();
+    const day = today();
+    const name = DATA.kid;
+    let status = null;
+    if (!DATA.practice || DATA.review) {
+      try { status = await getStatus(DATA.kidSlug); } catch (err) { status = null; }
+    }
+
+    // 오늘의 복습: 서버 상태의 part 로 단어를 만든다
+    let part = null;
+    if (DATA.review) {
+      const want = new URLSearchParams(location.search).get("part") || "오늘의 복습";
+      part = status && status.review.find((p) => p.label === want);
+      if (!part) {
+        $("startCount").textContent = status ? "오늘은 복습할 시험이 없어요." : "복습 단어를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
+        return;
+      }
+      DATA.shortLabel = part.label;
+      DATA.subjectLabel = part.label;
+      $("kicker").textContent = part.label;
+      const pool = await reviewItems(name, part, status.day);
+      DATA.words = assignMixedFormat(pool, pool, name, status.day, part.label);
+    }
+
     if (DATA.practice) {
       const hero = document.querySelector(".hero");
-      if (hero) hero.textContent = "한글 뜻을 보고 영어 단어를 써 보세요. 연습 결과는 전송되지 않아요.";
+      if (hero) hero.textContent = "연습 결과는 전송되지 않아요. 크레딧도 없어요.";
       $("startCount").textContent = DATA.words.length + "문제 · 시험 기록과 크레딧에 반영되지 않아요.";
       $("btnStart").textContent = "연습 시작";
       $("btnSubmit").textContent = "채점하기";
       $("btnStart").disabled = !DATA.words.length;
       return;
     }
-    $("startCount").textContent = DATA.review
-      ? "오늘의 복습을 준비하고 있어요…"
-      : "시험을 준비하고 있어요…";
-    const name = queryName() || DATA.kid || "";
-    let entries = [];
-    let ledgerLoaded = false;
-    try {
-      const res = await fetch("../data/ledger.json?t=" + Date.now(), { cache: "no-store" });
-      if (res.ok) {
-        const ledger = await res.json();
-        entries = ledger.entries || [];
-        ledgerLoaded = true;
-      }
-    } catch (err) {}
-    state.ledgerEntries = entries;
-    state.ledgerLoaded = ledgerLoaded;
-    const day = creditTodaySeoul();
-    if (DATA.review) {
-      if (!ledgerLoaded) {
-        $("startCount").textContent = "개인별 복습은 비공개 기록이 연결될 때까지 쉬어요. 회차별 시험과 외우기는 그대로 이용할 수 있어요.";
-        return;
-      }
-      try {
-        const picked = creditReviewPlan(DATA.pool, DATA.labels, entries, DATA.kid, day, DATA.reviewSize || 20);
-        if (!picked.length) {
-          $("startCount").textContent = "오늘은 복습할 시험이 없어요. 이전에 본 시험이 있으면 내일 열려요.";
-          $("btnStart").disabled = true;
-          return;
-        }
-        DATA.words = picked.map((w) => ({
-          english: w.english, korean: w.korean, round: w.round
-        }));
-      } catch (err) {
-        $("startCount").textContent = "단어를 불러오지 못했어요. 새로고침해 주세요.";
-        return;
-      }
+
+    if (!status) {
+      // 서버를 못 불러와도 시험은 볼 수 있다(결과는 대기열로 나중에 전송)
+      setStartCopy(false, DATA.words.length, 0, "크레딧 정보는 결과를 낸 뒤에 알려 줄게요.");
+      $("btnStart").disabled = false;
+      return;
     }
-    const roundLabel = DATA.review ? "오늘의 복습" : DATA.shortLabel;
-    const qstate = creditQuizState(entries, name, roundLabel, day, ledgerLoaded);
-    DATA.quizState = qstate;
-    DATA.isReview = !!qstate.mixed;
-    if (qstate.mixed) {
-      DATA.words = creditAssignReviewFormat(
-        DATA.words, DATA.pool || DATA.words, name, day, roundLabel
-      );
-    }
-    applyQuizCopy(qstate);
+
+    const info = DATA.review ? part : status.rounds[DATA.shortLabel];
+    if (info && info.submittedToday) { lockToday(); return; }
+    let line;
+    if (info && info.canEarn) line = passLine(DATA.words.length, !!DATA.review);
+    else if (info && info.practiceOnly) line = "이미 본 시험이라 연습이에요. 크레딧은 없어요.";
+    else line = "오늘은 크레딧 받는 시험을 이미 두 개 해서, 크레딧은 없어요.";
+    if (DATA.review) line += " 하루 동안 같은 단어로 나와요.";
+
+    // 이미 본 회차를 다시 볼 때는 복습처럼 쓰기+고르기 혼합
+    const mixed = !!DATA.review || !!(info && info.practiceOnly);
+    if (mixed && !DATA.review) DATA.words = assignMixedFormat(DATA.words, DATA.words, name, day, DATA.shortLabel);
+    setStartCopy(mixed, DATA.words.length, DATA.words.filter((w) => w.qtype === "choice").length, line);
     $("btnStart").disabled = false;
   }
 

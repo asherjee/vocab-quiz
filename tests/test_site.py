@@ -1,0 +1,91 @@
+"""생성된 정적 사이트 점검 (python3 -m unittest discover -s tests)."""
+
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import build  # noqa: E402
+
+FORBIDDEN = ("ledger.json", "docs.google.com", "script.google.com", "credit-helpers", "boxes-config")
+
+
+def pages() -> list[Path]:
+    return sorted(p for p in build.build_all() if p.suffix == ".html")
+
+
+class SiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = pages()
+
+    def test_build_is_deterministic(self):
+        before = {p: p.read_bytes() for p in self.pages}
+        build.build_all()
+        for p, data in before.items():
+            self.assertEqual(p.read_bytes(), data, p)
+
+    def test_quizzes_have_no_images(self):
+        # 시험(공식·연습·복습)에는 아이콘·이미지를 넣지 않는다
+        quiz_pages = [p for p in self.pages if p.parent.name == "quizzes" or p.name.startswith("review") and "study" not in p.name]
+        self.assertTrue(quiz_pages)
+        for p in quiz_pages:
+            text = p.read_text(encoding="utf-8")
+            self.assertNotIn("<img", text, p)
+            self.assertNotIn('"icon"', text, p)
+
+    def test_answer_inputs_disable_suggestions(self):
+        text = (ROOT / "quizzes" / "day35.html").read_text(encoding="utf-8")
+        for attr in ('"autocomplete", "off"', '"autocorrect", "off"', '"autocapitalize", "off"',
+                     '"spellcheck", "false"', '"data-gramm", "false"', '"data-enable-grammarly", "false"'):
+            self.assertIn(attr, text)
+
+    def test_practice_and_study_flags(self):
+        practice = (ROOT / "quizzes" / "day35-practice.html").read_text(encoding="utf-8")
+        self.assertIn('"practice":true', practice)
+        official = (ROOT / "quizzes" / "day35.html").read_text(encoding="utf-8")
+        self.assertIn('"practice":false', official)
+        for p in self.pages:
+            if p.name == "study.html" or p.name == "review-study.html":
+                self.assertNotIn("submitResult", p.read_text(encoding="utf-8"), p)
+
+    def test_no_private_or_old_endpoints(self):
+        for p in list(ROOT.glob("*.html")) + list(ROOT.glob("*/*.html")) + list(ROOT.glob("*/*/*.html")) + list((ROOT / "assets").glob("*")):
+            if "node_modules" in p.parts or "worker" in p.parts:
+                continue
+            text = p.read_text(encoding="utf-8")
+            for bad in FORBIDDEN:
+                self.assertNotIn(bad, text, f"{p}: {bad}")
+
+    def test_relative_links_exist(self):
+        for p in self.pages:
+            text = p.read_text(encoding="utf-8")
+            for ref in re.findall(r'(?:href|src)="([^"#?:]+)', text) + re.findall(r'from "([^"]+)"', text):
+                if ref.startswith(("http", "mailto")) or "' +" in ref or ref.endswith("/") and (p.parent / ref).is_dir():
+                    continue
+                target = (p.parent / ref).resolve()
+                self.assertTrue(target.exists(), f"{p.relative_to(ROOT)} → {ref}")
+
+    def test_no_placeholders_left(self):
+        for p in self.pages:
+            self.assertIsNone(re.search(r"__[A-Z][A-Z_]*__", p.read_text(encoding="utf-8")), p)
+
+    def test_config_is_public_subset(self):
+        import json
+        cfg = json.loads((ROOT / "assets" / "config.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(cfg) - set(build.PUBLIC_FIELDS), set())
+        self.assertNotIn("email", cfg)
+
+    def test_engine_tests_pass(self):
+        r = subprocess.run(["node", "--test", *map(str, (ROOT / "engine").glob("*.test.mjs"))],
+                           capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+
+
+if __name__ == "__main__":
+    unittest.main()

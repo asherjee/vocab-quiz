@@ -1,0 +1,22 @@
+{
+  "name": "vocab-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen-content.mjs",
+    "dev": "npm run gen && wrangler dev",
+    "test": "npm run gen && vitest run",
+    "deploy:staging": "npm run gen && wrangler deploy --env staging",
+    "deploy": "npm run gen && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.1",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.172.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261207.1": true,
+    "esbuild@0.28.1": true,
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>단어시험 관리</title>
+<style>
+  :root { --navy:#1F3A5F; --paper:#F6F8FB; --card:#fff; --line:#DDE3EA; --ok:#1E7F4F; --bad:#B23B32; --gold:#E3B341; --muted:#5B6B7D; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background:var(--paper); color:#14202E; }
+  header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:1.15rem; }
+  header small { opacity:.8; }
+  main { max-width:960px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  .kids { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h2 { margin:0 0 6px; font-size:1.2rem; }
+  .big { font-size:2rem; font-weight:800; color:var(--navy); }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  input, select, button { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  input[type=number] { width:90px; }
+  input.note { flex:1; min-width:120px; }
+  button { background:var(--navy); color:#fff; border-color:var(--navy); cursor:pointer; font-weight:700; }
+  button.plus { background:var(--ok); border-color:var(--ok); }
+  button.minus { background:var(--bad); border-color:var(--bad); }
+  button.ghost { background:#fff; color:var(--navy); }
+  button:disabled { opacity:.5; cursor:default; }
+  details summary { cursor:pointer; font-weight:700; margin-top:12px; }
+  .tags span { display:inline-block; padding:2px 8px; margin:2px; border-radius:999px; background:#EEF3F9; font-size:.85rem; }
+  .tags span.no { background:#F4F4F4; color:#888; }
+  .tags span.yes { background:#E8F6EE; color:var(--ok); }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.num { text-align:right; white-space:nowrap; }
+  tr.voided td { color:#999; text-decoration:line-through; }
+  .table-wrap { overflow-x:auto; }
+  #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#14202E; color:#fff; padding:10px 16px; border-radius:10px; display:none; max-width:90vw; }
+  #toast.bad { background:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>단어시험 관리</h1>
+  <small id="who"></small>
+</header>
+<main>
+  <div class="kids" id="kids"></div>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between;margin-top:0">
+      <h2 style="margin:0">기록</h2>
+      <div class="row" style="margin:0">
+        <select id="filter"><option value="">모두</option></select>
+        <a href="/admin/api/export"><button class="ghost" type="button">내보내기(JSON)</button></a>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>시각</th><th>이름</th><th>내용</th><th class="num">크레딧</th><th></th></tr></thead>
+      <tbody id="log"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="importBox" hidden>
+    <h2>이전 장부 가져오기</h2>
+    <p class="muted">장부가 비어 있을 때 한 번만 쓸 수 있어요. 이전 ledger.json 파일을 고르세요.</p>
+    <div class="row"><input type="file" id="importFile" accept="application/json"><button id="importBtn">가져오기</button></div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+"use strict";
+let S = null;
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+function toast(msg, bad) {
+  const t = $("#toast");
+  t.textContent = msg; t.className = bad ? "bad" : ""; t.style.display = "block";
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.style.display = "none"; }, 3500);
+}
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({ ok:false, reason:"응답 오류" }));
+  return data;
+}
+
+async function act(body, confirmText) {
+  if (confirmText && !confirm(confirmText)) return;
+  const r = await api("/admin/api/action", body);
+  toast(r.reason || (r.ok ? "완료" : "실패"), !r.ok);
+  if (r.ok) await load();
+}
+
+function kidCard(k) {
+  const rounds = S.rounds.filter((r) => r.kid === k.name);
+  const opts = rounds.map((r) => `<option value="${esc(r.label)}">${esc(r.label)}</option>`).join("");
+  const slugOpts = rounds.map((r) => `<label><input type="checkbox" value="${esc(r.slug)}"> ${esc(r.label)}</label>`).join(" ");
+  const tags = Object.entries(k.rounds).map(([label, r]) =>
+    `<span class="${r.canEarn ? "yes" : r.submittedToday ? "" : "no"}">${esc(label)} · ${r.submittedToday ? "오늘 제출" : r.canEarn ? "크레딧 가능" : r.practiceOnly ? "연습" : "한도"}</span>`).join("");
+  const review = k.review.map((p) => `<span class="${p.canEarn ? "yes" : ""}">${esc(p.label)}: ${esc(p.rounds.join(", "))}${p.submittedToday ? " · 제출" : ""}</span>`).join("") || '<span class="no">복습 없음</span>';
+  const boxes = k.box.unclaimed.map((m) =>
+    `<button class="ghost" data-act="box" data-m="${m}">${m} 상자 전달함</button>`).join("");
+  return `<section class="card" data-kid="${esc(k.name)}">
+    <h2>${esc(k.name)}</h2>
+    <div class="big">${k.balance.toLocaleString("ko-KR")} <span class="muted">크레딧</span></div>
+    <div class="muted">오늘 +${k.today} · 남은 보상 ${k.slotsLeft}회 · 누적 ${k.box.earned} / 다음 상자 ${k.box.target}${k.reward ? " (" + esc(k.reward.short || k.reward.label || k.reward) + ")" : ""}</div>
+    <div class="tags" style="margin-top:8px">${tags}</div>
+    <div class="tags">${review}</div>
+    ${boxes ? `<div class="row">${boxes}</div>` : ""}
+
+    <div class="row">
+      <input type="number" min="1" step="1" value="5" class="amt" aria-label="크레딧">
+      <input class="note" placeholder="메모 (예: 방 정리 잘함)">
+    </div>
+    <div class="row">
+      <button class="plus" data-act="bonus">+ 보너스</button>
+      <button class="minus" data-act="deduct">− 차감</button>
+    </div>
+
+    <details><summary>사용 기록</summary>
+      <div class="row">
+        <select class="spendKind"><option value="gameMin">게임 (분)</option><option value="won">용돈 (원)</option></select>
+        <input type="number" class="spendAmt" value="10" min="10" step="10">
+        <button data-act="spend">사용</button>
+      </div>
+      <p class="muted">5크레딧 = 게임 10분 또는 500원. 게임은 하루 30분까지.</p>
+    </details>
+
+    <details><summary>회차 관리</summary>
+      <div class="row">
+        <select class="roundSel">${opts}<option value="오늘의 복습">오늘의 복습</option></select>
+        <button class="ghost" data-act="reopen">오늘 다시 보게 열기</button>
+        <button class="ghost" data-act="studied">이미 공부함</button>
+      </div>
+      <p class="muted">다시 열어도 크레딧 규칙은 그대로예요(같은 회차는 하루 첫 제출만 인정).</p>
+    </details>
+
+    <details><summary>오늘의 복습 지정</summary>
+      <div class="row">${slugOpts}</div>
+      <div class="row">
+        <button class="ghost" data-act="review1">한 번에 복습</button>
+        <button class="ghost" data-act="review2">회차별로 나눠 복습</button>
+      </div>
+    </details>
+  </section>`;
+}
+
+function renderLog() {
+  const who = $("#filter").value;
+  const rows = S.entries.filter((e) => !who || e.name === who).slice(0, 150).map((e) => {
+    const what = [e.note || e.type, e.wrong_words && e.wrong_words.length ? "오답: " + e.wrong_words.join(", ") : "", e.actor ? "by " + e.actor : ""]
+      .filter(Boolean).map(esc).join("<br><span class=muted>") + (e.wrong_words?.length || e.actor ? "</span>" : "");
+    const c = Number(e.credits) || 0;
+    const canVoid = !e.voided && ["earn","bonus","spend","adjust","box_given","studied","reopen","review_override"].includes(e.type);
+    return `<tr class="${e.voided ? "voided" : ""}"><td>${esc(e.datetime || e.date)}</td><td>${esc(e.name)}</td><td>${what}</td>
+      <td class="num">${c > 0 ? "+" + c : c || ""}</td>
+      <td>${canVoid ? `<button class="ghost" data-void="${e.id}" data-name="${esc(e.name)}">취소</button>` : ""}</td></tr>`;
+  });
+  $("#log").innerHTML = rows.join("") || '<tr><td colspan="5" class="muted">기록이 없어요.</td></tr>';
+}
+
+async function load() {
+  const r = await api("/admin/api/state");
+  if (!r.ok) { toast("불러오지 못했어요.", true); return; }
+  S = r;
+  $("#who").textContent = r.email + " · " + r.day;
+  $("#kids").innerHTML = r.kids.map(kidCard).join("");
+  const f = $("#filter");
+  if (f.options.length === 1) r.kids.forEach((k) => f.add(new Option(k.name, k.name)));
+  $("#importBox").hidden = r.entries.length > 0;
+  renderLog();
+}
+
+document.addEventListener("click", (ev) => {
+  const v = ev.target.closest("[data-void]");
+  if (v) return act({ action:"void", name: v.dataset.name, id: Number(v.dataset.void) }, "이 기록을 취소할까요? 같은 시험의 보너스도 함께 취소돼요.");
+  const b = ev.target.closest("[data-act]");
+  if (!b) return;
+  const card = b.closest("[data-kid]");
+  const name = card.dataset.kid;
+  const amt = Math.abs(parseInt($(".amt", card).value, 10) || 0);
+  const note = $(".note", card).value.trim();
+  const round = $(".roundSel", card)?.value;
+  const slugs = [...card.querySelectorAll("details input[type=checkbox]:checked")].map((x) => x.value);
+  switch (b.dataset.act) {
+    case "bonus": return act({ action:"adjust", name, credits: amt, note: note || "보너스" }, `${name}에게 +${amt} 크레딧?`);
+    case "deduct": return act({ action:"adjust", name, credits: -amt, note: note || "차감" }, `${name}에게서 ${amt} 크레딧 차감?`);
+    case "spend": {
+      const kind = $(".spendKind", card).value, n = parseInt($(".spendAmt", card).value, 10);
+      return act({ action:"spend", name, [kind]: n }, `${name}: ${kind === "won" ? n + "원" : "게임 " + n + "분"} 사용?`);
+    }
+    case "box": return act({ action:"box_given", name, milestone: Number(b.dataset.m) }, `${name}에게 ${b.dataset.m} 상자를 줬나요?`);
+    case "reopen": return act({ action:"reopen", name, round });
+    case "studied": return act({ action:"studied", name, round }, `${name}의 ${round}을 이미 공부한 회차로 표시할까요? (이후 연습만 가능)`);
+    case "review1": return slugs.length ? act({ action:"review_override", name, parts:[slugs] }) : toast("회차를 골라 주세요.", true);
+    case "review2": return slugs.length ? act({ action:"review_override", name, parts: slugs.map((s) => [s]) }) : toast("회차를 골라 주세요.", true);
+  }
+});
+
+$("#filter").addEventListener("change", renderLog);
+$("#importBtn").addEventListener("click", async () => {
+  const file = $("#importFile").files[0];
+  if (!file) return toast("파일을 골라 주세요.", true);
+  let data;
+  try { data = JSON.parse(await file.text()); } catch { return toast("JSON 파일이 아니에요.", true); }
+  if (!confirm(`${(data.entries || []).length}개 기록을 가져올까요?`)) return;
+  const r = await api("/admin/api/import", data);
+  toast(r.ok ? `가져옴: ${r.imported}건 · 잔액 ${Object.entries(r.balances).map(([k, v]) => k + " " + v).join(", ")}` : r.reason, !r.ok);
+  if (r.ok) load();
+});
+
+load();
+setInterval(() => { if (document.visibilityState === "visible") load(); }, 30000);
+</script>
+</body>
+</html>

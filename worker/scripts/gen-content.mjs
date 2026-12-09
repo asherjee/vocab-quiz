@@ -1,0 +1,20 @@
+// content/ 의 설정과 단어를 Worker 가 import 할 수 있는 모듈로 만든다.
+// (Worker 는 파일시스템이 없으므로 빌드 때 번들한다. 공개 사이트와 같은 원본을 쓴다.)
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+
+const root = new URL("../../content/", import.meta.url);
+const config = JSON.parse(readFileSync(new URL("rounds.json", root), "utf8"));
+const words = {};
+for (const r of config.rounds) {
+  const data = JSON.parse(readFileSync(new URL(`words/${r.slug}.json`, root), "utf8"));
+  // 검증·복습 계산에 필요한 필드만
+  words[r.slug] = (data.words || []).map((w) => ({ english: w.english }));
+}
+mkdirSync(new URL("../src/generated/", import.meta.url), { recursive: true });
+writeFileSync(
+  new URL("../src/generated/content.js", import.meta.url),
+  "// 자동 생성: scripts/gen-content.mjs (직접 수정하지 말 것)\n" +
+    `export const CONFIG = ${JSON.stringify(config)};\n` +
+    `export const WORDS = ${JSON.stringify(words)};\n`,
+);
+console.log(`content.js: ${config.rounds.length} rounds`);

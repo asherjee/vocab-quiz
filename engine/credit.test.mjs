@@ -1,0 +1,180 @@
+// 크레딧 엔진 테스트 (node --test engine/)
+// 이전 test_ledger.py 의 규칙 시나리오를 옮겼다.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as C from "./credit.js";
+
+const config = JSON.parse(readFileSync(new URL("../content/rounds.json", import.meta.url), "utf8"));
+
+// 장부에 결과를 하나 기록하고 entries 를 갱신해 돌려준다.
+function rec(entries, o) {
+  const { result, add } = C.recordResult(entries, config, {
+    name: "Joy", round: "DAY 35", firstScore: 30, total: 30, attempts: 1,
+    day: "2026-12-10", time: "09:00", sessionId: "s" + Math.random(), ...o,
+  });
+  return { result, entries: entries.concat(add) };
+}
+
+test("80% 기준(내림)과 만점/하나 틀림 보너스", () => {
+  let r = rec([], { firstScore: 24, total: 30 });
+  assert.equal(r.result.totalAwarded, 5);
+  r = rec([], { firstScore: 23, total: 30 });
+  assert.equal(r.result.totalAwarded, 0);
+  r = rec([], { firstScore: 30, total: 30 });
+  assert.equal(r.result.totalAwarded, 8);
+  r = rec([], { firstScore: 29, total: 30 });
+  assert.equal(r.result.totalAwarded, 7);
+  r = rec([], { firstScore: 17, total: 22 }); // floor(17.6)=17
+  assert.equal(r.result.awarded, 5);
+});
+
+test("오늘의 복습은 90% 기준(내림)", () => {
+  // DAY 35 는 12-08 출시 → 12-10 복습은 DAY 34+35
+  let r = rec([], { round: "오늘의 복습", firstScore: 54, total: 60 });
+  assert.equal(r.result.kind, "review");
+  assert.equal(r.result.awarded, 5);
+  r = rec([], { round: "오늘의 복습", firstScore: 53, total: 60 });
+  assert.equal(r.result.awarded, 0);
+});
+
+test("기준 미달은 그 회차를 잠그지만 보상 횟수는 쓰지 않는다", () => {
+  let { entries } = rec([], { round: "DAY 35", firstScore: 10 });
+  let r = rec(entries, { round: "DAY 35", firstScore: 30 });
+  assert.equal(r.result.kind, "repeat");
+  assert.equal(r.result.totalAwarded, 0);
+  assert.equal(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-10").length, 0);
+});
+
+test("하루 보상은 두 개까지", () => {
+  let { entries } = rec([], { round: "DAY 33" });
+  ({ entries } = rec(entries, { round: "DAY 34" }));
+  const r = rec(entries, { round: "DAY 35" });
+  assert.equal(r.result.totalAwarded, 0);
+  assert.match(r.result.reason, /2번/);
+});
+
+test("이미 본 회차를 다음 날 다시 보면 연습", () => {
+  let { entries } = rec([], { round: "DAY 35", day: "2026-12-09" });
+  const r = rec(entries, { round: "DAY 35", day: "2026-12-10" });
+  assert.equal(r.result.kind, "practice");
+  assert.equal(r.result.totalAwarded, 0);
+});
+
+test("studied 표시는 그날부터 연습", () => {
+  const entries = [C.marker("studied", { name: "Ian", round: "Unit 14", date: "2026-12-10" })];
+  const r = rec(entries, { name: "Ian", round: "Unit 14", total: 25, firstScore: 25 });
+  assert.equal(r.result.kind, "practice");
+});
+
+test("같은 세션은 한 번만", () => {
+  let { entries } = rec([], { sessionId: "abc" });
+  const r = rec(entries, { sessionId: "abc" });
+  assert.equal(r.result.duplicate, true);
+  assert.equal(C.balance(r.entries, "Joy"), 8);
+});
+
+test("TEST 이름은 무시", () => {
+  const r = rec([], { name: "TEST" });
+  assert.equal(r.result.ignored, true);
+  assert.equal(r.entries.length, 0);
+});
+
+test("Joy 와 Ian 은 따로 센다", () => {
+  let { entries } = rec([], { round: "DAY 33" });
+  ({ entries } = rec(entries, { round: "DAY 34" }));
+  const r = rec(entries, { name: "Ian", round: "Unit 15", total: 25, firstScore: 25 });
+  assert.equal(r.result.totalAwarded, 8);
+});
+
+test("취소(void)된 항목은 잔액·누적·하루 한도에서 빠진다", () => {
+  let { entries } = rec([], { round: "DAY 33" });
+  entries = entries.map((e) => ({ ...e, voided: true }));
+  assert.equal(C.balance(entries, "Joy"), 0);
+  assert.equal(C.lifetimeEarned(entries, "Joy"), 0);
+  const r = rec(entries, { round: "DAY 33" });
+  assert.equal(r.result.totalAwarded, 8);
+});
+
+test("사용: 5크레딧 단위, 게임 하루 30분, 잔액 밑으로 불가", () => {
+  const base = [C.adjust([], { name: "Joy", credits: 50, day: "2026-12-10", time: "10:00" }).add[0]];
+  assert.equal(C.spend(base, { name: "Joy", gameMin: 15, day: "2026-12-10", time: "11:00" }).ok, false);
+  let s = C.spend(base, { name: "Joy", gameMin: 20, day: "2026-12-10", time: "11:00" });
+  assert.equal(s.ok, true);
+  assert.equal(s.balance, 40);
+  const after = base.concat(s.add);
+  assert.equal(C.spend(after, { name: "Joy", gameMin: 20, day: "2026-12-10", time: "12:00" }).ok, false);
+  assert.equal(C.spend(after, { name: "Joy", won: 5000, day: "2026-12-10", time: "12:00" }).ok, false);
+  assert.equal(C.spend(after, { name: "Joy", won: 1000, day: "2026-12-10", time: "12:00" }).balance, 30);
+});
+
+test("차감은 잔액 범위 안에서만", () => {
+  assert.equal(C.adjust([], { name: "Joy", credits: -5, day: "2026-12-10", time: "10:00" }).ok, false);
+  assert.equal(C.adjust([], { name: "Joy", credits: 0, day: "2026-12-10", time: "10:00" }).ok, false);
+});
+
+test("보석 상자: 300 단위, 전달 기록", () => {
+  const entries = [{ name: "Ian", type: "earn", credits: 305, date: "2026-12-01" }];
+  let p = C.boxProgress(entries, "Ian");
+  assert.deepEqual(p.unclaimed, [300]);
+  assert.equal(p.target, 600);
+  p = C.boxProgress(entries.concat(C.marker("box_given", { name: "Ian", milestone: 300, date: "2026-12-02" })), "Ian");
+  assert.deepEqual(p.unclaimed, []);
+});
+
+test("복습 회차: 오늘 나온 회차는 빼고 직전 회차만", () => {
+  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-08").map((r) => r.slug), ["day34"]);
+  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-09").map((r) => r.slug), ["day34", "day35"]);
+  assert.deepEqual(C.reviewRounds(config, "Ian", "2026-12-07").map((r) => r.slug), ["unit14"]);
+  assert.deepEqual(C.reviewRounds(config, "Ian", "2026-12-09").map((r) => r.slug), ["unit14", "unit15"]);
+});
+
+test("Ian 복습 단어: 25문제, 날마다 반씩 번갈아 겹치지 않음", () => {
+  const load = (s) => JSON.parse(readFileSync(new URL(`../content/words/${s}.json`, import.meta.url), "utf8")).words;
+  const bySlug = { unit14: load("unit14"), unit15: load("unit15") };
+  const a = C.reviewWords(config, "Ian", "2026-12-09", ["unit14", "unit15"], bySlug).map((w) => w.english);
+  const b = C.reviewWords(config, "Ian", "2026-12-10", ["unit14", "unit15"], bySlug).map((w) => w.english);
+  assert.equal(a.length, 25);
+  assert.equal(b.length, 25);
+  assert.equal(a.filter((w) => b.includes(w)).length, 0);
+});
+
+test("관리자 복습 분할: A/B 각각 복습으로 인정, 하루 한도는 공유", () => {
+  const entries = [C.marker("review_override", { name: "Joy", date: "2026-12-10", parts: [["day34"], ["day35"]] })];
+  assert.deepEqual(C.reviewParts(config, entries, "Joy", "2026-12-10").map((p) => p.label), ["오늘의 복습 A", "오늘의 복습 B"]);
+  let r = rec(entries, { round: "오늘의 복습 A" });
+  assert.equal(r.result.kind, "review");
+  r = rec(r.entries, { round: "오늘의복습 B" });
+  assert.equal(r.result.totalAwarded, 8);
+  r = rec(r.entries, { round: "DAY 33" });
+  assert.equal(r.result.totalAwarded, 0);
+});
+
+test("공개 상태: 오늘 제출·가능 여부·잔액만", () => {
+  let { entries } = rec([], { round: "DAY 35" });
+  const s = C.kidStatus(entries, config, "Joy", "2026-12-10");
+  assert.equal(s.balance, 8);
+  assert.equal(s.today, 8);
+  assert.equal(s.rounds["DAY 35"].submittedToday, true);
+  assert.equal(s.rounds["DAY 33"].canEarn, true);
+  assert.equal(s.review[0].canEarn, true);
+  assert.equal(JSON.stringify(s).includes("first_score"), false);
+});
+
+test("재응시 허용은 화면 잠금만 풀고 크레딧은 그대로", () => {
+  let { entries } = rec([], { round: "DAY 35" });
+  entries = entries.concat(C.marker("reopen", { name: "Joy", round: "DAY 35", date: "2026-12-10" }));
+  assert.equal(C.kidStatus(entries, config, "Joy", "2026-12-10").rounds["DAY 35"].submittedToday, false);
+  assert.equal(rec(entries, { round: "DAY 35" }).result.totalAwarded, 0);
+});
+
+test("마일스톤 도달 알림", () => {
+  const entries = [{ name: "Joy", type: "earn", credits: 295, date: "2026-12-01" }];
+  const r = rec(entries, { round: "DAY 35" });
+  assert.deepEqual(r.result.milestonesReached, [300]);
+});
+
+test("날짜 파싱: 한 자리 시간 허용", () => {
+  assert.deepEqual(C.parseStamp("2026-12-08 8:07:50"), { day: "2026-12-08", time: "08:07" });
+  assert.equal(C.parseStamp("12/08"), null);
+});
