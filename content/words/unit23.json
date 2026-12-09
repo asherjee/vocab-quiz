@@ -1,0 +1,413 @@
+{
+  "unit": 23,
+  "title": "Unit 23",
+  "book_range": [
+    551,
+    575
+  ],
+  "shuffle_seed": 23,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "bless",
+      "korean": "축복하다",
+      "test_korean": "축복하다",
+      "pos": "v.",
+      "no": 565
+    },
+    {
+      "number": 2,
+      "english": "crush",
+      "korean": "눌러 부수다, 으깨다 / 반함, 짝사랑",
+      "test_korean": "눌러 부수다, 으깨다; 반함, 짝사랑",
+      "pos": "v./n.",
+      "no": 571
+    },
+    {
+      "number": 3,
+      "english": "rank",
+      "korean": "지위, 계급",
+      "test_korean": "지위, 계급",
+      "pos": "n.",
+      "no": 552
+    },
+    {
+      "number": 4,
+      "english": "rubber",
+      "korean": "고무",
+      "test_korean": "고무",
+      "pos": "n.",
+      "no": 559
+    },
+    {
+      "number": 5,
+      "english": "underneath",
+      "korean": "~의 밑에, 아래에",
+      "test_korean": "~의 밑에, 아래에",
+      "pos": "prep.",
+      "no": 556
+    },
+    {
+      "number": 6,
+      "english": "beginner",
+      "korean": "초보자",
+      "test_korean": "초보자",
+      "pos": "n.",
+      "no": 557
+    },
+    {
+      "number": 7,
+      "english": "temperature",
+      "korean": "온도, 기온",
+      "test_korean": "온도, 기온",
+      "pos": "n.",
+      "no": 570
+    },
+    {
+      "number": 8,
+      "english": "ahead",
+      "korean": "앞에, 앞으로",
+      "test_korean": "앞에, 앞으로",
+      "pos": "adv.",
+      "no": 561
+    },
+    {
+      "number": 9,
+      "english": "reason",
+      "korean": "이유, 근거",
+      "test_korean": "이유, 근거",
+      "pos": "n.",
+      "no": 568
+    },
+    {
+      "number": 10,
+      "english": "exhibit",
+      "korean": "전시하다",
+      "test_korean": "전시하다",
+      "pos": "v.",
+      "no": 572
+    },
+    {
+      "number": 11,
+      "english": "resource",
+      "korean": "자원, 재원",
+      "test_korean": "자원, 재원",
+      "pos": "n.",
+      "no": 558
+    },
+    {
+      "number": 12,
+      "english": "enemy",
+      "korean": "적, 경쟁 상대",
+      "test_korean": "적, 경쟁 상대",
+      "pos": "n.",
+      "no": 555
+    },
+    {
+      "number": 13,
+      "english": "poet",
+      "korean": "시인",
+      "test_korean": "시인",
+      "pos": "n.",
+      "no": 554
+    },
+    {
+      "number": 14,
+      "english": "stress",
+      "korean": "강조하다",
+      "test_korean": "강조하다",
+      "pos": "v.",
+      "no": 566
+    },
+    {
+      "number": 15,
+      "english": "thicken",
+      "korean": "걸쭉하게 하다, 두껍게 하다",
+      "test_korean": "걸쭉하게 하다, 두껍게 하다",
+      "pos": "v.",
+      "no": 573
+    },
+    {
+      "number": 16,
+      "english": "blond",
+      "korean": "금발의",
+      "test_korean": "금발의",
+      "pos": "adj.",
+      "no": 562
+    },
+    {
+      "number": 17,
+      "english": "sleeve",
+      "korean": "소매",
+      "test_korean": "소매",
+      "pos": "n.",
+      "no": 567
+    },
+    {
+      "number": 18,
+      "english": "relate",
+      "korean": "관련시키다",
+      "test_korean": "관련시키다",
+      "pos": "v.",
+      "no": 563
+    },
+    {
+      "number": 19,
+      "english": "shave",
+      "korean": "면도하다",
+      "test_korean": "면도하다",
+      "pos": "v.",
+      "no": 564
+    },
+    {
+      "number": 20,
+      "english": "volunteer",
+      "korean": "자원봉사자 / 자원하다",
+      "test_korean": "자원봉사자; 자원하다",
+      "pos": "n./v.",
+      "no": 574
+    },
+    {
+      "number": 21,
+      "english": "schedule",
+      "korean": "일정, 스케줄 / 시간 계획을 정하다",
+      "test_korean": "일정, 스케줄; 시간 계획을 정하다",
+      "pos": "n./v.",
+      "no": 569
+    },
+    {
+      "number": 22,
+      "english": "check",
+      "korean": "살피다, 확인하다",
+      "test_korean": "살피다, 확인하다",
+      "pos": "v.",
+      "no": 551
+    },
+    {
+      "number": 23,
+      "english": "attention",
+      "korean": "주의, 집중",
+      "test_korean": "주의, 집중",
+      "pos": "n.",
+      "no": 553
+    },
+    {
+      "number": 24,
+      "english": "confused",
+      "korean": "헷갈리는, 혼란한",
+      "test_korean": "헷갈리는, 혼란한",
+      "pos": "adj.",
+      "no": 560
+    },
+    {
+      "number": 25,
+      "english": "shelter",
+      "korean": "피난처, 대피소",
+      "test_korean": "피난처, 대피소",
+      "pos": "n.",
+      "no": 575
+    }
+  ],
+  "words": [
+    {
+      "no": 551,
+      "english": "check",
+      "korean": "살피다, 확인하다",
+      "card_korean": "살피다, 확인하다",
+      "part-of-speech": "v.",
+      "emoji": "✔️"
+    },
+    {
+      "no": 552,
+      "english": "rank",
+      "korean": "지위, 계급",
+      "card_korean": "지위, 계급",
+      "part-of-speech": "n.",
+      "emoji": "🥇"
+    },
+    {
+      "no": 553,
+      "english": "attention",
+      "korean": "주의, 집중",
+      "card_korean": "주의, 집중",
+      "part-of-speech": "n.",
+      "emoji": "📢"
+    },
+    {
+      "no": 554,
+      "english": "poet",
+      "korean": "시인",
+      "card_korean": "시인",
+      "part-of-speech": "n.",
+      "emoji": "📝"
+    },
+    {
+      "no": 555,
+      "english": "enemy",
+      "korean": "적, 경쟁 상대",
+      "card_korean": "적, 경쟁 상대",
+      "part-of-speech": "n.",
+      "emoji": "⚔️"
+    },
+    {
+      "no": 556,
+      "english": "underneath",
+      "korean": "~의 밑에, 아래에",
+      "card_korean": "~의 밑에, 아래에",
+      "part-of-speech": "prep.",
+      "emoji": "⬇️"
+    },
+    {
+      "no": 557,
+      "english": "beginner",
+      "korean": "초보자",
+      "card_korean": "초보자",
+      "part-of-speech": "n.",
+      "emoji": "🔰"
+    },
+    {
+      "no": 558,
+      "english": "resource",
+      "korean": "자원, 재원",
+      "card_korean": "자원, 재원",
+      "part-of-speech": "n.",
+      "emoji": "⛏️"
+    },
+    {
+      "no": 559,
+      "english": "rubber",
+      "korean": "고무",
+      "card_korean": "고무",
+      "part-of-speech": "n.",
+      "emoji": "🎈"
+    },
+    {
+      "no": 560,
+      "english": "confused",
+      "korean": "헷갈리는, 혼란한",
+      "card_korean": "헷갈리는, 혼란한",
+      "part-of-speech": "adj.",
+      "emoji": "😵"
+    },
+    {
+      "no": 561,
+      "english": "ahead",
+      "korean": "앞에, 앞으로",
+      "card_korean": "앞에, 앞으로",
+      "part-of-speech": "adv.",
+      "emoji": "⏩"
+    },
+    {
+      "no": 562,
+      "english": "blond",
+      "korean": "금발의",
+      "card_korean": "금발의",
+      "part-of-speech": "adj.",
+      "emoji": "👱"
+    },
+    {
+      "no": 563,
+      "english": "relate",
+      "korean": "관련시키다",
+      "card_korean": "관련시키다",
+      "part-of-speech": "v.",
+      "emoji": "🔗"
+    },
+    {
+      "no": 564,
+      "english": "shave",
+      "korean": "면도하다",
+      "card_korean": "면도하다",
+      "part-of-speech": "v.",
+      "emoji": "🪒"
+    },
+    {
+      "no": 565,
+      "english": "bless",
+      "korean": "축복하다",
+      "card_korean": "축복하다",
+      "part-of-speech": "v.",
+      "emoji": "🙏"
+    },
+    {
+      "no": 566,
+      "english": "stress",
+      "korean": "강조하다",
+      "card_korean": "강조하다",
+      "part-of-speech": "v.",
+      "emoji": "❗"
+    },
+    {
+      "no": 567,
+      "english": "sleeve",
+      "korean": "소매",
+      "card_korean": "소매",
+      "part-of-speech": "n.",
+      "emoji": "👕"
+    },
+    {
+      "no": 568,
+      "english": "reason",
+      "korean": "이유, 근거",
+      "card_korean": "이유, 근거",
+      "part-of-speech": "n.",
+      "emoji": "❓"
+    },
+    {
+      "no": 569,
+      "english": "schedule",
+      "korean": "일정, 스케줄 / 시간 계획을 정하다",
+      "card_korean": "일정, 스케줄; 시간 계획을 정하다",
+      "part-of-speech": "n./v.",
+      "emoji": "📅"
+    },
+    {
+      "no": 570,
+      "english": "temperature",
+      "korean": "온도, 기온",
+      "card_korean": "온도, 기온",
+      "part-of-speech": "n.",
+      "emoji": "🌡️"
+    },
+    {
+      "no": 571,
+      "english": "crush",
+      "korean": "눌러 부수다, 으깨다 / 반함, 짝사랑",
+      "card_korean": "눌러 부수다, 으깨다; 반함, 짝사랑",
+      "part-of-speech": "v./n.",
+      "emoji": "🥫"
+    },
+    {
+      "no": 572,
+      "english": "exhibit",
+      "korean": "전시하다",
+      "card_korean": "전시하다",
+      "part-of-speech": "v.",
+      "emoji": "🖼️"
+    },
+    {
+      "no": 573,
+      "english": "thicken",
+      "korean": "걸쭉하게 하다, 두껍게 하다",
+      "card_korean": "걸쭉하게 하다, 두껍게 하다",
+      "part-of-speech": "v.",
+      "emoji": "🥣"
+    },
+    {
+      "no": 574,
+      "english": "volunteer",
+      "korean": "자원봉사자 / 자원하다",
+      "card_korean": "자원봉사자; 자원하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🙋"
+    },
+    {
+      "no": 575,
+      "english": "shelter",
+      "korean": "피난처, 대피소",
+      "card_korean": "피난처, 대피소",
+      "part-of-speech": "n.",
+      "emoji": "⛺"
+    }
+  ]
+}

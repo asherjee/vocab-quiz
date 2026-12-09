@@ -1,0 +1,413 @@
+{
+  "unit": 22,
+  "title": "Unit 22",
+  "book_range": [
+    526,
+    550
+  ],
+  "shuffle_seed": 22,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "transform",
+      "korean": "변형시키다",
+      "test_korean": "변형시키다",
+      "pos": "v.",
+      "no": 538
+    },
+    {
+      "number": 2,
+      "english": "value",
+      "korean": "가치",
+      "test_korean": "가치",
+      "pos": "n.",
+      "no": 544
+    },
+    {
+      "number": 3,
+      "english": "mistake",
+      "korean": "실수, 잘못",
+      "test_korean": "실수, 잘못",
+      "pos": "n.",
+      "no": 527
+    },
+    {
+      "number": 4,
+      "english": "tough",
+      "korean": "힘든, 어려운 / 강한, 굳센",
+      "test_korean": "힘든, 어려운; 강한, 굳센",
+      "pos": "adj.",
+      "no": 536
+    },
+    {
+      "number": 5,
+      "english": "odd",
+      "korean": "이상한 / 홀수의",
+      "test_korean": "이상한; 홀수의",
+      "pos": "adj.",
+      "no": 543
+    },
+    {
+      "number": 6,
+      "english": "sleepover",
+      "korean": "(아이들이 모여) 함께 자며 놀기, 밤샘 파티",
+      "test_korean": "(아이들이 모여) 함께 자며 놀기, 밤샘 파티",
+      "pos": "n.",
+      "no": 541
+    },
+    {
+      "number": 7,
+      "english": "entertaining",
+      "korean": "재미있는, 유쾌한",
+      "test_korean": "재미있는, 유쾌한",
+      "pos": "adj.",
+      "no": 546
+    },
+    {
+      "number": 8,
+      "english": "audience",
+      "korean": "청중, 관중",
+      "test_korean": "청중, 관중",
+      "pos": "n.",
+      "no": 539
+    },
+    {
+      "number": 9,
+      "english": "kingdom",
+      "korean": "왕국",
+      "test_korean": "왕국",
+      "pos": "n.",
+      "no": 532
+    },
+    {
+      "number": 10,
+      "english": "nearby",
+      "korean": "가까운, 근처의",
+      "test_korean": "가까운, 근처의",
+      "pos": "adj.",
+      "no": 534
+    },
+    {
+      "number": 11,
+      "english": "argue",
+      "korean": "논쟁하다, 말다툼하다",
+      "test_korean": "논쟁하다, 말다툼하다",
+      "pos": "v.",
+      "no": 542
+    },
+    {
+      "number": 12,
+      "english": "submarine",
+      "korean": "잠수함",
+      "test_korean": "잠수함",
+      "pos": "n.",
+      "no": 535
+    },
+    {
+      "number": 13,
+      "english": "propose",
+      "korean": "제안하다 / 청혼하다",
+      "test_korean": "제안하다; 청혼하다",
+      "pos": "v.",
+      "no": 547
+    },
+    {
+      "number": 14,
+      "english": "society",
+      "korean": "사회, 집단",
+      "test_korean": "사회, 집단",
+      "pos": "n.",
+      "no": 548
+    },
+    {
+      "number": 15,
+      "english": "situation",
+      "korean": "상황",
+      "test_korean": "상황",
+      "pos": "n.",
+      "no": 550
+    },
+    {
+      "number": 16,
+      "english": "expense",
+      "korean": "비용",
+      "test_korean": "비용",
+      "pos": "n.",
+      "no": 549
+    },
+    {
+      "number": 17,
+      "english": "receipt",
+      "korean": "영수증",
+      "test_korean": "영수증",
+      "pos": "n.",
+      "no": 528
+    },
+    {
+      "number": 18,
+      "english": "broadcast",
+      "korean": "방송하다",
+      "test_korean": "방송하다",
+      "pos": "v.",
+      "no": 537
+    },
+    {
+      "number": 19,
+      "english": "brochure",
+      "korean": "소책자, 브로슈어",
+      "test_korean": "소책자, 브로슈어",
+      "pos": "n.",
+      "no": 529
+    },
+    {
+      "number": 20,
+      "english": "company",
+      "korean": "회사 / 친구들, 동료",
+      "test_korean": "회사; 친구들, 동료",
+      "pos": "n.",
+      "no": 531
+    },
+    {
+      "number": 21,
+      "english": "survive",
+      "korean": "생존하다, 살아남다",
+      "test_korean": "생존하다, 살아남다",
+      "pos": "v.",
+      "no": 540
+    },
+    {
+      "number": 22,
+      "english": "prepare",
+      "korean": "준비하다",
+      "test_korean": "준비하다",
+      "pos": "v.",
+      "no": 545
+    },
+    {
+      "number": 23,
+      "english": "thick",
+      "korean": "두꺼운",
+      "test_korean": "두꺼운",
+      "pos": "adj.",
+      "no": 526
+    },
+    {
+      "number": 24,
+      "english": "protective",
+      "korean": "보호하는",
+      "test_korean": "보호하는",
+      "pos": "adj.",
+      "no": 533
+    },
+    {
+      "number": 25,
+      "english": "prey",
+      "korean": "먹이, 사냥감",
+      "test_korean": "먹이, 사냥감",
+      "pos": "n.",
+      "no": 530
+    }
+  ],
+  "words": [
+    {
+      "no": 526,
+      "english": "thick",
+      "korean": "두꺼운",
+      "card_korean": "두꺼운",
+      "part-of-speech": "adj.",
+      "emoji": "📚"
+    },
+    {
+      "no": 527,
+      "english": "mistake",
+      "korean": "실수, 잘못",
+      "card_korean": "실수, 잘못",
+      "part-of-speech": "n.",
+      "emoji": "❌"
+    },
+    {
+      "no": 528,
+      "english": "receipt",
+      "korean": "영수증",
+      "card_korean": "영수증",
+      "part-of-speech": "n.",
+      "emoji": "🧾"
+    },
+    {
+      "no": 529,
+      "english": "brochure",
+      "korean": "소책자, 브로슈어",
+      "card_korean": "소책자, 브로슈어",
+      "part-of-speech": "n.",
+      "emoji": "📰"
+    },
+    {
+      "no": 530,
+      "english": "prey",
+      "korean": "먹이, 사냥감",
+      "card_korean": "먹이, 사냥감",
+      "part-of-speech": "n.",
+      "emoji": "🐭"
+    },
+    {
+      "no": 531,
+      "english": "company",
+      "korean": "회사 / 친구들, 동료",
+      "card_korean": "회사; 친구들, 동료",
+      "part-of-speech": "n.",
+      "emoji": "🏢"
+    },
+    {
+      "no": 532,
+      "english": "kingdom",
+      "korean": "왕국",
+      "card_korean": "왕국",
+      "part-of-speech": "n.",
+      "emoji": "🏰"
+    },
+    {
+      "no": 533,
+      "english": "protective",
+      "korean": "보호하는",
+      "card_korean": "보호하는",
+      "part-of-speech": "adj.",
+      "emoji": "🛡️"
+    },
+    {
+      "no": 534,
+      "english": "nearby",
+      "korean": "가까운, 근처의",
+      "card_korean": "가까운, 근처의",
+      "part-of-speech": "adj.",
+      "emoji": "📍"
+    },
+    {
+      "no": 535,
+      "english": "submarine",
+      "korean": "잠수함",
+      "card_korean": "잠수함",
+      "part-of-speech": "n.",
+      "emoji": "🌊"
+    },
+    {
+      "no": 536,
+      "english": "tough",
+      "korean": "힘든, 어려운 / 강한, 굳센",
+      "card_korean": "힘든, 어려운; 강한, 굳센",
+      "part-of-speech": "adj.",
+      "emoji": "🏋️"
+    },
+    {
+      "no": 537,
+      "english": "broadcast",
+      "korean": "방송하다",
+      "card_korean": "방송하다",
+      "part-of-speech": "v.",
+      "emoji": "📺"
+    },
+    {
+      "no": 538,
+      "english": "transform",
+      "korean": "변형시키다",
+      "card_korean": "변형시키다",
+      "part-of-speech": "v.",
+      "emoji": "🦋"
+    },
+    {
+      "no": 539,
+      "english": "audience",
+      "korean": "청중, 관중",
+      "card_korean": "청중, 관중",
+      "part-of-speech": "n.",
+      "emoji": "👏"
+    },
+    {
+      "no": 540,
+      "english": "survive",
+      "korean": "생존하다, 살아남다",
+      "card_korean": "생존하다, 살아남다",
+      "part-of-speech": "v.",
+      "emoji": "🌵"
+    },
+    {
+      "no": 541,
+      "english": "sleepover",
+      "korean": "(아이들이 모여) 함께 자며 놀기, 밤샘 파티",
+      "card_korean": "(아이들이 모여) 함께 자며 놀기, 밤샘 파티",
+      "part-of-speech": "n.",
+      "emoji": "🛌"
+    },
+    {
+      "no": 542,
+      "english": "argue",
+      "korean": "논쟁하다, 말다툼하다",
+      "card_korean": "논쟁하다, 말다툼하다",
+      "part-of-speech": "v.",
+      "emoji": "🗣️"
+    },
+    {
+      "no": 543,
+      "english": "odd",
+      "korean": "이상한 / 홀수의",
+      "card_korean": "이상한; 홀수의",
+      "part-of-speech": "adj.",
+      "emoji": "🤪"
+    },
+    {
+      "no": 544,
+      "english": "value",
+      "korean": "가치",
+      "card_korean": "가치",
+      "part-of-speech": "n.",
+      "emoji": "💎"
+    },
+    {
+      "no": 545,
+      "english": "prepare",
+      "korean": "준비하다",
+      "card_korean": "준비하다",
+      "part-of-speech": "v.",
+      "emoji": "🎒"
+    },
+    {
+      "no": 546,
+      "english": "entertaining",
+      "korean": "재미있는, 유쾌한",
+      "card_korean": "재미있는, 유쾌한",
+      "part-of-speech": "adj.",
+      "emoji": "🎭"
+    },
+    {
+      "no": 547,
+      "english": "propose",
+      "korean": "제안하다 / 청혼하다",
+      "card_korean": "제안하다; 청혼하다",
+      "part-of-speech": "v.",
+      "emoji": "💍"
+    },
+    {
+      "no": 548,
+      "english": "society",
+      "korean": "사회, 집단",
+      "card_korean": "사회, 집단",
+      "part-of-speech": "n.",
+      "emoji": "🏙️"
+    },
+    {
+      "no": 549,
+      "english": "expense",
+      "korean": "비용",
+      "card_korean": "비용",
+      "part-of-speech": "n.",
+      "emoji": "💸"
+    },
+    {
+      "no": 550,
+      "english": "situation",
+      "korean": "상황",
+      "card_korean": "상황",
+      "part-of-speech": "n.",
+      "emoji": "🚦"
+    }
+  ]
+}

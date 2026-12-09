@@ -131,12 +131,13 @@ test("복습 회차: 요일별 계획 (Joy 월수 / Ian 월목, 예전 회차 �
   assert.equal(rr("Joy", "2026-12-13"), "day34");
   assert.equal(rr("Joy", "2026-12-14"), "day36"); // DAY 37 은 그날 17시 공개 → 아직 아님
   assert.equal(rr("Joy", "2026-12-15"), "day37");
-  // Ian: 월·목 예전 회차, 나머지 최신 한 Unit
+  // Ian: 월·목 예전 회차, 나머지 최신 한 Unit (새 Unit 은 매주 월 17:00)
   assert.equal(rr("Ian", "2026-12-10"), "unit14");
-  assert.equal(rr("Ian", "2026-12-11"), "unit17");
-  assert.equal(rr("Ian", "2026-12-13"), "unit17");
-  assert.equal(rr("Ian", "2026-12-14"), "unit16");
-  assert.equal(rr("Ian", "2026-12-17"), "unit15");
+  assert.equal(rr("Ian", "2026-12-11"), "unit16");
+  assert.equal(rr("Ian", "2026-12-13"), "unit16");
+  assert.equal(rr("Ian", "2026-12-14"), "unit15");
+  assert.equal(rr("Ian", "2026-12-15"), "unit17");
+  assert.equal(rr("Ian", "2026-12-17"), "unit14");
   // 같은 날은 언제 불러도 같다
   assert.equal(rr("Ian", "2026-12-21"), rr("Ian", "2026-12-21"));
 });

@@ -1,0 +1,413 @@
+{
+  "unit": 21,
+  "title": "Unit 21",
+  "book_range": [
+    501,
+    525
+  ],
+  "shuffle_seed": 21,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "alongside",
+      "korean": "~ 옆에, 나란히",
+      "test_korean": "~ 옆에, 나란히",
+      "pos": "prep.",
+      "no": 513
+    },
+    {
+      "number": 2,
+      "english": "intelligent",
+      "korean": "총명한, 똑똑한",
+      "test_korean": "총명한, 똑똑한",
+      "pos": "adj.",
+      "no": 503
+    },
+    {
+      "number": 3,
+      "english": "topic",
+      "korean": "주제, 화제",
+      "test_korean": "주제, 화제",
+      "pos": "n.",
+      "no": 505
+    },
+    {
+      "number": 4,
+      "english": "author",
+      "korean": "작가, 저자",
+      "test_korean": "작가, 저자",
+      "pos": "n.",
+      "no": 511
+    },
+    {
+      "number": 5,
+      "english": "leader",
+      "korean": "지도자, 리더",
+      "test_korean": "지도자, 리더",
+      "pos": "n.",
+      "no": 520
+    },
+    {
+      "number": 6,
+      "english": "precise",
+      "korean": "정확한",
+      "test_korean": "정확한",
+      "pos": "adj.",
+      "no": 522
+    },
+    {
+      "number": 7,
+      "english": "charming",
+      "korean": "매력적인",
+      "test_korean": "매력적인",
+      "pos": "adj.",
+      "no": 508
+    },
+    {
+      "number": 8,
+      "english": "dozen",
+      "korean": "12개",
+      "test_korean": "12개",
+      "pos": "n.",
+      "no": 502
+    },
+    {
+      "number": 9,
+      "english": "exactly",
+      "korean": "정확하게",
+      "test_korean": "정확하게",
+      "pos": "adv.",
+      "no": 518
+    },
+    {
+      "number": 10,
+      "english": "overweight",
+      "korean": "비만의, 중량 초과의",
+      "test_korean": "비만의, 중량 초과의",
+      "pos": "adj.",
+      "no": 517
+    },
+    {
+      "number": 11,
+      "english": "path",
+      "korean": "길, 오솔길",
+      "test_korean": "길, 오솔길",
+      "pos": "n.",
+      "no": 512
+    },
+    {
+      "number": 12,
+      "english": "chance",
+      "korean": "가능성",
+      "test_korean": "가능성",
+      "pos": "n.",
+      "no": 501
+    },
+    {
+      "number": 13,
+      "english": "passenger",
+      "korean": "승객",
+      "test_korean": "승객",
+      "pos": "n.",
+      "no": 504
+    },
+    {
+      "number": 14,
+      "english": "shot",
+      "korean": "발포, 발사",
+      "test_korean": "발포, 발사",
+      "pos": "n.",
+      "no": 515
+    },
+    {
+      "number": 15,
+      "english": "closely",
+      "korean": "면밀하게, 자세히",
+      "test_korean": "면밀하게, 자세히",
+      "pos": "adv.",
+      "no": 509
+    },
+    {
+      "number": 16,
+      "english": "insert",
+      "korean": "끼워 넣다, 삽입하다",
+      "test_korean": "끼워 넣다, 삽입하다",
+      "pos": "v.",
+      "no": 525
+    },
+    {
+      "number": 17,
+      "english": "consumer",
+      "korean": "소비자",
+      "test_korean": "소비자",
+      "pos": "n.",
+      "no": 519
+    },
+    {
+      "number": 18,
+      "english": "degree",
+      "korean": "각도, 온도 / 학위",
+      "test_korean": "각도, 온도; 학위",
+      "pos": "n.",
+      "no": 507
+    },
+    {
+      "number": 19,
+      "english": "canvas",
+      "korean": "화폭, 캔버스",
+      "test_korean": "화폭, 캔버스",
+      "pos": "n.",
+      "no": 516
+    },
+    {
+      "number": 20,
+      "english": "relative",
+      "korean": "상대적인, 비교적인 / 친척",
+      "test_korean": "상대적인, 비교적인; 친척",
+      "pos": "adj./n.",
+      "no": 510
+    },
+    {
+      "number": 21,
+      "english": "treat",
+      "korean": "다루다, 대하다 / 치료하다 / 특별한 음식",
+      "test_korean": "다루다, 대하다; 치료하다; 특별한 음식",
+      "pos": "v./n.",
+      "no": 521
+    },
+    {
+      "number": 22,
+      "english": "unexpected",
+      "korean": "예상 밖의, 예기치 않은",
+      "test_korean": "예상 밖의, 예기치 않은",
+      "pos": "adj.",
+      "no": 524
+    },
+    {
+      "number": 23,
+      "english": "despite",
+      "korean": "~에도 불구하고",
+      "test_korean": "~에도 불구하고",
+      "pos": "prep.",
+      "no": 523
+    },
+    {
+      "number": 24,
+      "english": "lastly",
+      "korean": "마지막으로, 끝으로",
+      "test_korean": "마지막으로, 끝으로",
+      "pos": "adv.",
+      "no": 514
+    },
+    {
+      "number": 25,
+      "english": "amaze",
+      "korean": "놀라게 하다",
+      "test_korean": "놀라게 하다",
+      "pos": "v.",
+      "no": 506
+    }
+  ],
+  "words": [
+    {
+      "no": 501,
+      "english": "chance",
+      "korean": "가능성",
+      "card_korean": "가능성",
+      "part-of-speech": "n.",
+      "emoji": "🎲"
+    },
+    {
+      "no": 502,
+      "english": "dozen",
+      "korean": "12개",
+      "card_korean": "12개",
+      "part-of-speech": "n.",
+      "emoji": "🥚"
+    },
+    {
+      "no": 503,
+      "english": "intelligent",
+      "korean": "총명한, 똑똑한",
+      "card_korean": "총명한, 똑똑한",
+      "part-of-speech": "adj.",
+      "emoji": "🧠"
+    },
+    {
+      "no": 504,
+      "english": "passenger",
+      "korean": "승객",
+      "card_korean": "승객",
+      "part-of-speech": "n.",
+      "emoji": "🚌"
+    },
+    {
+      "no": 505,
+      "english": "topic",
+      "korean": "주제, 화제",
+      "card_korean": "주제, 화제",
+      "part-of-speech": "n.",
+      "emoji": "💭"
+    },
+    {
+      "no": 506,
+      "english": "amaze",
+      "korean": "놀라게 하다",
+      "card_korean": "놀라게 하다",
+      "part-of-speech": "v.",
+      "emoji": "😲"
+    },
+    {
+      "no": 507,
+      "english": "degree",
+      "korean": "각도, 온도 / 학위",
+      "card_korean": "각도, 온도; 학위",
+      "part-of-speech": "n.",
+      "emoji": "🌡️"
+    },
+    {
+      "no": 508,
+      "english": "charming",
+      "korean": "매력적인",
+      "card_korean": "매력적인",
+      "part-of-speech": "adj.",
+      "emoji": "😊"
+    },
+    {
+      "no": 509,
+      "english": "closely",
+      "korean": "면밀하게, 자세히",
+      "card_korean": "면밀하게, 자세히",
+      "part-of-speech": "adv.",
+      "emoji": "🔍"
+    },
+    {
+      "no": 510,
+      "english": "relative",
+      "korean": "상대적인, 비교적인 / 친척",
+      "card_korean": "상대적인, 비교적인; 친척",
+      "part-of-speech": "adj./n.",
+      "emoji": "⚖️"
+    },
+    {
+      "no": 511,
+      "english": "author",
+      "korean": "작가, 저자",
+      "card_korean": "작가, 저자",
+      "part-of-speech": "n.",
+      "emoji": "✍️"
+    },
+    {
+      "no": 512,
+      "english": "path",
+      "korean": "길, 오솔길",
+      "card_korean": "길, 오솔길",
+      "part-of-speech": "n.",
+      "emoji": "🛤️"
+    },
+    {
+      "no": 513,
+      "english": "alongside",
+      "korean": "~ 옆에, 나란히",
+      "card_korean": "~ 옆에, 나란히",
+      "part-of-speech": "prep.",
+      "emoji": "👭"
+    },
+    {
+      "no": 514,
+      "english": "lastly",
+      "korean": "마지막으로, 끝으로",
+      "card_korean": "마지막으로, 끝으로",
+      "part-of-speech": "adv.",
+      "emoji": "🏁"
+    },
+    {
+      "no": 515,
+      "english": "shot",
+      "korean": "발포, 발사",
+      "card_korean": "발포, 발사",
+      "part-of-speech": "n.",
+      "emoji": "🔫"
+    },
+    {
+      "no": 516,
+      "english": "canvas",
+      "korean": "화폭, 캔버스",
+      "card_korean": "화폭, 캔버스",
+      "part-of-speech": "n.",
+      "emoji": "🎨"
+    },
+    {
+      "no": 517,
+      "english": "overweight",
+      "korean": "비만의, 중량 초과의",
+      "card_korean": "비만의, 중량 초과의",
+      "part-of-speech": "adj.",
+      "emoji": "🍔"
+    },
+    {
+      "no": 518,
+      "english": "exactly",
+      "korean": "정확하게",
+      "card_korean": "정확하게",
+      "part-of-speech": "adv.",
+      "emoji": "🎯"
+    },
+    {
+      "no": 519,
+      "english": "consumer",
+      "korean": "소비자",
+      "card_korean": "소비자",
+      "part-of-speech": "n.",
+      "emoji": "🛒"
+    },
+    {
+      "no": 520,
+      "english": "leader",
+      "korean": "지도자, 리더",
+      "card_korean": "지도자, 리더",
+      "part-of-speech": "n.",
+      "emoji": "🧑‍✈️"
+    },
+    {
+      "no": 521,
+      "english": "treat",
+      "korean": "다루다, 대하다 / 치료하다 / 특별한 음식",
+      "card_korean": "다루다, 대하다; 치료하다; 특별한 음식",
+      "part-of-speech": "v./n.",
+      "emoji": "🩺"
+    },
+    {
+      "no": 522,
+      "english": "precise",
+      "korean": "정확한",
+      "card_korean": "정확한",
+      "part-of-speech": "adj.",
+      "emoji": "📏"
+    },
+    {
+      "no": 523,
+      "english": "despite",
+      "korean": "~에도 불구하고",
+      "card_korean": "~에도 불구하고",
+      "part-of-speech": "prep.",
+      "emoji": "💪"
+    },
+    {
+      "no": 524,
+      "english": "unexpected",
+      "korean": "예상 밖의, 예기치 않은",
+      "card_korean": "예상 밖의, 예기치 않은",
+      "part-of-speech": "adj.",
+      "emoji": "🎁"
+    },
+    {
+      "no": 525,
+      "english": "insert",
+      "korean": "끼워 넣다, 삽입하다",
+      "card_korean": "끼워 넣다, 삽입하다",
+      "part-of-speech": "v.",
+      "emoji": "🪙"
+    }
+  ]
+}

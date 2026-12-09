@@ -139,7 +139,7 @@
       "heading": "Unit 17",
       "shortLabel": "Unit 17",
       "topic": "Unit 17",
-      "released": "2026-12-10"
+      "released": "2026-12-14"
     },
     {
       "slug": "unit18",
@@ -147,7 +147,7 @@
       "heading": "Unit 18",
       "shortLabel": "Unit 18",
       "topic": "Unit 18",
-      "released": "2026-12-14"
+      "released": "2026-12-21"
     },
     {
       "slug": "unit19",
@@ -155,7 +155,7 @@
       "heading": "Unit 19",
       "shortLabel": "Unit 19",
       "topic": "Unit 19",
-      "released": "2026-12-17"
+      "released": "2026-12-28"
     },
     {
       "slug": "unit20",
@@ -163,7 +163,47 @@
       "heading": "Unit 20",
       "shortLabel": "Unit 20",
       "topic": "Unit 20",
-      "released": "2026-12-21"
+      "released": "2027-01-04"
+    },
+    {
+      "slug": "unit21",
+      "kid": "Ian",
+      "heading": "Unit 21",
+      "shortLabel": "Unit 21",
+      "topic": "Unit 21",
+      "released": "2027-01-11"
+    },
+    {
+      "slug": "unit22",
+      "kid": "Ian",
+      "heading": "Unit 22",
+      "shortLabel": "Unit 22",
+      "topic": "Unit 22",
+      "released": "2027-01-18"
+    },
+    {
+      "slug": "unit23",
+      "kid": "Ian",
+      "heading": "Unit 23",
+      "shortLabel": "Unit 23",
+      "topic": "Unit 23",
+      "released": "2027-01-25"
+    },
+    {
+      "slug": "unit24",
+      "kid": "Ian",
+      "heading": "Unit 24",
+      "shortLabel": "Unit 24",
+      "topic": "Unit 24",
+      "released": "2027-02-01"
+    },
+    {
+      "slug": "unit25",
+      "kid": "Ian",
+      "heading": "Unit 25",
+      "shortLabel": "Unit 25",
+      "topic": "Unit 25",
+      "released": "2027-02-08"
     }
   ],
   "boxes": {

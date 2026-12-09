@@ -1,0 +1,413 @@
+{
+  "unit": 25,
+  "title": "Unit 25",
+  "book_range": [
+    601,
+    625
+  ],
+  "shuffle_seed": 25,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "ignore",
+      "korean": "무시하다",
+      "test_korean": "무시하다",
+      "pos": "v.",
+      "no": 624
+    },
+    {
+      "number": 2,
+      "english": "cheat",
+      "korean": "속이다, 사기 치다",
+      "test_korean": "속이다, 사기 치다",
+      "pos": "v.",
+      "no": 608
+    },
+    {
+      "number": 3,
+      "english": "claim",
+      "korean": "주장 / 주장하다",
+      "test_korean": "주장; 주장하다",
+      "pos": "n./v.",
+      "no": 618
+    },
+    {
+      "number": 4,
+      "english": "data",
+      "korean": "자료, 데이터",
+      "test_korean": "자료, 데이터",
+      "pos": "n.",
+      "no": 603
+    },
+    {
+      "number": 5,
+      "english": "personal",
+      "korean": "개인의, 개인적인",
+      "test_korean": "개인의, 개인적인",
+      "pos": "adj.",
+      "no": 605
+    },
+    {
+      "number": 6,
+      "english": "pole",
+      "korean": "막대기, 기둥, 장대 / 극, 극지",
+      "test_korean": "막대기, 기둥, 장대; 극, 극지",
+      "pos": "n.",
+      "no": 611
+    },
+    {
+      "number": 7,
+      "english": "obvious",
+      "korean": "명백한, 분명한",
+      "test_korean": "명백한, 분명한",
+      "pos": "adj.",
+      "no": 614
+    },
+    {
+      "number": 8,
+      "english": "discover",
+      "korean": "발견하다",
+      "test_korean": "발견하다",
+      "pos": "v.",
+      "no": 606
+    },
+    {
+      "number": 9,
+      "english": "nationality",
+      "korean": "국적",
+      "test_korean": "국적",
+      "pos": "n.",
+      "no": 604
+    },
+    {
+      "number": 10,
+      "english": "picky",
+      "korean": "까다로운",
+      "test_korean": "까다로운",
+      "pos": "adj.",
+      "no": 612
+    },
+    {
+      "number": 11,
+      "english": "continuous",
+      "korean": "지속적인",
+      "test_korean": "지속적인",
+      "pos": "adj.",
+      "no": 625
+    },
+    {
+      "number": 12,
+      "english": "chat",
+      "korean": "잡담, 수다 / 이야기하다",
+      "test_korean": "잡담, 수다; 이야기하다",
+      "pos": "n./v.",
+      "no": 615
+    },
+    {
+      "number": 13,
+      "english": "lung",
+      "korean": "폐, 허파",
+      "test_korean": "폐, 허파",
+      "pos": "n.",
+      "no": 617
+    },
+    {
+      "number": 14,
+      "english": "suit",
+      "korean": "알맞다, 적합하다 / (복장이) 어울리다",
+      "test_korean": "알맞다, 적합하다; (복장이) 어울리다",
+      "pos": "v.",
+      "no": 623
+    },
+    {
+      "number": 15,
+      "english": "mummy",
+      "korean": "미라",
+      "test_korean": "미라",
+      "pos": "n.",
+      "no": 620
+    },
+    {
+      "number": 16,
+      "english": "slit",
+      "korean": "틈, 구멍",
+      "test_korean": "틈, 구멍",
+      "pos": "n.",
+      "no": 622
+    },
+    {
+      "number": 17,
+      "english": "perhaps",
+      "korean": "아마, 어쩌면",
+      "test_korean": "아마, 어쩌면",
+      "pos": "adv.",
+      "no": 619
+    },
+    {
+      "number": 18,
+      "english": "select",
+      "korean": "선택하다, 선발하다",
+      "test_korean": "선택하다, 선발하다",
+      "pos": "v.",
+      "no": 609
+    },
+    {
+      "number": 19,
+      "english": "appear",
+      "korean": "나타나다, 출현하다",
+      "test_korean": "나타나다, 출현하다",
+      "pos": "v.",
+      "no": 602
+    },
+    {
+      "number": 20,
+      "english": "scold",
+      "korean": "야단치다, 꾸짖다",
+      "test_korean": "야단치다, 꾸짖다",
+      "pos": "v.",
+      "no": 616
+    },
+    {
+      "number": 21,
+      "english": "apart",
+      "korean": "떨어져",
+      "test_korean": "떨어져",
+      "pos": "adv.",
+      "no": 621
+    },
+    {
+      "number": 22,
+      "english": "rare",
+      "korean": "희귀한",
+      "test_korean": "희귀한",
+      "pos": "adj.",
+      "no": 610
+    },
+    {
+      "number": 23,
+      "english": "record",
+      "korean": "기록 / (운동 경기 등의) 기록, 최우수 기록",
+      "test_korean": "기록; (운동 경기 등의) 기록, 최우수 기록",
+      "pos": "n.",
+      "no": 607
+    },
+    {
+      "number": 24,
+      "english": "cabin",
+      "korean": "오두막집",
+      "test_korean": "오두막집",
+      "pos": "n.",
+      "no": 601
+    },
+    {
+      "number": 25,
+      "english": "naughty",
+      "korean": "버릇없는, 말을 안 듣는",
+      "test_korean": "버릇없는, 말을 안 듣는",
+      "pos": "adj.",
+      "no": 613
+    }
+  ],
+  "words": [
+    {
+      "no": 601,
+      "english": "cabin",
+      "korean": "오두막집",
+      "card_korean": "오두막집",
+      "part-of-speech": "n.",
+      "emoji": "🛖"
+    },
+    {
+      "no": 602,
+      "english": "appear",
+      "korean": "나타나다, 출현하다",
+      "card_korean": "나타나다, 출현하다",
+      "part-of-speech": "v.",
+      "emoji": "👻"
+    },
+    {
+      "no": 603,
+      "english": "data",
+      "korean": "자료, 데이터",
+      "card_korean": "자료, 데이터",
+      "part-of-speech": "n.",
+      "emoji": "📊"
+    },
+    {
+      "no": 604,
+      "english": "nationality",
+      "korean": "국적",
+      "card_korean": "국적",
+      "part-of-speech": "n.",
+      "emoji": "🛂"
+    },
+    {
+      "no": 605,
+      "english": "personal",
+      "korean": "개인의, 개인적인",
+      "card_korean": "개인의, 개인적인",
+      "part-of-speech": "adj.",
+      "emoji": "👤"
+    },
+    {
+      "no": 606,
+      "english": "discover",
+      "korean": "발견하다",
+      "card_korean": "발견하다",
+      "part-of-speech": "v.",
+      "emoji": "🔭"
+    },
+    {
+      "no": 607,
+      "english": "record",
+      "korean": "기록 / (운동 경기 등의) 기록, 최우수 기록",
+      "card_korean": "기록; (운동 경기 등의) 기록, 최우수 기록",
+      "part-of-speech": "n.",
+      "emoji": "📋"
+    },
+    {
+      "no": 608,
+      "english": "cheat",
+      "korean": "속이다, 사기 치다",
+      "card_korean": "속이다, 사기 치다",
+      "part-of-speech": "v.",
+      "emoji": "🃏"
+    },
+    {
+      "no": 609,
+      "english": "select",
+      "korean": "선택하다, 선발하다",
+      "card_korean": "선택하다, 선발하다",
+      "part-of-speech": "v.",
+      "emoji": "👆"
+    },
+    {
+      "no": 610,
+      "english": "rare",
+      "korean": "희귀한",
+      "card_korean": "희귀한",
+      "part-of-speech": "adj.",
+      "emoji": "🦄"
+    },
+    {
+      "no": 611,
+      "english": "pole",
+      "korean": "막대기, 기둥, 장대 / 극, 극지",
+      "card_korean": "막대기, 기둥, 장대; 극, 극지",
+      "part-of-speech": "n.",
+      "emoji": "🐧"
+    },
+    {
+      "no": 612,
+      "english": "picky",
+      "korean": "까다로운",
+      "card_korean": "까다로운",
+      "part-of-speech": "adj.",
+      "emoji": "🥦"
+    },
+    {
+      "no": 613,
+      "english": "naughty",
+      "korean": "버릇없는, 말을 안 듣는",
+      "card_korean": "버릇없는, 말을 안 듣는",
+      "part-of-speech": "adj.",
+      "emoji": "😜"
+    },
+    {
+      "no": 614,
+      "english": "obvious",
+      "korean": "명백한, 분명한",
+      "card_korean": "명백한, 분명한",
+      "part-of-speech": "adj.",
+      "emoji": "💡"
+    },
+    {
+      "no": 615,
+      "english": "chat",
+      "korean": "잡담, 수다 / 이야기하다",
+      "card_korean": "잡담, 수다; 이야기하다",
+      "part-of-speech": "n./v.",
+      "emoji": "💬"
+    },
+    {
+      "no": 616,
+      "english": "scold",
+      "korean": "야단치다, 꾸짖다",
+      "card_korean": "야단치다, 꾸짖다",
+      "part-of-speech": "v.",
+      "emoji": "😠"
+    },
+    {
+      "no": 617,
+      "english": "lung",
+      "korean": "폐, 허파",
+      "card_korean": "폐, 허파",
+      "part-of-speech": "n.",
+      "emoji": "🫁"
+    },
+    {
+      "no": 618,
+      "english": "claim",
+      "korean": "주장 / 주장하다",
+      "card_korean": "주장; 주장하다",
+      "part-of-speech": "n./v.",
+      "emoji": "📣"
+    },
+    {
+      "no": 619,
+      "english": "perhaps",
+      "korean": "아마, 어쩌면",
+      "card_korean": "아마, 어쩌면",
+      "part-of-speech": "adv.",
+      "emoji": "🤔"
+    },
+    {
+      "no": 620,
+      "english": "mummy",
+      "korean": "미라",
+      "card_korean": "미라",
+      "part-of-speech": "n.",
+      "emoji": "🧟"
+    },
+    {
+      "no": 621,
+      "english": "apart",
+      "korean": "떨어져",
+      "card_korean": "떨어져",
+      "part-of-speech": "adv.",
+      "emoji": "↔️"
+    },
+    {
+      "no": 622,
+      "english": "slit",
+      "korean": "틈, 구멍",
+      "card_korean": "틈, 구멍",
+      "part-of-speech": "n.",
+      "emoji": "✂️"
+    },
+    {
+      "no": 623,
+      "english": "suit",
+      "korean": "알맞다, 적합하다 / (복장이) 어울리다",
+      "card_korean": "알맞다, 적합하다; (복장이) 어울리다",
+      "part-of-speech": "v.",
+      "emoji": "👔"
+    },
+    {
+      "no": 624,
+      "english": "ignore",
+      "korean": "무시하다",
+      "card_korean": "무시하다",
+      "part-of-speech": "v.",
+      "emoji": "🙉"
+    },
+    {
+      "no": 625,
+      "english": "continuous",
+      "korean": "지속적인",
+      "card_korean": "지속적인",
+      "part-of-speech": "adj.",
+      "emoji": "🔁"
+    }
+  ]
+}
