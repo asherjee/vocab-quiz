@@ -178,3 +178,70 @@ test("날짜 파싱: 한 자리 시간 허용", () => {
   assert.deepEqual(C.parseStamp("2026-12-08 8:07:50"), { day: "2026-12-08", time: "08:07" });
   assert.equal(C.parseStamp("12/08"), null);
 });
+
+// ---------- 생활 크레딧 ----------
+
+// setLife 결과를 장부에 반영 (취소 + 추가)
+function applyLife(entries, r) {
+  let nextId = Math.max(0, ...entries.map((e) => e.id || 0)) + 1;
+  const kept = entries.map((e) => (r.voidIds && r.voidIds.includes(e.id) ? { ...e, voided: true } : e));
+  return kept.concat(r.add.map((e) => ({ ...e, id: nextId++ })));
+}
+
+test("생활 크레딧: 항목별 계산과 수학 하루 최대 12", () => {
+  const day = "2026-12-10";
+  const r = C.setLife([], config, { name: "Joy", day, today: day, values: {
+    christina: "done", homework: "missed", math: 9, water: true, brace_school: true, brace_night: false } });
+  assert.equal(r.ok, true);
+  // +5 -10 +12(9쪽이지만 최대 12) +2 -3
+  assert.equal(r.total, 6);
+  assert.equal(r.add.length, 5);
+  assert.deepEqual(r.add.find((e) => e.item === "math").credits, 12);
+  assert.equal(C.lifeCredits(config.life.find((i) => i.id === "math"), 3), 6);
+});
+
+test("생활 크레딧: 같은 날 다시 저장하면 이전 기록을 바꾼다", () => {
+  const day = "2026-12-10";
+  let entries = [{ id: 1, name: "Ian", type: "earn", credits: 5, date: day, round: "Unit 15" }];
+  let r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "done", water: true } });
+  entries = applyLife(entries, r);
+  assert.equal(C.balance(entries, "Ian"), 12);
+  r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "skipped" } });
+  assert.equal(r.voidIds.length, 2);
+  entries = applyLife(entries, r);
+  assert.equal(C.balance(entries, "Ian"), 0);
+  assert.deepEqual(C.lifeDay(entries, "Ian", day).values, { christina: "skipped" });
+  // 그대로 다시 저장하면 아무것도 안 바뀜
+  r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "skipped" } });
+  assert.equal(r.add.length, 0);
+  // 생활 크레딧은 보석 상자 누적·오늘 시험 획득에 안 들어감
+  assert.equal(C.lifetimeEarned(entries, "Ian"), 5);
+  assert.equal(C.todayEarned(entries, "Ian", day), 5);
+});
+
+test("생활 크레딧: 잘못된 값·미래 날짜 거절, 차감은 잔액 아래로 갈 수 있음", () => {
+  assert.equal(C.setLife([], config, { name: "Joy", day: "2026-12-11", today: "2026-12-10", values: {} }).ok, false);
+  assert.equal(C.setLife([], config, { name: "Joy", day: "2026-12-10", values: { nope: true } }).ok, false);
+  assert.equal(C.setLife([], config, { name: "Joy", day: "2026-12-10", values: { christina: "maybe" } }).ok, false);
+  const r = C.setLife([], config, { name: "Joy", day: "2026-12-10", values: { homework: "missed" } });
+  assert.equal(r.ok, true);
+  assert.equal(r.balance, -10);
+});
+
+test("날짜별 요약: 시험·생활·조정·사용 나눠 합계", () => {
+  const entries = [
+    { name: "Joy", type: "earn", credits: 5, date: "2026-12-09", note: "DAY 35 1차" },
+    { name: "Joy", type: "bonus", credits: 3, date: "2026-12-09", note: "만점" },
+    { name: "Joy", type: "life", credits: -10, date: "2026-12-09", note: "전날 숙제 미완료" },
+    { name: "Joy", type: "spend", credits: -5, date: "2026-12-10", note: "게임 10분" },
+    { name: "Joy", type: "adjust", credits: 2, date: "2026-12-10", note: "보너스" },
+    { name: "Joy", type: "earn", credits: 5, date: "2026-12-10", voided: true },
+    { name: "Ian", type: "earn", credits: 5, date: "2026-12-10" },
+    { name: "Joy", type: "earn", credits: 5, date: "2026-10-01" },
+  ];
+  const d = C.dailySummary(entries, "Joy", { days: 30, today: "2026-12-10" });
+  assert.deepEqual(d.map((x) => [x.day, x.test, x.life, x.adjust, x.spend, x.net]), [
+    ["2026-12-10", 0, 0, 2, -5, -3],
+    ["2026-12-09", 8, -10, 0, 0, -2],
+  ]);
+});

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""영어 단어 시험 사이트 빌드 (GitHub Pages 정적 페이지).
+"""영어 단어 시험 사이트 빌드 (Cloudflare Worker 가 dist/ 를 정적 파일로 서빙).
 
   python3 build.py                 # content/ 기준으로 전체 다시 만들기 (결정적: 두 번 돌려도 같은 결과)
   python3 build.py add --from <폴더> --slug day36 --kid Joy \\
@@ -8,6 +8,8 @@
 원본: content/rounds.json, content/words/<slug>.json, content/icons/<slug>/
 템플릿: web/  ·  크레딧 규칙: engine/credit.js (assets/credit.js 로 복사)
 크레딧 계산과 기록은 Cloudflare Worker(worker/)가 한다. 이 사이트는 결과를 보내고 받은 값을 보여 줄 뿐이다.
+출력: dist/ (git 에 넣지 않음, `cd worker && npm run deploy` 가 올림)
+저장소 루트의 페이지들은 예전 GitHub Pages 주소를 새 주소(site_url)로 보내는 안내 페이지다.
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 WEB = ROOT / "web"
+SITE = ROOT / "dist"
 REVIEW_LABEL = "오늘의 복습"
 # 공개 config.json 에 넣는 필드 (그 밖의 설정은 사이트에 올리지 않는다)
 PUBLIC_FIELDS = ("api_url", "web3forms", "access_key", "kids", "rounds", "boxes")
@@ -171,13 +174,59 @@ def render_index(cfg: dict) -> str:
     return fill(template("index.html"), {"CARDS": "\n".join(cards)})
 
 
+def sync_tree(src: Path, dst: Path) -> None:
+    """src 를 dst 로 맞춘다 (바뀐 파일만 복사, src 에 없는 파일은 지움)."""
+    want = {p.relative_to(src) for p in src.rglob("*") if p.is_file()}
+    if dst.exists():
+        for p in sorted(dst.rglob("*"), reverse=True):
+            rel = p.relative_to(dst)
+            if p.is_file() and rel not in want:
+                p.unlink()
+            elif p.is_dir() and not any(p.iterdir()):
+                p.rmdir()
+    for rel in sorted(want):
+        a, b = src / rel, dst / rel
+        if not b.exists() or a.read_bytes() != b.read_bytes():
+            b.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(a, b)
+
+
+def redirect_page(site_url: str, rel: str) -> str:
+    """예전 GitHub Pages 주소 → 새 주소 (경로·쿼리 유지)."""
+    target = site_url.rstrip("/") + "/" + ("" if rel == "index.html" else rel.removesuffix("index.html"))
+    return f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주소가 바뀌었어요</title>
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace({json.dumps(site_url.rstrip("/"))} + location.pathname.replace(/^\/vocab-quiz/, "") + location.search + location.hash);</script>
+</head><body style="font-family:sans-serif;padding:24px">
+<p>단어 시험 주소가 바뀌었어요. <a href="{target}">새 주소로 가기</a></p>
+</body></html>
+"""
+
+
+def write_redirects(site_url: str, pages: list[str]) -> list[Path]:
+    out = []
+    for rel in pages + ["404.html"]:
+        path = ROOT / rel
+        write(path, redirect_page(site_url, "index.html" if rel == "404.html" else rel))
+        out.append(path)
+    return out
+
+
 def build_all() -> list[Path]:
     cfg = load_config()
     written: list[Path] = []
 
     def out(rel: str, text: str) -> None:
-        write(ROOT / rel, text)
-        written.append(ROOT / rel)
+        write(SITE / rel, text)
+        written.append(SITE / rel)
+
+    # 단어·아이콘 원본을 그대로 복사 (복습 화면이 content/words 를 읽고, 외우기 화면이 아이콘을 씀)
+    for sub in ("words", "icons"):
+        sync_tree(CONTENT / sub, SITE / "content" / sub)
+    out("robots.txt", "User-agent: *\nDisallow: /\n")
 
     # 공용 자산
     public = {k: cfg[k] for k in PUBLIC_FIELDS if k in cfg}
@@ -219,6 +268,9 @@ def build_all() -> list[Path]:
             kid, title=REVIEW_LABEL, slug="review", words=all_study, root="../", home="./",
             practice="review-practice.html", quiz="review.html", review=True))
         out(f"{kid['slug']}/index.html", render_kid(kid, rounds, counts))
+    if cfg.get("site_url"):
+        pages = sorted(str(p.relative_to(SITE)) for p in written if p.suffix == ".html")
+        write_redirects(cfg["site_url"], pages)
     return written
 
 

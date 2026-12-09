@@ -64,7 +64,18 @@ async function state(env) {
       reward: (CONFIG.boxes && CONFIG.boxes.rewards && CONFIG.boxes.rewards[k.name]) || null,
     })),
     entries: entries.slice(-300).reverse(),
+    life: {
+      items: CONFIG.life || [],
+      // 최근 14일 저장값 (날짜를 골라 고칠 수 있게)
+      days: Object.fromEntries(CONFIG.kids.map((k) => [k.name, Object.fromEntries(lastDays(day, 14).map((d) => [d, C.lifeDay(entries, k.name, d)]))])),
+    },
+    daily: Object.fromEntries(CONFIG.kids.map((k) => [k.name, C.dailySummary(entries, k.name, { days: 60, today: day })])),
   };
+}
+
+function lastDays(day, n) {
+  const t = Date.parse(`${day}T00:00:00Z`);
+  return Array.from({ length: n }, (_, i) => new Date(t - i * 86400000).toISOString().slice(0, 10));
 }
 
 async function action(body, email, env) {
@@ -94,6 +105,12 @@ async function action(body, email, env) {
         const slugs = new Set(C.kidRounds(CONFIG, name).map((r) => r.slug));
         if (!parts.length || parts.some((p) => p.some((s) => !slugs.has(s)))) return { ok: false, reason: "복습 회차를 확인해 주세요.", add: [] };
         return { ok: true, reason: "오늘의 복습을 지정했어요.", add: [C.marker("review_override", { ...stamp, parts })] };
+      }
+      case "life_set": {
+        const days = lastDays(day, 14);
+        if (!days.includes(body.day)) return { ok: false, reason: "최근 14일 안의 날짜만 고칠 수 있어요.", add: [] };
+        const r = C.setLife(entries, CONFIG, { name, day: body.day, values: body.values || {}, time, actor: email, today: day });
+        return r.ok ? r : { ...r, add: [] };
       }
       case "void": {
         const target = entries.find((e) => e.id === Number(body.id) && !e.voided);

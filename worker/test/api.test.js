@@ -131,3 +131,31 @@ describe("관리", () => {
     expect(JSON.parse(row.body).length).toBeGreaterThan(0);
   });
 });
+
+describe("생활 크레딧·일별 기록", () => {
+  it("날짜별로 저장하고 다시 저장하면 바뀌며, 일별 요약에 나뉘어 보인다", async () => {
+    const { day } = seoulParts();
+    let r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day,
+      values: { christina: "done", math: 4, water: true } });
+    expect(r.ok).toBe(true);
+    expect(r.balance).toBe(15); // 5 + 8 + 2
+    r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day, values: { christina: "skipped" } });
+    expect(r.balance).toBe(-5);
+    await submit({});
+    const st = await admin("/admin/api/state");
+    expect(st.life.items.length).toBeGreaterThan(0);
+    expect(st.life.days.Joy[day].values).toEqual({ christina: "skipped" });
+    const d = st.daily.Joy.find((x) => x.day === day);
+    expect([d.test, d.life, d.net]).toEqual([8, -5, 3]);
+    // 생활 크레딧은 아이 화면 "오늘 획득"·상자 누적에 안 들어감
+    const s = await status("joy");
+    expect([s.status.balance, s.status.today, s.status.box.earned]).toEqual([3, 8, 8]);
+  });
+
+  it("미래·오래된 날짜와 모르는 항목은 거절", async () => {
+    expect((await admin("/admin/api/action", { action: "life_set", name: "Ian", day: "2099-01-01", values: { water: true } })).ok).toBe(false);
+    expect((await admin("/admin/api/action", { action: "life_set", name: "Ian", day: "2020-01-01", values: { water: true } })).ok).toBe(false);
+    const { day } = seoulParts();
+    expect((await admin("/admin/api/action", { action: "life_set", name: "Ian", day, values: { nope: true } })).ok).toBe(false);
+  });
+});

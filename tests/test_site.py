@@ -40,22 +40,23 @@ class SiteTest(unittest.TestCase):
             self.assertNotIn('"icon"', text, p)
 
     def test_answer_inputs_disable_suggestions(self):
-        text = (ROOT / "quizzes" / "day35.html").read_text(encoding="utf-8")
+        text = (build.SITE / "quizzes" / "day35.html").read_text(encoding="utf-8")
         for attr in ('"autocomplete", "off"', '"autocorrect", "off"', '"autocapitalize", "off"',
                      '"spellcheck", "false"', '"data-gramm", "false"', '"data-enable-grammarly", "false"'):
             self.assertIn(attr, text)
 
     def test_practice_and_study_flags(self):
-        practice = (ROOT / "quizzes" / "day35-practice.html").read_text(encoding="utf-8")
+        practice = (build.SITE / "quizzes" / "day35-practice.html").read_text(encoding="utf-8")
         self.assertIn('"practice":true', practice)
-        official = (ROOT / "quizzes" / "day35.html").read_text(encoding="utf-8")
+        official = (build.SITE / "quizzes" / "day35.html").read_text(encoding="utf-8")
         self.assertIn('"practice":false', official)
         for p in self.pages:
             if p.name == "study.html" or p.name == "review-study.html":
                 self.assertNotIn("submitResult", p.read_text(encoding="utf-8"), p)
 
     def test_no_private_or_old_endpoints(self):
-        for p in list(ROOT.glob("*.html")) + list(ROOT.glob("*/*.html")) + list(ROOT.glob("*/*/*.html")) + list((ROOT / "assets").glob("*")):
+        site = build.SITE
+        for p in list(site.glob("*.html")) + list(site.glob("*/*.html")) + list(site.glob("*/*/*.html")) + list((site / "assets").glob("*")):
             if "node_modules" in p.parts or "worker" in p.parts:
                 continue
             text = p.read_text(encoding="utf-8")
@@ -69,7 +70,7 @@ class SiteTest(unittest.TestCase):
                 if ref.startswith(("http", "mailto")) or "' +" in ref or ref.endswith("/") and (p.parent / ref).is_dir():
                     continue
                 target = (p.parent / ref).resolve()
-                self.assertTrue(target.exists(), f"{p.relative_to(ROOT)} → {ref}")
+                self.assertTrue(target.exists(), f"{p.relative_to(build.SITE)} → {ref}")
 
     def test_no_placeholders_left(self):
         for p in self.pages:
@@ -77,7 +78,7 @@ class SiteTest(unittest.TestCase):
 
     def test_config_is_public_subset(self):
         import json
-        cfg = json.loads((ROOT / "assets" / "config.json").read_text(encoding="utf-8"))
+        cfg = json.loads((build.SITE / "assets" / "config.json").read_text(encoding="utf-8"))
         self.assertEqual(set(cfg) - set(build.PUBLIC_FIELDS), set())
         self.assertNotIn("email", cfg)
 
@@ -85,6 +86,19 @@ class SiteTest(unittest.TestCase):
         r = subprocess.run(["node", "--test", *map(str, (ROOT / "engine").glob("*.test.mjs"))],
                            capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+
+
+class RedirectTest(unittest.TestCase):
+    def test_old_github_pages_addresses_redirect(self):
+        import json
+        site_url = json.loads((ROOT / "content" / "rounds.json").read_text(encoding="utf-8"))["site_url"]
+        built = sorted(str(p.relative_to(build.SITE)) for p in build.build_all() if p.suffix == ".html")
+        for rel in built + ["404.html"]:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn(site_url, text, rel)
+            self.assertIn("location.replace", text, rel)
+        self.assertIn(f'url={site_url}/joy/"', (ROOT / "joy" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f'url={site_url}/quizzes/day35.html"', (ROOT / "quizzes" / "day35.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
   "web3forms": "https://api.web3forms.com/submit",
   "access_key": "54b35d3b-4e52-4630-808e-f6dc9e3220b0",
   "api_url": "",
+  "site_url": "https://vocab.asherjee.workers.dev",
   "kids": [
     {
       "name": "Joy",
@@ -75,5 +76,67 @@
         "short": "포켓몬 카드 3팩"
       }
     }
-  }
+  },
+  "life": [
+    {
+      "id": "christina",
+      "label": "크리스티나 수업",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "done",
+          "label": "함",
+          "credits": 5
+        },
+        {
+          "value": "skipped",
+          "label": "안함",
+          "credits": -5
+        }
+      ]
+    },
+    {
+      "id": "homework",
+      "label": "전날 숙제",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "done",
+          "label": "완료",
+          "credits": 5
+        },
+        {
+          "value": "missed",
+          "label": "미완료",
+          "credits": -10
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "label": "수학",
+      "kind": "count",
+      "unit": "페이지",
+      "per": 2,
+      "max": 12
+    },
+    {
+      "id": "water",
+      "label": "물을 스스로 떠먹음",
+      "kind": "check",
+      "credits": 2
+    },
+    {
+      "id": "brace_school",
+      "label": "교정기 안 끼우고 학교 감",
+      "kind": "check",
+      "credits": -3
+    },
+    {
+      "id": "brace_night",
+      "label": "22시 이전에 교정기 안 끼움",
+      "kind": "check",
+      "credits": -3
+    }
+  ]
 }

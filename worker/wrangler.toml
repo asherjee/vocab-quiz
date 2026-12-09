@@ -1,15 +1,19 @@
-name = "vocab-api"
+name = "vocab"            # https://vocab.asherjee.workers.dev : 아이들 사이트 + API
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+# 사이트 정적 파일 (python3 build.py 가 만든 dist/). 파일이 없는 경로(/api/*, /admin)는 Worker 코드로 간다.
+[assets]
+directory = "../dist"
 
 [triggers]
 crons = ["0 15 * * *"]   # 매일 00:00 KST 백업
 
 [vars]
 ENVIRONMENT = "production"
-ALLOWED_ORIGINS = "https://asherjee.github.io"
+ALLOWED_ORIGINS = ""   # 사이트와 API 가 같은 주소라 CORS 불필요
 ADMIN_EMAILS = "tommy.harkor@gmail.com,asherjee@gmail.com"
 ACCESS_TEAM_DOMAIN = ""   # 비워 둠: 관리는 vocab-admin 에서
 ACCESS_AUD = ""

@@ -17,6 +17,7 @@ export const RULES = Object.freeze({
 
 export const REVIEW_LABEL = "오늘의 복습";
 const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen"]);
+export const LIFE_TYPE = "life";
 
 // ---------- 날짜 ----------
 
@@ -363,4 +364,88 @@ export function kidStatus(entries, config, name, day) {
     name, day, balance: balance(entries, name), today: todayEarned(entries, name, day),
     slotsLeft, rounds, review, box: boxProgress(entries, name, step),
   };
+}
+
+// ---------- 생활 크레딧 (부모가 날마다 체크) ----------
+// config.life: [{id, label, kind:"check"|"choice"|"count", credits | options[{value,label,credits}] | per,max,unit, kids?}]
+// 한 아이·한 날짜의 생활 항목은 저장할 때마다 통째로 바뀐다(이전 항목은 취소하고 새로 기록).
+// 생활 크레딧은 잔액에만 들어가고, 보석 상자 누적·"오늘 획득"(시험)에는 넣지 않는다.
+// 차감으로 잔액이 0 아래가 될 수 있다(빚). 사용(spend)은 여전히 잔액 안에서만.
+
+export function lifeItems(config, name) {
+  return (config.life || []).filter((i) => !Array.isArray(i.kids) || i.kids.includes(name));
+}
+
+// 항목 하나의 값 → 크레딧. 값이 비었거나 잘못되면 null.
+export function lifeCredits(item, value) {
+  if (value == null || value === "" || value === false) return null;
+  if (item.kind === "check") return value === true ? Number(item.credits) || 0 : null;
+  if (item.kind === "choice") {
+    const opt = (item.options || []).find((o) => o.value === value);
+    return opt ? Number(opt.credits) || 0 : null;
+  }
+  if (item.kind === "count") {
+    const n = Number(value);
+    if (!Number.isInteger(n) || n <= 0 || n > 100) return null;
+    const c = n * (Number(item.per) || 0);
+    return item.max != null ? Math.min(c, Number(item.max)) : c;
+  }
+  return null;
+}
+
+function lifeNote(item, value) {
+  if (item.kind === "check") return item.label;
+  if (item.kind === "choice") return `${item.label} ${(item.options.find((o) => o.value === value) || {}).label || value}`;
+  return `${item.label} ${value}${item.unit || ""}`;
+}
+
+// 그날 저장된 생활 항목: {values:{id:value}, total, ids:[entry id]}
+export function lifeDay(entries, name, day) {
+  const rows = live(entries).filter((e) => e.type === LIFE_TYPE && e.name === name && e.date === day);
+  const values = {};
+  for (const e of rows) values[e.item] = e.value;
+  return { values, total: rows.reduce((s, e) => s + (Number(e.credits) || 0), 0), ids: rows.map((e) => e.id).filter((x) => x != null) };
+}
+
+// 저장: values {id: true | "done" | 3 ...}. 반환 {ok, reason, add, voidIds, balance, total}
+export function setLife(entries, config, { name, day, values, time = "00:00", actor = "", today = null }) {
+  const items = lifeItems(config, name);
+  const bal = balance(entries, name);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(day || ""))) return { ok: false, reason: "날짜를 확인해 주세요.", add: [], balance: bal };
+  if (today && day > today) return { ok: false, reason: "앞으로의 날짜는 기록할 수 없어요.", add: [], balance: bal };
+  const known = new Map(items.map((i) => [i.id, i]));
+  const add = [];
+  for (const [id, value] of Object.entries(values || {})) {
+    const item = known.get(id);
+    if (!item) return { ok: false, reason: `알 수 없는 항목: ${id}`, add: [], balance: bal };
+    if (value == null || value === "" || value === false || value === 0) continue;
+    const credits = lifeCredits(item, value);
+    if (credits == null) return { ok: false, reason: `${item.label} 값을 확인해 주세요.`, add: [], balance: bal };
+    add.push({ name, type: LIFE_TYPE, date: day, datetime: `${day} ${time}`, actor, item: id, value, credits, note: lifeNote(item, value) });
+  }
+  const prev = lifeDay(entries, name, day);
+  const total = add.reduce((s, e) => s + e.credits, 0);
+  const same = JSON.stringify(Object.entries(prev.values).sort()) === JSON.stringify(add.map((e) => [e.item, e.value]).sort());
+  if (same) return { ok: true, reason: "바뀐 것이 없어요.", add: [], voidIds: [], balance: bal, total };
+  const after = bal - prev.total + total;
+  return { ok: true, reason: `${name} ${day} 생활 크레딧 ${total > 0 ? "+" : ""}${total} 저장했어요.`, add, voidIds: prev.ids, balance: after, total };
+}
+
+// ---------- 날짜별 요약 ----------
+// 반환: [{day, test, life, adjust, spend, net, items:[{note, credits, type}]}] (최근 날짜 먼저)
+export function dailySummary(entries, name, { days = 30, today = seoulParts().day } = {}) {
+  const from = new Date(Date.parse(`${today}T00:00:00Z`) - (days - 1) * 86400000).toISOString().slice(0, 10);
+  const byDay = new Map();
+  for (const e of live(entries)) {
+    if (e.name !== name || e.date < from || e.date > today) continue;
+    const c = Number(e.credits) || 0;
+    if (!c) continue;
+    const d = byDay.get(e.date) || { day: e.date, test: 0, life: 0, adjust: 0, spend: 0, net: 0, items: [] };
+    const key = e.type === "earn" || e.type === "bonus" ? "test" : e.type === LIFE_TYPE ? "life" : e.type === "spend" ? "spend" : "adjust";
+    d[key] += c;
+    d.net += c;
+    d.items.push({ type: key, note: e.note || e.type, credits: c, time: String(e.datetime || "").slice(11, 16) });
+    byDay.set(e.date, d);
+  }
+  return [...byDay.values()].sort((a, b) => (a.day < b.day ? 1 : -1));
 }

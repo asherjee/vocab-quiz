@@ -12,7 +12,7 @@ export function loadConfig() {
   return configPromise;
 }
 
-// API 주소: ?api=… 로 열면 그 값을 이 탭에서 계속 쓴다(로컬 테스트용), 아니면 설정값.
+// API 주소: ?api=… 로 열면 그 값을 이 탭에서 계속 쓴다(로컬 테스트용), 아니면 설정값, 그것도 없으면 같은 주소.
 export async function apiBase() {
   try {
     const q = new URLSearchParams(location.search).get("api");
@@ -21,7 +21,8 @@ export async function apiBase() {
     if (saved) return saved;
   } catch (err) { /* 저장소 막힘: 설정값 사용 */ }
   const cfg = await loadConfig();
-  return String(cfg.api_url || "").replace(/\/+$/, "");
+  // 비어 있으면 같은 주소(사이트와 API 를 한 Worker 가 같이 서빙)
+  return String(cfg.api_url || location.origin).replace(/\/+$/, "");
 }
 
 export const today = () => seoulParts().day;
@@ -116,8 +117,9 @@ async function postMail(cfg, body) {
   if (data && data.success === false) throw new Error(data.message || "mail");
 }
 
-// ?api= 로 다른 서버를 쓰는 테스트 중에는 보호자에게 메일을 보내지 않는다
+// 로컬 실행이나 ?api= 로 다른 서버를 쓰는 테스트 중에는 보호자에게 메일을 보내지 않는다
 function testMode() {
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return true;
   try { return !!(new URLSearchParams(location.search).get("api") || sessionStorage.getItem("vq-api")); } catch (err) { return false; }
 }
 

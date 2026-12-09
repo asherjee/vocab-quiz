@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>단어시험 관리</title>
+<title>크레딧 관리</title>
 <style>
   :root { --navy:#1F3A5F; --paper:#F6F8FB; --card:#fff; --line:#DDE3EA; --ok:#1E7F4F; --bad:#B23B32; --gold:#E3B341; --muted:#5B6B7D; }
   * { box-sizing: border-box; }
@@ -38,14 +38,93 @@
   .table-wrap { overflow-x:auto; }
   #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#14202E; color:#fff; padding:10px 16px; border-radius:10px; display:none; max-width:90vw; }
   #toast.bad { background:var(--bad); }
+  nav.tabs { background:var(--navy); padding:0 12px; display:flex; gap:4px; overflow-x:auto; }
+  nav.tabs a { color:#C9D6E6; text-decoration:none; padding:10px 14px; font-weight:700; border-bottom:3px solid transparent; white-space:nowrap; }
+  nav.tabs a.on { color:#fff; border-bottom-color:var(--gold); }
+  .pane[hidden] { display:none; }
+  /* 생활 크레딧 */
+  .life-grid { display:grid; gap:16px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .item { padding:10px 0; border-bottom:1px solid var(--line); }
+  .item:last-child { border-bottom:0; }
+  .item .lbl { font-weight:700; display:flex; justify-content:space-between; gap:8px; }
+  .item .val { font-weight:800; white-space:nowrap; }
+  .val.pos { color:var(--ok); } .val.neg { color:var(--bad); } .val.zero { color:#AAB4C0; }
+  .seg { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
+  .seg button { background:#fff; color:var(--navy); border-color:var(--line); font-weight:600; padding:8px 12px; min-width:64px; }
+  .seg button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .seg button.on.neg { background:var(--bad); border-color:var(--bad); }
+  .seg button.on.pos { background:var(--ok); border-color:var(--ok); }
+  .stepper { display:flex; gap:6px; align-items:center; margin-top:6px; }
+  .stepper button { min-width:44px; background:#fff; color:var(--navy); border-color:var(--line); }
+  .stepper output { min-width:70px; text-align:center; font-weight:700; }
+  .seg .short { display:none; }
+  .seg small { font-size:inherit; }
+  .hint { margin-top:4px; }
+  .life-total { font-size:1.1rem; font-weight:800; margin-top:10px; }
+  .savebar { position:sticky; bottom:0; background:var(--paper); padding:10px 0; display:flex; gap:10px; align-items:center; justify-content:flex-end; }
+  .dirty { color:var(--bad); font-weight:700; }
+  /* 일별 기록 */
+  td.day { white-space:nowrap; font-weight:700; }
+  .net { font-weight:800; font-size:1.05rem; }
+  .parts { color:var(--muted); font-size:.82rem; }
+  details.dd summary { font-weight:400; margin:0; list-style:none; cursor:pointer; }
+  details.dd summary::-webkit-details-marker { display:none; }
+  .dd ul { margin:6px 0 0; padding-left:18px; font-size:.85rem; }
+
+  @media (max-width: 640px) {
+    /* 휴대폰에서도 Joy | Ian 두 칸 유지: 버튼을 작게 */
+    main { padding:10px; }
+    .life-grid { gap:8px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .life-grid .card { padding:10px; }
+    .life-grid .card h2 { font-size:1.05rem; }
+    .item .lbl { font-size:.88rem; }
+    .seg { gap:4px; flex-wrap:nowrap; }
+    .seg button { min-width:0; flex:1 1 0; padding:6px 2px; font-size:.78rem; line-height:1.2; }
+    .seg .full { display:none; } .seg .short { display:inline; }
+    .seg small { display:block; }
+    .stepper { gap:4px; }
+    .stepper button { min-width:0; flex:1 1 0; padding:6px; }
+    .stepper output { min-width:0; flex:1.4 1 0; font-size:.88rem; }
+    .hint { font-size:.72rem; }
+    .life-total { font-size:.95rem; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>단어시험 관리</h1>
+  <h1>크레딧 관리</h1>
   <small id="who"></small>
 </header>
-<main>
+<nav class="tabs">
+  <a href="#vocab" data-tab="vocab">단어시험</a>
+  <a href="#life" data-tab="life">생활 크레딧</a>
+  <a href="#daily" data-tab="daily">일별 기록</a>
+</nav>
+
+<main class="pane" id="pane-life" hidden>
+  <section class="card">
+    <div class="row" style="margin-top:0;justify-content:space-between">
+      <h2 style="margin:0">생활 크레딧</h2>
+      <label>날짜 <select id="lifeDay"></select></label>
+    </div>
+    <p class="muted">날마다 해당하는 항목만 고르고 저장하세요. 같은 날짜를 다시 저장하면 그날 기록이 바뀌어요. 생활 크레딧은 잔액에만 들어가고 보석 상자 누적에는 안 들어가요. 차감으로 잔액이 0 아래가 될 수 있어요.</p>
+  </section>
+  <div class="life-grid" id="lifeGrid"></div>
+  <div class="savebar"><span id="lifeDirty" class="dirty"></span><button id="lifeReset" class="ghost" type="button">되돌리기</button><button id="lifeSave" type="button">저장</button></div>
+</main>
+
+<main class="pane" id="pane-daily" hidden>
+  <section class="card">
+    <h2>일별 기록</h2>
+    <p class="muted">최근 60일, 크레딧이 바뀐 날만 보여요. 날짜 칸을 누르면 자세한 내역이 나와요.</p>
+    <div class="table-wrap"><table>
+      <thead id="dailyHead"></thead>
+      <tbody id="dailyBody"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<main class="pane" id="pane-vocab">
   <div class="kids" id="kids"></div>
 
   <section class="card">
@@ -156,7 +235,7 @@ function renderLog() {
     const what = [e.note || e.type, e.wrong_words && e.wrong_words.length ? "오답: " + e.wrong_words.join(", ") : "", e.actor ? "by " + e.actor : ""]
       .filter(Boolean).map(esc).join("<br><span class=muted>") + (e.wrong_words?.length || e.actor ? "</span>" : "");
     const c = Number(e.credits) || 0;
-    const canVoid = !e.voided && ["earn","bonus","spend","adjust","box_given","studied","reopen","review_override"].includes(e.type);
+    const canVoid = !e.voided && ["earn","bonus","spend","adjust","life","box_given","studied","reopen","review_override"].includes(e.type);
     return `<tr class="${e.voided ? "voided" : ""}"><td>${esc(e.datetime || e.date)}</td><td>${esc(e.name)}</td><td>${what}</td>
       <td class="num">${c > 0 ? "+" + c : c || ""}</td>
       <td>${canVoid ? `<button class="ghost" data-void="${e.id}" data-name="${esc(e.name)}">취소</button>` : ""}</td></tr>`;
@@ -174,6 +253,138 @@ async function load() {
   if (f.options.length === 1) r.kids.forEach((k) => f.add(new Option(k.name, k.name)));
   $("#importBox").hidden = r.entries.length > 0;
   renderLog();
+  renderLife();
+  renderDaily();
+}
+
+// ---------- 탭 ----------
+function showTab() {
+  const tab = (location.hash || "#vocab").slice(1);
+  document.querySelectorAll("nav.tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+  document.querySelectorAll("main.pane").forEach((m) => { m.hidden = m.id !== "pane-" + tab; });
+}
+window.addEventListener("hashchange", showTab);
+
+// ---------- 생활 크레딧 ----------
+// L.edit = {Joy:{id:value}, Ian:{...}} 편집 중인 값. 서버값과 다르면 "저장 안 함" 표시.
+const L = { day: null, edit: null, savedKey: null };
+const sign = (n) => (n > 0 ? "+" + n : String(n));
+const cls = (n) => (n > 0 ? "pos" : n < 0 ? "neg" : "zero");
+
+function itemCredits(item, v) {
+  if (v == null || v === "" || v === false || v === 0) return 0;
+  if (item.kind === "check") return v === true ? item.credits : 0;
+  if (item.kind === "choice") return ((item.options || []).find((o) => o.value === v) || {}).credits || 0;
+  if (item.kind === "count") { const c = v * (item.per || 0); return item.max != null ? Math.min(c, item.max) : c; }
+  return 0;
+}
+const savedValues = (name) => ((S.life.days[name] || {})[L.day] || { values: {} }).values;
+const clean = (vals) => JSON.stringify(Object.entries(vals).filter(([, v]) => v !== null && v !== "" && v !== false && v !== 0).sort());
+const isDirty = () => S && L.edit && S.kids.some((k) => clean(L.edit[k.name] || {}) !== clean(savedValues(k.name)));
+
+function lifeDayOptions() {
+  const sel = $("#lifeDay");
+  const days = Object.keys(S.life.days[S.kids[0].name] || {});
+  const label = (d, i) => `${d.slice(5).replace("-", "/")} (${"일월화수목금토"[new Date(d + "T00:00:00Z").getUTCDay()]})${i === 0 ? " 오늘" : i === 1 ? " 어제" : ""}`;
+  if (sel.options.length !== days.length || sel.options[0]?.value !== days[0]) {
+    const cur = sel.value;
+    sel.innerHTML = days.map((d, i) => `<option value="${d}">${label(d, i)}</option>`).join("");
+    sel.value = days.includes(cur) ? cur : days[0];
+  }
+  return sel.value;
+}
+
+function renderLife() {
+  const day = lifeDayOptions();
+  // 날짜가 바뀌었거나 편집 중이 아니면 서버값으로 다시 채운다 (편집 중 30초 새로고침에 덮이지 않게)
+  if (L.day !== day || !isDirty()) {
+    L.day = day;
+    L.edit = Object.fromEntries(S.kids.map((k) => [k.name, { ...savedValues(k.name) }]));
+  }
+  $("#lifeGrid").innerHTML = S.kids.map((k) => lifeColumn(k)).join("");
+  $("#lifeDirty").textContent = isDirty() ? "저장 안 한 변경이 있어요" : "";
+  $("#lifeSave").disabled = !isDirty();
+}
+
+function lifeColumn(k) {
+  const vals = L.edit[k.name] || {};
+  const items = S.life.items.filter((i) => !i.kids || i.kids.includes(k.name));
+  const total = items.reduce((s, i) => s + itemCredits(i, vals[i.id]), 0);
+  const rows = items.map((i) => {
+    const v = vals[i.id];
+    const c = itemCredits(i, v);
+    let ctl = "";
+    if (i.kind === "check") {
+      ctl = `<div class="seg"><button type="button" data-life="${esc(k.name)}" data-id="${i.id}" data-v="" class="${v ? "" : "on"}"><span class="full">아님</span><span class="short">–</span></button>
+        <button type="button" data-life="${esc(k.name)}" data-id="${i.id}" data-v="true" class="${v ? "on " + cls(i.credits) : ""}">그랬음 <small>${sign(i.credits)}</small></button></div>`;
+    } else if (i.kind === "choice") {
+      ctl = `<div class="seg"><button type="button" data-life="${esc(k.name)}" data-id="${i.id}" data-v="" class="${v ? "" : "on"}"><span class="full">기록 안 함</span><span class="short">–</span></button>` +
+        i.options.map((o) => `<button type="button" data-life="${esc(k.name)}" data-id="${i.id}" data-v="${esc(o.value)}" class="${v === o.value ? "on " + cls(o.credits) : ""}">${esc(o.label)} <small>${sign(o.credits)}</small></button>`).join("") + "</div>";
+    } else if (i.kind === "count") {
+      const n = Number(v) || 0;
+      ctl = `<div class="stepper"><button type="button" data-step="-1" data-life="${esc(k.name)}" data-id="${i.id}">−</button>
+        <output>${n}${esc(i.unit || "")}</output>
+        <button type="button" data-step="1" data-life="${esc(k.name)}" data-id="${i.id}">+</button></div>
+        <div class="muted hint">${esc(i.unit || "개")}당 ${sign(i.per)}${i.max != null ? ", 하루 최대 " + i.max : ""}</div>`;
+    }
+    return `<div class="item"><div class="lbl"><span>${esc(i.label)}</span><span class="val ${cls(c)}">${c ? sign(c) : "–"}</span></div>${ctl}</div>`;
+  }).join("");
+  const saved = ((S.life.days[k.name] || {})[L.day] || { total: 0 }).total;
+  return `<section class="card"><h2>${esc(k.name)} <span class="muted">잔액 ${k.balance}</span></h2>${rows}
+    <div class="life-total">이 날 합계 <span class="${cls(total)}">${sign(total)}</span>
+    ${total !== saved ? `<span class="muted">(저장된 값 ${sign(saved)})</span>` : ""}</div></section>`;
+}
+
+$("#lifeGrid").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-life]");
+  if (!b) return;
+  const vals = L.edit[b.dataset.life];
+  const item = S.life.items.find((i) => i.id === b.dataset.id);
+  if (b.dataset.step) {
+    const n = Math.max(0, (Number(vals[item.id]) || 0) + Number(b.dataset.step));
+    if (n) vals[item.id] = n; else delete vals[item.id];
+  } else if (b.dataset.v === "") delete vals[item.id];
+  else vals[item.id] = item.kind === "check" ? true : b.dataset.v;
+  renderLife();
+});
+$("#lifeDay").addEventListener("change", () => {
+  if (isDirty() && !confirm("저장 안 한 변경이 있어요. 날짜를 바꿀까요?")) { $("#lifeDay").value = L.day; return; }
+  L.day = null; renderLife();
+});
+$("#lifeReset").addEventListener("click", () => { L.day = null; renderLife(); });
+$("#lifeSave").addEventListener("click", async () => {
+  const msgs = [];
+  let bad = false;
+  $("#lifeSave").disabled = true;
+  for (const k of S.kids) {
+    const vals = L.edit[k.name] || {};
+    if (clean(vals) === clean(savedValues(k.name))) continue;
+    const r = await api("/admin/api/action", { action: "life_set", name: k.name, day: L.day, values: vals });
+    msgs.push(r.reason || (r.ok ? "저장" : "실패"));
+    if (!r.ok) bad = true;
+  }
+  toast(msgs.join(" · ") || "바뀐 것이 없어요.", bad);
+  L.day = null;
+  await load();
+});
+window.addEventListener("beforeunload", (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------- 일별 기록 ----------
+function renderDaily() {
+  const names = S.kids.map((k) => k.name);
+  const days = [...new Set(names.flatMap((n) => (S.daily[n] || []).map((d) => d.day)))].sort().reverse();
+  $("#dailyHead").innerHTML = `<tr><th>날짜</th>${names.map((n) => `<th>${esc(n)}</th>`).join("")}</tr>`;
+  const part = (d) => [["시험", d.test], ["생활", d.life], ["조정", d.adjust], ["사용", d.spend]]
+    .filter(([, v]) => v).map(([k, v]) => `${k} ${sign(v)}`).join(" · ");
+  const cell = (n, day) => {
+    const d = (S.daily[n] || []).find((x) => x.day === day);
+    if (!d) return `<td class="muted">–</td>`;
+    const list = d.items.map((it) => `<li>${esc(it.time ? it.time + " " : "")}${esc(it.note)} <b class="${cls(it.credits)}">${sign(it.credits)}</b></li>`).join("");
+    return `<td><details class="dd"><summary><span class="net ${cls(d.net)}">${sign(d.net)}</span><div class="parts">${part(d)}</div></summary><ul>${list}</ul></details></td>`;
+  };
+  const wd = (d) => "일월화수목금토"[new Date(d + "T00:00:00Z").getUTCDay()];
+  $("#dailyBody").innerHTML = days.map((day) => `<tr><td class="day">${day.slice(5).replace("-", "/")} (${wd(day)})</td>${names.map((n) => cell(n, day)).join("")}</tr>`).join("")
+    || `<tr><td colspan="${names.length + 1}" class="muted">기록이 없어요.</td></tr>`;
 }
 
 document.addEventListener("click", (ev) => {
@@ -214,6 +425,7 @@ $("#importBtn").addEventListener("click", async () => {
   if (r.ok) load();
 });
 
+showTab();
 load();
 setInterval(() => { if (document.visibilityState === "visible") load(); }, 30000);
 </script>
