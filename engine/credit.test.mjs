@@ -129,7 +129,7 @@ test("복습 회차: 요일별 계획 (Joy 월수 / Ian 월목, 예전 회차 �
   assert.equal(rr("Joy", "2026-12-11"), "day35");
   assert.equal(rr("Joy", "2026-12-12"), "day33");
   assert.equal(rr("Joy", "2026-12-13"), "day34");
-  assert.equal(rr("Joy", "2026-12-14"), "day36"); // DAY 37 은 그날 19시 공개 → 아직 아님
+  assert.equal(rr("Joy", "2026-12-14"), "day36"); // DAY 37 은 그날 17시 공개 → 아직 아님
   assert.equal(rr("Joy", "2026-12-15"), "day37");
   // Ian: 월·목 예전 회차, 나머지 최신 한 Unit
   assert.equal(rr("Ian", "2026-12-10"), "unit14");
@@ -341,13 +341,13 @@ test("오늘 +N: 시험·생활·보너스 합계 (사용은 뺌)", () => {
   assert.equal(st.today, 8);
 });
 
-test("공개 시각: Joy 는 공개일 19:00 부터", () => {
+test("공개 시각: Joy 는 공개일 17:00 부터", () => {
   const r37 = config.rounds.find((r) => r.slug === "day37");
-  assert.equal(C.releaseAt(config, r37), "2026-12-14 19:00");
-  assert.equal(C.isReleased(config, r37, "2026-12-14", "18:59"), false);
-  assert.equal(C.isReleased(config, r37, "2026-12-14", "19:00"), true);
+  assert.equal(C.releaseAt(config, r37), "2026-12-14 17:00");
+  assert.equal(C.isReleased(config, r37, "2026-12-14", "16:59"), false);
+  assert.equal(C.isReleased(config, r37, "2026-12-14", "17:00"), true);
   assert.equal("DAY 37" in C.kidStatus([], config, "Joy", "2026-12-14", "08:00").rounds, false);
-  assert.equal("DAY 37" in C.kidStatus([], config, "Joy", "2026-12-14", "19:30").rounds, true);
+  assert.equal("DAY 37" in C.kidStatus([], config, "Joy", "2026-12-14", "17:30").rounds, true);
   // 이미 연 DAY 36 은 그날 0시부터
   assert.equal(C.isReleased(config, config.rounds.find((r) => r.slug === "day36"), "2026-12-09", "17:00"), true);
   // Ian 은 시각 설정 없음 → 0시
