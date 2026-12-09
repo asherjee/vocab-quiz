@@ -350,7 +350,11 @@
       header.app h1 { font-size: 2rem; }
       .q-ko { font-size: 1.28rem; }
     }
-      .q-listen { font: inherit; font-weight: 800; font-size: 1.05rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--navy, #1E3A5F); background: #fff; color: var(--navy, #1E3A5F); cursor: pointer; }
+      .q-cloze { display: flex; flex-direction: column; gap: 4px; }
+    .q-sent { font-size: 1.08rem; font-weight: 700; line-height: 1.5; }
+    .q-sent .blank { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--navy, #1E3A5F); color: transparent; margin: 0 2px; }
+    .q-hint { font-size: .9rem; color: var(--muted, #667); }
+    .q-listen { font: inherit; font-weight: 800; font-size: 1.05rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--navy, #1E3A5F); background: #fff; color: var(--navy, #1E3A5F); cursor: pointer; }
     .q-listen:active { transform: scale(0.97); }
 </style>
 </head>
@@ -425,7 +429,7 @@
 
   <script src="__ROOT__assets/gem.js"></script>
   <script type="module">
-  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today, challengeItems, assignListenFormat } from "__ROOT__assets/app.js";
+  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today, challengeItems, assignListenFormat, clozeParts } from "__ROOT__assets/app.js";
   const DATA = __DATA__;
 
   const $ = (id) => document.getElementById(id);
@@ -653,6 +657,19 @@
         en.className = "q-en";
         en.textContent = w.english;
         top.appendChild(en);
+      } else if (w.qtype === "cloze" && clozeParts(w.example.en, w.english)) {
+        // 📝 예문 빈칸: 문장 속 빈칸에 알맞은 영어 단어를 쓴다 (뜻은 힌트로)
+        const [pre, post] = clozeParts(w.example.en, w.english);
+        const box = document.createElement("div");
+        box.className = "q-cloze";
+        const sent = document.createElement("div");
+        sent.className = "q-sent";
+        sent.append(pre, Object.assign(document.createElement("span"), { className: "blank", textContent: "______" }), post);
+        const hint = document.createElement("div");
+        hint.className = "q-hint";
+        hint.textContent = "뜻: " + w.korean + (w.example.ko ? "  ·  " + w.example.ko : "");
+        box.append(sent, hint);
+        top.appendChild(box);
       } else if (w.qtype === "listen") {
         // 🔊 듣고 쓰기: 뜻 없이 소리만 듣고 영어 철자를 쓴다 (여러 번 들어도 돼요)
         const play = document.createElement("button");
@@ -1166,9 +1183,11 @@
     if (challenge) {
       const nListen = DATA.words.filter((w) => w.qtype === "listen").length;
       const hero = document.querySelector(".hero");
-      if (hero) hero.innerHTML = "최근에 틀린 단어와 예전 회차 단어로 만든 도전 복습이에요.<br>🔊 듣기 문제는 소리를 듣고 영어로 쓰세요.";
-      $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 🔊 문제는 듣기 버튼을 눌러 들리는 단어를 쓰세요.";
-      $("startCount").textContent = "도전 복습은 " + DATA.words.length + "문제예요. 쓰기 " + (DATA.words.length - nListen) + "개, 듣고 쓰기 " + nListen + "개" +
+      if (hero) hero.innerHTML = "최근에 틀린 단어와 예전 회차 단어로 만든 도전 복습이에요.<br>📝 예문 빈칸과 🔊 듣고 쓰기 문제도 있어요.";
+      const nCloze = DATA.words.filter((w) => w.qtype === "cloze").length;
+      $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 📝 문제는 문장의 빈칸에 들어갈 단어를, 🔊 문제는 듣기 버튼을 눌러 들리는 단어를 쓰세요.";
+      $("startCount").textContent = "도전 복습은 " + DATA.words.length + "문제예요. 쓰기 " + (DATA.words.length - nListen - nCloze) + "개, " +
+        (nCloze ? "예문 빈칸 " + nCloze + "개, " : "") + "듣고 쓰기 " + nListen + "개" +
         (part.fromWrong ? " (내가 틀렸던 단어 " + part.fromWrong + "개 포함)" : "") + ". " + line;
       $("btnStart").disabled = false;
       return;

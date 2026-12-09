@@ -176,7 +176,9 @@ export function quizItems(data, roundLabel) {
     const eng = String(row.english || "").trim();
     if (!eng || seen.has(eng)) continue;
     seen.add(eng);
-    out.push({ english: eng, korean: meaning[eng] || String(row.korean || "").trim(), round: roundLabel });
+    const item = { english: eng, korean: meaning[eng] || String(row.korean || "").trim(), round: roundLabel };
+    if (row.example && row.example.en) item.example = row.example;
+    out.push(item);
   }
   return out;
 }
@@ -258,12 +260,24 @@ export async function challengeItems(part) {
   return part.words.map((w) => (bySlug[w.slug] || []).find((x) => x.english === w.english)).filter(Boolean);
 }
 
-// 도전 복습 형식: 3문제 중 1문제쯤 🔊 듣고 쓰기, 나머지는 한→영 쓰기 (하루 동안 고정)
+// 도전 복습 형식 (하루 동안 고정): 3분의 1은 📝 예문 빈칸, 3분의 1은 🔊 듣고 쓰기, 나머지는 한→영 쓰기.
+// 예문이 없는 단어는 빈칸 문제가 되지 않는다.
 export function assignListenFormat(items, name, day, label) {
   const rnd = mulberry32(fnv1a32(`${name}|${day}|${label}|listen`));
+  const third = Math.round(items.length / 3);
   const idx = shuffleInPlace(items.map((_, i) => i), rnd);
-  const listenAt = new Set(idx.slice(0, Math.round(items.length / 3)));
-  return items.map((w, i) => ({ ...w, round: label, qtype: listenAt.has(i) ? "listen" : "type" }));
+  const clozeAt = new Set(idx.filter((i) => items[i].example).slice(0, third));
+  const listenAt = new Set(idx.filter((i) => !clozeAt.has(i)).slice(0, third));
+  return items.map((w, i) => ({ ...w, round: label, qtype: clozeAt.has(i) ? "cloze" : listenAt.has(i) ? "listen" : "type" }));
+}
+
+// 예문에서 단어 자리를 빈칸으로: [앞, 뒤] (못 찾으면 null)
+export function clozeParts(sentence, english) {
+  const esc = english.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = new RegExp(`(^|[^A-Za-z])(${esc})(?![A-Za-z])`, "i").exec(sentence);
+  if (!m) return null;
+  const at = m.index + m[1].length;
+  return [sentence.slice(0, at), sentence.slice(at + m[2].length)];
 }
 
 // 통과 기준 문구. kind: "new" | "review" | "challenge" (true = review, false = new)
