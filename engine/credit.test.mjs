@@ -433,3 +433,17 @@ test("오늘 복습 한 번 더: 라벨 '오늘의 복습 2', 한도 +1, 기존 
   // 새 시험도 아직 받을 수 있음
   assert.equal(C.kidStatus(entries, config, "Joy", "2026-12-09").rounds["DAY 36"].canEarn, true);
 });
+
+test("생활 체크 거절: 대기 해제, 거절 표시·이유, 다시 보내면 다시 대기", () => {
+  let entries = C.claimLife([], config, { name: "Ian", day: DAY, values: { water: true }, time: "19:00" }).add.map((e) => ({ ...e, id: 1 }));
+  const r = C.lifeReject(entries, "Ian", DAY, { time: "19:10", note: "물은 엄마가 떠 줬어" });
+  assert.equal(r.ok, true);
+  entries = entries.concat(r.add.map((e) => ({ ...e, id: 2 })));
+  let c = C.lifeDay(entries, "Ian", DAY).claim;
+  assert.deepEqual([c.pending, c.rejected, c.rejectNote], [false, true, "물은 엄마가 떠 줬어"]);
+  assert.equal(C.balance(entries, "Ian"), 0);
+  assert.equal(C.lifeReject(entries, "Ian", DAY).ok, false);
+  entries = entries.concat(C.claimLife(entries, config, { name: "Ian", day: DAY, values: { lens: true }, time: "19:20" }).add.map((e) => ({ ...e, id: 3 })));
+  c = C.lifeDay(entries, "Ian", DAY).claim;
+  assert.deepEqual([c.pending, c.rejected], [true, false]);
+});

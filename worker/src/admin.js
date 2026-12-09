@@ -120,6 +120,11 @@ async function action(body, email, env) {
         const r = C.setLife(entries, CONFIG, { name, day: body.day, values: body.values || {}, time, actor: email, today: day });
         return r.ok ? r : { ...r, add: [] };
       }
+      case "life_reject": {
+        if (!lastDays(day, 14).includes(body.day)) return { ok: false, reason: "최근 14일 안의 날짜만 고칠 수 있어요.", add: [] };
+        const r = C.lifeReject(entries, name, body.day, { time, actor: email, note: body.note });
+        return r.ok ? r : { ...r, add: [] };
+      }
       case "life_undo": {
         if (!lastDays(day, 14).includes(body.day)) return { ok: false, reason: "최근 14일 안의 날짜만 고칠 수 있어요.", add: [] };
         return C.lifeUndo(entries, name, body.day);

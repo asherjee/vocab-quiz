@@ -23,7 +23,7 @@ export const RULES = Object.freeze({
 });
 
 export const REVIEW_LABEL = "오늘의 복습";
-const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok", "save_reset", "review_extra"]);
+const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok", "save_reset", "review_extra", "life_reject"]);
 export const LIFE_TYPE = "life";
 
 // ---------- 날짜 ----------
@@ -623,13 +623,17 @@ export function lifeDay(entries, name, day) {
   for (const e of rows) if (e.item && e.item[0] !== "_") values[e.item] = e.value;
   const claim = lastOf(L, (e) => e.type === "life_claim" && e.name === name && e.date === day);
   const ok = lastOf(L, (e) => e.type === "life_ok" && e.name === name && e.date === day);
+  const rej = lastOf(L, (e) => e.type === "life_reject" && e.name === name && e.date === day);
+  // 거절: 아이가 보낸 체크 뒤에(그리고 마지막 승인 뒤에) 부모가 거절했으면 대기 해제 + 거절 표시
+  const rejected = !!(claim && rej && rej.i > claim.i && (!ok || rej.i > ok.i));
   return {
     values,
     total: rows.reduce((s, e) => s + (Number(e.credits) || 0), 0),
     ids: rows.map((e) => e.id).filter((x) => x != null),
     savedAt: ok ? String(ok.e.datetime || "").slice(11, 16) : null,
     claim: claim ? { values: claim.e.values || {}, at: String(claim.e.datetime || "").slice(11, 16),
-      pending: !ok || claim.i > ok.i } : null,
+      pending: (!ok || claim.i > ok.i) && !rejected,
+      rejected, rejectNote: rejected ? String(rej.e.note || "") : "" } : null,
   };
 }
 
@@ -673,6 +677,14 @@ export function setLife(entries, config, { name, day, values, time = "00:00", ac
   }
   return { ok: true, reason: `${name} ${day} 생활 크레딧 ${total > 0 ? "+" : ""}${total} 저장했어요.`, add, voidIds: prev.ids,
     balance: base + total, total };
+}
+
+// 아이가 보낸 체크 거절 (크레딧 변화 없음). 아이는 고쳐서 다시 보낼 수 있다.
+export function lifeReject(entries, name, day, { time = "00:00", actor = "", note = "" } = {}) {
+  const c = lifeDay(entries, name, day).claim;
+  if (!c || !c.pending) return { ok: false, reason: `${name} ${day} 에 확인 대기 중인 체크가 없어요.`, add: [] };
+  return { ok: true, reason: `${name} ${day} 체크를 거절했어요. 아이 화면에 다시 확인해 달라고 보여요.`,
+    add: [marker("life_reject", { name, date: day, time, actor, note: String(note || "").trim().slice(0, 30) })] };
 }
 
 // 그날 승인 취소: 그날 생활 크레딧(차감 조정 포함)과 확인 표시를 모두 취소한다.
