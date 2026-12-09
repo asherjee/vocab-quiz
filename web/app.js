@@ -28,6 +28,18 @@ export async function apiBase() {
 export const today = () => seoulParts().day;
 export const nowStamp = () => { const p = seoulParts(); return `${p.day} ${p.time}`; };
 
+// ---------- 생활 관리 (아이가 체크해 보냄 → 부모 확인 후 크레딧) ----------
+
+export async function sendLifeClaim(kidSlug, values) {
+  const api = await apiBase();
+  const res = await fetch(`${api}/api/life`, {
+    method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kid: kidSlug, values }),
+  });
+  const body = await res.json().catch(() => ({ ok: false, reason: "응답 오류" }));
+  if (!res.ok || !body.ok) throw new Error(body.reason || "보내지 못했어요");
+  return body;
+}
+
 // ---------- 상태 ----------
 
 export async function getStatus(kidSlug) {

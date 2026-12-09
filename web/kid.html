@@ -154,6 +154,41 @@
     .rules li { margin: 6px 0; }
     .home { display: inline-block; margin-top: 18px; color: var(--navy); font-weight: 700; text-decoration: none; }
     footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 28px; }
+    /* 탭 */
+    nav.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
+    nav.tabs a {
+      text-align: center; padding: 12px 8px; border-radius: 12px; font-weight: 800; text-decoration: none;
+      background: var(--paper); color: var(--navy); border: 1px solid var(--line);
+    }
+    nav.tabs a.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pane[hidden] { display: none; }
+    /* 생활 관리 */
+    .life-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .life-head .when { color: var(--muted); font-weight: 700; }
+    .life-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .life-item:last-child { border-bottom: 0; }
+    .life-item .row1 { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; color: var(--navy); }
+    .life-item .pts { white-space: nowrap; }
+    .pts.pos { color: var(--ok); } .pts.neg { color: #B23B32; } .pts.zero { color: #AAB4C0; }
+    .opts { display: flex; gap: 6px; margin-top: 8px; }
+    .opts button, .step button {
+      flex: 1 1 0; font: inherit; font-weight: 700; padding: 10px 4px; border-radius: 10px;
+      border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer;
+    }
+    .opts button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .opts button.on.pos { background: var(--ok); border-color: var(--ok); }
+    .opts button.on.neg { background: #B23B32; border-color: #B23B32; }
+    .step { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+    .step output { flex: 1.4 1 0; text-align: center; font-weight: 800; color: var(--navy); }
+    .ok-tag { font-size: 0.8rem; color: var(--ok); font-weight: 700; margin-top: 4px; }
+    .life-sum { margin-top: 12px; font-weight: 800; color: var(--navy); font-size: 1.1rem; }
+    .life-msg { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 700; }
+    .life-msg.wait { background: #FFF8E8; color: var(--navy); }
+    .life-msg.ok { background: var(--ok-bg); color: var(--ok); }
+    .life-msg.bad { background: #FBEAEA; color: #B23B32; }
+    .send { width: 100%; margin-top: 14px; font: inherit; font-weight: 800; font-size: 1.1rem; padding: 14px; border: 0;
+      border-radius: 12px; background: var(--gold); color: #fff; cursor: pointer; }
+    .send:disabled { opacity: 0.5; cursor: default; }
   </style>
 </head>
 <body>
@@ -170,6 +205,31 @@
       <div class="pending-lines" id="pendingLine"></div>
       <a href="../credits.html?name=__NAME__">자세히 보기</a>
     </div>
+    <nav class="tabs">
+      <a href="#vocab" data-tab="vocab">📚 단어 시험</a>
+      <a href="#life" data-tab="life">🏠 생활 관리</a>
+    </nav>
+
+    <div class="pane" id="pane-life" hidden>
+      <div class="card">
+        <div class="life-head"><h2 style="margin:0">오늘 한 일</h2><span class="when" id="lifeWhen"></span></div>
+        <p class="meta" style="margin:6px 0 0">오늘 한 것을 골라서 엄마·아빠에게 보내요. 엄마·아빠가 확인하면 크레딧이 들어가요.</p>
+        <div id="lifeList"><div class="meta" style="margin-top:12px">불러오는 중…</div></div>
+        <div class="life-sum" id="lifeSum"></div>
+        <div id="lifeMsg"></div>
+        <button class="send" id="lifeSend" type="button" disabled>엄마·아빠에게 보내기</button>
+      </div>
+      <div class="rules">
+        <h2>생활 크레딧</h2>
+        <ul>
+          <li>스스로 체크하고 보내면, 엄마·아빠가 확인한 만큼 크레딧이 들어가요.</li>
+          <li>하루에 깎이는 크레딧은 최대 8개예요. 크레딧이 0 아래로 내려가지는 않아요.</li>
+          <li>생활 크레딧은 쓸 수 있는 크레딧이에요. 보석 상자는 시험으로 모은 크레딧으로만 열려요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-vocab">
     <div id="todayNote"></div>
     <h3 class="section">오늘의 복습</h3>
     <div class="list" id="reviewList"><div class="card disabled"><div class="meta">불러오는 중…</div></div></div>
@@ -184,15 +244,17 @@ __CARDS__
         <li>오늘의 복습은 90% 기준(내림)으로 통과하면 5 크레딧을 받아요. 다 맞히면 +3, 하나만 틀리면 +2 보너스예요.</li>
         <li>이미 본 시험을 다시 보면 연습이에요(보상 없음). 하루에 크레딧을 받는 시험은 두 개까지예요.</li>
         <li>5 크레딧은 500원 또는 게임 10분이에요. 쓰는 것은 아빠가 도와줘요.</li>
-        <li>받은 크레딧을 300개씩 모으면 💎 보석 상자를 열어요. 상자 선물은 크레딧을 쓰지 않아요. 열리면 아빠한테 보여 주세요.</li>
+        <li>한 주(월~일)에 오늘의 복습을 5일 통과하면 +10 보너스예요.</li>
+        <li>시험으로 받은 크레딧을 300개씩 모으면 💎 보석 상자를 열어요. 상자 선물은 크레딧을 쓰지 않아요. 열리면 아빠한테 보여 주세요.</li>
       </ul>
+    </div>
     </div>
     <a class="home" href="../index.html">← 처음 화면</a>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
   <script src="../assets/gem.js"></script>
   <script type="module">
-  import { watchStatus, flushQueue, flushMail, pendingCount } from "../assets/app.js";
+  import { watchStatus, flushQueue, flushMail, pendingCount, sendLifeClaim } from "../assets/app.js";
   const NAME = "__NAME__";
   const SLUG = "__SLUG__";
   const $ = (id) => document.getElementById(id);
@@ -244,12 +306,108 @@ __CARDS__
     });
   }
 
+  // ---------- 탭 ----------
+  function showTab() {
+    const tab = location.hash === "#life" ? "life" : "vocab";
+    document.querySelectorAll("nav.tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+    document.querySelectorAll(".pane").forEach((el) => { el.hidden = el.id !== "pane-" + tab; });
+  }
+  window.addEventListener("hashchange", showTab);
+  showTab();
+
+  // ---------- 생활 관리 ----------
+  // LIFE.edit: 아이가 고르는 중인 값. 서버에서 새 상태가 와도 고르는 중이면 덮지 않는다.
+  const LIFE = { st: null, edit: null, touched: false, sending: false };
+  const sign = (n) => (n > 0 ? "+" + n : String(n));
+  const cls = (n) => (n > 0 ? "pos" : n < 0 ? "neg" : "zero");
+  const pts = (item, v) => {
+    if (v == null || v === "" || v === false || v === 0) return 0;
+    if (item.kind === "check") return v === true ? item.credits : 0;
+    if (item.kind === "choice") return ((item.options || []).find((o) => o.value === v) || {}).credits || 0;
+    const c = v * (item.per || 0);
+    return item.max != null ? Math.min(c, item.max) : c;
+  };
+  const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
+
+  function renderLife(life) {
+    if (life) {
+      if (LIFE.st && LIFE.st.day !== life.day) LIFE.touched = false; // 날짜가 바뀌면 새로
+      LIFE.st = life;
+      // 처음이거나 아이가 아직 아무것도 안 건드렸으면: 보낸 값(대기 중) 또는 확인된 값으로 채운다
+      if (!LIFE.touched) LIFE.edit = { ...((life.claim && life.claim.pending) ? life.claim.values : life.values) };
+    }
+    const st = LIFE.st;
+    if (!st) return;
+    const d = st.day;
+    $("lifeWhen").textContent = d.slice(5).replace("-", "/") + " (" + "일월화수목금토"[new Date(d + "T00:00:00Z").getUTCDay()] + ")";
+    const vals = LIFE.edit;
+    $("lifeList").innerHTML = st.items.map((i) => {
+      const v = vals[i.id];
+      const p = pts(i, v);
+      const ok = st.values[i.id] !== undefined && st.values[i.id] === v;
+      let ctl = "";
+      if (i.kind === "count") {
+        const n = Number(v) || 0;
+        ctl = '<div class="step"><button type="button" data-id="' + i.id + '" data-step="-1">−</button><output>' + n + esc(i.unit || "") +
+          '</output><button type="button" data-id="' + i.id + '" data-step="1">+</button></div>' +
+          '<div class="meta" style="font-size:.8rem;margin-top:4px">' + esc(i.unit || "개") + "당 " + sign(i.per) + (i.max != null ? ", 하루 최대 " + i.max : "") + "</div>";
+      } else {
+        const opts = i.kind === "check" ? [{ value: true, label: "했어요", credits: i.credits }] : i.options;
+        ctl = '<div class="opts"><button type="button" data-id="' + i.id + '" data-v="" class="' + (v ? "" : "on") + '">' + (i.kind === "check" ? "아니요" : "—") + "</button>" +
+          opts.map((o) => '<button type="button" data-id="' + i.id + '" data-v="' + esc(String(o.value)) + '" class="' + (v === o.value ? "on " + cls(o.credits) : "") + '">' +
+            esc(o.label) + " " + sign(o.credits) + "</button>").join("") + "</div>";
+      }
+      return '<div class="life-item"><div class="row1"><span>' + esc(i.label) + '</span><span class="pts ' + cls(p) + '">' + (p ? sign(p) : "–") + "</span></div>" + ctl +
+        (ok ? '<div class="ok-tag">✅ 엄마·아빠 확인</div>' : "") + "</div>";
+    }).join("");
+    const mine = st.items.reduce((s, i) => s + pts(i, vals[i.id]), 0);
+    $("lifeSum").innerHTML = "오늘 체크 합계 <span class=\"pts " + cls(mine) + "\">" + sign(mine) + "</span>" +
+      (st.savedAt ? ' · 확인된 크레딧 <span class="pts ' + cls(st.total) + '">' + sign(st.total) + "</span>" : "");
+    const pending = st.claim && st.claim.pending;
+    const changed = !same(vals, pending ? st.claim.values : st.values);
+    let msg = "";
+    if (pending && !changed) msg = '<div class="life-msg wait">⏳ ' + esc(st.claim.at) + "에 보냈어요. 엄마·아빠가 확인하면 크레딧이 들어가요.</div>";
+    else if (!pending && st.savedAt && !changed) msg = '<div class="life-msg ok">✅ 엄마·아빠가 확인했어요 (' + esc(st.savedAt) + ")</div>";
+    if (LIFE.error) msg = '<div class="life-msg bad">' + esc(LIFE.error) + "</div>";
+    $("lifeMsg").innerHTML = msg;
+    $("lifeSend").disabled = LIFE.sending || !changed;
+    $("lifeSend").textContent = LIFE.sending ? "보내는 중…" : pending && changed ? "고친 내용 다시 보내기" : "엄마·아빠에게 보내기";
+  }
+
+  $("lifeList").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-id]");
+    if (!b || !LIFE.st) return;
+    const item = LIFE.st.items.find((i) => i.id === b.dataset.id);
+    const vals = LIFE.edit;
+    if (b.dataset.step) {
+      const n = Math.max(0, (Number(vals[item.id]) || 0) + Number(b.dataset.step));
+      if (n) vals[item.id] = n; else delete vals[item.id];
+    } else if (b.dataset.v === "") delete vals[item.id];
+    else vals[item.id] = item.kind === "check" ? true : b.dataset.v;
+    LIFE.touched = true;
+    LIFE.error = "";
+    renderLife();
+  });
+  $("lifeSend").addEventListener("click", async () => {
+    LIFE.sending = true; LIFE.error = ""; renderLife();
+    try {
+      const r = await sendLifeClaim(SLUG, LIFE.edit);
+      LIFE.touched = false;
+      renderLife(r.life);
+    } catch (err) {
+      LIFE.error = "보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.";
+    }
+    LIFE.sending = false;
+    renderLife();
+  });
+
   const LABELS = __LABELS__;
   flushQueue();
   flushMail();
   watchStatus(SLUG, (st) => {
     st.review.forEach((p) => { p.roundLabels = p.rounds.map((s) => LABELS[s] || s); });
     render(st);
+    if (st.life) renderLife(st.life);
   }, () => {
     document.querySelector("#creditBox .gem-slot").innerHTML = '<div class="eq">크레딧을 불러오지 못했어요. 시험은 바로 볼 수 있어요.</div>';
     $("reviewList").innerHTML = '<div class="card disabled"><div class="meta">인터넷 연결을 확인해 주세요.</div></div>';

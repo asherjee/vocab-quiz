@@ -95,6 +95,24 @@ export async function handleStatus(url, env) {
   const kid = kidBySlugOrName(url.searchParams.get("kid"));
   if (!kid) return json({ ok: false, error: "unknown kid" }, 404);
   const { entries } = await loadKid(env.DB, kid.name);
-  return json({ ok: true, status: C.kidStatus(entries, CONFIG, kid.name, C.seoulParts().day) },
-    200, { "cache-control": "no-store" });
+  const { day } = C.seoulParts();
+  const status = { ...C.kidStatus(entries, CONFIG, kid.name, day), life: C.lifeStatus(entries, CONFIG, kid.name, day) };
+  return json({ ok: true, status }, 200, { "cache-control": "no-store" });
+}
+
+// 아이가 오늘 생활 항목을 체크해 보냄 (크레딧 없음, 부모가 관리 화면에서 확인·저장해야 반영)
+export async function handleLifeClaim(request, env) {
+  const raw = await request.text();
+  if (raw.length > 4000) return json({ ok: false, error: "too large" }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ ok: false, error: "bad json" }, 400); }
+  const kid = kidBySlugOrName(body && body.kid);
+  if (!kid) return json({ ok: false, error: "unknown kid" }, 404);
+  const { day, time } = C.seoulParts();
+  const out = await withKid(env.DB, kid.name, async (entries) => {
+    const r = C.claimLife(entries, CONFIG, { name: kid.name, day, time, values: body.values });
+    if (!r.ok) return { ok: false, reason: r.reason, add: [] };
+    return { ...r, life: C.lifeStatus(entries.concat(r.add), CONFIG, kid.name, day) };
+  }).catch((err) => ({ ok: false, reason: String(err.message || err) }));
+  return json({ ok: !!out.ok, reason: out.reason, life: out.life }, out.ok ? 200 : 422);
 }

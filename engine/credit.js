@@ -13,10 +13,13 @@ export const RULES = Object.freeze({
   minPerCredit: 2,
   dailyGameMinCap: 30,
   boxStep: 300,
+  weeklyReviewDays: 5,     // 한 주(월~일)에 복습을 통과한 날이 5일이 되면
+  weeklyReviewBonus: 10,   // 주간 보너스
+  lifePenaltyCap: 8,       // 생활 크레딧 하루 차감 한도
 });
 
 export const REVIEW_LABEL = "오늘의 복습";
-const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen"]);
+const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok"]);
 export const LIFE_TYPE = "life";
 
 // ---------- 날짜 ----------
@@ -36,6 +39,13 @@ export function parseStamp(value) {
   const m = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}):(\d{2})(?::\d{2})?)?$/.exec(String(value || "").trim());
   if (!m) return null;
   return { day: m[1], time: m[2] == null ? "00:00" : `${m[2].padStart(2, "0")}:${m[3]}` };
+}
+
+// 그 날짜가 속한 주의 월요일 (YYYY-MM-DD)
+export function weekStart(day) {
+  const t = Date.parse(`${day}T00:00:00Z`);
+  const dow = new Date(t).getUTCDay(); // 0=일
+  return new Date(t - ((dow + 6) % 7) * 86400000).toISOString().slice(0, 10);
 }
 
 // ---------- 라벨·이름 ----------
@@ -281,8 +291,24 @@ export function recordResult(entries, config, input) {
       note: score === total ? `${round} 만점 보너스` : `${round} 하나만 틀린 보너스` });
   }
   result.bonus = bonus;
-  result.totalAwarded = result.awarded + bonus;
-  result.reason = `${result.totalAwarded} 크레딧을 받았어요!` + (score === total ? " (만점 보너스 포함)" : bonus ? " (하나만 틀린 보너스 포함)" : "");
+  // 주간 꾸준함 보너스: 이번 주 복습 통과한 날이 오늘로 5일째가 되면 한 번
+  let weekly = 0;
+  if (kind === "review") {
+    const week = weekStart(day);
+    const days = new Set(live(entries).filter((e) => e.name === name && e.type === "earn" && e.kind === "review" &&
+      Number(e.credits) > 0 && weekStart(e.date) === week).map((e) => e.date));
+    days.add(day);
+    const already = live(entries).some((e) => e.name === name && e.type === "bonus" && e.kind === "weekly" && e.week === week);
+    if (!already && days.size >= RULES.weeklyReviewDays) {
+      weekly = RULES.weeklyReviewBonus;
+      add.push({ ...base, session_id: null, type: "bonus", kind: "weekly", week, credits: weekly,
+        note: `이번 주 복습 ${RULES.weeklyReviewDays}일 보너스` });
+    }
+  }
+  result.weeklyBonus = weekly;
+  result.totalAwarded = result.awarded + bonus + weekly;
+  result.reason = `${result.totalAwarded} 크레딧을 받았어요!` + (score === total ? " (만점 보너스 포함)" : bonus ? " (하나만 틀린 보너스 포함)" : "")
+    + (weekly ? ` 이번 주 복습 ${RULES.weeklyReviewDays}일 달성 +${weekly}!` : "");
   return finish(add);
 }
 
@@ -366,11 +392,12 @@ export function kidStatus(entries, config, name, day) {
   };
 }
 
-// ---------- 생활 크레딧 (부모가 날마다 체크) ----------
+// ---------- 생활 크레딧 ----------
 // config.life: [{id, label, kind:"check"|"choice"|"count", credits | options[{value,label,credits}] | per,max,unit, kids?}]
+// 흐름: 아이가 아이 화면에서 체크해 보냄(life_claim, 0 크레딧) → 부모가 관리 화면에서 확인·수정해 저장(setLife).
 // 한 아이·한 날짜의 생활 항목은 저장할 때마다 통째로 바뀐다(이전 항목은 취소하고 새로 기록).
 // 생활 크레딧은 잔액에만 들어가고, 보석 상자 누적·"오늘 획득"(시험)에는 넣지 않는다.
-// 차감으로 잔액이 0 아래가 될 수 있다(빚). 사용(spend)은 여전히 잔액 안에서만.
+// 하루 차감은 RULES.lifePenaltyCap 까지, 그리고 잔액이 0 아래로 내려가지 않게 줄여서 기록한다.
 
 export function lifeItems(config, name) {
   return (config.life || []).filter((i) => !Array.isArray(i.kids) || i.kids.includes(name));
@@ -399,36 +426,92 @@ function lifeNote(item, value) {
   return `${item.label} ${value}${item.unit || ""}`;
 }
 
-// 그날 저장된 생활 항목: {values:{id:value}, total, ids:[entry id]}
-export function lifeDay(entries, name, day) {
-  const rows = live(entries).filter((e) => e.type === LIFE_TYPE && e.name === name && e.date === day);
-  const values = {};
-  for (const e of rows) values[e.item] = e.value;
-  return { values, total: rows.reduce((s, e) => s + (Number(e.credits) || 0), 0), ids: rows.map((e) => e.id).filter((x) => x != null) };
+// 값 묶음 검사: {ok, rows:[{item, value, credits}], reason}
+export function checkLifeValues(config, name, values) {
+  const known = new Map(lifeItems(config, name).map((i) => [i.id, i]));
+  const rows = [];
+  if (!values || typeof values !== "object" || Array.isArray(values)) return { ok: false, reason: "값을 확인해 주세요.", rows };
+  for (const [id, value] of Object.entries(values)) {
+    const item = known.get(id);
+    if (!item) return { ok: false, reason: `알 수 없는 항목: ${id}`, rows: [] };
+    if (value == null || value === "" || value === false || value === 0) continue;
+    const credits = lifeCredits(item, value);
+    if (credits == null) return { ok: false, reason: `${item.label} 값을 확인해 주세요.`, rows: [] };
+    rows.push({ item, value, credits });
+  }
+  return { ok: true, rows };
 }
 
-// 저장: values {id: true | "done" | 3 ...}. 반환 {ok, reason, add, voidIds, balance, total}
+// 장부 순서상 마지막 항목 (없으면 null). 같은 분 안의 순서도 지키려고 배열 순서를 쓴다.
+function lastOf(entries, pred) {
+  for (let i = entries.length - 1; i >= 0; i--) if (pred(entries[i])) return { e: entries[i], i };
+  return null;
+}
+
+// 그날 생활 상태: 저장된 값(부모 확인) + 아이가 보낸 값(확인 대기 여부)
+export function lifeDay(entries, name, day) {
+  const L = live(entries);
+  const rows = L.filter((e) => e.type === LIFE_TYPE && e.name === name && e.date === day);
+  const values = {};
+  for (const e of rows) if (e.item && e.item[0] !== "_") values[e.item] = e.value;
+  const claim = lastOf(L, (e) => e.type === "life_claim" && e.name === name && e.date === day);
+  const ok = lastOf(L, (e) => e.type === "life_ok" && e.name === name && e.date === day);
+  return {
+    values,
+    total: rows.reduce((s, e) => s + (Number(e.credits) || 0), 0),
+    ids: rows.map((e) => e.id).filter((x) => x != null),
+    savedAt: ok ? String(ok.e.datetime || "").slice(11, 16) : null,
+    claim: claim ? { values: claim.e.values || {}, at: String(claim.e.datetime || "").slice(11, 16),
+      pending: !ok || claim.i > ok.i } : null,
+  };
+}
+
+// 아이가 보낸 체크 (크레딧 없음). 반환 {ok, reason, add}
+export function claimLife(entries, config, { name, day, values, time = "00:00" }) {
+  const chk = checkLifeValues(config, name, values);
+  if (!chk.ok) return { ok: false, reason: chk.reason, add: [] };
+  const clean = Object.fromEntries(chk.rows.map((r) => [r.item.id, r.value]));
+  return { ok: true, reason: "엄마·아빠에게 보냈어요. 확인하면 크레딧이 들어가요.",
+    add: [marker("life_claim", { name, date: day, time, values: clean })] };
+}
+
+// 부모 저장: values {id: true | "done" | 3 ...}. 반환 {ok, reason, add, voidIds, balance, total}
 export function setLife(entries, config, { name, day, values, time = "00:00", actor = "", today = null }) {
-  const items = lifeItems(config, name);
   const bal = balance(entries, name);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(day || ""))) return { ok: false, reason: "날짜를 확인해 주세요.", add: [], balance: bal };
   if (today && day > today) return { ok: false, reason: "앞으로의 날짜는 기록할 수 없어요.", add: [], balance: bal };
-  const known = new Map(items.map((i) => [i.id, i]));
-  const add = [];
-  for (const [id, value] of Object.entries(values || {})) {
-    const item = known.get(id);
-    if (!item) return { ok: false, reason: `알 수 없는 항목: ${id}`, add: [], balance: bal };
-    if (value == null || value === "" || value === false || value === 0) continue;
-    const credits = lifeCredits(item, value);
-    if (credits == null) return { ok: false, reason: `${item.label} 값을 확인해 주세요.`, add: [], balance: bal };
-    add.push({ name, type: LIFE_TYPE, date: day, datetime: `${day} ${time}`, actor, item: id, value, credits, note: lifeNote(item, value) });
-  }
+  const chk = checkLifeValues(config, name, values);
+  if (!chk.ok) return { ok: false, reason: chk.reason, add: [], balance: bal };
+  const stamp = { name, date: day, datetime: `${day} ${time}`, actor };
+  const add = chk.rows.map((r) => ({ ...stamp, type: LIFE_TYPE, item: r.item.id, value: r.value, credits: r.credits, note: lifeNote(r.item, r.value) }));
   const prev = lifeDay(entries, name, day);
-  const total = add.reduce((s, e) => s + e.credits, 0);
-  const same = JSON.stringify(Object.entries(prev.values).sort()) === JSON.stringify(add.map((e) => [e.item, e.value]).sort());
-  if (same) return { ok: true, reason: "바뀐 것이 없어요.", add: [], voidIds: [], balance: bal, total };
-  const after = bal - prev.total + total;
-  return { ok: true, reason: `${name} ${day} 생활 크레딧 ${total > 0 ? "+" : ""}${total} 저장했어요.`, add, voidIds: prev.ids, balance: after, total };
+  // 차감 줄이기: 하루 한도, 그리고 잔액 0 바닥 (이전 저장분을 뺀 잔액 기준)
+  const plus = add.reduce((s, e) => s + Math.max(0, e.credits), 0);
+  const minus = add.reduce((s, e) => s + Math.min(0, e.credits), 0);
+  const base = bal - prev.total;
+  let applied = Math.max(minus, -RULES.lifePenaltyCap);
+  applied = Math.min(0, Math.max(applied, -(base + plus)));
+  const relief = applied - minus;
+  if (relief > 0) {
+    const why = applied === -RULES.lifePenaltyCap ? `하루 차감 한도 ${RULES.lifePenaltyCap}` : "잔액 0 아래로는 안 내려가요";
+    add.push({ ...stamp, type: LIFE_TYPE, item: "_limit", value: relief, credits: relief, note: `차감 조정 +${relief} (${why})` });
+  }
+  const total = plus + applied;
+  add.push(marker("life_ok", { name, date: day, time, actor }));
+  const same = JSON.stringify(Object.entries(prev.values).sort()) === JSON.stringify(chk.rows.map((r) => [r.item.id, r.value]).sort());
+  if (same && prev.total === total) {
+    // 값은 그대로 → 확인 표시만 남긴다 (아이 체크 대기 해제)
+    return { ok: true, reason: `${name} ${day} 확인했어요 (바뀐 크레딧 없음).`, add: add.slice(-1), voidIds: [], balance: bal, total };
+  }
+  return { ok: true, reason: `${name} ${day} 생활 크레딧 ${total > 0 ? "+" : ""}${total} 저장했어요.`, add, voidIds: prev.ids,
+    balance: base + total, total };
+}
+
+// 아이 화면용 생활 상태 (오늘)
+export function lifeStatus(entries, config, name, day) {
+  const d = lifeDay(entries, name, day);
+  return { day, items: lifeItems(config, name), values: d.values, total: d.total, savedAt: d.savedAt, claim: d.claim,
+    penaltyCap: RULES.lifePenaltyCap };
 }
 
 // ---------- 날짜별 요약 ----------

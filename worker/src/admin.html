@@ -63,6 +63,8 @@
   .life-total { font-size:1.1rem; font-weight:800; margin-top:10px; }
   .savebar { position:sticky; bottom:0; background:var(--paper); padding:10px 0; display:flex; gap:10px; align-items:center; justify-content:flex-end; }
   .dirty { color:var(--bad); font-weight:700; }
+  .claim { background:#FFF8E8; border:1px solid #F0D9A6; border-radius:8px; padding:8px 10px; font-weight:700; font-size:.88rem; margin:6px 0; }
+  .kid-said { font-size:.78rem; color:#8A6A1F; margin-top:4px; font-weight:700; }
   /* 일별 기록 */
   td.day { white-space:nowrap; font-weight:700; }
   .net { font-weight:800; font-size:1.05rem; }
@@ -107,7 +109,7 @@
       <h2 style="margin:0">생활 크레딧</h2>
       <label>날짜 <select id="lifeDay"></select></label>
     </div>
-    <p class="muted">날마다 해당하는 항목만 고르고 저장하세요. 같은 날짜를 다시 저장하면 그날 기록이 바뀌어요. 생활 크레딧은 잔액에만 들어가고 보석 상자 누적에는 안 들어가요. 차감으로 잔액이 0 아래가 될 수 있어요.</p>
+    <p class="muted">아이가 아이 화면 "생활 관리" 탭에서 체크해 보내면 여기 미리 채워져요. 확인·수정해서 저장하면 크레딧이 들어가요. 같은 날짜를 다시 저장하면 그날 기록이 바뀌어요. 하루 차감은 최대 8, 잔액은 0 아래로 안 내려가요. 생활 크레딧은 보석 상자 누적에는 안 들어가요.</p>
   </section>
   <div class="life-grid" id="lifeGrid"></div>
   <div class="savebar"><span id="lifeDirty" class="dirty"></span><button id="lifeReset" class="ghost" type="button">되돌리기</button><button id="lifeSave" type="button">저장</button></div>
@@ -255,6 +257,8 @@ async function load() {
   renderLog();
   renderLife();
   renderDaily();
+  const waiting = r.kids.some((k) => ((r.life.days[k.name] || {})[r.day] || {}).claim?.pending);
+  $('nav.tabs a[data-tab="life"]').textContent = waiting ? "생활 크레딧 🙋" : "생활 크레딧";
 }
 
 // ---------- 탭 ----------
@@ -278,9 +282,14 @@ function itemCredits(item, v) {
   if (item.kind === "count") { const c = v * (item.per || 0); return item.max != null ? Math.min(c, item.max) : c; }
   return 0;
 }
-const savedValues = (name) => ((S.life.days[name] || {})[L.day] || { values: {} }).values;
+const dayInfo = (name) => (S.life.days[name] || {})[L.day] || { values: {}, total: 0 };
+const savedValues = (name) => dayInfo(name).values;
+const pendingClaim = (name) => { const c = dayInfo(name).claim; return c && c.pending ? c : null; };
 const clean = (vals) => JSON.stringify(Object.entries(vals).filter(([, v]) => v !== null && v !== "" && v !== false && v !== 0).sort());
-const isDirty = () => S && L.edit && S.kids.some((k) => clean(L.edit[k.name] || {}) !== clean(savedValues(k.name)));
+// 저장할 것이 있는가: 값이 바뀌었거나, 아이가 보낸 체크가 확인 대기 중
+const kidDirty = (name) => clean(L.edit[name] || {}) !== clean(savedValues(name)) || !!pendingClaim(name);
+const isDirty = () => S && L.edit && S.kids.some((k) => kidDirty(k.name));
+let editedByParent = false;
 
 function lifeDayOptions() {
   const sel = $("#lifeDay");
@@ -297,13 +306,21 @@ function lifeDayOptions() {
 function renderLife() {
   const day = lifeDayOptions();
   // 날짜가 바뀌었거나 편집 중이 아니면 서버값으로 다시 채운다 (편집 중 30초 새로고침에 덮이지 않게)
-  if (L.day !== day || !isDirty()) {
+  if (L.day !== day || !editedByParent) {
     L.day = day;
-    L.edit = Object.fromEntries(S.kids.map((k) => [k.name, { ...savedValues(k.name) }]));
+    // 아이가 보낸 체크가 대기 중이면 그 값으로 채워 둔다 (확인 후 저장)
+    L.edit = Object.fromEntries(S.kids.map((k) => [k.name, { ...(pendingClaim(k.name) ? pendingClaim(k.name).values : savedValues(k.name)) }]));
   }
   $("#lifeGrid").innerHTML = S.kids.map((k) => lifeColumn(k)).join("");
-  $("#lifeDirty").textContent = isDirty() ? "저장 안 한 변경이 있어요" : "";
+  const waiting = S.kids.filter((k) => pendingClaim(k.name)).map((k) => k.name);
+  $("#lifeDirty").textContent = waiting.length ? `${waiting.join("·")} 체크 확인 대기` : isDirty() ? "저장 안 한 변경이 있어요" : "";
   $("#lifeSave").disabled = !isDirty();
+}
+
+function valueLabel(item, v) {
+  if (item.kind === "check") return v ? "했어요" : "아니요";
+  if (item.kind === "choice") return ((item.options || []).find((o) => o.value === v) || {}).label || String(v);
+  return `${v}${item.unit || ""}`;
 }
 
 function lifeColumn(k) {
@@ -327,10 +344,16 @@ function lifeColumn(k) {
         <button type="button" data-step="1" data-life="${esc(k.name)}" data-id="${i.id}">+</button></div>
         <div class="muted hint">${esc(i.unit || "개")}당 ${sign(i.per)}${i.max != null ? ", 하루 최대 " + i.max : ""}</div>`;
     }
-    return `<div class="item"><div class="lbl"><span>${esc(i.label)}</span><span class="val ${cls(c)}">${c ? sign(c) : "–"}</span></div>${ctl}</div>`;
+    const claim = pendingClaim(k.name);
+    const kidSaid = claim ? claim.values[i.id] : undefined;
+    const kidTag = claim && kidSaid !== undefined ? `<div class="kid-said">🙋 ${esc(k.name)}: ${esc(valueLabel(i, kidSaid))}</div>` : "";
+    return `<div class="item"><div class="lbl"><span>${esc(i.label)}</span><span class="val ${cls(c)}">${c ? sign(c) : "–"}</span></div>${ctl}${kidTag}</div>`;
   }).join("");
-  const saved = ((S.life.days[k.name] || {})[L.day] || { total: 0 }).total;
-  return `<section class="card"><h2>${esc(k.name)} <span class="muted">잔액 ${k.balance}</span></h2>${rows}
+  const saved = dayInfo(k.name).total;
+  const claim = pendingClaim(k.name);
+  const banner = claim ? `<div class="claim">🙋 ${esc(k.name)}가 ${esc(claim.at)}에 체크해서 보냈어요. 확인·수정한 뒤 저장하세요.</div>`
+    : dayInfo(k.name).savedAt ? `<div class="muted">✅ ${esc(dayInfo(k.name).savedAt)} 저장됨</div>` : "";
+  return `<section class="card"><h2>${esc(k.name)} <span class="muted">잔액 ${k.balance}</span></h2>${banner}${rows}
     <div class="life-total">이 날 합계 <span class="${cls(total)}">${sign(total)}</span>
     ${total !== saved ? `<span class="muted">(저장된 값 ${sign(saved)})</span>` : ""}</div></section>`;
 }
@@ -345,26 +368,28 @@ $("#lifeGrid").addEventListener("click", (ev) => {
     if (n) vals[item.id] = n; else delete vals[item.id];
   } else if (b.dataset.v === "") delete vals[item.id];
   else vals[item.id] = item.kind === "check" ? true : b.dataset.v;
+  editedByParent = true;
   renderLife();
 });
 $("#lifeDay").addEventListener("change", () => {
   if (isDirty() && !confirm("저장 안 한 변경이 있어요. 날짜를 바꿀까요?")) { $("#lifeDay").value = L.day; return; }
-  L.day = null; renderLife();
+  L.day = null; editedByParent = false; renderLife();
 });
-$("#lifeReset").addEventListener("click", () => { L.day = null; renderLife(); });
+$("#lifeReset").addEventListener("click", () => { L.day = null; editedByParent = false; renderLife(); });
 $("#lifeSave").addEventListener("click", async () => {
   const msgs = [];
   let bad = false;
   $("#lifeSave").disabled = true;
   for (const k of S.kids) {
     const vals = L.edit[k.name] || {};
-    if (clean(vals) === clean(savedValues(k.name))) continue;
+    if (!kidDirty(k.name)) continue;
     const r = await api("/admin/api/action", { action: "life_set", name: k.name, day: L.day, values: vals });
     msgs.push(r.reason || (r.ok ? "저장" : "실패"));
     if (!r.ok) bad = true;
   }
   toast(msgs.join(" · ") || "바뀐 것이 없어요.", bad);
   L.day = null;
+  editedByParent = false;
   await load();
 });
 window.addEventListener("beforeunload", (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ""; } });

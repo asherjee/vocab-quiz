@@ -86,12 +86,12 @@
         {
           "value": "done",
           "label": "함",
-          "credits": 5
+          "credits": 3
         },
         {
           "value": "missed",
           "label": "안함",
-          "credits": -5
+          "credits": -3
         }
       ]
     },
@@ -103,12 +103,12 @@
         {
           "value": "done",
           "label": "완료",
-          "credits": 5
+          "credits": 3
         },
         {
           "value": "missed",
           "label": "미완료",
-          "credits": -10
+          "credits": -5
         }
       ]
     },
@@ -117,31 +117,20 @@
       "label": "수학",
       "kind": "count",
       "unit": "페이지",
-      "per": 2,
-      "max": 12
+      "per": 1,
+      "max": 6
     },
     {
       "id": "water",
       "label": "물을 스스로 떠먹음",
-      "kind": "choice",
-      "options": [
-        {
-          "value": "done",
-          "label": "떠먹음",
-          "credits": 2
-        },
-        {
-          "value": "missed",
-          "label": "안 떠먹음",
-          "credits": -2
-        }
-      ]
+      "kind": "check",
+      "credits": 1
     },
     {
       "id": "water_parents",
       "label": "엄마·아빠에게 물을 떠 줌",
       "kind": "check",
-      "credits": 2
+      "credits": 1
     },
     {
       "id": "laundry",
@@ -151,12 +140,12 @@
         {
           "value": "done",
           "label": "함",
-          "credits": 2
+          "credits": 1
         },
         {
           "value": "missed",
           "label": "안함",
-          "credits": -2
+          "credits": -1
         }
       ]
     },
@@ -164,19 +153,25 @@
       "id": "lens",
       "label": "스스로 렌즈 빼기",
       "kind": "check",
-      "credits": 2
+      "credits": 1
+    },
+    {
+      "id": "brace_good",
+      "label": "교정기 하루 종일 잘 낌",
+      "kind": "check",
+      "credits": 1
     },
     {
       "id": "brace_school",
       "label": "교정기 안 끼우고 학교 감",
       "kind": "check",
-      "credits": -5
+      "credits": -3
     },
     {
       "id": "brace_night",
       "label": "22시 이전에 교정기 안 끼움",
       "kind": "check",
-      "credits": -5
+      "credits": -3
     }
   ]
 }

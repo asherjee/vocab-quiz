@@ -133,23 +133,43 @@ describe("관리", () => {
 });
 
 describe("생활 크레딧·일별 기록", () => {
-  it("날짜별로 저장하고 다시 저장하면 바뀌며, 일별 요약에 나뉘어 보인다", async () => {
+  it("날짜별로 저장하고 다시 저장하면 바뀌며, 잔액은 0 아래로 안 내려가고, 일별 요약에 나뉘어 보인다", async () => {
     const { day } = seoulParts();
     let r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day,
-      values: { christina: "done", math: 4, water: "done" } });
+      values: { christina: "done", math: 4, water: true } });
     expect(r.ok).toBe(true);
-    expect(r.balance).toBe(15); // 5 + 8 + 2
+    expect(r.balance).toBe(8); // 3 + 4 + 1
     r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day, values: { christina: "missed" } });
-    expect(r.balance).toBe(-5);
+    expect(r.balance).toBe(0); // -3 이지만 0 바닥
     await submit({});
     const st = await admin("/admin/api/state");
     expect(st.life.items.length).toBeGreaterThan(0);
     expect(st.life.days.Joy[day].values).toEqual({ christina: "missed" });
     const d = st.daily.Joy.find((x) => x.day === day);
-    expect([d.test, d.life, d.net]).toEqual([8, -5, 3]);
+    expect([d.test, d.life, d.net]).toEqual([8, 0, 8]);
     // 생활 크레딧은 아이 화면 "오늘 획득"·상자 누적에 안 들어감
     const s = await status("joy");
-    expect([s.status.balance, s.status.today, s.status.box.earned]).toEqual([3, 8, 8]);
+    expect([s.status.balance, s.status.today, s.status.box.earned]).toEqual([8, 8, 8]);
+  });
+
+  it("아이가 보낸 체크는 크레딧 없이 대기 → 부모가 저장하면 반영·대기 해제", async () => {
+    const send = (values, kid = "ian") => exports.default.fetch("https://api.test/api/life", {
+      method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kid, values }) });
+    expect((await send({ nope: true })).status).toBe(422);
+    const res = await send({ math: 3, lens: true });
+    expect(res.status).toBe(200);
+    let s = await status("ian");
+    expect(s.status.balance).toBe(0);
+    expect(s.status.life.claim).toMatchObject({ values: { math: 3, lens: true }, pending: true });
+    const { day } = seoulParts();
+    let st = await admin("/admin/api/state");
+    expect(st.life.days.Ian[day].claim.pending).toBe(true);
+    // 부모가 렌즈만 인정하고 저장
+    const r = await admin("/admin/api/action", { action: "life_set", name: "Ian", day, values: { lens: true } });
+    expect(r.balance).toBe(1);
+    s = await status("ian");
+    expect(s.status.life.claim.pending).toBe(false);
+    expect(s.status.life.values).toEqual({ lens: true });
   });
 
   it("미래·오래된 날짜와 모르는 항목은 거절", async () => {
