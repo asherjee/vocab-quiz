@@ -222,7 +222,7 @@
   "life": [
     {
       "id": "academy_test",
-      "label": "학원 단어 시험",
+      "label": "학원 시험",
       "kind": "choice",
       "box": true,
       "options": [
@@ -234,7 +234,7 @@
         {
           "value": "perfect",
           "label": "만점",
-          "credits": 8
+          "credits": 10
         }
       ]
     },

@@ -217,8 +217,8 @@
       "part-of-speech": "n.",
       "emoji": "💵",
       "example": {
-        "en": "There is a small fee for a ticket to the museum.",
-        "ko": "박물관 입장권에는 작은 요금이 있다.",
+        "en": "The entrance fee is 5 dollars per person.",
+        "ko": "입장료는 1인당 5달러다.",
         "answer": "fee"
       }
     },
@@ -230,9 +230,9 @@
       "part-of-speech": "v./n.",
       "emoji": "🐈",
       "example": {
-        "en": "Please do not scratch the table with that sharp pencil.",
-        "ko": "그 뾰족한 연필로 책상을 긁지 마세요.",
-        "answer": "scratch"
+        "en": "The cat scratched my arm.",
+        "ko": "그 고양이가 내 팔을 할퀴었다.",
+        "answer": "scratched"
       }
     },
     {
@@ -243,9 +243,9 @@
       "part-of-speech": "v.",
       "emoji": "🥱",
       "example": {
-        "en": "Long speeches can bore me after about ten minutes.",
-        "ko": "긴 연설은 십 분쯤 지나면 나를 지루하게 할 수 있다.",
-        "answer": "bore"
+        "en": "The movie bored me from the beginning.",
+        "ko": "그 영화는 처음부터 나를 지루하게 했다.",
+        "answer": "bored"
       }
     },
     {
@@ -256,9 +256,9 @@
       "part-of-speech": "v.",
       "emoji": "♻️",
       "example": {
-        "en": "We recycle paper and plastic bottles at our school every week.",
-        "ko": "우리는 매주 학교에서 종이와 플라스틱 병을 재활용한다.",
-        "answer": "recycle"
+        "en": "Glass bottles can be recycled.",
+        "ko": "유리병은 재활용될 수 있다.",
+        "answer": "recycled"
       }
     },
     {
@@ -269,8 +269,8 @@
       "part-of-speech": "v.",
       "emoji": "💥",
       "example": {
-        "en": "The balloon will burst if you blow too much air into it.",
-        "ko": "공기를 너무 많이 넣으면 풍선이 터질 것이다.",
+        "en": "The child cried when the balloon burst.",
+        "ko": "풍선이 터지자 아이가 울었다.",
         "answer": "burst"
       }
     },
@@ -282,8 +282,8 @@
       "part-of-speech": "n.",
       "emoji": "🛒",
       "example": {
-        "en": "I pushed the cart full of food through the market.",
-        "ko": "나는 시장에서 음식이 가득한 카트를 밀었다.",
+        "en": "The family put the groceries into the cart.",
+        "ko": "가족은 카트 안에 식료품을 넣었다.",
         "answer": "cart"
       }
     },
@@ -295,8 +295,8 @@
       "part-of-speech": "adj.",
       "emoji": "🤰",
       "example": {
-        "en": "The pregnant cat needs a quiet and warm box to rest.",
-        "ko": "임신한 고양이는 쉬려면 조용하고 따뜻한 상자가 필요하다.",
+        "en": "She is pregnant with twins.",
+        "ko": "그녀는 쌍둥이를 임신했다.",
         "answer": "pregnant"
       }
     },
@@ -308,8 +308,8 @@
       "part-of-speech": "v.",
       "emoji": "📉",
       "example": {
-        "en": "Please reduce the noise so the baby can sleep well.",
-        "ko": "아기가 잘 잘 수 있도록 소리를 줄여 주세요.",
+        "en": "Please reduce the speed when driving through school zones.",
+        "ko": "어린이 보호구역을 지나갈 때에는 속도를 줄여 주세요.",
         "answer": "reduce"
       }
     },
@@ -321,8 +321,8 @@
       "part-of-speech": "n./v.",
       "emoji": "🏖️",
       "example": {
-        "en": "She got a light tan after a day at the beach.",
-        "ko": "그녀는 해변에서 하루를 보낸 뒤 살짝 선탠이 되었다.",
+        "en": "I can swim and get a tan at the beach.",
+        "ko": "나는 해변에서 수영을 하고 선탠도 할 수 있다.",
         "answer": "tan"
       }
     },
@@ -334,9 +334,9 @@
       "part-of-speech": "n.",
       "emoji": "🚪",
       "example": {
-        "en": "A short passage led from the hall to the sunny garden.",
-        "ko": "짧은 통로가 복도에서 햇살 좋은 정원으로 이어졌다.",
-        "answer": "passage"
+        "en": "There are many secret passages in this castle.",
+        "ko": "이 성에는 비밀 통로가 많이 있다.",
+        "answer": "passages"
       }
     },
     {
@@ -347,8 +347,8 @@
       "part-of-speech": "n.",
       "emoji": "🙃",
       "example": {
-        "en": "That story is nonsense, and nobody in class believes it.",
-        "ko": "그 이야기는 허튼소리여서 반에서 아무도 믿지 않는다.",
+        "en": "The rumor about me is complete nonsense.",
+        "ko": "나에 대한 그 소문은 전혀 터무니없는 것이다.",
         "answer": "nonsense"
       }
     },
@@ -360,8 +360,8 @@
       "part-of-speech": "n.",
       "emoji": "🧱",
       "example": {
-        "en": "Reading is the foundation of all other school subjects.",
-        "ko": "읽기는 다른 모든 학교 과목의 토대이다.",
+        "en": "They put bricks to make a strong foundation.",
+        "ko": "그들은 튼튼한 토대를 만들기 위해 벽돌을 쌓았다.",
         "answer": "foundation"
       }
     },
@@ -373,8 +373,8 @@
       "part-of-speech": "n.",
       "emoji": "🍦",
       "example": {
-        "en": "This yogurt has a nice strawberry flavor that I love.",
-        "ko": "이 요구르트는 내가 좋아하는 맛있는 딸기 맛이 난다.",
+        "en": "My favorite ice cream flavor is chocolate.",
+        "ko": "내가 가장 좋아하는 아이스크림 맛은 초콜릿이다.",
         "answer": "flavor"
       }
     },
@@ -386,8 +386,8 @@
       "part-of-speech": "v.",
       "emoji": "🔨",
       "example": {
-        "en": "I pound the clay with my hands to make it soft.",
-        "ko": "나는 진흙을 부드럽게 하려고 손으로 여러 번 두드린다.",
+        "en": "Gorillas usually pound at their chests to show their strength.",
+        "ko": "고릴라들은 보통 그들의 힘을 보여주기 위해 가슴을 친다.",
         "answer": "pound"
       }
     },
@@ -399,8 +399,8 @@
       "part-of-speech": "n.",
       "emoji": "🌴",
       "example": {
-        "en": "Many colorful birds live in the rainforest far from our city.",
-        "ko": "많은 알록달록한 새들이 우리 도시에서 먼 열대 우림에 산다.",
+        "en": "The Amazon is the largest rainforest in the world.",
+        "ko": "아마존은 세계에서 가장 큰 열대 우림이다.",
         "answer": "rainforest"
       }
     },
@@ -412,8 +412,8 @@
       "part-of-speech": "adj.",
       "emoji": "😳",
       "example": {
-        "en": "I felt ashamed after I forgot my best friend's birthday.",
-        "ko": "가장 친한 친구 생일을 잊은 뒤에 나는 부끄러웠다.",
+        "en": "I was ashamed of my mistake.",
+        "ko": "나는 나의 실수가 부끄러웠다.",
         "answer": "ashamed"
       }
     },
@@ -425,9 +425,9 @@
       "part-of-speech": "v.",
       "emoji": "💣",
       "example": {
-        "en": "Please do not destroy the sand castle on the beach.",
-        "ko": "해변의 모래성을 파괴하지 마세요.",
-        "answer": "destroy"
+        "en": "Mark's house was destroyed by a typhoon.",
+        "ko": "마크의 집은 태풍으로 인해 파괴되었다.",
+        "answer": "destroyed"
       }
     },
     {
@@ -438,8 +438,8 @@
       "part-of-speech": "adj.",
       "emoji": "😎",
       "example": {
-        "en": "I feel confident about the test after a lot of practice.",
-        "ko": "많이 연습한 뒤에 나는 시험에 자신감이 있다.",
+        "en": "He is confident about his speaking skills.",
+        "ko": "그는 말하기 능력에 대해 자신이 있다.",
         "answer": "confident"
       }
     },
@@ -451,8 +451,8 @@
       "part-of-speech": "n.",
       "emoji": "🏆",
       "example": {
-        "en": "A kind word can be a reward for honest hard work.",
-        "ko": "따뜻한 말 한 마디는 정직한 노력에 대한 보상이 될 수 있다.",
+        "en": "The owner gave the dog a treat as a reward.",
+        "ko": "주인이 개에게 보상으로 간식을 주었다.",
         "answer": "reward"
       }
     },
@@ -464,8 +464,8 @@
       "part-of-speech": "n./v.",
       "emoji": "🏚️",
       "example": {
-        "en": "The strong wind caused little damage to our garden fence.",
-        "ko": "강한 바람이 우리 정원 울타리에 작은 피해를 주었다.",
+        "en": "The storm caused damage to the crops.",
+        "ko": "폭풍우는 농작물에 피해를 입혔다.",
         "answer": "damage"
       }
     },
@@ -477,9 +477,9 @@
       "part-of-speech": "conj.",
       "emoji": "🤷",
       "example": {
-        "en": "I was tired, though I still finished all of my homework.",
-        "ko": "피곤했지만 나는 숙제를 모두 끝냈다.",
-        "answer": "though"
+        "en": "Though I didn't study hard, I passed the test.",
+        "ko": "나는 열심히 공부하지 않았지만, 시험에 통과했다.",
+        "answer": "Though"
       }
     },
     {
@@ -490,8 +490,8 @@
       "part-of-speech": "n.",
       "emoji": "🪚",
       "example": {
-        "en": "The carpenter made a wooden desk for my bedroom.",
-        "ko": "목수가 내 침실에 나무 책상을 만들어 주었다.",
+        "en": "The carpenter made this desk.",
+        "ko": "그 목수가 이 책상을 만들었다.",
         "answer": "carpenter"
       }
     },
@@ -503,8 +503,8 @@
       "part-of-speech": "adj.",
       "emoji": "🚫",
       "example": {
-        "en": "It is impossible to fly to the moon without a rocket.",
-        "ko": "로켓 없이는 달까지 날아가는 것이 불가능하다.",
+        "en": "Nothing was impossible to the hero.",
+        "ko": "그 영웅에게 불가능한 것은 아무것도 없었다.",
         "answer": "impossible"
       }
     },
@@ -516,8 +516,8 @@
       "part-of-speech": "v.",
       "emoji": "▶️",
       "example": {
-        "en": "Please continue the story after our short water break.",
-        "ko": "짧은 물 마시기 쉬는 시간 뒤에 이야기를 계속하세요.",
+        "en": "Heavy rains are expected to continue throughout the city.",
+        "ko": "폭우가 도시 전역에서 계속될 것으로 예상된다.",
         "answer": "continue"
       }
     },
@@ -529,9 +529,9 @@
       "part-of-speech": "adj.",
       "emoji": "👎",
       "example": {
-        "en": "Please do not say negative things about your classmates.",
-        "ko": "반 친구에 대해 부정적인 말을 하지 마세요.",
-        "answer": "negative"
+        "en": "Negative thinking will not help you succeed.",
+        "ko": "부정적인 생각은 성공하는 데 도움이 안 될 것이다.",
+        "answer": "Negative"
       }
     }
   ]

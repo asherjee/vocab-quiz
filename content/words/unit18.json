@@ -217,8 +217,8 @@
       "part-of-speech": "n.",
       "emoji": "🥅",
       "example": {
-        "en": "The soccer ball went into the net in the last minute.",
-        "ko": "축구공이 마지막 순간에 그물 안으로 들어갔다.",
+        "en": "A starfish got caught in my net.",
+        "ko": "불가사리가 내 그물에 걸렸다.",
         "answer": "net"
       }
     },
@@ -230,9 +230,9 @@
       "part-of-speech": "v.",
       "emoji": "👀",
       "example": {
-        "en": "You can witness a beautiful sunrise from this quiet hill.",
-        "ko": "이 조용한 언덕에서 아름다운 해돋이를 목격할 수 있다.",
-        "answer": "witness"
+        "en": "The woman witnessed the car accident.",
+        "ko": "그 여자는 교통사고를 목격했다.",
+        "answer": "witnessed"
       }
     },
     {
@@ -243,8 +243,8 @@
       "part-of-speech": "v.",
       "emoji": "😩",
       "example": {
-        "en": "Please do not bother your sister during her homework time.",
-        "ko": "숙제하는 동안 여동생을 귀찮게 하지 마세요.",
+        "en": "They bother me so much!",
+        "ko": "그들은 나를 정말 괴롭힌다!",
         "answer": "bother"
       }
     },
@@ -256,8 +256,8 @@
       "part-of-speech": "n./v.",
       "emoji": "🆘",
       "example": {
-        "en": "The teacher gave aid to the new student on the first day.",
-        "ko": "선생님은 첫날에 전학생에게 도움을 주었다.",
+        "en": "I applied for financial aid for college.",
+        "ko": "나는 대학을 가기 위한 비용 지원을 신청했다.",
         "answer": "aid"
       }
     },
@@ -269,9 +269,9 @@
       "part-of-speech": "n.",
       "emoji": "🌽",
       "example": {
-        "en": "Each popcorn kernel turned white in the hot pan.",
-        "ko": "팝콘 알맹이마다 뜨거운 팬에서 하얗게 변했다.",
-        "answer": "kernel"
+        "en": "Popcorn is made from kernels of corn.",
+        "ko": "팝콘은 옥수수 알갱이로 만들어졌다.",
+        "answer": "kernels"
       }
     },
     {
@@ -282,9 +282,9 @@
       "part-of-speech": "v.",
       "emoji": "🦅",
       "example": {
-        "en": "Please do not snatch the ball from your little brother.",
-        "ko": "남동생에게서 공을 잡아채지 마세요.",
-        "answer": "snatch"
+        "en": "An eagle snatched a fish and flew away.",
+        "ko": "독수리가 물고기를 낚아채더니 날아갔다.",
+        "answer": "snatched"
       }
     },
     {
@@ -295,8 +295,8 @@
       "part-of-speech": "adj.",
       "emoji": "😖",
       "example": {
-        "en": "The soup had a horrible taste, so I did not finish it.",
-        "ko": "수프 맛이 끔찍해서 나는 다 먹지 못했다.",
+        "en": "The food that I made tasted horrible.",
+        "ko": "내가 만든 음식의 맛은 끔찍했다.",
         "answer": "horrible"
       }
     },
@@ -308,8 +308,8 @@
       "part-of-speech": "n.",
       "emoji": "👛",
       "example": {
-        "en": "Mom put her keys in her purse before we left home.",
-        "ko": "엄마는 집을 나서기 전에 열쇠를 지갑에 넣었다.",
+        "en": "She put all the coins in her purse.",
+        "ko": "그녀는 모든 동전을 지갑에 넣었다.",
         "answer": "purse"
       }
     },
@@ -321,8 +321,8 @@
       "part-of-speech": "adv.",
       "emoji": "🎭",
       "example": {
-        "en": "The actors waited backstage before the school play began.",
-        "ko": "배우들은 학교 연극이 시작되기 전에 무대 뒤에서 기다렸다.",
+        "en": "We went backstage with the concert staff.",
+        "ko": "우리는 콘서트 스태프와 함께 무대 뒤로 갔다.",
         "answer": "backstage"
       }
     },
@@ -334,8 +334,8 @@
       "part-of-speech": "adv.",
       "emoji": "🧮",
       "example": {
-        "en": "There were twelve students altogether in the small classroom.",
-        "ko": "그 작은 교실에는 모두 합쳐 열두 명의 학생이 있었다.",
+        "en": "I bought five pairs of shoes altogether.",
+        "ko": "나는 모두 합쳐 다섯 켤레의 신발을 샀다.",
         "answer": "altogether"
       }
     },
@@ -347,9 +347,9 @@
       "part-of-speech": "v.",
       "emoji": "📍",
       "example": {
-        "en": "The school will locate the new library next to the gym.",
-        "ko": "학교는 새 도서관을 체육관 옆에 둘 것이다.",
-        "answer": "locate"
+        "en": "The Sky Airline counter is located in Area C.",
+        "ko": "스카이 항공사의 카운터는 C구역에 있다.",
+        "answer": "located"
       }
     },
     {
@@ -360,8 +360,8 @@
       "part-of-speech": "n.",
       "emoji": "🧪",
       "example": {
-        "en": "We mixed red and blue in the science lab this morning.",
-        "ko": "오늘 아침 우리는 과학 실험실에서 빨간색과 파란색을 섞었다.",
+        "en": "The drugs were tested properly at the lab.",
+        "ko": "그 약은 실험실에서 제대로 검사되었다.",
         "answer": "lab"
       }
     },
@@ -373,8 +373,8 @@
       "part-of-speech": "adj.",
       "emoji": "🎉",
       "example": {
-        "en": "The lively music made everyone want to dance at the party.",
-        "ko": "생기 있는 음악 때문에 파티에서 모두가 춤추고 싶어 했다.",
+        "en": "This city is lively with many people and shops.",
+        "ko": "이 도시는 많은 사람들과 가게들로 활기가 넘친다.",
         "answer": "lively"
       }
     },
@@ -386,8 +386,8 @@
       "part-of-speech": "n.",
       "emoji": "🏠",
       "example": {
-        "en": "Grandma keeps old photos in the attic above her bedroom.",
-        "ko": "할머니는 침실 위 다락방에 오래된 사진을 보관하신다.",
+        "en": "He went up to the attic to find the old album.",
+        "ko": "그는 오래된 앨범을 찾으러 다락방에 올라갔다.",
         "answer": "attic"
       }
     },
@@ -399,8 +399,8 @@
       "part-of-speech": "adj.",
       "emoji": "💕",
       "example": {
-        "en": "I still keep my beloved teddy bear on my bed.",
-        "ko": "나는 가장 사랑하는 곰 인형을 아직 침대에 둔다.",
+        "en": "Thor is one of the most beloved superheroes.",
+        "ko": "토르는 가장 사랑받는 슈퍼 영웅 중 하나이다.",
         "answer": "beloved"
       }
     },
@@ -412,8 +412,8 @@
       "part-of-speech": "n.",
       "emoji": "🛤️",
       "example": {
-        "en": "The railway runs from our small town to the big city.",
-        "ko": "철도는 우리 작은 마을에서 큰 도시까지 이어진다.",
+        "en": "This railway runs across Siberia to Europe.",
+        "ko": "이 철도는 시베리아에서 유럽까지 이어진다.",
         "answer": "railway"
       }
     },
@@ -425,8 +425,8 @@
       "part-of-speech": "adj.",
       "emoji": "📅",
       "example": {
-        "en": "My current favorite subject at school is science.",
-        "ko": "지금 내가 가장 좋아하는 학교 과목은 과학이다.",
+        "en": "We are very pleased with our current home.",
+        "ko": "우리는 현재의 우리 집에 매우 만족한다.",
         "answer": "current"
       }
     },
@@ -438,8 +438,8 @@
       "part-of-speech": "v.",
       "emoji": "📈",
       "example": {
-        "en": "I want to improve my English this year with more reading.",
-        "ko": "올해는 책을 더 읽어서 영어를 개선하고 싶다.",
+        "en": "Eating almonds may help improve your vision.",
+        "ko": "아몬드를 먹는 것은 시력을 개선하는 데 도움이 될 수 있다.",
         "answer": "improve"
       }
     },
@@ -451,8 +451,8 @@
       "part-of-speech": "n.",
       "emoji": "🪜",
       "example": {
-        "en": "We keep old boxes in the basement during the winter.",
-        "ko": "우리는 겨울 동안 지하실에 낡은 상자를 보관한다.",
+        "en": "I found some old stuff in the basement.",
+        "ko": "나는 지하실에서 몇몇 오래된 물건들을 발견했다.",
         "answer": "basement"
       }
     },
@@ -464,9 +464,9 @@
       "part-of-speech": "n./v.",
       "emoji": "⭐",
       "example": {
-        "en": "The young star sang a song at the school festival.",
-        "ko": "그 어린 스타는 학교 축제에서 노래를 불렀다.",
-        "answer": "star"
+        "en": "Children who try to audition want to be stars.",
+        "ko": "오디션에 도전하는 아이들은 스타가 되기를 원한다.",
+        "answer": "stars"
       }
     },
     {
@@ -477,9 +477,9 @@
       "part-of-speech": "v.",
       "emoji": "💬",
       "example": {
-        "en": "Please respond to my message before Friday afternoon.",
-        "ko": "금요일 오후 전에 내 메시지에 응답해 주세요.",
-        "answer": "respond"
+        "en": "She responded to my question right away.",
+        "ko": "그녀는 내 질문에 바로 대답했다.",
+        "answer": "responded"
       }
     },
     {
@@ -490,8 +490,8 @@
       "part-of-speech": "n.",
       "emoji": "🛬",
       "example": {
-        "en": "Everyone waited for the arrival of the yellow school bus.",
-        "ko": "모두가 노란 학교 버스의 도착을 기다렸다.",
+        "en": "On arrival, I was welcomed by my family.",
+        "ko": "도착하자마자, 나는 가족에게 환영을 받았다.",
         "answer": "arrival"
       }
     },
@@ -503,8 +503,8 @@
       "part-of-speech": "n.",
       "emoji": "😌",
       "example": {
-        "en": "I felt great relief after I found my lost house keys.",
-        "ko": "잃어버린 집 열쇠를 찾은 뒤에 큰 안도를 느꼈다.",
+        "en": "The good news was a great relief to us.",
+        "ko": "좋은 소식은 우리에게 큰 안심이 되었다.",
         "answer": "relief"
       }
     },
@@ -516,8 +516,8 @@
       "part-of-speech": "n.",
       "emoji": "🌆",
       "example": {
-        "en": "We should walk home before nightfall after the picnic.",
-        "ko": "소풍이 끝난 뒤에는 해 질 녘 전에 걸어 집에 가야 한다.",
+        "en": "We take a walk at nightfall.",
+        "ko": "우리는 해 질 녘에 산책을 한다.",
         "answer": "nightfall"
       }
     },
@@ -529,9 +529,9 @@
       "part-of-speech": "v.",
       "emoji": "🧗",
       "example": {
-        "en": "You can overcome this hard problem with more quiet practice.",
-        "ko": "더 조용히 연습하면 이 어려운 문제를 극복할 수 있다.",
-        "answer": "overcome"
+        "en": "They overcame the problem together.",
+        "ko": "그들은 함께 문제를 극복했다.",
+        "answer": "overcame"
       }
     }
   ]

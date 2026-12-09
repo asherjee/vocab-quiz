@@ -309,9 +309,9 @@
       "part-of-speech": "n.",
       "emoji": "🤝",
       "example": {
-        "en": "The two countries have a good relation with each other.",
-        "ko": "두 나라는 서로 좋은 관계를 맺고 있다.",
-        "answer": "relation"
+        "en": "Diplomatic relations between the two countries are getting better.",
+        "ko": "두 국가들 사이의 외교 관계가 점점 더 좋아지고 있다.",
+        "answer": "relations"
       }
     },
     {
@@ -322,9 +322,9 @@
       "part-of-speech": "adj./n.",
       "emoji": "🏘️",
       "example": {
-        "en": "We bought fresh vegetables at the local market.",
-        "ko": "우리는 지역 시장에서 신선한 채소를 샀다.",
-        "answer": "local"
+        "en": "Local public health agencies provide basic healthcare service.",
+        "ko": "지역의 보건소들은 기본적인 건강 관리 서비스를 제공한다.",
+        "answer": "Local"
       }
     },
     {
@@ -335,9 +335,9 @@
       "part-of-speech": "n.",
       "emoji": "⚓",
       "example": {
-        "en": "Many fishing boats were waiting in the harbor.",
-        "ko": "많은 어선들이 항구에서 기다리고 있었다.",
-        "answer": "harbor"
+        "en": "Boston Harbor is a main hub of trade.",
+        "ko": "보스턴 항구는 무역의 주된 중심지이다.",
+        "answer": "Harbor"
       }
     },
     {
@@ -348,8 +348,8 @@
       "part-of-speech": "adj.",
       "emoji": "🎯",
       "example": {
-        "en": "She found inner peace by writing in her diary.",
-        "ko": "그녀는 일기를 쓰면서 내면의 평화를 찾았다.",
+        "en": "Traffic is usually serious in the inner parts of cities.",
+        "ko": "교통량은 보통 도시의 내부 지역들에서 심각하다.",
         "answer": "inner"
       }
     },
@@ -361,8 +361,8 @@
       "part-of-speech": "n./v.",
       "emoji": "⚔️",
       "example": {
-        "en": "The soldiers won the battle after three days.",
-        "ko": "군인들은 사흘 후에 그 전투에서 이겼다.",
+        "en": "The protest led to a battle with the police.",
+        "ko": "시위가 경찰과의 싸움으로 이어졌다.",
         "answer": "battle"
       }
     },
@@ -374,8 +374,8 @@
       "part-of-speech": "n.",
       "emoji": "👨‍👩‍👧‍👦",
       "example": {
-        "en": "The population of Seoul is about ten million.",
-        "ko": "서울의 인구는 약 천만 명이다.",
+        "en": "Uppsala, the fourth largest city of Sweden, has a population of less than 150,000.",
+        "ko": "스웨덴에서 네 번째로 큰 도시인 웁살라는 15만 명 미만의 인구를 가지고 있다.",
         "answer": "population"
       }
     },

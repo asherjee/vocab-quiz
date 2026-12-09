@@ -217,8 +217,8 @@
       "part-of-speech": "adj.",
       "emoji": "📚",
       "example": {
-        "en": "Please give me a thick book with many colorful pictures.",
-        "ko": "그림이 많은 두꺼운 책을 주세요.",
+        "en": "Zoey spent a month reading the thick book.",
+        "ko": "조이는 그 두꺼운 책을 읽는 데 한 달을 보냈다.",
         "answer": "thick"
       }
     },
@@ -230,8 +230,8 @@
       "part-of-speech": "n.",
       "emoji": "❌",
       "example": {
-        "en": "I made a mistake in the last problem on the test.",
-        "ko": "나는 시험 마지막 문제에서 실수를 했다.",
+        "en": "I deleted the important file by mistake.",
+        "ko": "나는 실수로 중요한 파일을 지웠다.",
         "answer": "mistake"
       }
     },
@@ -243,8 +243,8 @@
       "part-of-speech": "n.",
       "emoji": "🧾",
       "example": {
-        "en": "Please keep the receipt after you buy the school book.",
-        "ko": "학교 책을 산 뒤에 영수증을 보관하세요.",
+        "en": "The cashier gave me a receipt.",
+        "ko": "계산원이 나에게 영수증을 주었다.",
         "answer": "receipt"
       }
     },
@@ -256,8 +256,8 @@
       "part-of-speech": "n.",
       "emoji": "📰",
       "example": {
-        "en": "The travel brochure shows photos of a quiet beach.",
-        "ko": "여행 소책자에는 조용한 해변 사진이 나와 있다.",
+        "en": "The brochure has information on hotels.",
+        "ko": "그 소책자에는 호텔에 관한 정보가 있다.",
         "answer": "brochure"
       }
     },
@@ -269,8 +269,8 @@
       "part-of-speech": "n.",
       "emoji": "🐭",
       "example": {
-        "en": "The owl looks for prey in the field at night.",
-        "ko": "올빼미는 밤에 들판에서 먹이를 찾는다.",
+        "en": "Mice are easy prey for cats.",
+        "ko": "쥐는 고양이에게 쉬운 먹잇감이다.",
         "answer": "prey"
       }
     },
@@ -282,8 +282,8 @@
       "part-of-speech": "n.",
       "emoji": "🏢",
       "example": {
-        "en": "My uncle works at a company that makes bicycles.",
-        "ko": "삼촌은 자전거를 만드는 회사에서 일하신다.",
+        "en": "The company will hire many new workers.",
+        "ko": "그 회사는 새 직원을 많이 뽑을 것이다.",
         "answer": "company"
       }
     },
@@ -295,8 +295,8 @@
       "part-of-speech": "n.",
       "emoji": "🏰",
       "example": {
-        "en": "The story is about a small kingdom in the mountains.",
-        "ko": "그 이야기는 산속에 있는 작은 왕국에 관한 것이다.",
+        "en": "The king ruled the kingdom for ten years.",
+        "ko": "왕은 10년 동안 그 왕국을 다스렸다.",
         "answer": "kingdom"
       }
     },
@@ -308,8 +308,8 @@
       "part-of-speech": "adj.",
       "emoji": "🛡️",
       "example": {
-        "en": "The protective case keeps my phone safe in my bag.",
-        "ko": "보호하는 케이스가 가방 속 휴대폰을 안전하게 지켜 준다.",
+        "en": "We must wear protective clothing in a lab.",
+        "ko": "우리는 실험실에서 보호복을 입어야 한다.",
         "answer": "protective"
       }
     },
@@ -321,8 +321,8 @@
       "part-of-speech": "adj.",
       "emoji": "📍",
       "example": {
-        "en": "There is a nearby park where we play soccer after school.",
-        "ko": "방과 후에 축구를 하는 가까운 공원이 있다.",
+        "en": "She goes to a nearby library on Sundays.",
+        "ko": "그녀는 일요일마다 근처 도서관에 간다.",
         "answer": "nearby"
       }
     },
@@ -334,8 +334,8 @@
       "part-of-speech": "n.",
       "emoji": "🌊",
       "example": {
-        "en": "A submarine can travel deep under the wide blue sea.",
-        "ko": "잠수함은 넓고 푸른 바다 깊은 곳을 여행할 수 있다.",
+        "en": "The sailors worked on the submarine for 2 months.",
+        "ko": "그 선원들은 잠수함에서 두 달 동안 일했다.",
         "answer": "submarine"
       }
     },
@@ -347,8 +347,8 @@
       "part-of-speech": "adj.",
       "emoji": "🏋️",
       "example": {
-        "en": "This math problem is tough, but I will try my best.",
-        "ko": "이 수학 문제는 힘들지만 나는 최선을 다할 것이다.",
+        "en": "William had a tough time last year.",
+        "ko": "윌리엄은 작년에 힘든 시간을 보냈다.",
         "answer": "tough"
       }
     },
@@ -360,8 +360,8 @@
       "part-of-speech": "v.",
       "emoji": "📺",
       "example": {
-        "en": "They will broadcast the school play on Friday evening.",
-        "ko": "그들은 금요일 저녁에 학교 연극을 방송할 것이다.",
+        "en": "The news is broadcast live.",
+        "ko": "그 뉴스는 생방송으로 방송된다.",
         "answer": "broadcast"
       }
     },
@@ -373,9 +373,9 @@
       "part-of-speech": "v.",
       "emoji": "🦋",
       "example": {
-        "en": "A little paint can transform this old chair into something new.",
-        "ko": "페인트 조금이면 이 낡은 의자를 새것처럼 변형시킬 수 있다.",
-        "answer": "transform"
+        "en": "The truck transformed itself into a robot.",
+        "ko": "그 트럭은 로봇으로 변신했다.",
+        "answer": "transformed"
       }
     },
     {
@@ -386,8 +386,8 @@
       "part-of-speech": "n.",
       "emoji": "👏",
       "example": {
-        "en": "The audience clapped after the school play ended last night.",
-        "ko": "어젯밤 학교 연극이 끝난 뒤에 관중이 박수를 쳤다.",
+        "en": "The audience clapped loudly after the show.",
+        "ko": "청중들은 쇼가 끝난 후에 크게 박수를 쳤다.",
         "answer": "audience"
       }
     },
@@ -399,8 +399,8 @@
       "part-of-speech": "v.",
       "emoji": "🌵",
       "example": {
-        "en": "Plants cannot survive without water, light, and clean air.",
-        "ko": "식물은 물과 빛과 깨끗한 공기 없이는 살아남을 수 없다.",
+        "en": "Man cannot survive without water.",
+        "ko": "인간은 물이 없으면 생존할 수 없다.",
         "answer": "survive"
       }
     },
@@ -412,8 +412,8 @@
       "part-of-speech": "n.",
       "emoji": "🛌",
       "example": {
-        "en": "I will have a sleepover at my best friend's house Friday.",
-        "ko": "금요일에 가장 친한 친구 집에서 함께 자며 놀 것이다.",
+        "en": "We will have a sleepover at Jin's house.",
+        "ko": "우리는 진의 집에서 밤샘 파티를 할 것이다.",
         "answer": "sleepover"
       }
     },
@@ -425,8 +425,8 @@
       "part-of-speech": "v.",
       "emoji": "🗣️",
       "example": {
-        "en": "Please do not argue about such a small and silly thing.",
-        "ko": "그렇게 작고 시시한 일로 말다툼하지 마세요.",
+        "en": "Ben and Ken always argue about how to share their snacks.",
+        "ko": "벤과 켄은 과자를 어떻게 나눠 먹을지에 대해 항상 말다툼을 한다.",
         "answer": "argue"
       }
     },
@@ -438,8 +438,8 @@
       "part-of-speech": "adj.",
       "emoji": "🤪",
       "example": {
-        "en": "That odd sound came from the kitchen fridge last night.",
-        "ko": "어젯밤 그 이상한 소리는 부엌 냉장고에서 났다.",
+        "en": "My brother has some odd habits.",
+        "ko": "내 남동생은 좀 이상한 습관을 가지고 있다.",
         "answer": "odd"
       }
     },
@@ -451,8 +451,8 @@
       "part-of-speech": "n.",
       "emoji": "💎",
       "example": {
-        "en": "We should know the value of clean water and fresh air.",
-        "ko": "우리는 깨끗한 물과 신선한 공기의 가치를 알아야 한다.",
+        "en": "The value of the house doubled this year.",
+        "ko": "그 집의 가치는 올해 두 배가 되었다.",
         "answer": "value"
       }
     },
@@ -464,8 +464,8 @@
       "part-of-speech": "v.",
       "emoji": "🎒",
       "example": {
-        "en": "I prepare my school bag before I go to bed.",
-        "ko": "나는 잠자리에 들기 전에 책가방을 준비한다.",
+        "en": "I was in the library to prepare for the exam.",
+        "ko": "나는 시험을 준비하기 위해 도서관에 있었다.",
         "answer": "prepare"
       }
     },
@@ -477,8 +477,8 @@
       "part-of-speech": "adj.",
       "emoji": "🎭",
       "example": {
-        "en": "The puppet show was entertaining for every child in the hall.",
-        "ko": "인형극은 홀에 있는 모든 아이에게 재미있었다.",
+        "en": "Her novels are well-written and entertaining.",
+        "ko": "그녀의 소설들은 잘 쓰였고 재미있다.",
         "answer": "entertaining"
       }
     },
@@ -490,9 +490,9 @@
       "part-of-speech": "v.",
       "emoji": "💍",
       "example": {
-        "en": "I propose a picnic in the park this Sunday afternoon.",
-        "ko": "나는 이번 일요일 오후에 공원에서 소풍하자고 제안한다.",
-        "answer": "propose"
+        "en": "He proposed a new plan during the meeting.",
+        "ko": "그는 회의에서 새로운 계획을 제안했다.",
+        "answer": "proposed"
       }
     },
     {
@@ -503,8 +503,8 @@
       "part-of-speech": "n.",
       "emoji": "🏙️",
       "example": {
-        "en": "People in a society need to help one another every day.",
-        "ko": "사회의 사람들은 날마다 서로를 도울 필요가 있다.",
+        "en": "Laws keep our society safe.",
+        "ko": "법은 사회를 안전하게 유지한다.",
         "answer": "society"
       }
     },
@@ -516,9 +516,9 @@
       "part-of-speech": "n.",
       "emoji": "💸",
       "example": {
-        "en": "The school trip was fun, but the expense was a little high.",
-        "ko": "수학여행은 재미있었지만 비용이 조금 높았다.",
-        "answer": "expense"
+        "en": "My parents paid for my college expenses.",
+        "ko": "부모님은 내 대학 학비를 내주셨다.",
+        "answer": "expenses"
       }
     },
     {
@@ -529,8 +529,8 @@
       "part-of-speech": "n.",
       "emoji": "🚦",
       "example": {
-        "en": "Please stay calm in a difficult situation at school.",
-        "ko": "학교에서 어려운 상황이 와도 침착하세요.",
+        "en": "She handled the dangerous situation calmly.",
+        "ko": "그녀는 위험한 상황을 침착하게 해결했다.",
         "answer": "situation"
       }
     }

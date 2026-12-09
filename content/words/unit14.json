@@ -15,8 +15,8 @@
       "part-of-speech": "n.",
       "emoji": "🧰",
       "example": {
-        "en": "I bought a science kit to make a small volcano at home.",
-        "ko": "나는 집에서 작은 화산을 만들려고 과학 세트를 샀다.",
+        "en": "Kim fixed the bike with a repair kit.",
+        "ko": "킴은 수리 세트로 자전거를 고쳤다.",
         "answer": "kit"
       }
     },
@@ -28,8 +28,8 @@
       "part-of-speech": "n.",
       "emoji": "✅",
       "example": {
-        "en": "Please tell the truth about the broken window in class.",
-        "ko": "수업 시간에 깨진 창문에 대해 사실을 말하세요.",
+        "en": "We decided to tell our teacher the truth.",
+        "ko": "우리는 선생님에게 사실을 말하기로 결심했다.",
         "answer": "truth"
       }
     },
@@ -41,8 +41,8 @@
       "part-of-speech": "adj.",
       "emoji": "🌇",
       "example": {
-        "en": "Our school is on the western side of the quiet town.",
-        "ko": "우리 학교는 조용한 마을의 서쪽에 있다.",
+        "en": "We watched the sun setting in the western sky.",
+        "ko": "우리는 서쪽 하늘에서 해가 지는 걸 보았다.",
         "answer": "western"
       }
     },
@@ -54,8 +54,8 @@
       "part-of-speech": "n.",
       "emoji": "😌",
       "example": {
-        "en": "I am in a good mood today because it is sunny.",
-        "ko": "오늘은 날씨가 맑아서 나는 기분이 좋다.",
+        "en": "I am in a good mood because I got a present.",
+        "ko": "나는 선물을 받아서 기분이 좋다.",
         "answer": "mood"
       }
     },
@@ -67,8 +67,8 @@
       "part-of-speech": "adj.",
       "emoji": "🏛️",
       "example": {
-        "en": "We visited a historic palace during our class trip last spring.",
-        "ko": "우리는 지난봄 현장 학습 때 역사적으로 중요한 궁전을 방문했다.",
+        "en": "I spent my holiday visiting many historic sites in Rome.",
+        "ko": "나는 로마의 많은 유적지를 방문하면서 휴일을 보냈다.",
         "answer": "historic"
       }
     },
@@ -80,9 +80,9 @@
       "part-of-speech": "n.",
       "emoji": "🍎",
       "example": {
-        "en": "Gravity pulls a thrown ball back down to the ground.",
-        "ko": "중력은 던진 공을 다시 땅으로 끌어당긴다.",
-        "answer": "Gravity"
+        "en": "Apples fall from a tree because of gravity.",
+        "ko": "사과는 중력 때문에 나무에서 떨어진다.",
+        "answer": "gravity"
       }
     },
     {
@@ -93,9 +93,9 @@
       "part-of-speech": "n.",
       "emoji": "🐱",
       "example": {
-        "en": "A long whisker helped the cat feel the wall in the dark.",
-        "ko": "긴 수염은 고양이가 어둠 속에서 벽을 느끼는 데 도움이 되었다.",
-        "answer": "whisker"
+        "en": "The cat has white whiskers.",
+        "ko": "고양이는 하얀색 수염을 갖고 있다.",
+        "answer": "whiskers"
       }
     },
     {
@@ -106,8 +106,8 @@
       "part-of-speech": "v.",
       "emoji": "🤗",
       "example": {
-        "en": "Please forgive me for losing your blue colored pencil.",
-        "ko": "파란 색연필을 잃어버려서 나를 용서해 주세요.",
+        "en": "I won't forgive him for losing my dog.",
+        "ko": "나는 그가 나의 개를 잃어버린 것을 용서하지 않을 것이다.",
         "answer": "forgive"
       }
     },
@@ -119,8 +119,8 @@
       "part-of-speech": "n.",
       "emoji": "➕",
       "example": {
-        "en": "Please write the sum of these three numbers at the bottom.",
-        "ko": "이 세 숫자의 합계를 맨 아래에 쓰세요.",
+        "en": "He donated a large sum of money to charities.",
+        "ko": "그는 많은 액수의 돈을 자선단체에 기부했다.",
         "answer": "sum"
       }
     },
@@ -132,9 +132,9 @@
       "part-of-speech": "v.",
       "emoji": "📈",
       "example": {
-        "en": "You can gain new friends if you are kind at school.",
-        "ko": "학교에서 친절하면 새로운 친구를 얻을 수 있다.",
-        "answer": "gain"
+        "en": "The mayor gained over 50% of the votes.",
+        "ko": "그 시장은 50%가 넘는 표를 얻었다.",
+        "answer": "gained"
       }
     },
     {
@@ -145,8 +145,8 @@
       "part-of-speech": "v.",
       "emoji": "🚭",
       "example": {
-        "en": "Please do not quit piano after only two weeks of practice.",
-        "ko": "겨우 이 주 연습했다고 피아노를 그만두지 마세요.",
+        "en": "My uncle quit smoking for his health.",
+        "ko": "나의 삼촌은 건강을 위해 담배를 끊었다.",
         "answer": "quit"
       }
     },
@@ -158,8 +158,8 @@
       "part-of-speech": "n.",
       "emoji": "👨‍👩‍👧‍👦",
       "example": {
-        "en": "Every household on our street has a small garden.",
-        "ko": "우리 거리의 모든 가정에는 작은 정원이 있다.",
+        "en": "My friend grew up in a large household.",
+        "ko": "내 친구는 대가족 속에서 자랐다.",
         "answer": "household"
       }
     },
@@ -171,8 +171,8 @@
       "part-of-speech": "v./n.",
       "emoji": "🎣",
       "example": {
-        "en": "Please cast the fishing line far into the quiet lake.",
-        "ko": "낚시줄을 고요한 호수 멀리로 던지세요.",
+        "en": "We cast our fishing lines into the sea.",
+        "ko": "우리는 낚싯줄을 바다에 던졌다.",
         "answer": "cast"
       }
     },
@@ -184,8 +184,8 @@
       "part-of-speech": "n.",
       "emoji": "🌟",
       "example": {
-        "en": "The popularity of this song is growing at our school.",
-        "ko": "이 노래의 인기는 우리 학교에서 커지고 있다.",
+        "en": "The singer's popularity has been increasing.",
+        "ko": "그 가수의 인기는 계속 높아지고 있다.",
         "answer": "popularity"
       }
     },
@@ -197,9 +197,9 @@
       "part-of-speech": "n.",
       "emoji": "🛍️",
       "example": {
-        "en": "The shop helper smiled at the customer in the long line.",
-        "ko": "가게 점원은 긴 줄에 선 손님에게 미소를 지었다.",
-        "answer": "customer"
+        "en": "Many customers ordered from the new menu.",
+        "ko": "많은 고객들이 신메뉴를 주문했다.",
+        "answer": "customers"
       }
     },
     {
@@ -210,8 +210,8 @@
       "part-of-speech": "adj.",
       "emoji": "🦁",
       "example": {
-        "en": "The fearless girl spoke clearly in front of the whole class.",
-        "ko": "그 용감한 소녀는 반 전체 앞에서 또박또박 말했다.",
+        "en": "The fearless man ran into the burning building.",
+        "ko": "그 용감한 남자는 불타는 건물 안으로 뛰어들었다.",
         "answer": "fearless"
       }
     },
@@ -223,8 +223,8 @@
       "part-of-speech": "n.",
       "emoji": "📸",
       "example": {
-        "en": "A famous celebrity visited our town library last weekend.",
-        "ko": "지난 주말에 유명한 연예인이 우리 마을 도서관을 방문했다.",
+        "en": "Fans wanted to take pictures with the celebrity.",
+        "ko": "팬들은 연예인과 함께 사진을 찍고 싶어 했다.",
         "answer": "celebrity"
       }
     },
@@ -236,8 +236,8 @@
       "part-of-speech": "n.",
       "emoji": "🚰",
       "example": {
-        "en": "We need a plumber to fix the water in the kitchen.",
-        "ko": "부엌 물을 고치려면 배관공이 필요하다.",
+        "en": "The plumber fixed the sink.",
+        "ko": "배관공이 싱크대를 고쳤다.",
         "answer": "plumber"
       }
     },
@@ -249,8 +249,8 @@
       "part-of-speech": "n.",
       "emoji": "🌸",
       "example": {
-        "en": "Flowers come out in spring after the cold winter months.",
-        "ko": "추운 겨울이 지난 뒤 봄에 꽃이 핀다.",
+        "en": "Many flowers bloom in spring.",
+        "ko": "봄에는 많은 꽃이 핀다.",
         "answer": "spring"
       }
     },
@@ -262,9 +262,9 @@
       "part-of-speech": "n.",
       "emoji": "🌊",
       "example": {
-        "en": "The tide comes in twice a day near our beach.",
-        "ko": "우리 해변 근처에서는 조수가 하루에 두 번 밀려온다.",
-        "answer": "tide"
+        "en": "The moon changes the tides on Earth.",
+        "ko": "달은 지구의 조수를 바꾼다.",
+        "answer": "tides"
       }
     },
     {
@@ -275,8 +275,8 @@
       "part-of-speech": "n.",
       "emoji": "📐",
       "example": {
-        "en": "I want to study architecture and design beautiful houses.",
-        "ko": "나는 건축을 공부해서 아름다운 집을 설계하고 싶다.",
+        "en": "I studied architecture because I love designing buildings.",
+        "ko": "나는 건물 디자인 하는 것을 좋아하기 때문에 건축학을 공부했다.",
         "answer": "architecture"
       }
     },
@@ -288,8 +288,8 @@
       "part-of-speech": "adj.",
       "emoji": "🌈",
       "example": {
-        "en": "You may choose various colors for your picture today.",
-        "ko": "오늘은 그림에 여러 가지 색을 골라도 된다.",
+        "en": "There were various flavors of ice cream.",
+        "ko": "다양한 맛의 아이스크림이 있었다.",
         "answer": "various"
       }
     },
@@ -301,9 +301,9 @@
       "part-of-speech": "v./adj.",
       "emoji": "💭",
       "example": {
-        "en": "What does this road sign mean in the picture?",
-        "ko": "그림 속에서 이 도로 표지판은 무엇을 의미합니까?",
-        "answer": "mean"
+        "en": "The color red means danger and warning.",
+        "ko": "빨간색은 위험과 경고를 의미한다.",
+        "answer": "means"
       }
     },
     {
@@ -314,8 +314,8 @@
       "part-of-speech": "n.",
       "emoji": "🏅",
       "example": {
-        "en": "I take pride in my neat and careful homework.",
-        "ko": "나는 단정하고 꼼꼼한 숙제에 자부심을 느낀다.",
+        "en": "She felt great pride in winning the competition.",
+        "ko": "그녀는 대회에서 우승해서 큰 자부심을 느꼈다.",
         "answer": "pride"
       }
     },
@@ -327,8 +327,8 @@
       "part-of-speech": "adv.",
       "emoji": "❗",
       "example": {
-        "en": "I like all fruit, especially sweet apples in the fall.",
-        "ko": "나는 모든 과일을 좋아하지만, 특히 가을의 달콤한 사과를 좋아한다.",
+        "en": "It is especially dangerous to drive in the rain.",
+        "ko": "빗속에서 운전하는 것은 특히 위험하다.",
         "answer": "especially"
       }
     }

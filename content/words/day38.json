@@ -439,8 +439,8 @@
       "part-of-speech": "n.",
       "emoji": "🤫",
       "example": {
-        "en": "There was a long silence after the teacher asked the question.",
-        "ko": "선생님이 질문을 한 뒤 긴 침묵이 흘렀다.",
+        "en": "Sudden sirens broke the silence on the battlefield at night.",
+        "ko": "야간에 전장에서 갑작스러운 사이렌이 정적을 깼다.",
         "answer": "silence"
       }
     },
@@ -452,9 +452,9 @@
       "part-of-speech": "v.",
       "emoji": "▶️",
       "example": {
-        "en": "The rain will continue until Sunday.",
-        "ko": "비는 일요일까지 계속될 것이다.",
-        "answer": "continue"
+        "en": "The civil war has continued in Sudan.",
+        "ko": "수단에 내전이 계속되어 왔다.",
+        "answer": "continued"
       }
     },
     {
@@ -465,9 +465,9 @@
       "part-of-speech": "v.",
       "emoji": "🧗",
       "example": {
-        "en": "Camels can survive for days without water.",
-        "ko": "낙타는 물 없이 며칠 동안 살아남을 수 있다.",
-        "answer": "survive"
+        "en": "Luckily, the man survived the war.",
+        "ko": "운이 좋게도, 그 남자는 전쟁에서 살아남았다.",
+        "answer": "survived"
       }
     },
     {
@@ -478,9 +478,9 @@
       "part-of-speech": "v.",
       "emoji": "➗",
       "example": {
-        "en": "Please divide the pizza into eight pieces.",
-        "ko": "피자를 여덟 조각으로 나눠 주세요.",
-        "answer": "divide"
+        "en": "The Korean War divided Korea into two countries.",
+        "ko": "한국 전쟁은 한국을 두 개의 국가로 나누었다.",
+        "answer": "divided"
       }
     },
     {
@@ -491,9 +491,9 @@
       "part-of-speech": "n./v.",
       "emoji": "💪",
       "example": {
-        "en": "The country sent a large military force to the border.",
-        "ko": "그 나라는 국경으로 큰 군대를 보냈다.",
-        "answer": "force"
+        "en": "Napoleon's forces retreated at Waterloo.",
+        "ko": "나폴레옹의 군대는 워털루에서 후퇴했다.",
+        "answer": "forces"
       }
     },
     {
@@ -504,8 +504,8 @@
       "part-of-speech": "phr.",
       "emoji": "☕",
       "example": {
-        "en": "Let's take a break for a while.",
-        "ko": "잠시 동안 쉬자.",
+        "en": "They stopped the war for a while.",
+        "ko": "그들은 잠시 동안 전쟁을 중단했다.",
         "answer": "for a while"
       }
     },

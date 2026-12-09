@@ -217,8 +217,8 @@
       "part-of-speech": "n./v.",
       "emoji": "⚽",
       "example": {
-        "en": "We watched a soccer match after school on Friday.",
-        "ko": "우리는 금요일에 방과 후 축구 경기를 보았다.",
+        "en": "People watched the match between the two teams.",
+        "ko": "사람들은 두 팀의 경기를 보았다.",
         "answer": "match"
       }
     },
@@ -230,8 +230,8 @@
       "part-of-speech": "n.",
       "emoji": "🙋",
       "example": {
-        "en": "Kind behavior makes our classroom a happy place.",
-        "ko": "친절한 행동은 우리 교실을 행복한 곳으로 만든다.",
+        "en": "The class was rewarded for good behavior.",
+        "ko": "그 반은 선행을 해서 상을 받았다.",
         "answer": "behavior"
       }
     },
@@ -243,9 +243,9 @@
       "part-of-speech": "v.",
       "emoji": "🌱",
       "example": {
-        "en": "I mow the grass in our garden every Saturday morning.",
-        "ko": "나는 매주 토요일 아침 정원 잔디를 깎는다.",
-        "answer": "mow"
+        "en": "My cousin mowed the lawn once a week.",
+        "ko": "나의 사촌은 일주일에 한 번 잔디를 깎았다.",
+        "answer": "mowed"
       }
     },
     {
@@ -256,8 +256,8 @@
       "part-of-speech": "n./v.",
       "emoji": "🏝️",
       "example": {
-        "en": "After many days at sea, we were happy to see land.",
-        "ko": "바다에서 여러 날을 보낸 뒤, 우리는 육지를 보고 기뻤다.",
+        "en": "The explorer discovered the land accidentally.",
+        "ko": "탐험가는 우연히 그 땅을 발견했다.",
         "answer": "land"
       }
     },
@@ -269,8 +269,8 @@
       "part-of-speech": "adj.",
       "emoji": "💰",
       "example": {
-        "en": "This museum is worth a visit with your family this weekend.",
-        "ko": "이 박물관은 이번 주말에 가족과 함께 가 볼 가치가 있다.",
+        "en": "My most valuable comic book is worth $100.",
+        "ko": "나의 가장 비싼 만화책은 100달러의 가치가 있다.",
         "answer": "worth"
       }
     },
@@ -282,8 +282,8 @@
       "part-of-speech": "n.",
       "emoji": "🌊",
       "example": {
-        "en": "We measured the depth of the pool before we jumped in.",
-        "ko": "우리는 뛰어들기 전에 수영장의 깊이를 재었다.",
+        "en": "The pond has a depth of 1.5 meters.",
+        "ko": "그 연못의 깊이는 1.5미터이다.",
         "answer": "depth"
       }
     },
@@ -295,8 +295,8 @@
       "part-of-speech": "n.",
       "emoji": "🛞",
       "example": {
-        "en": "The farmer pulled a wagon full of red apples to market.",
-        "ko": "농부는 빨간 사과를 가득 실은 짐마차를 시장으로 끌었다.",
+        "en": "The farmer loads up the wagon with many stones.",
+        "ko": "농부가 많은 돌을 짐마차에 싣는다.",
         "answer": "wagon"
       }
     },
@@ -308,8 +308,8 @@
       "part-of-speech": "n.",
       "emoji": "⛏️",
       "example": {
-        "en": "People once burned coal to keep their houses warm in winter.",
-        "ko": "사람들은 한때 겨울에 집을 따뜻하게 하려고 석탄을 태웠다.",
+        "en": "Power plants burn coal to get electricity.",
+        "ko": "발전소는 전기를 얻기 위해 석탄을 태운다.",
         "answer": "coal"
       }
     },
@@ -321,8 +321,8 @@
       "part-of-speech": "adj.",
       "emoji": "❓",
       "example": {
-        "en": "We found a mysterious box in the garden shed yesterday.",
-        "ko": "어제 우리는 정원 창고에서 신비한 상자를 발견했다.",
+        "en": "We heard a mysterious sound from the cave.",
+        "ko": "우리는 동굴에서 나는 신비한 소리를 들었다.",
         "answer": "mysterious"
       }
     },
@@ -334,9 +334,9 @@
       "part-of-speech": "n.",
       "emoji": "👤",
       "example": {
-        "en": "Never follow a stranger, even if the person seems kind.",
-        "ko": "그 사람이 친절해 보여도 낯선 사람을 따라가지 마라.",
-        "answer": "stranger"
+        "en": "My dog never takes food from strangers.",
+        "ko": "나의 개는 낯선 사람이 주는 음식을 절대 먹지 않는다.",
+        "answer": "strangers"
       }
     },
     {
@@ -347,8 +347,8 @@
       "part-of-speech": "adv.",
       "emoji": "☀️",
       "example": {
-        "en": "The sun shines brightly on the playground this morning.",
-        "ko": "오늘 아침 해가 운동장 위에 밝게 빛난다.",
+        "en": "The sun shines brightly.",
+        "ko": "해가 밝게 빛난다.",
         "answer": "brightly"
       }
     },
@@ -360,8 +360,8 @@
       "part-of-speech": "n.",
       "emoji": "🤵",
       "example": {
-        "en": "In the old story, a servant helped the kind queen every day.",
-        "ko": "옛이야기에서 하인은 매일 친절한 여왕을 도왔다.",
+        "en": "She made her servant clean the room.",
+        "ko": "그녀는 하인에게 방을 청소하도록 했다.",
         "answer": "servant"
       }
     },
@@ -373,9 +373,9 @@
       "part-of-speech": "n.",
       "emoji": "📖",
       "example": {
-        "en": "I read a science magazine about animals and plants.",
-        "ko": "나는 동물과 식물에 관한 과학 잡지를 읽었다.",
-        "answer": "magazine"
+        "en": "I subscribe to food and cooking magazines.",
+        "ko": "나는 음식과 요리 잡지를 구독한다.",
+        "answer": "magazines"
       }
     },
     {
@@ -386,9 +386,9 @@
       "part-of-speech": "v.",
       "emoji": "🍽️",
       "example": {
-        "en": "Please feed the fish so they will not starve this weekend.",
-        "ko": "주말에 물고기들이 굶주리지 않도록 밥을 주세요.",
-        "answer": "starve"
+        "en": "Many people are starving in some countries.",
+        "ko": "몇몇 나라에서는 많은 사람들이 굶주리고 있다.",
+        "answer": "starving"
       }
     },
     {
@@ -399,8 +399,8 @@
       "part-of-speech": "n.",
       "emoji": "🖼️",
       "example": {
-        "en": "Her artwork of a mountain hangs on the classroom wall.",
-        "ko": "산을 그린 그녀의 미술품이 교실 벽에 걸려 있다.",
+        "en": "The museum has famous artwork on display.",
+        "ko": "그 박물관은 유명한 미술품을 전시하고 있다.",
         "answer": "artwork"
       }
     },
@@ -412,9 +412,9 @@
       "part-of-speech": "v.",
       "emoji": "🗨️",
       "example": {
-        "en": "Teachers advise us to read a little every night.",
-        "ko": "선생님들은 매일 밤 조금 읽으라고 조언하신다.",
-        "answer": "advise"
+        "en": "The doctor advised me to get some rest.",
+        "ko": "그 의사는 나에게 휴식을 취하라고 조언했다.",
+        "answer": "advised"
       }
     },
     {
@@ -425,9 +425,9 @@
       "part-of-speech": "adv.",
       "emoji": "🌈",
       "example": {
-        "en": "I hope to visit that museum someday with my family.",
-        "ko": "나는 언젠가 가족과 함께 저 박물관에 가고 싶다.",
-        "answer": "someday"
+        "en": "Someday your dream will come true.",
+        "ko": "언젠가 너의 꿈이 이루어질 거야.",
+        "answer": "Someday"
       }
     },
     {
@@ -438,8 +438,8 @@
       "part-of-speech": "adj.",
       "emoji": "🌞",
       "example": {
-        "en": "A solar lamp can light the garden at night without electricity.",
-        "ko": "태양광 램프는 전기 없이 밤에 정원을 밝힐 수 있다.",
+        "en": "Earth is the fifth-largest planet in the solar system.",
+        "ko": "지구는 태양계에서 다섯 번째로 큰 행성이다.",
         "answer": "solar"
       }
     },
@@ -451,8 +451,8 @@
       "part-of-speech": "v.",
       "emoji": "🗣️",
       "example": {
-        "en": "Please pronounce this new word slowly after I say it.",
-        "ko": "내가 말한 뒤에 이 새 단어를 천천히 발음하세요.",
+        "en": "Please pronounce the word slowly and clearly.",
+        "ko": "단어를 천천히 또렷하게 발음해 주세요.",
         "answer": "pronounce"
       }
     },
@@ -464,8 +464,8 @@
       "part-of-speech": "adj.",
       "emoji": "🩰",
       "example": {
-        "en": "The dancer made a graceful move across the quiet stage.",
-        "ko": "무용수는 조용한 무대 위에서 우아한 동작을 했다.",
+        "en": "The ballerina shows graceful movements.",
+        "ko": "그 발레리나는 우아한 움직임을 보여 준다.",
         "answer": "graceful"
       }
     },
@@ -477,9 +477,9 @@
       "part-of-speech": "v./n.",
       "emoji": "🙂",
       "example": {
-        "en": "Please nod your head if you understand the question.",
-        "ko": "질문을 이해하면 고개를 끄덕이세요.",
-        "answer": "nod"
+        "en": "Thomas nodded to show that he agreed.",
+        "ko": "토마스는 동의한다는 표현으로 고개를 끄덕였다.",
+        "answer": "nodded"
       }
     },
     {
@@ -490,9 +490,9 @@
       "part-of-speech": "v.",
       "emoji": "🚫",
       "example": {
-        "en": "Many schools ban phones during class so students can listen.",
-        "ko": "많은 학교는 학생들이 수업에 집중하도록 휴대폰을 금지한다.",
-        "answer": "ban"
+        "en": "Using plastic bags will be completely banned.",
+        "ko": "비닐봉지 사용은 완전히 금지될 것이다.",
+        "answer": "banned"
       }
     },
     {
@@ -503,8 +503,8 @@
       "part-of-speech": "v.",
       "emoji": "🔮",
       "example": {
-        "en": "Can you predict the weather for our picnic tomorrow?",
-        "ko": "내일 소풍 날씨를 예측할 수 있니?",
+        "en": "Some animals can predict the weather.",
+        "ko": "어떤 동물들은 날씨를 예측할 수 있다.",
         "answer": "predict"
       }
     },
@@ -516,8 +516,8 @@
       "part-of-speech": "n.",
       "emoji": "🏘️",
       "example": {
-        "en": "Our neighborhood has a playground and a small public library.",
-        "ko": "우리 동네에는 놀이터와 작은 공공 도서관이 있다.",
+        "en": "My best friend and I live in the same neighborhood.",
+        "ko": "나의 가장 친한 친구와 나는 같은 동네에 산다.",
         "answer": "neighborhood"
       }
     },
@@ -529,8 +529,8 @@
       "part-of-speech": "v.",
       "emoji": "✍️",
       "example": {
-        "en": "We must determine the winner of the art contest today.",
-        "ko": "우리는 오늘 미술 대회 우승자를 결정해야 한다.",
+        "en": "Supply and demand determine prices.",
+        "ko": "수요와 공급이 가격을 결정한다.",
         "answer": "determine"
       }
     }

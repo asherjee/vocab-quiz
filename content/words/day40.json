@@ -569,9 +569,9 @@
       "part-of-speech": "v.",
       "emoji": "🐕",
       "example": {
-        "en": "People should never abandon their pets.",
-        "ko": "사람들은 절대 애완동물을 버려서는 안 된다.",
-        "answer": "abandon"
+        "en": "Lots of pets are abandoned by their owners.",
+        "ko": "수많은 반려동물들이 그들의 주인에 의해 버려진다.",
+        "answer": "abandoned"
       }
     },
     {
@@ -582,9 +582,9 @@
       "part-of-speech": "n.",
       "emoji": "🙄",
       "example": {
-        "en": "We should not judge people with prejudice.",
-        "ko": "우리는 편견을 가지고 사람들을 판단해서는 안 된다.",
-        "answer": "prejudice"
+        "en": "Prejudices against certain races should be removed.",
+        "ko": "특정 인종에 대한 편견들은 없어져야 한다.",
+        "answer": "Prejudices"
       }
     },
     {
@@ -595,9 +595,9 @@
       "part-of-speech": "v.",
       "emoji": "🔎",
       "example": {
-        "en": "Many families seek help from the government.",
-        "ko": "많은 가정이 정부에 도움을 구한다.",
-        "answer": "seek"
+        "en": "About 370,000 unemployed youths are seeking jobs.",
+        "ko": "약 37만 명의 청년 실업자들이 일자리를 찾고 있다.",
+        "answer": "seeking"
       }
     },
     {
@@ -608,9 +608,9 @@
       "part-of-speech": "v.",
       "emoji": "✋",
       "example": {
-        "en": "Please don't interrupt me while I am talking.",
-        "ko": "내가 말하는 동안 끼어들지 마세요.",
-        "answer": "interrupt"
+        "en": "The environmental campaign was interrupted by the government's development project.",
+        "ko": "환경 캠페인이 정부의 개발 사업에 의해 중단되었다.",
+        "answer": "interrupted"
       }
     },
     {
@@ -621,8 +621,8 @@
       "part-of-speech": "phr.",
       "emoji": "⚖️",
       "example": {
-        "en": "Nature stays in balance when every animal has its place.",
-        "ko": "모든 동물이 자기 자리를 가질 때 자연은 균형을 이룬다.",
+        "en": "Urban development and the protection of nature should be in balance.",
+        "ko": "도시 개발과 자연의 보호는 균형이 잡혀야 한다.",
         "answer": "in balance"
       }
     },
@@ -634,8 +634,8 @@
       "part-of-speech": "phr.",
       "emoji": "🛤️",
       "example": {
-        "en": "Too much plastic waste can lead to serious pollution.",
-        "ko": "너무 많은 플라스틱 쓰레기는 심각한 오염으로 이어질 수 있다.",
+        "en": "Unresolved social conflicts may lead to serious social problems.",
+        "ko": "해결되지 않은 사회적 갈등들이 심각한 사회적 문제들로 이어질 수 있다.",
         "answer": "lead to"
       }
     }

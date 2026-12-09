@@ -217,8 +217,8 @@
       "part-of-speech": "n.",
       "emoji": "🤒",
       "example": {
-        "en": "I stayed in bed because I had a high fever.",
-        "ko": "열이 높아서 나는 침대에 누워 있었다.",
+        "en": "I stayed in bed due to a fever.",
+        "ko": "나는 열 때문에 침대에 누워 있었다.",
         "answer": "fever"
       }
     },
@@ -230,8 +230,8 @@
       "part-of-speech": "adv.",
       "emoji": "✅",
       "example": {
-        "en": "Please spell each word correctly on your English test.",
-        "ko": "영어 시험지에 각 단어를 정확하게 철자하세요.",
+        "en": "The man didn't spell my name correctly.",
+        "ko": "그 남자는 내 이름의 철자를 맞게 쓰지 않았다.",
         "answer": "correctly"
       }
     },
@@ -243,8 +243,8 @@
       "part-of-speech": "n.",
       "emoji": "⛷️",
       "example": {
-        "en": "We rode our sleds down the snowy slope behind the school.",
-        "ko": "우리는 학교 뒤 눈 덮인 슬로프에서 썰매를 탔다.",
+        "en": "I quickly skied down the slope.",
+        "ko": "나는 스키를 타고 빠르게 슬로프를 내려왔다.",
         "answer": "slope"
       }
     },
@@ -256,8 +256,8 @@
       "part-of-speech": "n.",
       "emoji": "👫",
       "example": {
-        "en": "True friendship grows when friends help each other.",
-        "ko": "참된 우정은 친구들이 서로 도울 때 자란다.",
+        "en": "I hope your friendship lasts forever.",
+        "ko": "나는 너희들의 우정이 영원하기를 바란다.",
         "answer": "friendship"
       }
     },
@@ -269,8 +269,8 @@
       "part-of-speech": "n.",
       "emoji": "🦸",
       "example": {
-        "en": "His heroism saved the little cat from the tall tree.",
-        "ko": "그의 영웅적 행위 덕분에 작은 고양이가 큰 나무에서 구해졌다.",
+        "en": "The heroism of firefighters is impressive.",
+        "ko": "소방관들의 영웅적 행동은 인상적이다.",
         "answer": "heroism"
       }
     },
@@ -282,8 +282,8 @@
       "part-of-speech": "n.",
       "emoji": "🎣",
       "example": {
-        "en": "Grandpa used a long rod to hang the wet clothes.",
-        "ko": "할아버지는 긴 막대로 젖은 옷을 널었다.",
+        "en": "He caught a huge fish with his fishing rod.",
+        "ko": "그는 낚시대로 거대한 생선을 잡았다.",
         "answer": "rod"
       }
     },
@@ -295,8 +295,8 @@
       "part-of-speech": "n.",
       "emoji": "💬",
       "example": {
-        "en": "Please learn this useful phrase before tomorrow's English class.",
-        "ko": "내일 영어 수업 전에 이 유용한 구를 외우세요.",
+        "en": "Hakuna Matata! What a wonderful phrase!",
+        "ko": "하쿠나 마타타! 정말 멋진 말이지!",
         "answer": "phrase"
       }
     },
@@ -308,8 +308,8 @@
       "part-of-speech": "n.",
       "emoji": "📜",
       "example": {
-        "en": "A historian studies old maps and important past events.",
-        "ko": "역사학자는 오래된 지도와 중요한 과거 사건을 연구한다.",
+        "en": "An American historian discovered the lost city, Machu Picchu, in 1911.",
+        "ko": "한 미국 역사학자가 1911년에 잃어버린 도시인 마추픽추를 발견했다.",
         "answer": "historian"
       }
     },
@@ -321,8 +321,8 @@
       "part-of-speech": "n.",
       "emoji": "🔬",
       "example": {
-        "en": "We looked at a tiny leaf through a microscope in science.",
-        "ko": "우리는 과학 시간에 현미경으로 작은 잎을 보았다.",
+        "en": "Amy looked at the cells under a microscope.",
+        "ko": "에이미는 현미경으로 세포를 관찰했다.",
         "answer": "microscope"
       }
     },
@@ -334,8 +334,8 @@
       "part-of-speech": "n./v.",
       "emoji": "🐐",
       "example": {
-        "en": "A herd of cows walked slowly across the green field.",
-        "ko": "소 떼가 푸른 들판을 천천히 걸어갔다.",
+        "en": "A herd of goats gathered near the fence.",
+        "ko": "염소떼가 울타리 근처에 모여 있다.",
         "answer": "herd"
       }
     },
@@ -347,8 +347,8 @@
       "part-of-speech": "adj.",
       "emoji": "🌟",
       "example": {
-        "en": "This cake has a heavenly taste after a long dinner.",
-        "ko": "이 케이크는 긴 저녁 식사 후에 맛이 아주 훌륭하다.",
+        "en": "I was moved by her heavenly voice.",
+        "ko": "나는 그녀의 멋진 목소리에 감동을 받았다.",
         "answer": "heavenly"
       }
     },
@@ -360,8 +360,8 @@
       "part-of-speech": "n./v.",
       "emoji": "🏪",
       "example": {
-        "en": "I bought fresh bread at the store near my house.",
-        "ko": "나는 집 근처 가게에서 신선한 빵을 샀다.",
+        "en": "The store opens at 10 a.m. and closes at 8 p.m.",
+        "ko": "그 가게는 오전 10시에 문을 열고 오후 8시에 문을 닫는다.",
         "answer": "store"
       }
     },
@@ -373,8 +373,8 @@
       "part-of-speech": "n.",
       "emoji": "🕰️",
       "example": {
-        "en": "Dad did overtime at the office and came home late.",
-        "ko": "아빠는 사무실에서 초과 근무를 해서 집에 늦게 오셨다.",
+        "en": "Laura has to work two hours of overtime today.",
+        "ko": "로라는 오늘 2시간의 초과 근무를 해야 한다.",
         "answer": "overtime"
       }
     },
@@ -386,9 +386,9 @@
       "part-of-speech": "n.",
       "emoji": "🎞️",
       "example": {
-        "en": "My sister loves animation about talking animals and magic.",
-        "ko": "여동생은 말하는 동물과 마법이 나오는 애니메이션을 좋아한다.",
-        "answer": "animation"
+        "en": "Disney animations are popular among adults.",
+        "ko": "디즈니 애니메이션은 어른들 사이에서 인기가 있다.",
+        "answer": "animations"
       }
     },
     {
@@ -399,8 +399,8 @@
       "part-of-speech": "v.",
       "emoji": "🚰",
       "example": {
-        "en": "Please drain the water from the sink after you wash.",
-        "ko": "설거지한 뒤에 싱크대 물을 흘려보내 주세요.",
+        "en": "You should pull out the plug to drain the water.",
+        "ko": "물을 빼내려면 마개를 뽑아야 한다.",
         "answer": "drain"
       }
     },
@@ -412,8 +412,8 @@
       "part-of-speech": "adj.",
       "emoji": "👁️",
       "example": {
-        "en": "The moon is visible in the sky after sunset tonight.",
-        "ko": "오늘 밤 해가 진 뒤에 달이 하늘에 눈에 보인다.",
+        "en": "The moon is clearly visible tonight.",
+        "ko": "오늘 밤은 달이 뚜렷이 보인다.",
         "answer": "visible"
       }
     },
@@ -425,8 +425,8 @@
       "part-of-speech": "n.",
       "emoji": "💸",
       "example": {
-        "en": "I got a refund because the new toy was broken.",
-        "ko": "새 장난감이 고장 나서 나는 환불을 받았다.",
+        "en": "You need a receipt to get a refund.",
+        "ko": "환불을 받기 위해서는 영수증이 필요하다.",
         "answer": "refund"
       }
     },
@@ -438,8 +438,8 @@
       "part-of-speech": "n.",
       "emoji": "🧍",
       "example": {
-        "en": "Good posture helps your back during long hours of study.",
-        "ko": "바른 자세는 오래 공부할 때 등에 도움이 된다.",
+        "en": "Poor posture can cause pain in your body.",
+        "ko": "나쁜 자세는 몸에 통증을 유발할 수 있다.",
         "answer": "posture"
       }
     },
@@ -451,8 +451,8 @@
       "part-of-speech": "n./v.",
       "emoji": "🏷️",
       "example": {
-        "en": "Please read the label on the bottle before you drink.",
-        "ko": "마시기 전에 병의 라벨을 읽으세요.",
+        "en": "The staff checked the label on the bag.",
+        "ko": "직원은 가방에 붙은 라벨을 확인했다.",
         "answer": "label"
       }
     },
@@ -464,8 +464,8 @@
       "part-of-speech": "adj.",
       "emoji": "🎯",
       "example": {
-        "en": "I have a particular seat that I like in our classroom.",
-        "ko": "나는 우리 교실에서 내가 좋아하는 특정한 자리가 있다.",
+        "en": "Is there any particular brand you like?",
+        "ko": "너는 특별히 좋아하는 브랜드가 있니?",
         "answer": "particular"
       }
     },
@@ -477,9 +477,9 @@
       "part-of-speech": "n./v.",
       "emoji": "🪨",
       "example": {
-        "en": "A large rock sat in the middle of the garden path.",
-        "ko": "큰 바위가 정원 길 한가운데에 놓여 있었다.",
-        "answer": "rock"
+        "en": "There are many rocks on that mountain.",
+        "ko": "저 산에는 바위들이 많다.",
+        "answer": "rocks"
       }
     },
     {
@@ -490,8 +490,8 @@
       "part-of-speech": "n.",
       "emoji": "🧳",
       "example": {
-        "en": "Our journey to the mountain took three long hours by bus.",
-        "ko": "산으로 가는 우리의 여행은 버스로 세 시간이나 걸렸다.",
+        "en": "He took a journey to Spain.",
+        "ko": "그는 스페인으로 여행을 갔다.",
         "answer": "journey"
       }
     },
@@ -503,9 +503,9 @@
       "part-of-speech": "v.",
       "emoji": "🤔",
       "example": {
-        "en": "Please do not hesitate to ask me for extra help.",
-        "ko": "도움이 더 필요하면 망설이지 말고 나에게 물어보세요.",
-        "answer": "hesitate"
+        "en": "Everyone hesitated to tell him the truth.",
+        "ko": "모두가 그에게 진심을 말하는 것을 망설였다.",
+        "answer": "hesitated"
       }
     },
     {
@@ -516,8 +516,8 @@
       "part-of-speech": "n.",
       "emoji": "❤️",
       "example": {
-        "en": "My preference is tea, but my brother always chooses milk.",
-        "ko": "내가 더 좋아하는 것은 차이지만, 동생은 항상 우유를 고른다.",
+        "en": "I have a preference for romantic films.",
+        "ko": "나는 로맨틱 영화를 좋아한다.",
         "answer": "preference"
       }
     },
@@ -529,9 +529,9 @@
       "part-of-speech": "v.",
       "emoji": "💡",
       "example": {
-        "en": "I recognize my teacher even from the other side of the street.",
-        "ko": "나는 길 건너편에서도 우리 선생님을 알아본다.",
-        "answer": "recognize"
+        "en": "She recognized her childhood friend at once.",
+        "ko": "그녀는 어린 시절의 친구를 즉시 알아보았다.",
+        "answer": "recognized"
       }
     }
   ]

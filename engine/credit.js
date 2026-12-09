@@ -20,16 +20,16 @@ export const RULES = Object.freeze({
   saveRate: 0.4,           // 용돈(현금)으로 바꿀 때 40% 는 저금
   saveMatch: 0.5,          // 저금한 금액의 50% 를 아빠가 더 얹어 줌
   saveGoal: 30000,         // 저금통 목표 (채우면 실제 통장으로)
-  challengeSize: 15,       // 도전 복습 문제 수
+  challengeSize: 20,       // 도전 복습 문제 수
   challengeWrongDays: 14,  // 최근 며칠 동안 틀린 단어를 먼저
 });
 
 // 종류별 보상 {통과, 하나 틀림 추가, 만점 추가, 기준(%)}
-//   새 시험 5 / 7 / 8 (80%), 오늘의 복습 4 / 5 / 6 (90%), 도전 복습 3 / 4 / 5 (80%)
+//   새 시험 5 / 7 / 8 (80%), 오늘의 복습 4 / 5 / 6 (90%), 도전 복습 4 / 5 / 6 (80%)
 export const REWARDS = Object.freeze({
   new: { base: 5, near: 2, perfect: 3, pct: 80 },
   review: { base: 4, near: 1, perfect: 2, pct: 90 },
-  challenge: { base: 3, near: 1, perfect: 2, pct: 80 },
+  challenge: { base: 4, near: 1, perfect: 2, pct: 80 },
 });
 export const CHALLENGE_LABEL = "도전 복습";
 export const isChallengeLabel = (label) => String(label || "").replace(/\s+/g, "") === "도전복습";
@@ -144,7 +144,7 @@ export function balance(entries, name) {
 }
 
 // 누적 획득: earn+bonus 의 양수만 (사용·조정은 빼지 않는다) → 보석 상자 기준
-// 보석 상자용 누적: 시험 크레딧 + 생활 항목 중 box 표시된 것(학원 단어 시험)
+// 보석 상자용 누적: 시험 크레딧 + 생활 항목 중 box 표시된 것(학원 시험)
 export function lifetimeEarned(entries, name) {
   return live(entries).reduce((s, e) => {
     if (e.name !== name) return s;

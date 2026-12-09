@@ -217,8 +217,8 @@
       "part-of-speech": "n.",
       "emoji": "🏗️",
       "example": {
-        "en": "He built a model of a ship with small pieces of wood.",
-        "ko": "그는 작은 나무 조각으로 배의 모형을 만들었다.",
+        "en": "We built a model of a house for our assignment.",
+        "ko": "우리는 과제로 집의 모형을 만들었다.",
         "answer": "model"
       }
     },
@@ -230,8 +230,8 @@
       "part-of-speech": "n.",
       "emoji": "🚶",
       "example": {
-        "en": "Please walk down the aisle and find your seat quickly.",
-        "ko": "통로를 따라 걸어서 자리를 빨리 찾으세요.",
+        "en": "I prefer the aisle seat in a plane.",
+        "ko": "나는 비행기에서 통로 쪽 좌석을 더 좋아한다.",
         "answer": "aisle"
       }
     },
@@ -243,9 +243,9 @@
       "part-of-speech": "n.",
       "emoji": "🎩",
       "example": {
-        "en": "The president of our country planted a tree this morning.",
-        "ko": "우리 나라 대통령은 오늘 아침 나무를 심었다.",
-        "answer": "president"
+        "en": "President Lincoln freed the slaves.",
+        "ko": "링컨 대통령은 노예를 해방시켰다.",
+        "answer": "President"
       }
     },
     {
@@ -256,9 +256,9 @@
       "part-of-speech": "v.",
       "emoji": "📣",
       "example": {
-        "en": "Please call your brother because dinner is ready now.",
-        "ko": "저녁이 준비되었으니 남동생을 부르세요.",
-        "answer": "call"
+        "en": "Steve called out my name in a loud voice.",
+        "ko": "스티브는 큰 목소리로 내 이름을 불렀다.",
+        "answer": "called"
       }
     },
     {
@@ -269,8 +269,8 @@
       "part-of-speech": "adv.",
       "emoji": "🌙",
       "example": {
-        "en": "We stayed overnight at grandma's house last Saturday.",
-        "ko": "우리는 지난 토요일 할머니 댁에서 하룻밤을 묵었다.",
+        "en": "Santa Claus gives gifts to children overnight.",
+        "ko": "산타클로스는 밤새 아이들에게 선물을 준다.",
         "answer": "overnight"
       }
     },
@@ -282,9 +282,9 @@
       "part-of-speech": "v.",
       "emoji": "💊",
       "example": {
-        "en": "This warm tea can cure a sore throat in a few days.",
-        "ko": "이 따뜻한 차는 며칠 안에 목의 통증을 낫게 할 수 있다.",
-        "answer": "cure"
+        "en": "The doctor cured me of my illness.",
+        "ko": "의사가 내 병을 낫게 했다.",
+        "answer": "cured"
       }
     },
     {
@@ -295,8 +295,8 @@
       "part-of-speech": "n.",
       "emoji": "⏳",
       "example": {
-        "en": "I will remember this beautiful trip for a lifetime.",
-        "ko": "나는 이 아름다운 여행을 평생 기억할 것이다.",
+        "en": "The author wrote seven novels in her lifetime.",
+        "ko": "그 작가는 일생 동안 7권의 소설을 썼다.",
         "answer": "lifetime"
       }
     },
@@ -308,9 +308,9 @@
       "part-of-speech": "n.",
       "emoji": "📶",
       "example": {
-        "en": "This computer game starts at a very easy level.",
-        "ko": "이 컴퓨터 게임은 아주 쉬운 수준에서 시작한다.",
-        "answer": "level"
+        "en": "The levels of fine dust are increasing.",
+        "ko": "미세먼지 수치가 높아지고 있다.",
+        "answer": "levels"
       }
     },
     {
@@ -321,8 +321,8 @@
       "part-of-speech": "v.",
       "emoji": "👥",
       "example": {
-        "en": "I belong to the school soccer club this year.",
-        "ko": "나는 올해 학교 축구 클럽에 속해 있다.",
+        "en": "I already belong to the science club, so I can't join another.",
+        "ko": "나는 이미 과학 동아리에 속해 있어서 다른 동아리에 가입할 수 없다.",
         "answer": "belong"
       }
     },
@@ -334,8 +334,8 @@
       "part-of-speech": "n.",
       "emoji": "🐢",
       "example": {
-        "en": "A dolphin is a smart creature that lives in the sea.",
-        "ko": "돌고래는 바다에 사는 똑똑한 생물이다.",
+        "en": "The giant tortoise is a creature that can live beyond 100 years.",
+        "ko": "코끼리 거북은 100년 이상을 살 수 있는 생명체이다.",
         "answer": "creature"
       }
     },
@@ -347,9 +347,9 @@
       "part-of-speech": "n.",
       "emoji": "💭",
       "example": {
-        "en": "It is my belief that kind words can help people.",
-        "ko": "친절한 말이 사람을 도울 수 있다는 것이 나의 신념이다.",
-        "answer": "belief"
+        "en": "He respected the beliefs of others.",
+        "ko": "그는 다른 사람의 신념을 존중했다.",
+        "answer": "beliefs"
       }
     },
     {
@@ -360,9 +360,9 @@
       "part-of-speech": "n.",
       "emoji": "🐝",
       "example": {
-        "en": "A hexagon is a shape with six straight sides.",
-        "ko": "육각형은 곧은 변이 여섯 개인 도형이다.",
-        "answer": "hexagon"
+        "en": "Bees make hexagons in their hives.",
+        "ko": "벌은 벌집을 육각형으로 만든다.",
+        "answer": "hexagons"
       }
     },
     {
@@ -373,8 +373,8 @@
       "part-of-speech": "adj.",
       "emoji": "🧐",
       "example": {
-        "en": "The curious boy asked many questions about the night sky.",
-        "ko": "그 호기심 많은 소년은 밤하늘에 대해 많은 질문을 했다.",
+        "en": "We are curious about the universe and aliens.",
+        "ko": "우리는 우주와 외계인에 대해 궁금하다.",
         "answer": "curious"
       }
     },
@@ -386,9 +386,9 @@
       "part-of-speech": "n.",
       "emoji": "💂",
       "example": {
-        "en": "The soldier helped people carry water after the heavy rain.",
-        "ko": "그 군인은 큰 비가 온 뒤에 사람들이 물을 나르도록 도왔다.",
-        "answer": "soldier"
+        "en": "Many soldiers were injured in the war.",
+        "ko": "전쟁에서 많은 군인들이 부상을 입었다.",
+        "answer": "soldiers"
       }
     },
     {
@@ -399,9 +399,9 @@
       "part-of-speech": "n.",
       "emoji": "👋",
       "example": {
-        "en": "A wave of the hand is a friendly gesture to a neighbor.",
-        "ko": "손을 흔드는 것은 이웃에게 보내는 친근한 몸짓이다.",
-        "answer": "gesture"
+        "en": "Catchers speak to the pitchers through hand gestures.",
+        "ko": "포수는 투수에게 손동작으로 말한다.",
+        "answer": "gestures"
       }
     },
     {
@@ -412,8 +412,8 @@
       "part-of-speech": "n.",
       "emoji": "🫀",
       "example": {
-        "en": "The heart is an organ that moves blood through your body.",
-        "ko": "심장은 몸 안으로 피를 보내는 기관이다.",
+        "en": "The heart is an important organ in the body.",
+        "ko": "심장은 몸에서 중요한 기관이다.",
         "answer": "organ"
       }
     },
@@ -425,9 +425,9 @@
       "part-of-speech": "v.",
       "emoji": "🆗",
       "example": {
-        "en": "My parents allow me to play outside after I finish homework.",
-        "ko": "부모님은 숙제를 끝낸 뒤에 밖에서 놀도록 허락하신다.",
-        "answer": "allow"
+        "en": "Linda has allowed us to play outside.",
+        "ko": "린다는 우리가 밖에서 노는 것을 허락했다.",
+        "answer": "allowed"
       }
     },
     {
@@ -438,9 +438,9 @@
       "part-of-speech": "v.",
       "emoji": "🙏",
       "example": {
-        "en": "We pray for health and peace every night before bed.",
-        "ko": "우리는 매일 밤 잠들기 전에 건강과 평화를 기도한다.",
-        "answer": "pray"
+        "en": "I prayed for him to return safely from the war.",
+        "ko": "나는 그가 전쟁에서 무사히 돌아오기를 기도했다.",
+        "answer": "prayed"
       }
     },
     {
@@ -451,8 +451,8 @@
       "part-of-speech": "adj.",
       "emoji": "💪",
       "example": {
-        "en": "I am able to swim across the pool without any help.",
-        "ko": "나는 도움 없이 수영장을 가로질러 헤엄칠 수 있다.",
+        "en": "Amy is able to speak four languages.",
+        "ko": "에이미는 4개 국어를 말할 수 있다.",
         "answer": "able"
       }
     },
@@ -464,9 +464,9 @@
       "part-of-speech": "v.",
       "emoji": "🍳",
       "example": {
-        "en": "I scramble eggs with a little milk every Sunday morning.",
-        "ko": "나는 매주 일요일 아침 우유를 조금 넣어 달걀 스크램블을 만든다.",
-        "answer": "scramble"
+        "en": "My dad scrambled the eggs for breakfast.",
+        "ko": "아빠는 아침으로 달걀 스크램블을 만들었다.",
+        "answer": "scrambled"
       }
     },
     {
@@ -477,8 +477,8 @@
       "part-of-speech": "adv.",
       "emoji": "⚡",
       "example": {
-        "en": "Please come to the front immediately after I call your name.",
-        "ko": "내가 네 이름을 부르면 즉시 앞으로 나오세요.",
+        "en": "If you don't leave immediately, you'll be late!",
+        "ko": "너는 당장 떠나지 않으면 늦을 거야!",
         "answer": "immediately"
       }
     },
@@ -490,8 +490,8 @@
       "part-of-speech": "v.",
       "emoji": "🛡️",
       "example": {
-        "en": "Washing your hands can prevent a cold in the winter.",
-        "ko": "손을 씻으면 겨울에 감기를 예방할 수 있다.",
+        "en": "We can prevent bug bites by using bug spray.",
+        "ko": "우리는 살충제를 사용하여 벌레에 물리는 것을 예방할 수 있다.",
         "answer": "prevent"
       }
     },
@@ -503,8 +503,8 @@
       "part-of-speech": "adv.",
       "emoji": "🗺️",
       "example": {
-        "en": "I left my hat somewhere in the classroom this morning.",
-        "ko": "나는 오늘 아침 교실 어딘가에 모자를 두고 왔다.",
+        "en": "I know that aliens are out there somewhere.",
+        "ko": "나는 외계인이 어딘가에 있다는 것을 안다.",
         "answer": "somewhere"
       }
     },
@@ -516,8 +516,8 @@
       "part-of-speech": "n.",
       "emoji": "🚨",
       "example": {
-        "en": "Taking another person's bag without asking is a crime.",
-        "ko": "허락 없이 다른 사람 가방을 가져가는 것은 범죄이다.",
+        "en": "It is a serious crime to drink and drive.",
+        "ko": "음주 운전은 심각한 범죄다.",
         "answer": "crime"
       }
     },
@@ -529,9 +529,9 @@
       "part-of-speech": "n.",
       "emoji": "🏡",
       "example": {
-        "en": "Every resident in this building must keep the hall clean.",
-        "ko": "이 건물의 모든 거주민은 복도를 깨끗이 유지해야 한다.",
-        "answer": "resident"
+        "en": "The residents here are kind.",
+        "ko": "이곳의 거주민들은 친절하다.",
+        "answer": "residents"
       }
     }
   ]

@@ -217,8 +217,8 @@
       "part-of-speech": "n.",
       "emoji": "🔋",
       "example": {
-        "en": "The wind has enough power to move a small boat.",
-        "ko": "바람은 작은 배를 움직일 만큼의 힘이 있다.",
+        "en": "We can end poverty with the power of science and technology.",
+        "ko": "우리는 과학과 기술의 힘으로 빈곤을 끝낼 수 있다.",
         "answer": "power"
       }
     },
@@ -230,9 +230,9 @@
       "part-of-speech": "n.",
       "emoji": "🍞",
       "example": {
-        "en": "A little bird ate every crumb of bread on the bench.",
-        "ko": "작은 새가 벤치 위의 빵 부스러기를 다 먹었다.",
-        "answer": "crumb"
+        "en": "A mouse snatched the crumbs away.",
+        "ko": "생쥐 한 마리가 빵 부스러기를 잡아챘다.",
+        "answer": "crumbs"
       }
     },
     {
@@ -243,8 +243,8 @@
       "part-of-speech": "adj.",
       "emoji": "✔️",
       "example": {
-        "en": "Is it possible to walk to the library from here?",
-        "ko": "여기서 도서관까지 걸어가는 것이 가능합니까?",
+        "en": "Anything is possible in sci-fi movies.",
+        "ko": "공상 과학 영화에서는 무엇이든지 가능하다.",
         "answer": "possible"
       }
     },
@@ -256,8 +256,8 @@
       "part-of-speech": "adj.",
       "emoji": "🌤️",
       "example": {
-        "en": "Today we have mild weather and a warm slow breeze.",
-        "ko": "오늘은 날씨가 온화하고 따뜻한 바람이 천천히 분다.",
+        "en": "Hawaii is famous for its mild winters.",
+        "ko": "하와이는 온화한 겨울 기후로 유명하다.",
         "answer": "mild"
       }
     },
@@ -269,8 +269,8 @@
       "part-of-speech": "n.",
       "emoji": "🟨",
       "example": {
-        "en": "The referee blew the whistle to start the soccer game.",
-        "ko": "심판이 호루라기를 불어 축구 경기를 시작했다.",
+        "en": "The referee blew his whistle to stop the game.",
+        "ko": "심판이 경기를 멈추기 위해 호루라기를 불었다.",
         "answer": "referee"
       }
     },
@@ -282,8 +282,8 @@
       "part-of-speech": "n.",
       "emoji": "🎲",
       "example": {
-        "en": "We made a small bet about who would win the race.",
-        "ko": "우리는 누가 경주에서 이길지에 대해 작은 내기를 했다.",
+        "en": "The loser of the bet lost 100 dollars.",
+        "ko": "내기에서 진 사람은 100달러를 잃었다.",
         "answer": "bet"
       }
     },
@@ -295,9 +295,9 @@
       "part-of-speech": "v.",
       "emoji": "📝",
       "example": {
-        "en": "I will apply for the art club at school next week.",
-        "ko": "나는 다음 주에 학교 미술 동아리에 지원할 것이다.",
-        "answer": "apply"
+        "en": "Lily applied for a job in advertising.",
+        "ko": "릴리는 광고 분야 업무에 지원했다.",
+        "answer": "applied"
       }
     },
     {
@@ -308,9 +308,9 @@
       "part-of-speech": "v.",
       "emoji": "⛔",
       "example": {
-        "en": "The teacher will not punish you for an honest mistake.",
-        "ko": "선생님은 정직한 실수 때문에 너를 벌주지 않을 것이다.",
-        "answer": "punish"
+        "en": "My teacher punished me for skipping class.",
+        "ko": "선생님은 내가 수업을 빼먹었다고 벌을 주셨다.",
+        "answer": "punished"
       }
     },
     {
@@ -321,8 +321,8 @@
       "part-of-speech": "n.",
       "emoji": "🫖",
       "example": {
-        "en": "Please boil water in the kettle for our afternoon tea.",
-        "ko": "오후 차를 위해 주전자에 물을 끓여 주세요.",
+        "en": "She filled up the kettle with water.",
+        "ko": "그녀는 주전자에 물을 가득 채웠다.",
         "answer": "kettle"
       }
     },
@@ -334,8 +334,8 @@
       "part-of-speech": "adj.",
       "emoji": "💎",
       "example": {
-        "en": "A short letter can be a meaningful gift to your grandma.",
-        "ko": "짧은 편지는 할머니께 의미 있는 선물이 될 수 있다.",
+        "en": "My grandfather always taught me how to live a meaningful life.",
+        "ko": "나의 할아버지는 항상 나에게 의미 있는 삶을 사는 법을 가르쳐 주셨다.",
         "answer": "meaningful"
       }
     },
@@ -347,8 +347,8 @@
       "part-of-speech": "n.",
       "emoji": "🛂",
       "example": {
-        "en": "You need a passport to travel to another country.",
-        "ko": "다른 나라로 여행하려면 여권이 필요하다.",
+        "en": "You need a passport to go abroad.",
+        "ko": "외국에 가려면 여권이 필요하다.",
         "answer": "passport"
       }
     },
@@ -360,8 +360,8 @@
       "part-of-speech": "adj.",
       "emoji": "🐑",
       "example": {
-        "en": "The fluffy cat slept on the warm sofa all afternoon.",
-        "ko": "푹신한 고양이가 오후 내내 따뜻한 소파에서 잤다.",
+        "en": "My dog loves this fluffy blanket the best.",
+        "ko": "나의 개는 이 푹신한 담요를 가장 좋아한다.",
         "answer": "fluffy"
       }
     },
@@ -373,9 +373,9 @@
       "part-of-speech": "n.",
       "emoji": "❄️",
       "example": {
-        "en": "A snow crystal has a beautiful shape under a strong lens.",
-        "ko": "눈 결정체는 강한 렌즈 아래에서 아름다운 모양을 가진다.",
-        "answer": "crystal"
+        "en": "A snowflake has hundreds of ice crystals.",
+        "ko": "눈송이는 수백 개의 얼음 결정체를 가지고 있다.",
+        "answer": "crystals"
       }
     },
     {
@@ -386,8 +386,8 @@
       "part-of-speech": "adj./v.",
       "emoji": "😢",
       "example": {
-        "en": "I felt upset when I lost my favorite blue pencil.",
-        "ko": "좋아하는 파란 연필을 잃어버렸을 때 나는 속상했다.",
+        "en": "I was upset because I lost my bag.",
+        "ko": "나는 가방을 잃어버려서 속상했다.",
         "answer": "upset"
       }
     },
@@ -399,9 +399,9 @@
       "part-of-speech": "v.",
       "emoji": "🤗",
       "example": {
-        "en": "I regard this teacher as a kind and patient helper.",
-        "ko": "나는 이 선생님을 친절하고 참을성 있는 도우미로 여긴다.",
-        "answer": "regard"
+        "en": "She regarded him as her best friend.",
+        "ko": "그녀는 그를 가장 친한 친구로 여겼다.",
+        "answer": "regarded"
       }
     },
     {
@@ -412,9 +412,9 @@
       "part-of-speech": "v.",
       "emoji": "🤹",
       "example": {
-        "en": "Funny stories can entertain little children after dinner.",
-        "ko": "재미있는 이야기는 저녁 식사 후에 어린아이들을 즐겁게 해줄 수 있다.",
-        "answer": "entertain"
+        "en": "The comedian entertained the audience.",
+        "ko": "그 코미디언은 관중을 즐겁게 했다.",
+        "answer": "entertained"
       }
     },
     {
@@ -425,8 +425,8 @@
       "part-of-speech": "n.",
       "emoji": "📰",
       "example": {
-        "en": "I wrote an article about our school festival for the newspaper.",
-        "ko": "나는 학교 축제에 관한 기사를 신문에 썼다.",
+        "en": "The article is about health and medical issues.",
+        "ko": "그 기사는 건강과 의학 문제에 관한 것이다.",
         "answer": "article"
       }
     },
@@ -438,8 +438,8 @@
       "part-of-speech": "n.",
       "emoji": "🗞️",
       "example": {
-        "en": "The newspaper headline was about our school's science fair.",
-        "ko": "신문 헤드라인은 우리 학교 과학 박람회에 대한 것이었다.",
+        "en": "Today's headline is about the flu virus.",
+        "ko": "오늘의 헤드라인은 독감 바이러스에 관한 것이다.",
         "answer": "headline"
       }
     },
@@ -451,8 +451,8 @@
       "part-of-speech": "n.",
       "emoji": "📚",
       "example": {
-        "en": "The librarian helped me find a book about dinosaurs.",
-        "ko": "사서가 공룡에 관한 책을 찾도록 도와주었다.",
+        "en": "The librarian helped me find the book.",
+        "ko": "사서는 내가 그 책을 찾는 것을 도와주었다.",
         "answer": "librarian"
       }
     },
@@ -464,9 +464,9 @@
       "part-of-speech": "v.",
       "emoji": "🔊",
       "example": {
-        "en": "Please do not disturb me during the important math test.",
-        "ko": "중요한 수학 시험 동안 나를 방해하지 마세요.",
-        "answer": "disturb"
+        "en": "The loud noise disturbed my sleep.",
+        "ko": "시끄러운 소리가 나의 잠을 방해했다.",
+        "answer": "disturbed"
       }
     },
     {
@@ -477,8 +477,8 @@
       "part-of-speech": "n.",
       "emoji": "🐴",
       "example": {
-        "en": "The old carriage was pulled by a brown horse down the road.",
-        "ko": "낡은 마차는 갈색 말이 길을 따라 끌었다.",
+        "en": "We took a city tour in a carriage.",
+        "ko": "우리는 마차를 타고 시내 관광을 했다.",
         "answer": "carriage"
       }
     },
@@ -490,9 +490,9 @@
       "part-of-speech": "v.",
       "emoji": "💨",
       "example": {
-        "en": "The snow will disappear when the warm sun comes out.",
-        "ko": "따뜻한 해가 나오면 눈이 사라질 것이다.",
-        "answer": "disappear"
+        "en": "The dinosaurs disappeared long ago.",
+        "ko": "공룡은 오래전에 사라졌다.",
+        "answer": "disappeared"
       }
     },
     {
@@ -503,9 +503,9 @@
       "part-of-speech": "n.",
       "emoji": "🏃",
       "example": {
-        "en": "The athlete practiced running every morning before breakfast.",
-        "ko": "그 운동 선수는 아침 식사 전에 매일 달리기를 연습했다.",
-        "answer": "athlete"
+        "en": "Athletes spend all their time training.",
+        "ko": "운동 선수들은 모든 시간을 훈련하는 데 쓴다.",
+        "answer": "Athletes"
       }
     },
     {
@@ -516,8 +516,8 @@
       "part-of-speech": "n.",
       "emoji": "🤝",
       "example": {
-        "en": "A good relationship with friends makes school more enjoyable.",
-        "ko": "친구와의 좋은 관계는 학교를 더 즐겁게 만든다.",
+        "en": "He has a good relationship with his friends.",
+        "ko": "그는 친구들과 좋은 관계를 맺고 있다.",
         "answer": "relationship"
       }
     },
@@ -529,8 +529,8 @@
       "part-of-speech": "n.",
       "emoji": "👄",
       "example": {
-        "en": "Clear pronunciation helps people understand your spoken English.",
-        "ko": "정확한 발음은 사람들이 네 영어를 이해하는 데 도움이 된다.",
+        "en": "Do you know the correct pronunciation of her name?",
+        "ko": "너는 그녀 이름의 정확한 발음을 알고 있니?",
         "answer": "pronunciation"
       }
     }
