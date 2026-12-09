@@ -136,9 +136,9 @@ describe("생활 크레딧·일별 기록", () => {
   it("날짜별로 저장하고 다시 저장하면 바뀌며, 잔액은 0 아래로 안 내려가고, 일별 요약에 나뉘어 보인다", async () => {
     const { day } = seoulParts();
     let r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day,
-      values: { christina: "done", math: 4, water: true } });
+      values: { christina: "done", water: true, water_parents: true, lens: true, brace_good: true, laundry: "done" } });
     expect(r.ok).toBe(true);
-    expect(r.balance).toBe(8); // 3 + 4 + 1
+    expect(r.balance).toBe(8); // 3 + 1×5
     r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day, values: { christina: "missed" } });
     expect(r.balance).toBe(0); // -3 이지만 0 바닥
     await submit({});

@@ -191,7 +191,7 @@ const DAY = "2026-12-10";
 const rich = (n) => Array.from({ length: n }, (_, i) => ({ id: 1000 + i, name: "Joy", type: "earn", credits: 5, date: "2026-12-01", round: "R" + i }));
 
 test("생활 크레딧: 항목별 계산과 수학 하루 최대 6", () => {
-  const r = C.setLife(rich(4), config, { name: "Joy", day: DAY, today: DAY, values: {
+  const r = C.setLife(rich(4), config, { name: "Ian", day: DAY, today: DAY, values: {
     christina: "done", homework: "done", math: 9, water: true, water_parents: true, laundry: "done", lens: true, brace_good: true } });
   assert.equal(r.ok, true);
   // 3 + 3 + 6(9쪽이지만 최대 6) + 1 + 1 + 1 + 1 + 1
@@ -234,28 +234,31 @@ test("생활 크레딧: 같은 날 다시 저장하면 이전 기록을 바꾼�
 
 test("생활 크레딧: 아이가 보낸 체크는 크레딧 없이 확인 대기, 부모가 저장하면 해제", () => {
   let entries = [];
-  let r = C.claimLife(entries, config, { name: "Joy", day: DAY, time: "20:00", values: { math: 3, lens: true, nope: undefined } });
+  let r = C.claimLife(entries, config, { name: "Ian", day: DAY, time: "20:00", values: { math: 3, lens: true, nope: undefined } });
   assert.equal(r.ok, false); // 모르는 항목
-  r = C.claimLife(entries, config, { name: "Joy", day: DAY, time: "20:00", values: { math: 3, lens: true, water: false } });
+  r = C.claimLife(entries, config, { name: "Ian", day: DAY, time: "20:00", values: { math: 3, lens: true, water: false } });
   entries = applyLife(entries, r);
-  assert.equal(C.balance(entries, "Joy"), 0);
-  let d = C.lifeDay(entries, "Joy", DAY);
+  assert.equal(C.balance(entries, "Ian"), 0);
+  let d = C.lifeDay(entries, "Ian", DAY);
   assert.deepEqual([d.claim.values, d.claim.pending], [{ math: 3, lens: true }, true]);
-  r = C.setLife(entries, config, { name: "Joy", day: DAY, today: DAY, time: "21:00", values: { math: 3, lens: true } });
+  r = C.setLife(entries, config, { name: "Ian", day: DAY, today: DAY, time: "21:00", values: { math: 3, lens: true } });
   entries = applyLife(entries, r);
-  d = C.lifeDay(entries, "Joy", DAY);
+  d = C.lifeDay(entries, "Ian", DAY);
   assert.equal(d.claim.pending, false);
-  assert.equal(C.balance(entries, "Joy"), 4);
+  assert.equal(C.balance(entries, "Ian"), 4);
   // 다시 보내면 다시 대기
-  entries = applyLife(entries, C.claimLife(entries, config, { name: "Joy", day: DAY, time: "21:30", values: { math: 4 } }));
-  assert.equal(C.lifeDay(entries, "Joy", DAY).claim.pending, true);
-  assert.equal(C.lifeStatus(entries, config, "Joy", DAY).values.math, 3);
+  entries = applyLife(entries, C.claimLife(entries, config, { name: "Ian", day: DAY, time: "21:30", values: { math: 4 } }));
+  assert.equal(C.lifeDay(entries, "Ian", DAY).claim.pending, true);
+  assert.equal(C.lifeStatus(entries, config, "Ian", DAY).values.math, 3);
 });
 
 test("생활 크레딧: 잘못된 값·미래 날짜 거절", () => {
   assert.equal(C.setLife([], config, { name: "Joy", day: "2026-12-11", today: DAY, values: {} }).ok, false);
   assert.equal(C.setLife([], config, { name: "Joy", day: DAY, values: { nope: true } }).ok, false);
   assert.equal(C.setLife([], config, { name: "Joy", day: DAY, values: { christina: "maybe" } }).ok, false);
+  // 수학문제집은 Ian 만
+  assert.equal(C.setLife([], config, { name: "Joy", day: DAY, values: { math: 2 } }).ok, false);
+  assert.equal(C.lifeItems(config, "Joy").some((i) => i.id === "math"), false);
 });
 
 test("주간 복습 보너스: 한 주에 복습 통과 5일째에 +10 한 번", () => {

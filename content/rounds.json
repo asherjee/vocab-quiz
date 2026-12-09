@@ -131,11 +131,14 @@
     },
     {
       "id": "math",
-      "label": "수학",
+      "label": "수학문제집 풀기",
       "kind": "count",
       "unit": "페이지",
       "per": 1,
-      "max": 6
+      "max": 6,
+      "kids": [
+        "Ian"
+      ]
     },
     {
       "id": "water",
