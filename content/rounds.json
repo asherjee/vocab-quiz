@@ -9,8 +9,17 @@
       "name": "Joy",
       "slug": "joy",
       "review": {
-        "count": 2,
-        "words": "all"
+        "words": "all",
+        "keep": 2,
+        "plan": [
+          "old",
+          "latest",
+          "latest",
+          "latest",
+          "latest",
+          "previous",
+          "old"
+        ]
       },
       "release_time": "19:00"
     },
@@ -18,9 +27,19 @@
       "name": "Ian",
       "slug": "ian",
       "review": {
-        "count": 2,
-        "words": "alternate-halves"
-      }
+        "words": "all",
+        "keep": 1,
+        "plan": [
+          "latest",
+          "old",
+          "latest",
+          "latest",
+          "old",
+          "latest",
+          "latest"
+        ]
+      },
+      "release_time": "19:00"
     }
   ],
   "rounds": [
@@ -111,7 +130,8 @@
       "heading": "Unit 16",
       "shortLabel": "Unit 16",
       "topic": "Unit 16",
-      "released": "2026-12-11"
+      "released": "2026-12-09",
+      "release_time": "00:00"
     },
     {
       "slug": "unit17",
@@ -119,7 +139,7 @@
       "heading": "Unit 17",
       "shortLabel": "Unit 17",
       "topic": "Unit 17",
-      "released": "2026-12-13"
+      "released": "2026-12-10"
     },
     {
       "slug": "unit18",
@@ -127,7 +147,7 @@
       "heading": "Unit 18",
       "shortLabel": "Unit 18",
       "topic": "Unit 18",
-      "released": "2026-12-15"
+      "released": "2026-12-14"
     },
     {
       "slug": "unit19",
@@ -143,7 +163,7 @@
       "heading": "Unit 20",
       "shortLabel": "Unit 20",
       "topic": "Unit 20",
-      "released": "2026-12-19"
+      "released": "2026-12-21"
     }
   ],
   "boxes": {

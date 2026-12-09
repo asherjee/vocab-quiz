@@ -122,20 +122,31 @@ test("보석 상자: 300 단위, 전달 기록", () => {
   assert.deepEqual(p.unclaimed, []);
 });
 
-test("복습 회차: 오늘 나온 회차는 빼고 직전 회차만", () => {
-  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-08").map((r) => r.slug), ["day34"]);
-  // DAY 36 이 12/9 에 나오므로 그날은 직전 DAY 35 만, 다음 날은 35·36
-  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-09").map((r) => r.slug), ["day35"]);
-  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-10").map((r) => r.slug), ["day35", "day36"]);
-  assert.deepEqual(C.reviewRounds(config, "Ian", "2026-12-07").map((r) => r.slug), ["unit14"]);
-  assert.deepEqual(C.reviewRounds(config, "Ian", "2026-12-09").map((r) => r.slug), ["unit14", "unit15"]);
+test("복습 회차: 요일별 계획 (Joy 월수 / Ian 월목, 예전 회차 순환)", () => {
+  const rr = (n, d) => C.reviewRounds(config, n, d).map((r) => r.slug).join("+");
+  // Joy: 목 최신, 금 직전, 토·일 예전 회차, 오늘 공개 회차는 그날 복습에 없음
+  assert.equal(rr("Joy", "2026-12-10"), "day36");
+  assert.equal(rr("Joy", "2026-12-11"), "day35");
+  assert.equal(rr("Joy", "2026-12-12"), "day33");
+  assert.equal(rr("Joy", "2026-12-13"), "day34");
+  assert.equal(rr("Joy", "2026-12-14"), "day36"); // DAY 37 은 그날 19시 공개 → 아직 아님
+  assert.equal(rr("Joy", "2026-12-15"), "day37");
+  // Ian: 월·목 예전 회차, 나머지 최신 한 Unit
+  assert.equal(rr("Ian", "2026-12-10"), "unit14");
+  assert.equal(rr("Ian", "2026-12-11"), "unit17");
+  assert.equal(rr("Ian", "2026-12-13"), "unit17");
+  assert.equal(rr("Ian", "2026-12-14"), "unit16");
+  assert.equal(rr("Ian", "2026-12-17"), "unit15");
+  // 같은 날은 언제 불러도 같다
+  assert.equal(rr("Ian", "2026-12-21"), rr("Ian", "2026-12-21"));
 });
 
 test("Ian 복습 단어: 25문제, 날마다 반씩 번갈아 겹치지 않음", () => {
   const load = (s) => JSON.parse(readFileSync(new URL(`../content/words/${s}.json`, import.meta.url), "utf8")).words;
   const bySlug = { unit14: load("unit14"), unit15: load("unit15") };
-  const a = C.reviewWords(config, "Ian", "2026-12-09", ["unit14", "unit15"], bySlug).map((w) => w.english);
-  const b = C.reviewWords(config, "Ian", "2026-12-10", ["unit14", "unit15"], bySlug).map((w) => w.english);
+  const cfg = { ...config, kids: config.kids.map((k) => (k.name === "Ian" ? { ...k, review: { words: "alternate-halves" } } : k)) };
+  const a = C.reviewWords(cfg, "Ian", "2026-12-09", ["unit14", "unit15"], bySlug).map((w) => w.english);
+  const b = C.reviewWords(cfg, "Ian", "2026-12-10", ["unit14", "unit15"], bySlug).map((w) => w.english);
   assert.equal(a.length, 25);
   assert.equal(b.length, 25);
   assert.equal(a.filter((w) => b.includes(w)).length, 0);

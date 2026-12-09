@@ -211,16 +211,58 @@ export function isReleased(config, r, day, time = "23:59") {
   return !r.released || releaseAt(config, r) <= `${day} ${time}`;
 }
 
+// 요일별 복습 계획 (kid.review.plan, 일~토 7칸):
+//   "latest" = 어제까지 공개된 가장 최근 회차, "previous" = 그 앞 회차,
+//   "old" = 그보다 예전 회차를 돌아가며 (최근 oldWindow 개 안에서, 최근 것부터 거꾸로)
+// 오늘 공개되는 회차는 시각과 상관없이 그날 복습에 넣지 않는다(하루 종일 같은 복습).
+// plan 이 없으면 예전 규칙: 최근 count 개 (오늘 나온 회차가 있으면 그 직전 1개만).
 export function reviewRounds(config, name, day) {
   const kid = (config.kids || []).find((k) => k.name === name) || {};
-  const count = (kid.review && kid.review.count) || 2;
+  const rv = kid.review || {};
+  if (Array.isArray(rv.plan) && rv.plan.length === 7) {
+    const pool = kidRounds(config, name).filter((r) => r.released == null || r.released < day);
+    if (!pool.length) return [];
+    const t = Date.parse(`${day}T00:00:00Z`);
+    const kind = rv.plan[new Date(t).getUTCDay()];
+    const keep = rv.keep || 2; // "old" 에서 뺄 최근 회차 수
+    if (kind === "previous" && pool.length > 1) return [pool[pool.length - 2]];
+    if (kind === "old") {
+      const pick = oldPick(config, name, rv, day);
+      if (pick) return [pick];
+    }
+    return [pool[pool.length - 1]];
+  }
+  const count = rv.count || 2;
   const recent = kidRounds(config, name).filter((r) => r.released == null || r.released <= day);
   const latest = recent[recent.length - 1];
-  // 기존 사이트 동작(count=2): 오늘 나온 회차가 있으면 그 직전 1개만, 아니면 최근 2개.
   const releasedToday = !!latest && latest.released === day;
   const pool = releasedToday ? recent.slice(0, -1) : recent;
   const n = releasedToday ? count - 1 : count;
   return n > 0 ? pool.slice(-n) : [];
+}
+
+// "old" 요일에 고를 회차: 예전 회차(최근 keep 개 제외, 최근 oldWindow 개 안) 중
+// 계획상 가장 오래전에 복습한 것 (같으면 더 예전 회차). 28일 전부터 계획을 되짚어 계산한다.
+function oldPick(config, name, rv, day) {
+  const all = kidRounds(config, name);
+  const last = {};
+  const t0 = Date.parse(`${day}T00:00:00Z`);
+  for (let k = 28; k >= 0; k--) {
+    const d = new Date(t0 - k * 86400000).toISOString().slice(0, 10);
+    const pool = all.filter((r) => r.released == null || r.released < d);
+    if (!pool.length) continue;
+    const kind = rv.plan[new Date(d + "T00:00:00Z").getUTCDay()];
+    let r = pool[pool.length - 1];
+    if (kind === "previous" && pool.length > 1) r = pool[pool.length - 2];
+    if (kind === "old") {
+      const old = pool.slice(0, -(rv.keep || 2)).slice(-(rv.oldWindow || 6));
+      if (!old.length) continue;
+      r = old.reduce((a, b) => ((last[b.slug] || "") < (last[a.slug] || "") ? b : a));
+      if (k === 0) return r;
+    }
+    last[r.slug] = d;
+  }
+  return null;
 }
 
 // 관리자가 그날 복습을 직접 지정(review_override)했으면 그것을 쓴다.
