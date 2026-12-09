@@ -138,11 +138,18 @@ def render_study(kid: dict, *, title: str, slug: str, words: list[dict], root: s
     })
 
 
+def release_at(kid: dict, r: dict) -> str:
+    """회차 공개 시각 "YYYY-MM-DD HH:MM" (engine/credit.js releaseAt 과 같은 규칙). 공개일이 없으면 ""."""
+    if not r.get("released"):
+        return ""
+    return f'{r["released"]} {r.get("release_time") or kid.get("release_time") or "00:00"}'
+
+
 def render_kid(kid: dict, rounds: list[dict], counts: dict[str, int]) -> str:
     cards = []
     for r in reversed(rounds):  # 최근 회차가 위로
         cards.append(
-            f'''      <div class="card" data-round="{r["shortLabel"]}" data-released="{r.get("released") or ""}" hidden>
+            f'''      <div class="card" data-round="{r["shortLabel"]}" data-released="{release_at(kid, r)}" hidden>
         <div class="label">{r["shortLabel"]}</div>
         <h2>{r.get("topic") or r["heading"]}</h2>
         <div class="meta">{counts[r["slug"]]}문제</div>

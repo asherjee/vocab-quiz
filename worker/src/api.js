@@ -44,7 +44,7 @@ export function validate(body, entries, nowMs = Date.now()) {
   if (score > total) return null;
 
   // 회차별 문제 수 / 알고 있는 단어
-  const kidRounds = C.kidRounds(CONFIG, kid.name).filter((r) => !r.released || r.released <= when.day);
+  const kidRounds = C.kidRounds(CONFIG, kid.name).filter((r) => C.isReleased(CONFIG, r, when.day, when.time));
   let known;
   if (C.isReviewLabel(round)) {
     const part = C.reviewParts(CONFIG, entries, kid.name, when.day).find((p) => p.label === round);
@@ -81,7 +81,8 @@ export async function handleSubmit(request, env) {
     if (!input) { invalid = true; return {}; }
     const { result, add } = C.recordResult(entries, CONFIG, input);
     const all = entries.concat(add);
-    return { add, result, status: C.kidStatus(all, CONFIG, input.name, C.seoulParts().day) };
+    const now = C.seoulParts();
+    return { add, result, status: C.kidStatus(all, CONFIG, input.name, now.day, now.time) };
   }).catch((err) => ({ error: String(err.message || err) }));
 
   await logSubmission(env.DB, body && body.session_id, body && body.event, raw,
@@ -95,7 +96,8 @@ export async function handleSubmit(request, env) {
     if (got.includes(kid)) {
       out.result.familyBonus = C.RULES.familyBonus;
       out.result.reason += ` 🎉 가족 목표 달성! +${C.RULES.familyBonus}`;
-      out.status = C.kidStatus((await loadKid(env.DB, kid)).entries, CONFIG, kid, C.seoulParts().day);
+      const now = C.seoulParts();
+      out.status = C.kidStatus((await loadKid(env.DB, kid)).entries, CONFIG, kid, now.day, now.time);
     }
   }
   return json({ ok: true, result: out.result, status: out.status });
@@ -115,7 +117,8 @@ async function giveFamilyBonus(env) {
 }
 
 export async function handleDashboard(env) {
-  const d = C.dashboard(await loadAll(env.DB), CONFIG, C.seoulParts().day);
+  const now = C.seoulParts();
+  const d = C.dashboard(await loadAll(env.DB), CONFIG, now.day, now.time);
   return json({ ok: true, dashboard: d }, 200, { "cache-control": "no-store" });
 }
 
@@ -124,7 +127,7 @@ export async function handleStatus(url, env) {
   if (!kid) return json({ ok: false, error: "unknown kid" }, 404);
   const { entries } = await loadKid(env.DB, kid.name);
   const { day } = C.seoulParts();
-  const status = { ...C.kidStatus(entries, CONFIG, kid.name, day), life: C.lifeStatus(entries, CONFIG, kid.name, day) };
+  const status = { ...C.kidStatus(entries, CONFIG, kid.name, day, C.seoulParts().time), life: C.lifeStatus(entries, CONFIG, kid.name, day) };
   return json({ ok: true, status }, 200, { "cache-control": "no-store" });
 }
 

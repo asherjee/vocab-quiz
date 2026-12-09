@@ -74,12 +74,12 @@ export function familyBonusEntry(name, day, time = "00:00") {
 }
 
 // 첫 화면 대시보드 (잔액·점수·차감은 넣지 않는다: 노력만 나란히)
-export function dashboard(entries, config, day) {
+export function dashboard(entries, config, day, time = "23:59") {
   const week = weekStart(day);
   const weekDays = Array.from({ length: 7 }, (_, i) => new Date(Date.parse(`${week}T00:00:00Z`) + i * 86400000).toISOString().slice(0, 10));
   const kids = config.kids.map((k) => {
     const mine = entries.filter((e) => e.name === k.name);
-    const st = kidStatus(mine, config, k.name, day);
+    const st = kidStatus(mine, config, k.name, day, time);
     const life = lifeDay(mine, k.name, day);
     return {
       name: k.name, slug: k.slug,
@@ -197,6 +197,18 @@ export function rewardedRoundsToday(entries, name, day) {
 // 회차의 released(YYYY-MM-DD 또는 null=예전부터) 기준. 오늘 새로 나온 회차는 복습에서 빼고 그 앞 회차를 쓴다.
 export function kidRounds(config, name) {
   return (config.rounds || []).filter((r) => r.kid === name);
+}
+
+// 회차 공개 시각 (YYYY-MM-DD HH:MM). 공개일 + 회차 release_time, 없으면 아이 release_time, 없으면 00:00.
+export function releaseAt(config, r) {
+  if (!r.released) return "";
+  const kid = (config.kids || []).find((k) => k.name === r.kid) || {};
+  return `${r.released} ${r.release_time || kid.release_time || "00:00"}`;
+}
+
+// 지금(day, time) 공개됐는가. time 을 모르면 그날 안에 공개되는 것도 공개로 본다.
+export function isReleased(config, r, day, time = "23:59") {
+  return !r.released || releaseAt(config, r) <= `${day} ${time}`;
 }
 
 export function reviewRounds(config, name, day) {
@@ -410,13 +422,13 @@ export function marker(type, fields) {
 
 // ---------- 아이 화면용 공개 상태 (집계만) ----------
 
-export function kidStatus(entries, config, name, day) {
+export function kidStatus(entries, config, name, day, time = "23:59") {
   const rewarded = rewardedRoundsToday(entries, name, day);
   const slotsLeft = Math.max(0, RULES.maxRewardedPerDay - rewarded.length);
   const reopened = new Set(live(entries).filter((e) => e.type === "reopen" && e.name === name && e.date === day).map((e) => e.round));
   const rounds = {};
   for (const r of kidRounds(config, name)) {
-    if (r.released && r.released > day) continue;
+    if (!isReleased(config, r, day, time)) continue;
     const label = r.shortLabel;
     const submitted = !!firstRoundEntryToday(entries, name, label, day);
     const taken = roundTakenBefore(entries, name, label, day);

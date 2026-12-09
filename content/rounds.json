@@ -11,7 +11,8 @@
       "review": {
         "count": 2,
         "words": "all"
-      }
+      },
+      "release_time": "19:00"
     },
     {
       "name": "Ian",
@@ -69,7 +70,8 @@
       "heading": "DAY 36 Religion",
       "shortLabel": "DAY 36",
       "topic": "Religion",
-      "released": "2026-12-09"
+      "released": "2026-12-09",
+      "release_time": "00:00"
     },
     {
       "slug": "day37",

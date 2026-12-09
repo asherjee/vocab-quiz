@@ -430,8 +430,8 @@ __CARDS__
     if (st.life) renderLife(st.life);
   }, () => {
     // 크레딧을 못 불러와도 공개일이 지난 회차는 보여 준다
-    const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-    ROUND_CARDS.forEach((c) => { c.hidden = !!c.dataset.released && c.dataset.released > today; });
+    const now = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 16).replace("T", " ");
+    ROUND_CARDS.forEach((c) => { c.hidden = !!c.dataset.released && c.dataset.released > now; });
     document.querySelector("#creditBox .gem-slot").innerHTML = '<div class="eq">크레딧을 불러오지 못했어요. 시험은 바로 볼 수 있어요.</div>';
     $("reviewList").innerHTML = '<div class="card disabled"><div class="meta">인터넷 연결을 확인해 주세요.</div></div>';
   });
