@@ -191,11 +191,12 @@ function applyLife(entries, r) {
 test("생활 크레딧: 항목별 계산과 수학 하루 최대 12", () => {
   const day = "2026-12-10";
   const r = C.setLife([], config, { name: "Joy", day, today: day, values: {
-    christina: "done", homework: "missed", math: 9, water: true, brace_school: true, brace_night: false } });
+    christina: "done", homework: "missed", math: 9, water: "missed", water_parents: true, laundry: "done", lens: true,
+    brace_school: true, brace_night: false } });
   assert.equal(r.ok, true);
-  // +5 -10 +12(9쪽이지만 최대 12) +2 -3
+  // +5 -10 +12(9쪽이지만 최대 12) -2 +2 +2 +2 -5
   assert.equal(r.total, 6);
-  assert.equal(r.add.length, 5);
+  assert.equal(r.add.length, 8);
   assert.deepEqual(r.add.find((e) => e.item === "math").credits, 12);
   assert.equal(C.lifeCredits(config.life.find((i) => i.id === "math"), 3), 6);
 });
@@ -203,16 +204,16 @@ test("생활 크레딧: 항목별 계산과 수학 하루 최대 12", () => {
 test("생활 크레딧: 같은 날 다시 저장하면 이전 기록을 바꾼다", () => {
   const day = "2026-12-10";
   let entries = [{ id: 1, name: "Ian", type: "earn", credits: 5, date: day, round: "Unit 15" }];
-  let r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "done", water: true } });
+  let r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "done", water: "done" } });
   entries = applyLife(entries, r);
   assert.equal(C.balance(entries, "Ian"), 12);
-  r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "skipped" } });
+  r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "missed" } });
   assert.equal(r.voidIds.length, 2);
   entries = applyLife(entries, r);
   assert.equal(C.balance(entries, "Ian"), 0);
-  assert.deepEqual(C.lifeDay(entries, "Ian", day).values, { christina: "skipped" });
+  assert.deepEqual(C.lifeDay(entries, "Ian", day).values, { christina: "missed" });
   // 그대로 다시 저장하면 아무것도 안 바뀜
-  r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "skipped" } });
+  r = C.setLife(entries, config, { name: "Ian", day, today: day, values: { christina: "missed" } });
   assert.equal(r.add.length, 0);
   // 생활 크레딧은 보석 상자 누적·오늘 시험 획득에 안 들어감
   assert.equal(C.lifetimeEarned(entries, "Ian"), 5);

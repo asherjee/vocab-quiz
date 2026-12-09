@@ -89,7 +89,7 @@
           "credits": 5
         },
         {
-          "value": "skipped",
+          "value": "missed",
           "label": "안함",
           "credits": -5
         }
@@ -123,6 +123,46 @@
     {
       "id": "water",
       "label": "물을 스스로 떠먹음",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "done",
+          "label": "떠먹음",
+          "credits": 2
+        },
+        {
+          "value": "missed",
+          "label": "안 떠먹음",
+          "credits": -2
+        }
+      ]
+    },
+    {
+      "id": "water_parents",
+      "label": "엄마·아빠에게 물을 떠 줌",
+      "kind": "check",
+      "credits": 2
+    },
+    {
+      "id": "laundry",
+      "label": "10시까지 빨래 정리",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "done",
+          "label": "함",
+          "credits": 2
+        },
+        {
+          "value": "missed",
+          "label": "안함",
+          "credits": -2
+        }
+      ]
+    },
+    {
+      "id": "lens",
+      "label": "스스로 렌즈 빼기",
       "kind": "check",
       "credits": 2
     },
@@ -130,13 +170,13 @@
       "id": "brace_school",
       "label": "교정기 안 끼우고 학교 감",
       "kind": "check",
-      "credits": -3
+      "credits": -5
     },
     {
       "id": "brace_night",
       "label": "22시 이전에 교정기 안 끼움",
       "kind": "check",
-      "credits": -3
+      "credits": -5
     }
   ]
 }

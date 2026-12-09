@@ -136,15 +136,15 @@ describe("생활 크레딧·일별 기록", () => {
   it("날짜별로 저장하고 다시 저장하면 바뀌며, 일별 요약에 나뉘어 보인다", async () => {
     const { day } = seoulParts();
     let r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day,
-      values: { christina: "done", math: 4, water: true } });
+      values: { christina: "done", math: 4, water: "done" } });
     expect(r.ok).toBe(true);
     expect(r.balance).toBe(15); // 5 + 8 + 2
-    r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day, values: { christina: "skipped" } });
+    r = await admin("/admin/api/action", { action: "life_set", name: "Joy", day, values: { christina: "missed" } });
     expect(r.balance).toBe(-5);
     await submit({});
     const st = await admin("/admin/api/state");
     expect(st.life.items.length).toBeGreaterThan(0);
-    expect(st.life.days.Joy[day].values).toEqual({ christina: "skipped" });
+    expect(st.life.days.Joy[day].values).toEqual({ christina: "missed" });
     const d = st.daily.Joy.find((x) => x.day === day);
     expect([d.test, d.life, d.net]).toEqual([8, -5, 3]);
     // 생활 크레딧은 아이 화면 "오늘 획득"·상자 누적에 안 들어감
