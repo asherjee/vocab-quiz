@@ -402,3 +402,19 @@ test("용돈 저금: 40% 저금 + 아빠 50%, 3만원 목표, 통장 입금 리�
   const v = entries.map((e) => (e.id === 10 ? { ...e, voided: true } : e));
   assert.equal(C.savings(v, "Joy").lifetime, 30000);
 });
+
+test("생활 승인 취소: 그날 생활 크레딧과 확인 표시를 취소, 아이 체크는 다시 대기", () => {
+  let entries = [{ id: 1, name: "Joy", type: "adjust", credits: 20, date: DAY }];
+  entries = entries.concat(C.claimLife(entries, config, { name: "Joy", day: DAY, values: { water: true } }).add.map((e) => ({ ...e, id: 2 })));
+  const set = C.setLife(entries, config, { name: "Joy", day: DAY, today: DAY, values: { water: true, brace_night: true } });
+  entries = entries.concat(set.add.map((e, i) => ({ ...e, id: 10 + i })));
+  assert.equal(C.balance(entries, "Joy"), 18);
+  assert.equal(C.lifeDay(entries, "Joy", DAY).claim.pending, false);
+  const u = C.lifeUndo(entries, "Joy", DAY);
+  assert.equal(u.ok, true);
+  const after = entries.map((e) => (u.voidIds.includes(e.id) ? { ...e, voided: true } : e));
+  assert.equal(C.balance(after, "Joy"), 20);
+  const d = C.lifeDay(after, "Joy", DAY);
+  assert.deepEqual([d.total, d.savedAt, d.claim.pending], [0, null, true]);
+  assert.equal(C.lifeUndo(after, "Joy", DAY).ok, false);
+});

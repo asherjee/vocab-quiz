@@ -117,6 +117,10 @@ async function action(body, email, env) {
         const r = C.setLife(entries, CONFIG, { name, day: body.day, values: body.values || {}, time, actor: email, today: day });
         return r.ok ? r : { ...r, add: [] };
       }
+      case "life_undo": {
+        if (!lastDays(day, 14).includes(body.day)) return { ok: false, reason: "최근 14일 안의 날짜만 고칠 수 있어요.", add: [] };
+        return C.lifeUndo(entries, name, body.day);
+      }
       case "void": {
         const target = entries.find((e) => e.id === Number(body.id) && !e.voided);
         if (!target) return { ok: false, reason: "취소할 기록이 없어요.", add: [] };

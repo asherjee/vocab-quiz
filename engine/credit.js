@@ -659,6 +659,16 @@ export function setLife(entries, config, { name, day, values, time = "00:00", ac
     balance: base + total, total };
 }
 
+// 그날 승인 취소: 그날 생활 크레딧(차감 조정 포함)과 확인 표시를 모두 취소한다.
+// 아이가 보낸 체크가 있으면 다시 "확인 대기"가 된다.
+export function lifeUndo(entries, name, day) {
+  const ids = live(entries).filter((e) => e.name === name && e.date === day && (e.type === LIFE_TYPE || e.type === "life_ok"))
+    .map((e) => e.id).filter((x) => x != null);
+  if (!ids.length) return { ok: false, reason: `${name} ${day} 에 취소할 승인이 없어요.`, add: [], voidIds: [] };
+  const total = lifeDay(entries, name, day).total;
+  return { ok: true, reason: `${name} ${day} 승인을 취소했어요 (${total > 0 ? "−" + total : total < 0 ? "+" + -total : "크레딧 변화 없음"}).`, add: [], voidIds: ids };
+}
+
 // 아이 화면용 생활 상태 (오늘)
 export function lifeStatus(entries, config, name, day) {
   const d = lifeDay(entries, name, day);

@@ -394,13 +394,23 @@ function lifeColumn(k) {
   const saved = dayInfo(k.name).total;
   const claim = pendingClaim(k.name);
   const banner = claim ? `<div class="claim">🙋 ${esc(k.name)}가 ${esc(claim.at)}에 체크해서 보냈어요. 확인·수정한 뒤 저장하세요.</div>`
-    : dayInfo(k.name).savedAt ? `<div class="muted">✅ ${esc(dayInfo(k.name).savedAt)} 저장됨</div>` : "";
+    : dayInfo(k.name).savedAt ? `<div class="muted">✅ ${esc(dayInfo(k.name).savedAt)} 승인됨 <button type="button" class="ghost" data-undo="${esc(k.name)}">승인 취소</button></div>` : "";
   return `<section class="card"><h2>${esc(k.name)} <span class="muted">잔액 ${k.balance}</span></h2>${banner}${rows}
     <div class="life-total">이 날 합계 <span class="${cls(total)}">${sign(total)}</span>
     ${total !== saved ? `<span class="muted">(저장된 값 ${sign(saved)})</span>` : ""}</div></section>`;
 }
 
-$("#lifeGrid").addEventListener("click", (ev) => {
+$("#lifeGrid").addEventListener("click", async (ev) => {
+  const u = ev.target.closest("[data-undo]");
+  if (u) {
+    const name = u.dataset.undo, info = dayInfo(name);
+    if (!confirm(`${name} ${L.day} 승인을 취소할까요? 이 날 생활 크레딧 ${sign(info.total)}이 빠지고, 다시 승인 대기로 돌아가요.`)) return;
+    const r = await api("/admin/api/action", { action: "life_undo", name, day: L.day });
+    toast(r.reason || (r.ok ? "취소했어요" : "실패"), !r.ok);
+    L.day = null; editedByParent = false;
+    await load();
+    return;
+  }
   const b = ev.target.closest("[data-life]");
   if (!b) return;
   const vals = L.edit[b.dataset.life];
