@@ -129,9 +129,11 @@ export function balance(entries, name) {
 }
 
 // 누적 획득: earn+bonus 의 양수만 (사용·조정은 빼지 않는다) → 보석 상자 기준
+// 보석 상자용 누적: 시험 크레딧 + 생활 항목 중 box 표시된 것(학원 단어 시험)
 export function lifetimeEarned(entries, name) {
   return live(entries).reduce((s, e) => {
-    if (e.name !== name || (e.type !== "earn" && e.type !== "bonus")) return s;
+    if (e.name !== name) return s;
+    if (e.type !== "earn" && e.type !== "bonus" && !(e.type === LIFE_TYPE && e.box)) return s;
     const c = Number(e.credits) || 0;
     return c > 0 ? s + c : s;
   }, 0);
@@ -591,7 +593,8 @@ export function setLife(entries, config, { name, day, values, time = "00:00", ac
   const chk = checkLifeValues(config, name, values);
   if (!chk.ok) return { ok: false, reason: chk.reason, add: [], balance: bal };
   const stamp = { name, date: day, datetime: `${day} ${time}`, actor };
-  const add = chk.rows.map((r) => ({ ...stamp, type: LIFE_TYPE, item: r.item.id, value: r.value, credits: r.credits, note: lifeNote(r.item, r.value) }));
+  const add = chk.rows.map((r) => ({ ...stamp, type: LIFE_TYPE, item: r.item.id, value: r.value, credits: r.credits, note: lifeNote(r.item, r.value),
+    ...(r.item.box ? { box: true } : {}) }));
   const prev = lifeDay(entries, name, day);
   // 차감 줄이기: 하루 한도, 그리고 잔액 0 바닥 (이전 저장분을 뺀 잔액 기준)
   const plus = add.reduce((s, e) => s + Math.max(0, e.credits), 0);

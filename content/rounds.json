@@ -181,6 +181,24 @@
   },
   "life": [
     {
+      "id": "academy_test",
+      "label": "학원 단어 시험",
+      "kind": "choice",
+      "box": true,
+      "options": [
+        {
+          "value": "pass",
+          "label": "통과",
+          "credits": 5
+        },
+        {
+          "value": "perfect",
+          "label": "만점",
+          "credits": 8
+        }
+      ]
+    },
+    {
       "id": "christina",
       "label": "크리스티나 수업",
       "kind": "choice",

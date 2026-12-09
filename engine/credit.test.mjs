@@ -363,3 +363,14 @@ test("복습: 아직 안 푼 새 회차는 다음 날 복습에 안 나온다", 
   const done = rec(d35, { name: "Joy", round: "DAY 36", firstScore: 10, total: 30, day: "2026-12-09" }).entries;
   assert.equal(C.reviewRounds(config, "Joy", "2026-12-10", done).map((r) => r.slug).join(), "day36");
 });
+
+test("학원 단어 시험: 생활에서 통과 5 / 만점 8, 보석 상자에 쌓임", () => {
+  const before = C.boxProgress([], "Joy").earned;
+  const r = C.setLife([], config, { name: "Joy", day: DAY, today: DAY, values: { academy_test: "perfect", water: true } });
+  assert.equal(r.ok, true);
+  const entries = applyLife([], r);
+  assert.equal(C.balance(entries, "Joy"), 9); // 8 + 물 1
+  assert.equal(C.boxProgress(entries, "Joy").earned, before + 8); // 물은 상자에 안 쌓임
+  const p = applyLife([], C.setLife([], config, { name: "Ian", day: DAY, today: DAY, values: { academy_test: "pass" } }));
+  assert.equal(C.boxProgress(p, "Ian").earned, 5);
+});
