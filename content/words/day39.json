@@ -1,0 +1,493 @@
+{
+  "day": 39,
+  "title": "Knowledge & Study",
+  "book_range": [
+    1141,
+    1170
+  ],
+  "shuffle_seed": 39,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "effort",
+      "korean": "노력, 수고",
+      "test_korean": "노력, 수고",
+      "pos": "n.",
+      "no": 1145
+    },
+    {
+      "number": 2,
+      "english": "calculate",
+      "korean": "계산하다, 산출하다, 추정하다",
+      "test_korean": "계산하다, 산출하다; 추정하다",
+      "pos": "v.",
+      "no": 1165
+    },
+    {
+      "number": 3,
+      "english": "instance",
+      "korean": "예시, 경우, 보기",
+      "test_korean": "예시, 경우, 보기",
+      "pos": "n.",
+      "no": 1156
+    },
+    {
+      "number": 4,
+      "english": "theory",
+      "korean": "이론, 학설",
+      "test_korean": "이론; 학설",
+      "pos": "n.",
+      "no": 1143
+    },
+    {
+      "number": 5,
+      "english": "after all",
+      "korean": "마침내, 결국",
+      "test_korean": "마침내, 결국",
+      "pos": "phr.",
+      "no": 1160
+    },
+    {
+      "number": 6,
+      "english": "memorize",
+      "korean": "암기하다, 기억하다",
+      "test_korean": "암기하다, 기억하다",
+      "pos": "v.",
+      "no": 1155
+    },
+    {
+      "number": 7,
+      "english": "method",
+      "korean": "방법, 방식, 체계, 절차",
+      "test_korean": "방법, 방식; 체계, 절차",
+      "pos": "n.",
+      "no": 1144
+    },
+    {
+      "number": 8,
+      "english": "intellectual",
+      "korean": "지적인, 지능의 / 지식인",
+      "test_korean": "지적인, 지능의; 지식인",
+      "pos": "adj./n.",
+      "no": 1163
+    },
+    {
+      "number": 9,
+      "english": "anticipate",
+      "korean": "기대하다, 예상하다",
+      "test_korean": "기대하다, 예상하다",
+      "pos": "v.",
+      "no": 1166
+    },
+    {
+      "number": 10,
+      "english": "accomplish",
+      "korean": "성취하다, 이루다",
+      "test_korean": "성취하다, 이루다",
+      "pos": "v.",
+      "no": 1164
+    },
+    {
+      "number": 11,
+      "english": "insight",
+      "korean": "통찰력, 식견",
+      "test_korean": "통찰력, 식견",
+      "pos": "n.",
+      "no": 1157
+    },
+    {
+      "number": 12,
+      "english": "intelligence",
+      "korean": "지능, 이해력",
+      "test_korean": "지능, 이해력",
+      "pos": "n.",
+      "no": 1158
+    },
+    {
+      "number": 13,
+      "english": "concept",
+      "korean": "개념, 생각",
+      "test_korean": "개념, 생각",
+      "pos": "n.",
+      "no": 1142
+    },
+    {
+      "number": 14,
+      "english": "motivate",
+      "korean": "동기를 부여하다",
+      "test_korean": "동기를 부여하다",
+      "pos": "v.",
+      "no": 1154
+    },
+    {
+      "number": 15,
+      "english": "principle",
+      "korean": "원리, 원칙, 주의, 신념",
+      "test_korean": "원리, 원칙; 주의, 신념",
+      "pos": "n.",
+      "no": 1151
+    },
+    {
+      "number": 16,
+      "english": "improve",
+      "korean": "향상시키다, 나아지다",
+      "test_korean": "향상시키다; 나아지다",
+      "pos": "v.",
+      "no": 1150
+    },
+    {
+      "number": 17,
+      "english": "refer",
+      "korean": "참고하다, 참조하다, 가리키다, 언급하다",
+      "test_korean": "참고하다, 참조하다; 가리키다; 언급하다",
+      "pos": "v.",
+      "no": 1162
+    },
+    {
+      "number": 18,
+      "english": "degree",
+      "korean": "학위, 정도, (온도·각도계의) 도",
+      "test_korean": "학위; 정도; (온도·각도계의) 도",
+      "pos": "n.",
+      "no": 1146
+    },
+    {
+      "number": 19,
+      "english": "notice",
+      "korean": "알아차리다, 주목하다 / 주목, 공고",
+      "test_korean": "알아차리다; 주목하다; 주목; 공고",
+      "pos": "v./n.",
+      "no": 1152
+    },
+    {
+      "number": 20,
+      "english": "bring back",
+      "korean": "상기시키다, 돌려주다",
+      "test_korean": "상기시키다; 돌려주다",
+      "pos": "phr.",
+      "no": 1169
+    },
+    {
+      "number": 21,
+      "english": "define",
+      "korean": "정의하다, 뜻을 명확히 하다, 규정하다",
+      "test_korean": "정의하다, 뜻을 명확히 하다; 규정하다",
+      "pos": "v.",
+      "no": 1161
+    },
+    {
+      "number": 22,
+      "english": "philosophy",
+      "korean": "철학",
+      "test_korean": "철학",
+      "pos": "n.",
+      "no": 1167
+    },
+    {
+      "number": 23,
+      "english": "conclude",
+      "korean": "결론을 내리다, 끝내다",
+      "test_korean": "결론을 내리다; 끝내다",
+      "pos": "v.",
+      "no": 1159
+    },
+    {
+      "number": 24,
+      "english": "acquire",
+      "korean": "습득하다, 배우다, 얻다",
+      "test_korean": "습득하다, 배우다; 얻다",
+      "pos": "v.",
+      "no": 1168
+    },
+    {
+      "number": 25,
+      "english": "solve",
+      "korean": "(문제를) 풀다, 해석하다, 해결하다",
+      "test_korean": "(문제를) 풀다, 해석하다; 해결하다",
+      "pos": "v.",
+      "no": 1148
+    },
+    {
+      "number": 26,
+      "english": "by chance",
+      "korean": "우연히",
+      "test_korean": "우연히",
+      "pos": "phr.",
+      "no": 1170
+    },
+    {
+      "number": 27,
+      "english": "knowledge",
+      "korean": "지식",
+      "test_korean": "지식",
+      "pos": "n.",
+      "no": 1141
+    },
+    {
+      "number": 28,
+      "english": "spell",
+      "korean": "철자를 말하다, 철자에 맞게 쓰다",
+      "test_korean": "철자를 말하다, 철자에 맞게 쓰다",
+      "pos": "v.",
+      "no": 1153
+    },
+    {
+      "number": 29,
+      "english": "academic",
+      "korean": "학업의, 학교의, 학문의",
+      "test_korean": "학업의, 학교의; 학문의",
+      "pos": "adj.",
+      "no": 1149
+    },
+    {
+      "number": 30,
+      "english": "logic",
+      "korean": "논리, 타당성",
+      "test_korean": "논리; 타당성",
+      "pos": "n.",
+      "no": 1147
+    }
+  ],
+  "words": [
+    {
+      "no": 1141,
+      "english": "knowledge",
+      "korean": "지식",
+      "card_korean": "지식",
+      "part-of-speech": "n.",
+      "emoji": "📚"
+    },
+    {
+      "no": 1142,
+      "english": "concept",
+      "korean": "개념, 생각",
+      "card_korean": "개념, 생각",
+      "part-of-speech": "n.",
+      "emoji": "💡"
+    },
+    {
+      "no": 1143,
+      "english": "theory",
+      "korean": "이론, 학설",
+      "card_korean": "이론, 학설",
+      "part-of-speech": "n.",
+      "emoji": "🧪"
+    },
+    {
+      "no": 1144,
+      "english": "method",
+      "korean": "방법, 방식, 체계, 절차",
+      "card_korean": "방법, 방식, 체계, 절차",
+      "part-of-speech": "n.",
+      "emoji": "🛠️"
+    },
+    {
+      "no": 1145,
+      "english": "effort",
+      "korean": "노력, 수고",
+      "card_korean": "노력, 수고",
+      "part-of-speech": "n.",
+      "emoji": "💦"
+    },
+    {
+      "no": 1146,
+      "english": "degree",
+      "korean": "학위, 정도, (온도·각도계의) 도",
+      "card_korean": "학위, 정도, (온도·각도계의) 도",
+      "part-of-speech": "n.",
+      "emoji": "🎓"
+    },
+    {
+      "no": 1147,
+      "english": "logic",
+      "korean": "논리, 타당성",
+      "card_korean": "논리, 타당성",
+      "part-of-speech": "n.",
+      "emoji": "🧠"
+    },
+    {
+      "no": 1148,
+      "english": "solve",
+      "korean": "(문제를) 풀다, 해석하다, 해결하다",
+      "card_korean": "(문제를) 풀다, 해석하다, 해결하다",
+      "part-of-speech": "v.",
+      "emoji": "🧩"
+    },
+    {
+      "no": 1149,
+      "english": "academic",
+      "korean": "학업의, 학교의, 학문의",
+      "card_korean": "학업의, 학교의, 학문의",
+      "part-of-speech": "adj.",
+      "emoji": "🏫"
+    },
+    {
+      "no": 1150,
+      "english": "improve",
+      "korean": "향상시키다, 나아지다",
+      "card_korean": "향상시키다, 나아지다",
+      "part-of-speech": "v.",
+      "emoji": "📈"
+    },
+    {
+      "no": 1151,
+      "english": "principle",
+      "korean": "원리, 원칙, 주의, 신념",
+      "card_korean": "원리, 원칙, 주의, 신념",
+      "part-of-speech": "n.",
+      "emoji": "📐"
+    },
+    {
+      "no": 1152,
+      "english": "notice",
+      "korean": "알아차리다, 주목하다 / 주목, 공고",
+      "card_korean": "알아차리다, 주목하다 / 주목, 공고",
+      "part-of-speech": "v./n.",
+      "emoji": "👀"
+    },
+    {
+      "no": 1153,
+      "english": "spell",
+      "korean": "철자를 말하다, 철자에 맞게 쓰다",
+      "card_korean": "철자를 말하다, 철자에 맞게 쓰다",
+      "part-of-speech": "v.",
+      "emoji": "🔤"
+    },
+    {
+      "no": 1154,
+      "english": "motivate",
+      "korean": "동기를 부여하다",
+      "card_korean": "동기를 부여하다",
+      "part-of-speech": "v.",
+      "emoji": "🔥"
+    },
+    {
+      "no": 1155,
+      "english": "memorize",
+      "korean": "암기하다, 기억하다",
+      "card_korean": "암기하다, 기억하다",
+      "part-of-speech": "v.",
+      "emoji": "📝"
+    },
+    {
+      "no": 1156,
+      "english": "instance",
+      "korean": "예시, 경우, 보기",
+      "card_korean": "예시, 경우, 보기",
+      "part-of-speech": "n.",
+      "emoji": "📌"
+    },
+    {
+      "no": 1157,
+      "english": "insight",
+      "korean": "통찰력, 식견",
+      "card_korean": "통찰력, 식견",
+      "part-of-speech": "n.",
+      "emoji": "🔭"
+    },
+    {
+      "no": 1158,
+      "english": "intelligence",
+      "korean": "지능, 이해력",
+      "card_korean": "지능, 이해력",
+      "part-of-speech": "n.",
+      "emoji": "🧠"
+    },
+    {
+      "no": 1159,
+      "english": "conclude",
+      "korean": "결론을 내리다, 끝내다",
+      "card_korean": "결론을 내리다, 끝내다",
+      "part-of-speech": "v.",
+      "emoji": "🏁"
+    },
+    {
+      "no": 1160,
+      "english": "after all",
+      "korean": "마침내, 결국",
+      "card_korean": "마침내, 결국",
+      "part-of-speech": "phr.",
+      "emoji": "🎬"
+    },
+    {
+      "no": 1161,
+      "english": "define",
+      "korean": "정의하다, 뜻을 명확히 하다, 규정하다",
+      "card_korean": "정의하다, 뜻을 명확히 하다, 규정하다",
+      "part-of-speech": "v.",
+      "emoji": "📖"
+    },
+    {
+      "no": 1162,
+      "english": "refer",
+      "korean": "참고하다, 참조하다, 가리키다, 언급하다",
+      "card_korean": "참고하다, 참조하다, 가리키다, 언급하다",
+      "part-of-speech": "v.",
+      "emoji": "📑"
+    },
+    {
+      "no": 1163,
+      "english": "intellectual",
+      "korean": "지적인, 지능의 / 지식인",
+      "card_korean": "지적인, 지능의 / 지식인",
+      "part-of-speech": "adj./n.",
+      "emoji": "🤓"
+    },
+    {
+      "no": 1164,
+      "english": "accomplish",
+      "korean": "성취하다, 이루다",
+      "card_korean": "성취하다, 이루다",
+      "part-of-speech": "v.",
+      "emoji": "🏆"
+    },
+    {
+      "no": 1165,
+      "english": "calculate",
+      "korean": "계산하다, 산출하다, 추정하다",
+      "card_korean": "계산하다, 산출하다, 추정하다",
+      "part-of-speech": "v.",
+      "emoji": "🧮"
+    },
+    {
+      "no": 1166,
+      "english": "anticipate",
+      "korean": "기대하다, 예상하다",
+      "card_korean": "기대하다, 예상하다",
+      "part-of-speech": "v.",
+      "emoji": "🔮"
+    },
+    {
+      "no": 1167,
+      "english": "philosophy",
+      "korean": "철학",
+      "card_korean": "철학",
+      "part-of-speech": "n.",
+      "emoji": "🤔"
+    },
+    {
+      "no": 1168,
+      "english": "acquire",
+      "korean": "습득하다, 배우다, 얻다",
+      "card_korean": "습득하다, 배우다, 얻다",
+      "part-of-speech": "v.",
+      "emoji": "📥"
+    },
+    {
+      "no": 1169,
+      "english": "bring back",
+      "korean": "상기시키다, 돌려주다",
+      "card_korean": "상기시키다, 돌려주다",
+      "part-of-speech": "phr.",
+      "emoji": "💭"
+    },
+    {
+      "no": 1170,
+      "english": "by chance",
+      "korean": "우연히",
+      "card_korean": "우연히",
+      "part-of-speech": "phr.",
+      "emoji": "🎲"
+    }
+  ]
+}

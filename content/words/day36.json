@@ -1,0 +1,493 @@
+{
+  "day": 36,
+  "title": "Religion",
+  "book_range": [
+    1051,
+    1080
+  ],
+  "shuffle_seed": 36,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "toward",
+      "korean": "~을 향하여, ~쪽으로, ~에 대하여",
+      "test_korean": "~을 향하여, ~쪽으로; ~에 대하여",
+      "pos": "prep.",
+      "no": 1072
+    },
+    {
+      "number": 2,
+      "english": "ghost",
+      "korean": "귀신, 유령",
+      "test_korean": "귀신, 유령",
+      "pos": "n.",
+      "no": 1063
+    },
+    {
+      "number": 3,
+      "english": "meaning",
+      "korean": "뜻, 의미, 의의, 중요성",
+      "test_korean": "뜻, 의미; 의의, 중요성",
+      "pos": "n.",
+      "no": 1073
+    },
+    {
+      "number": 4,
+      "english": "again and again",
+      "korean": "되풀이해서, 몇 번이고",
+      "test_korean": "되풀이해서, 몇 번이고",
+      "pos": "phr.",
+      "no": 1070
+    },
+    {
+      "number": 5,
+      "english": "mercy",
+      "korean": "(신의) 은총, 자비, 연민",
+      "test_korean": "(신의) 은총; 자비, 연민",
+      "pos": "n.",
+      "no": 1066
+    },
+    {
+      "number": 6,
+      "english": "bless",
+      "korean": "축복하다",
+      "test_korean": "축복하다",
+      "pos": "v.",
+      "no": 1054
+    },
+    {
+      "number": 7,
+      "english": "responsible",
+      "korean": "책임이 있는, 책임지고 있는",
+      "test_korean": "책임이 있는, 책임지고 있는",
+      "pos": "adj.",
+      "no": 1074
+    },
+    {
+      "number": 8,
+      "english": "as long as",
+      "korean": "~하는 한",
+      "test_korean": "~하는 한",
+      "pos": "phr.",
+      "no": 1080
+    },
+    {
+      "number": 9,
+      "english": "sincere",
+      "korean": "진심 어린, 진실된",
+      "test_korean": "진심 어린, 진실된",
+      "pos": "adj.",
+      "no": 1069
+    },
+    {
+      "number": 10,
+      "english": "devil",
+      "korean": "악마, 마귀",
+      "test_korean": "악마, 마귀",
+      "pos": "n.",
+      "no": 1057
+    },
+    {
+      "number": 11,
+      "english": "sacrifice",
+      "korean": "제물, 희생 / 제물로 바치다, 희생하다",
+      "test_korean": "제물; 희생; 제물로 바치다; 희생하다",
+      "pos": "n./v.",
+      "no": 1075
+    },
+    {
+      "number": 12,
+      "english": "in place",
+      "korean": "제자리에, 적소에",
+      "test_korean": "제자리에, 적소에",
+      "pos": "phr.",
+      "no": 1079
+    },
+    {
+      "number": 13,
+      "english": "generous",
+      "korean": "(인심이) 후한, 관대한",
+      "test_korean": "(인심이) 후한; 관대한",
+      "pos": "adj.",
+      "no": 1065
+    },
+    {
+      "number": 14,
+      "english": "pray",
+      "korean": "기도하다, 빌다",
+      "test_korean": "기도하다, 빌다",
+      "pos": "v.",
+      "no": 1055
+    },
+    {
+      "number": 15,
+      "english": "personal",
+      "korean": "개인적인, 개인의",
+      "test_korean": "개인적인, 개인의",
+      "pos": "adj.",
+      "no": 1068
+    },
+    {
+      "number": 16,
+      "english": "warmth",
+      "korean": "(마음·태도 등이) 따뜻함, 온정, 온기",
+      "test_korean": "(마음·태도 등이) 따뜻함, 온정; 온기",
+      "pos": "n.",
+      "no": 1062
+    },
+    {
+      "number": 17,
+      "english": "forgive",
+      "korean": "용서하다",
+      "test_korean": "용서하다",
+      "pos": "v.",
+      "no": 1064
+    },
+    {
+      "number": 18,
+      "english": "holy",
+      "korean": "신성한, 경건한, 독실한",
+      "test_korean": "신성한; 경건한, 독실한",
+      "pos": "adj.",
+      "no": 1059
+    },
+    {
+      "number": 19,
+      "english": "miracle",
+      "korean": "기적, 불가사의한 일, 경이",
+      "test_korean": "기적; 불가사의한 일, 경이",
+      "pos": "n.",
+      "no": 1058
+    },
+    {
+      "number": 20,
+      "english": "wing",
+      "korean": "날개",
+      "test_korean": "날개",
+      "pos": "n.",
+      "no": 1056
+    },
+    {
+      "number": 21,
+      "english": "worship",
+      "korean": "예배하다, 숭배하다 / 예배, 숭배",
+      "test_korean": "예배하다, 숭배하다; 예배, 숭배",
+      "pos": "v./n.",
+      "no": 1071
+    },
+    {
+      "number": 22,
+      "english": "limit",
+      "korean": "제한, 한계 / 제한하다",
+      "test_korean": "제한, 한계; 제한하다",
+      "pos": "n./v.",
+      "no": 1067
+    },
+    {
+      "number": 23,
+      "english": "accept",
+      "korean": "받아들이다, 인정하다",
+      "test_korean": "받아들이다; 인정하다",
+      "pos": "v.",
+      "no": 1078
+    },
+    {
+      "number": 24,
+      "english": "heaven",
+      "korean": "천국",
+      "test_korean": "천국",
+      "pos": "n.",
+      "no": 1053
+    },
+    {
+      "number": 25,
+      "english": "cross",
+      "korean": "십자가 / 건너다, 횡단하다",
+      "test_korean": "십자가; 건너다, 횡단하다",
+      "pos": "n./v.",
+      "no": 1060
+    },
+    {
+      "number": 26,
+      "english": "missionary",
+      "korean": "선교사",
+      "test_korean": "선교사",
+      "pos": "n.",
+      "no": 1077
+    },
+    {
+      "number": 27,
+      "english": "virtue",
+      "korean": "선행, 선",
+      "test_korean": "선행, 선",
+      "pos": "n.",
+      "no": 1076
+    },
+    {
+      "number": 28,
+      "english": "religion",
+      "korean": "종교",
+      "test_korean": "종교",
+      "pos": "n.",
+      "no": 1051
+    },
+    {
+      "number": 29,
+      "english": "priest",
+      "korean": "사제, 성직자",
+      "test_korean": "사제, 성직자",
+      "pos": "n.",
+      "no": 1052
+    },
+    {
+      "number": 30,
+      "english": "wisdom",
+      "korean": "지혜, 현명함",
+      "test_korean": "지혜, 현명함",
+      "pos": "n.",
+      "no": 1061
+    }
+  ],
+  "words": [
+    {
+      "no": 1051,
+      "english": "religion",
+      "korean": "종교",
+      "card_korean": "종교",
+      "part-of-speech": "n.",
+      "emoji": "⛪"
+    },
+    {
+      "no": 1052,
+      "english": "priest",
+      "korean": "사제, 성직자",
+      "card_korean": "사제, 성직자",
+      "part-of-speech": "n.",
+      "emoji": "🧑‍⚖️"
+    },
+    {
+      "no": 1053,
+      "english": "heaven",
+      "korean": "천국",
+      "card_korean": "천국",
+      "part-of-speech": "n.",
+      "emoji": "☁️"
+    },
+    {
+      "no": 1054,
+      "english": "bless",
+      "korean": "축복하다",
+      "card_korean": "축복하다",
+      "part-of-speech": "v.",
+      "emoji": "🙏"
+    },
+    {
+      "no": 1055,
+      "english": "pray",
+      "korean": "기도하다, 빌다",
+      "card_korean": "기도하다, 빌다",
+      "part-of-speech": "v.",
+      "emoji": "🙏"
+    },
+    {
+      "no": 1056,
+      "english": "wing",
+      "korean": "날개",
+      "card_korean": "날개",
+      "part-of-speech": "n.",
+      "emoji": "🪽"
+    },
+    {
+      "no": 1057,
+      "english": "devil",
+      "korean": "악마, 마귀",
+      "card_korean": "악마, 마귀",
+      "part-of-speech": "n.",
+      "emoji": "😈"
+    },
+    {
+      "no": 1058,
+      "english": "miracle",
+      "korean": "기적, 불가사의한 일, 경이",
+      "card_korean": "기적, 불가사의한 일, 경이",
+      "part-of-speech": "n.",
+      "emoji": "✨"
+    },
+    {
+      "no": 1059,
+      "english": "holy",
+      "korean": "신성한, 경건한, 독실한",
+      "card_korean": "신성한, 경건한, 독실한",
+      "part-of-speech": "adj.",
+      "emoji": "😇"
+    },
+    {
+      "no": 1060,
+      "english": "cross",
+      "korean": "십자가 / 건너다, 횡단하다",
+      "card_korean": "십자가 / 건너다, 횡단하다",
+      "part-of-speech": "n./v.",
+      "emoji": "✝️"
+    },
+    {
+      "no": 1061,
+      "english": "wisdom",
+      "korean": "지혜, 현명함",
+      "card_korean": "지혜, 현명함",
+      "part-of-speech": "n.",
+      "emoji": "🦉"
+    },
+    {
+      "no": 1062,
+      "english": "warmth",
+      "korean": "(마음·태도 등이) 따뜻함, 온정, 온기",
+      "card_korean": "(마음·태도 등이) 따뜻함, 온정, 온기",
+      "part-of-speech": "n.",
+      "emoji": "🤗"
+    },
+    {
+      "no": 1063,
+      "english": "ghost",
+      "korean": "귀신, 유령",
+      "card_korean": "귀신, 유령",
+      "part-of-speech": "n.",
+      "emoji": "👻"
+    },
+    {
+      "no": 1064,
+      "english": "forgive",
+      "korean": "용서하다",
+      "card_korean": "용서하다",
+      "part-of-speech": "v.",
+      "emoji": "🤝"
+    },
+    {
+      "no": 1065,
+      "english": "generous",
+      "korean": "(인심이) 후한, 관대한",
+      "card_korean": "(인심이) 후한, 관대한",
+      "part-of-speech": "adj.",
+      "emoji": "🎁"
+    },
+    {
+      "no": 1066,
+      "english": "mercy",
+      "korean": "(신의) 은총, 자비, 연민",
+      "card_korean": "(신의) 은총, 자비, 연민",
+      "part-of-speech": "n.",
+      "emoji": "💖"
+    },
+    {
+      "no": 1067,
+      "english": "limit",
+      "korean": "제한, 한계 / 제한하다",
+      "card_korean": "제한, 한계 / 제한하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🚧"
+    },
+    {
+      "no": 1068,
+      "english": "personal",
+      "korean": "개인적인, 개인의",
+      "card_korean": "개인적인, 개인의",
+      "part-of-speech": "adj.",
+      "emoji": "🙋"
+    },
+    {
+      "no": 1069,
+      "english": "sincere",
+      "korean": "진심 어린, 진실된",
+      "card_korean": "진심 어린, 진실된",
+      "part-of-speech": "adj.",
+      "emoji": "💌"
+    },
+    {
+      "no": 1070,
+      "english": "again and again",
+      "korean": "되풀이해서, 몇 번이고",
+      "card_korean": "되풀이해서, 몇 번이고",
+      "part-of-speech": "phr.",
+      "emoji": "🔁"
+    },
+    {
+      "no": 1071,
+      "english": "worship",
+      "korean": "예배하다, 숭배하다 / 예배, 숭배",
+      "card_korean": "예배하다, 숭배하다 / 예배, 숭배",
+      "part-of-speech": "v./n.",
+      "emoji": "🛐"
+    },
+    {
+      "no": 1072,
+      "english": "toward",
+      "korean": "~을 향하여, ~쪽으로, ~에 대하여",
+      "card_korean": "~을 향하여, ~쪽으로, ~에 대하여",
+      "part-of-speech": "prep.",
+      "emoji": "➡️"
+    },
+    {
+      "no": 1073,
+      "english": "meaning",
+      "korean": "뜻, 의미, 의의, 중요성",
+      "card_korean": "뜻, 의미, 의의, 중요성",
+      "part-of-speech": "n.",
+      "emoji": "💬"
+    },
+    {
+      "no": 1074,
+      "english": "responsible",
+      "korean": "책임이 있는, 책임지고 있는",
+      "card_korean": "책임이 있는, 책임지고 있는",
+      "part-of-speech": "adj.",
+      "emoji": "🧑‍✈️"
+    },
+    {
+      "no": 1075,
+      "english": "sacrifice",
+      "korean": "제물, 희생 / 제물로 바치다, 희생하다",
+      "card_korean": "제물, 희생 / 제물로 바치다, 희생하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🕯️"
+    },
+    {
+      "no": 1076,
+      "english": "virtue",
+      "korean": "선행, 선",
+      "card_korean": "선행, 선",
+      "part-of-speech": "n.",
+      "emoji": "😊"
+    },
+    {
+      "no": 1077,
+      "english": "missionary",
+      "korean": "선교사",
+      "card_korean": "선교사",
+      "part-of-speech": "n.",
+      "emoji": "🧳"
+    },
+    {
+      "no": 1078,
+      "english": "accept",
+      "korean": "받아들이다, 인정하다",
+      "card_korean": "받아들이다, 인정하다",
+      "part-of-speech": "v.",
+      "emoji": "👍"
+    },
+    {
+      "no": 1079,
+      "english": "in place",
+      "korean": "제자리에, 적소에",
+      "card_korean": "제자리에, 적소에",
+      "part-of-speech": "phr.",
+      "emoji": "📍"
+    },
+    {
+      "no": 1080,
+      "english": "as long as",
+      "korean": "~하는 한",
+      "card_korean": "~하는 한",
+      "part-of-speech": "phr.",
+      "emoji": "⏳"
+    }
+  ]
+}

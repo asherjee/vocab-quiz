@@ -1,0 +1,493 @@
+{
+  "day": 38,
+  "title": "War & Peace",
+  "book_range": [
+    1111,
+    1140
+  ],
+  "shuffle_seed": 38,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "conquer",
+      "korean": "정복하다, 극복하다",
+      "test_korean": "정복하다; 극복하다",
+      "pos": "v.",
+      "no": 1136
+    },
+    {
+      "number": 2,
+      "english": "for a while",
+      "korean": "잠시 동안, 잠깐",
+      "test_korean": "잠시 동안, 잠깐",
+      "pos": "phr.",
+      "no": 1130
+    },
+    {
+      "number": 3,
+      "english": "treatment",
+      "korean": "치료, 처치, 대우, 처리",
+      "test_korean": "치료, 처치; 대우, 처리",
+      "pos": "n.",
+      "no": 1138
+    },
+    {
+      "number": 4,
+      "english": "hide",
+      "korean": "숨다, 잠복하다, 가리다",
+      "test_korean": "숨다, 잠복하다; 가리다",
+      "pos": "v.",
+      "no": 1123
+    },
+    {
+      "number": 5,
+      "english": "continue",
+      "korean": "계속되다, 계속하다",
+      "test_korean": "계속되다, 계속하다",
+      "pos": "v.",
+      "no": 1126
+    },
+    {
+      "number": 6,
+      "english": "bomb",
+      "korean": "폭탄 / 폭격하다",
+      "test_korean": "폭탄; 폭격하다",
+      "pos": "n./v.",
+      "no": 1111
+    },
+    {
+      "number": 7,
+      "english": "survive",
+      "korean": "살아남다, 생존하다",
+      "test_korean": "살아남다, 생존하다",
+      "pos": "v.",
+      "no": 1127
+    },
+    {
+      "number": 8,
+      "english": "struggle",
+      "korean": "투쟁하다, 싸우다 / 투쟁",
+      "test_korean": "투쟁하다, 싸우다; 투쟁",
+      "pos": "v./n.",
+      "no": 1137
+    },
+    {
+      "number": 9,
+      "english": "military",
+      "korean": "군의, 군사의 / 군대, 군인들",
+      "test_korean": "군의, 군사의; 군대, 군인들",
+      "pos": "adj./n.",
+      "no": 1117
+    },
+    {
+      "number": 10,
+      "english": "arm",
+      "korean": "무장시키다, 무장하다 / 팔",
+      "test_korean": "무장시키다, 무장하다; 팔",
+      "pos": "v./n.",
+      "no": 1118
+    },
+    {
+      "number": 11,
+      "english": "flag",
+      "korean": "기, 깃발 / (중요한 정보에) 표시하다",
+      "test_korean": "기, 깃발; (중요한 정보에) 표시하다",
+      "pos": "n./v.",
+      "no": 1115
+    },
+    {
+      "number": 12,
+      "english": "rescue",
+      "korean": "구조하다 / 구조",
+      "test_korean": "구조하다; 구조",
+      "pos": "v./n.",
+      "no": 1132
+    },
+    {
+      "number": 13,
+      "english": "grave",
+      "korean": "무덤, 묘 / 심각한, 중대한",
+      "test_korean": "무덤, 묘; 심각한, 중대한",
+      "pos": "n./adj.",
+      "no": 1120
+    },
+    {
+      "number": 14,
+      "english": "force",
+      "korean": "군대, 군사력, 폭력 / 강요하다",
+      "test_korean": "군대, 군사력; 폭력; 강요하다",
+      "pos": "n./v.",
+      "no": 1129
+    },
+    {
+      "number": 15,
+      "english": "divide",
+      "korean": "나누다, 분할하다, 분배하다, 할당하다",
+      "test_korean": "나누다, 분할하다; 분배하다, 할당하다",
+      "pos": "v.",
+      "no": 1128
+    },
+    {
+      "number": 16,
+      "english": "death",
+      "korean": "죽음, 사망, 종말",
+      "test_korean": "죽음, 사망; 종말",
+      "pos": "n.",
+      "no": 1119
+    },
+    {
+      "number": 17,
+      "english": "hate",
+      "korean": "증오, 혐오 / 증오하다, 혐오하다",
+      "test_korean": "증오, 혐오; 증오하다, 혐오하다",
+      "pos": "n./v.",
+      "no": 1121
+    },
+    {
+      "number": 18,
+      "english": "break out",
+      "korean": "(전쟁·질병 등이) 발발하다, 일어나다",
+      "test_korean": "(전쟁·질병 등이) 발발하다, 일어나다",
+      "pos": "phr.",
+      "no": 1140
+    },
+    {
+      "number": 19,
+      "english": "risk",
+      "korean": "위험 / 위태롭게 하다",
+      "test_korean": "위험; 위태롭게 하다",
+      "pos": "n./v.",
+      "no": 1116
+    },
+    {
+      "number": 20,
+      "english": "gun",
+      "korean": "총, 대포",
+      "test_korean": "총, 대포",
+      "pos": "n.",
+      "no": 1112
+    },
+    {
+      "number": 21,
+      "english": "drown",
+      "korean": "익사하다, 잠기게 하다",
+      "test_korean": "익사하다; 잠기게 하다",
+      "pos": "v.",
+      "no": 1133
+    },
+    {
+      "number": 22,
+      "english": "silence",
+      "korean": "정적, 고요함, 침묵",
+      "test_korean": "정적, 고요함; 침묵",
+      "pos": "n.",
+      "no": 1125
+    },
+    {
+      "number": 23,
+      "english": "kill",
+      "korean": "죽이다, 없애다",
+      "test_korean": "죽이다; 없애다",
+      "pos": "v.",
+      "no": 1122
+    },
+    {
+      "number": 24,
+      "english": "arrow",
+      "korean": "화살",
+      "test_korean": "화살",
+      "pos": "n.",
+      "no": 1113
+    },
+    {
+      "number": 25,
+      "english": "bullet",
+      "korean": "총알",
+      "test_korean": "총알",
+      "pos": "n.",
+      "no": 1114
+    },
+    {
+      "number": 26,
+      "english": "retreat",
+      "korean": "후퇴하다, 철수하다 / 후퇴, 철수",
+      "test_korean": "후퇴하다, 철수하다; 후퇴, 철수",
+      "pos": "v./n.",
+      "no": 1134
+    },
+    {
+      "number": 27,
+      "english": "external",
+      "korean": "외부의, 밖의",
+      "test_korean": "외부의, 밖의",
+      "pos": "adj.",
+      "no": 1135
+    },
+    {
+      "number": 28,
+      "english": "belong to",
+      "korean": "~에 속하다",
+      "test_korean": "~에 속하다",
+      "pos": "phr.",
+      "no": 1139
+    },
+    {
+      "number": 29,
+      "english": "warn",
+      "korean": "경고하다, 주의를 주다",
+      "test_korean": "경고하다, 주의를 주다",
+      "pos": "v.",
+      "no": 1124
+    },
+    {
+      "number": 30,
+      "english": "explode",
+      "korean": "(폭탄이) 폭발하다, 폭발시키다",
+      "test_korean": "(폭탄이) 폭발하다, 폭발시키다",
+      "pos": "v.",
+      "no": 1131
+    }
+  ],
+  "words": [
+    {
+      "no": 1111,
+      "english": "bomb",
+      "korean": "폭탄 / 폭격하다",
+      "card_korean": "폭탄 / 폭격하다",
+      "part-of-speech": "n./v.",
+      "emoji": "💣"
+    },
+    {
+      "no": 1112,
+      "english": "gun",
+      "korean": "총, 대포",
+      "card_korean": "총, 대포",
+      "part-of-speech": "n.",
+      "emoji": "🔫"
+    },
+    {
+      "no": 1113,
+      "english": "arrow",
+      "korean": "화살",
+      "card_korean": "화살",
+      "part-of-speech": "n.",
+      "emoji": "🏹"
+    },
+    {
+      "no": 1114,
+      "english": "bullet",
+      "korean": "총알",
+      "card_korean": "총알",
+      "part-of-speech": "n.",
+      "emoji": "🎯"
+    },
+    {
+      "no": 1115,
+      "english": "flag",
+      "korean": "기, 깃발 / (중요한 정보에) 표시하다",
+      "card_korean": "기, 깃발 / (중요한 정보에) 표시하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🚩"
+    },
+    {
+      "no": 1116,
+      "english": "risk",
+      "korean": "위험 / 위태롭게 하다",
+      "card_korean": "위험 / 위태롭게 하다",
+      "part-of-speech": "n./v.",
+      "emoji": "⚠️"
+    },
+    {
+      "no": 1117,
+      "english": "military",
+      "korean": "군의, 군사의 / 군대, 군인들",
+      "card_korean": "군의, 군사의 / 군대, 군인들",
+      "part-of-speech": "adj./n.",
+      "emoji": "🪖"
+    },
+    {
+      "no": 1118,
+      "english": "arm",
+      "korean": "무장시키다, 무장하다 / 팔",
+      "card_korean": "무장시키다, 무장하다 / 팔",
+      "part-of-speech": "v./n.",
+      "emoji": "🛡️"
+    },
+    {
+      "no": 1119,
+      "english": "death",
+      "korean": "죽음, 사망, 종말",
+      "card_korean": "죽음, 사망, 종말",
+      "part-of-speech": "n.",
+      "emoji": "💀"
+    },
+    {
+      "no": 1120,
+      "english": "grave",
+      "korean": "무덤, 묘 / 심각한, 중대한",
+      "card_korean": "무덤, 묘 / 심각한, 중대한",
+      "part-of-speech": "n./adj.",
+      "emoji": "🪦"
+    },
+    {
+      "no": 1121,
+      "english": "hate",
+      "korean": "증오, 혐오 / 증오하다, 혐오하다",
+      "card_korean": "증오, 혐오 / 증오하다, 혐오하다",
+      "part-of-speech": "n./v.",
+      "emoji": "😠"
+    },
+    {
+      "no": 1122,
+      "english": "kill",
+      "korean": "죽이다, 없애다",
+      "card_korean": "죽이다, 없애다",
+      "part-of-speech": "v.",
+      "emoji": "☠️"
+    },
+    {
+      "no": 1123,
+      "english": "hide",
+      "korean": "숨다, 잠복하다, 가리다",
+      "card_korean": "숨다, 잠복하다, 가리다",
+      "part-of-speech": "v.",
+      "emoji": "🙈"
+    },
+    {
+      "no": 1124,
+      "english": "warn",
+      "korean": "경고하다, 주의를 주다",
+      "card_korean": "경고하다, 주의를 주다",
+      "part-of-speech": "v.",
+      "emoji": "📢"
+    },
+    {
+      "no": 1125,
+      "english": "silence",
+      "korean": "정적, 고요함, 침묵",
+      "card_korean": "정적, 고요함, 침묵",
+      "part-of-speech": "n.",
+      "emoji": "🤫"
+    },
+    {
+      "no": 1126,
+      "english": "continue",
+      "korean": "계속되다, 계속하다",
+      "card_korean": "계속되다, 계속하다",
+      "part-of-speech": "v.",
+      "emoji": "▶️"
+    },
+    {
+      "no": 1127,
+      "english": "survive",
+      "korean": "살아남다, 생존하다",
+      "card_korean": "살아남다, 생존하다",
+      "part-of-speech": "v.",
+      "emoji": "🧗"
+    },
+    {
+      "no": 1128,
+      "english": "divide",
+      "korean": "나누다, 분할하다, 분배하다, 할당하다",
+      "card_korean": "나누다, 분할하다, 분배하다, 할당하다",
+      "part-of-speech": "v.",
+      "emoji": "➗"
+    },
+    {
+      "no": 1129,
+      "english": "force",
+      "korean": "군대, 군사력, 폭력 / 강요하다",
+      "card_korean": "군대, 군사력, 폭력 / 강요하다",
+      "part-of-speech": "n./v.",
+      "emoji": "💪"
+    },
+    {
+      "no": 1130,
+      "english": "for a while",
+      "korean": "잠시 동안, 잠깐",
+      "card_korean": "잠시 동안, 잠깐",
+      "part-of-speech": "phr.",
+      "emoji": "☕"
+    },
+    {
+      "no": 1131,
+      "english": "explode",
+      "korean": "(폭탄이) 폭발하다, 폭발시키다",
+      "card_korean": "(폭탄이) 폭발하다, 폭발시키다",
+      "part-of-speech": "v.",
+      "emoji": "💥"
+    },
+    {
+      "no": 1132,
+      "english": "rescue",
+      "korean": "구조하다 / 구조",
+      "card_korean": "구조하다 / 구조",
+      "part-of-speech": "v./n.",
+      "emoji": "🚁"
+    },
+    {
+      "no": 1133,
+      "english": "drown",
+      "korean": "익사하다, 잠기게 하다",
+      "card_korean": "익사하다, 잠기게 하다",
+      "part-of-speech": "v.",
+      "emoji": "🌊"
+    },
+    {
+      "no": 1134,
+      "english": "retreat",
+      "korean": "후퇴하다, 철수하다 / 후퇴, 철수",
+      "card_korean": "후퇴하다, 철수하다 / 후퇴, 철수",
+      "part-of-speech": "v./n.",
+      "emoji": "🔙"
+    },
+    {
+      "no": 1135,
+      "english": "external",
+      "korean": "외부의, 밖의",
+      "card_korean": "외부의, 밖의",
+      "part-of-speech": "adj.",
+      "emoji": "📤"
+    },
+    {
+      "no": 1136,
+      "english": "conquer",
+      "korean": "정복하다, 극복하다",
+      "card_korean": "정복하다, 극복하다",
+      "part-of-speech": "v.",
+      "emoji": "🏴"
+    },
+    {
+      "no": 1137,
+      "english": "struggle",
+      "korean": "투쟁하다, 싸우다 / 투쟁",
+      "card_korean": "투쟁하다, 싸우다 / 투쟁",
+      "part-of-speech": "v./n.",
+      "emoji": "🤼"
+    },
+    {
+      "no": 1138,
+      "english": "treatment",
+      "korean": "치료, 처치, 대우, 처리",
+      "card_korean": "치료, 처치, 대우, 처리",
+      "part-of-speech": "n.",
+      "emoji": "🩹"
+    },
+    {
+      "no": 1139,
+      "english": "belong to",
+      "korean": "~에 속하다",
+      "card_korean": "~에 속하다",
+      "part-of-speech": "phr.",
+      "emoji": "🧩"
+    },
+    {
+      "no": 1140,
+      "english": "break out",
+      "korean": "(전쟁·질병 등이) 발발하다, 일어나다",
+      "card_korean": "(전쟁·질병 등이) 발발하다, 일어나다",
+      "part-of-speech": "phr.",
+      "emoji": "🔥"
+    }
+  ]
+}

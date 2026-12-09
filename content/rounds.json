@@ -62,6 +62,46 @@
       "shortLabel": "DAY 35",
       "topic": "History",
       "released": "2026-12-08"
+    },
+    {
+      "slug": "day36",
+      "kid": "Joy",
+      "heading": "DAY 36 Religion",
+      "shortLabel": "DAY 36",
+      "topic": "Religion",
+      "released": "2026-12-10"
+    },
+    {
+      "slug": "day37",
+      "kid": "Joy",
+      "heading": "DAY 37 Nations",
+      "shortLabel": "DAY 37",
+      "topic": "Nations",
+      "released": "2026-12-12"
+    },
+    {
+      "slug": "day38",
+      "kid": "Joy",
+      "heading": "DAY 38 War & Peace",
+      "shortLabel": "DAY 38",
+      "topic": "War & Peace",
+      "released": "2026-12-14"
+    },
+    {
+      "slug": "day39",
+      "kid": "Joy",
+      "heading": "DAY 39 Knowledge & Study",
+      "shortLabel": "DAY 39",
+      "topic": "Knowledge & Study",
+      "released": "2026-12-16"
+    },
+    {
+      "slug": "day40",
+      "kid": "Joy",
+      "heading": "DAY 40 Social Problems",
+      "shortLabel": "DAY 40",
+      "topic": "Social Problems",
+      "released": "2026-12-18"
     }
   ],
   "boxes": {

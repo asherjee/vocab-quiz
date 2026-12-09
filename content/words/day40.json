@@ -1,0 +1,493 @@
+{
+  "day": 40,
+  "title": "Social Problems",
+  "book_range": [
+    1171,
+    1200
+  ],
+  "shuffle_seed": 40,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "abandon",
+      "korean": "버리다, 유기하다, 포기하다",
+      "test_korean": "버리다, 유기하다; 포기하다",
+      "pos": "v.",
+      "no": 1195
+    },
+    {
+      "number": 2,
+      "english": "homeless",
+      "korean": "집이 없는, 노숙자의 / 노숙자",
+      "test_korean": "집이 없는, 노숙자의; 노숙자",
+      "pos": "adj./n.",
+      "no": 1176
+    },
+    {
+      "number": 3,
+      "english": "occur",
+      "korean": "발생하다, 일어나다",
+      "test_korean": "발생하다, 일어나다",
+      "pos": "v.",
+      "no": 1193
+    },
+    {
+      "number": 4,
+      "english": "interrupt",
+      "korean": "중단시키다, 방해하다",
+      "test_korean": "중단시키다; 방해하다",
+      "pos": "v.",
+      "no": 1198
+    },
+    {
+      "number": 5,
+      "english": "security",
+      "korean": "보안, 안전, 보장",
+      "test_korean": "보안, 안전; 보장",
+      "pos": "n.",
+      "no": 1183
+    },
+    {
+      "number": 6,
+      "english": "work out",
+      "korean": "찾아내다, 해결하다, 운동하다",
+      "test_korean": "찾아내다, 해결하다; 운동하다",
+      "pos": "phr.",
+      "no": 1190
+    },
+    {
+      "number": 7,
+      "english": "seek",
+      "korean": "찾다, 구하다",
+      "test_korean": "찾다, 구하다",
+      "pos": "v.",
+      "no": 1197
+    },
+    {
+      "number": 8,
+      "english": "dislike",
+      "korean": "싫어하다 / 싫음",
+      "test_korean": "싫어하다; 싫음",
+      "pos": "v./n.",
+      "no": 1184
+    },
+    {
+      "number": 9,
+      "english": "prejudice",
+      "korean": "편견, 선입견",
+      "test_korean": "편견, 선입견",
+      "pos": "n.",
+      "no": 1196
+    },
+    {
+      "number": 10,
+      "english": "damage",
+      "korean": "피해, 손상 / 피해를 끼치다",
+      "test_korean": "피해, 손상; 피해를 끼치다",
+      "pos": "n./v.",
+      "no": 1174
+    },
+    {
+      "number": 11,
+      "english": "importance",
+      "korean": "중요성",
+      "test_korean": "중요성",
+      "pos": "n.",
+      "no": 1181
+    },
+    {
+      "number": 12,
+      "english": "aspect",
+      "korean": "측면, 관점, 외관",
+      "test_korean": "측면, 관점; 외관",
+      "pos": "n.",
+      "no": 1186
+    },
+    {
+      "number": 13,
+      "english": "harm",
+      "korean": "해치다, 손상시키다 / 피해, 손해",
+      "test_korean": "해치다, 손상시키다; 피해, 손해",
+      "pos": "v./n.",
+      "no": 1173
+    },
+    {
+      "number": 14,
+      "english": "in balance",
+      "korean": "균형이 잡혀, 조화하여",
+      "test_korean": "균형이 잡혀, 조화하여",
+      "pos": "phr.",
+      "no": 1199
+    },
+    {
+      "number": 15,
+      "english": "obstacle",
+      "korean": "장애물, 장애",
+      "test_korean": "장애물, 장애",
+      "pos": "n.",
+      "no": 1188
+    },
+    {
+      "number": 16,
+      "english": "issue",
+      "korean": "문제, 쟁점, 발행 / 발행하다",
+      "test_korean": "문제, 쟁점; 발행; 발행하다",
+      "pos": "n./v.",
+      "no": 1171
+    },
+    {
+      "number": 17,
+      "english": "lead to",
+      "korean": "~으로 이어지다",
+      "test_korean": "~으로 이어지다",
+      "pos": "phr.",
+      "no": 1200
+    },
+    {
+      "number": 18,
+      "english": "preserve",
+      "korean": "보호하다, 보존하다",
+      "test_korean": "보호하다, 보존하다",
+      "pos": "v.",
+      "no": 1179
+    },
+    {
+      "number": 19,
+      "english": "individual",
+      "korean": "개인의, 개인적인 / 개인",
+      "test_korean": "개인의, 개인적인; 개인",
+      "pos": "adj./n.",
+      "no": 1182
+    },
+    {
+      "number": 20,
+      "english": "pollution",
+      "korean": "공해, 오염",
+      "test_korean": "공해, 오염",
+      "pos": "n.",
+      "no": 1175
+    },
+    {
+      "number": 21,
+      "english": "poverty",
+      "korean": "빈곤, 가난, 부족",
+      "test_korean": "빈곤, 가난; 부족",
+      "pos": "n.",
+      "no": 1177
+    },
+    {
+      "number": 22,
+      "english": "isolate",
+      "korean": "고립시키다, 격리하다, 분리하다",
+      "test_korean": "고립시키다, 격리하다; 분리하다",
+      "pos": "v.",
+      "no": 1194
+    },
+    {
+      "number": 23,
+      "english": "greenhouse",
+      "korean": "온실",
+      "test_korean": "온실",
+      "pos": "n.",
+      "no": 1191
+    },
+    {
+      "number": 24,
+      "english": "avoid",
+      "korean": "방지하다, 피하다",
+      "test_korean": "방지하다; 피하다",
+      "pos": "v.",
+      "no": 1192
+    },
+    {
+      "number": 25,
+      "english": "panic",
+      "korean": "공황 / 공황 상태에 빠지다",
+      "test_korean": "공황; 공황 상태에 빠지다",
+      "pos": "n./v.",
+      "no": 1180
+    },
+    {
+      "number": 26,
+      "english": "violent",
+      "korean": "폭력적인, 격렬한",
+      "test_korean": "폭력적인; 격렬한",
+      "pos": "adj.",
+      "no": 1178
+    },
+    {
+      "number": 27,
+      "english": "solution",
+      "korean": "해결책, 해법",
+      "test_korean": "해결책, 해법",
+      "pos": "n.",
+      "no": 1172
+    },
+    {
+      "number": 28,
+      "english": "haste",
+      "korean": "서두름, 급함",
+      "test_korean": "서두름, 급함",
+      "pos": "n.",
+      "no": 1187
+    },
+    {
+      "number": 29,
+      "english": "extinct",
+      "korean": "멸종된, 사라진, 활동을 멈춘",
+      "test_korean": "멸종된, 사라진; 활동을 멈춘",
+      "pos": "adj.",
+      "no": 1189
+    },
+    {
+      "number": 30,
+      "english": "properly",
+      "korean": "적절히, 제대로, 올바르게",
+      "test_korean": "적절히, 제대로; 올바르게",
+      "pos": "adv.",
+      "no": 1185
+    }
+  ],
+  "words": [
+    {
+      "no": 1171,
+      "english": "issue",
+      "korean": "문제, 쟁점, 발행 / 발행하다",
+      "card_korean": "문제, 쟁점, 발행 / 발행하다",
+      "part-of-speech": "n./v.",
+      "emoji": "❗"
+    },
+    {
+      "no": 1172,
+      "english": "solution",
+      "korean": "해결책, 해법",
+      "card_korean": "해결책, 해법",
+      "part-of-speech": "n.",
+      "emoji": "🔑"
+    },
+    {
+      "no": 1173,
+      "english": "harm",
+      "korean": "해치다, 손상시키다 / 피해, 손해",
+      "card_korean": "해치다, 손상시키다 / 피해, 손해",
+      "part-of-speech": "v./n.",
+      "emoji": "🤕"
+    },
+    {
+      "no": 1174,
+      "english": "damage",
+      "korean": "피해, 손상 / 피해를 끼치다",
+      "card_korean": "피해, 손상 / 피해를 끼치다",
+      "part-of-speech": "n./v.",
+      "emoji": "🏚️"
+    },
+    {
+      "no": 1175,
+      "english": "pollution",
+      "korean": "공해, 오염",
+      "card_korean": "공해, 오염",
+      "part-of-speech": "n.",
+      "emoji": "🏭"
+    },
+    {
+      "no": 1176,
+      "english": "homeless",
+      "korean": "집이 없는, 노숙자의 / 노숙자",
+      "card_korean": "집이 없는, 노숙자의 / 노숙자",
+      "part-of-speech": "adj./n.",
+      "emoji": "⛺"
+    },
+    {
+      "no": 1177,
+      "english": "poverty",
+      "korean": "빈곤, 가난, 부족",
+      "card_korean": "빈곤, 가난, 부족",
+      "part-of-speech": "n.",
+      "emoji": "🪙"
+    },
+    {
+      "no": 1178,
+      "english": "violent",
+      "korean": "폭력적인, 격렬한",
+      "card_korean": "폭력적인, 격렬한",
+      "part-of-speech": "adj.",
+      "emoji": "👊"
+    },
+    {
+      "no": 1179,
+      "english": "preserve",
+      "korean": "보호하다, 보존하다",
+      "card_korean": "보호하다, 보존하다",
+      "part-of-speech": "v.",
+      "emoji": "🫙"
+    },
+    {
+      "no": 1180,
+      "english": "panic",
+      "korean": "공황 / 공황 상태에 빠지다",
+      "card_korean": "공황 / 공황 상태에 빠지다",
+      "part-of-speech": "n./v.",
+      "emoji": "😱"
+    },
+    {
+      "no": 1181,
+      "english": "importance",
+      "korean": "중요성",
+      "card_korean": "중요성",
+      "part-of-speech": "n.",
+      "emoji": "⭐"
+    },
+    {
+      "no": 1182,
+      "english": "individual",
+      "korean": "개인의, 개인적인 / 개인",
+      "card_korean": "개인의, 개인적인 / 개인",
+      "part-of-speech": "adj./n.",
+      "emoji": "🧍"
+    },
+    {
+      "no": 1183,
+      "english": "security",
+      "korean": "보안, 안전, 보장",
+      "card_korean": "보안, 안전, 보장",
+      "part-of-speech": "n.",
+      "emoji": "🔒"
+    },
+    {
+      "no": 1184,
+      "english": "dislike",
+      "korean": "싫어하다 / 싫음",
+      "card_korean": "싫어하다 / 싫음",
+      "part-of-speech": "v./n.",
+      "emoji": "👎"
+    },
+    {
+      "no": 1185,
+      "english": "properly",
+      "korean": "적절히, 제대로, 올바르게",
+      "card_korean": "적절히, 제대로, 올바르게",
+      "part-of-speech": "adv.",
+      "emoji": "👌"
+    },
+    {
+      "no": 1186,
+      "english": "aspect",
+      "korean": "측면, 관점, 외관",
+      "card_korean": "측면, 관점, 외관",
+      "part-of-speech": "n.",
+      "emoji": "🔍"
+    },
+    {
+      "no": 1187,
+      "english": "haste",
+      "korean": "서두름, 급함",
+      "card_korean": "서두름, 급함",
+      "part-of-speech": "n.",
+      "emoji": "🏃"
+    },
+    {
+      "no": 1188,
+      "english": "obstacle",
+      "korean": "장애물, 장애",
+      "card_korean": "장애물, 장애",
+      "part-of-speech": "n.",
+      "emoji": "🚧"
+    },
+    {
+      "no": 1189,
+      "english": "extinct",
+      "korean": "멸종된, 사라진, 활동을 멈춘",
+      "card_korean": "멸종된, 사라진, 활동을 멈춘",
+      "part-of-speech": "adj.",
+      "emoji": "🦤"
+    },
+    {
+      "no": 1190,
+      "english": "work out",
+      "korean": "찾아내다, 해결하다, 운동하다",
+      "card_korean": "찾아내다, 해결하다, 운동하다",
+      "part-of-speech": "phr.",
+      "emoji": "🏋️"
+    },
+    {
+      "no": 1191,
+      "english": "greenhouse",
+      "korean": "온실",
+      "card_korean": "온실",
+      "part-of-speech": "n.",
+      "emoji": "🌡️"
+    },
+    {
+      "no": 1192,
+      "english": "avoid",
+      "korean": "방지하다, 피하다",
+      "card_korean": "방지하다, 피하다",
+      "part-of-speech": "v.",
+      "emoji": "🙅"
+    },
+    {
+      "no": 1193,
+      "english": "occur",
+      "korean": "발생하다, 일어나다",
+      "card_korean": "발생하다, 일어나다",
+      "part-of-speech": "v.",
+      "emoji": "⚡"
+    },
+    {
+      "no": 1194,
+      "english": "isolate",
+      "korean": "고립시키다, 격리하다, 분리하다",
+      "card_korean": "고립시키다, 격리하다, 분리하다",
+      "part-of-speech": "v.",
+      "emoji": "🏝️"
+    },
+    {
+      "no": 1195,
+      "english": "abandon",
+      "korean": "버리다, 유기하다, 포기하다",
+      "card_korean": "버리다, 유기하다, 포기하다",
+      "part-of-speech": "v.",
+      "emoji": "🐕"
+    },
+    {
+      "no": 1196,
+      "english": "prejudice",
+      "korean": "편견, 선입견",
+      "card_korean": "편견, 선입견",
+      "part-of-speech": "n.",
+      "emoji": "🙄"
+    },
+    {
+      "no": 1197,
+      "english": "seek",
+      "korean": "찾다, 구하다",
+      "card_korean": "찾다, 구하다",
+      "part-of-speech": "v.",
+      "emoji": "🔎"
+    },
+    {
+      "no": 1198,
+      "english": "interrupt",
+      "korean": "중단시키다, 방해하다",
+      "card_korean": "중단시키다, 방해하다",
+      "part-of-speech": "v.",
+      "emoji": "✋"
+    },
+    {
+      "no": 1199,
+      "english": "in balance",
+      "korean": "균형이 잡혀, 조화하여",
+      "card_korean": "균형이 잡혀, 조화하여",
+      "part-of-speech": "phr.",
+      "emoji": "⚖️"
+    },
+    {
+      "no": 1200,
+      "english": "lead to",
+      "korean": "~으로 이어지다",
+      "card_korean": "~으로 이어지다",
+      "part-of-speech": "phr.",
+      "emoji": "🛤️"
+    }
+  ]
+}
