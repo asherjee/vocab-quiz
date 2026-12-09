@@ -1,0 +1,413 @@
+{
+  "unit": 16,
+  "title": "Unit 16",
+  "book_range": [
+    376,
+    400
+  ],
+  "shuffle_seed": 16,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "phrase",
+      "korean": "구, 구절, 관용구",
+      "test_korean": "구, 구절, 관용구",
+      "pos": "n.",
+      "no": 382
+    },
+    {
+      "number": 2,
+      "english": "correctly",
+      "korean": "정확하게, 바르게",
+      "test_korean": "정확하게, 바르게",
+      "pos": "adv.",
+      "no": 377
+    },
+    {
+      "number": 3,
+      "english": "overtime",
+      "korean": "초과 근무, 잔업",
+      "test_korean": "초과 근무, 잔업",
+      "pos": "n.",
+      "no": 388
+    },
+    {
+      "number": 4,
+      "english": "recognize",
+      "korean": "알아보다, 인지하다",
+      "test_korean": "알아보다, 인지하다",
+      "pos": "v.",
+      "no": 400
+    },
+    {
+      "number": 5,
+      "english": "particular",
+      "korean": "특정한",
+      "test_korean": "특정한",
+      "pos": "adj.",
+      "no": 395
+    },
+    {
+      "number": 6,
+      "english": "journey",
+      "korean": "여행, 여정",
+      "test_korean": "여행, 여정",
+      "pos": "n.",
+      "no": 397
+    },
+    {
+      "number": 7,
+      "english": "hesitate",
+      "korean": "망설이다, 주저하다",
+      "test_korean": "망설이다, 주저하다",
+      "pos": "v.",
+      "no": 398
+    },
+    {
+      "number": 8,
+      "english": "slope",
+      "korean": "경사, 슬로프",
+      "test_korean": "경사, 슬로프",
+      "pos": "n.",
+      "no": 378
+    },
+    {
+      "number": 9,
+      "english": "rod",
+      "korean": "막대",
+      "test_korean": "막대",
+      "pos": "n.",
+      "no": 381
+    },
+    {
+      "number": 10,
+      "english": "refund",
+      "korean": "환불",
+      "test_korean": "환불",
+      "pos": "n.",
+      "no": 392
+    },
+    {
+      "number": 11,
+      "english": "heroism",
+      "korean": "영웅적 행위",
+      "test_korean": "영웅적 행위",
+      "pos": "n.",
+      "no": 380
+    },
+    {
+      "number": 12,
+      "english": "posture",
+      "korean": "자세",
+      "test_korean": "자세",
+      "pos": "n.",
+      "no": 393
+    },
+    {
+      "number": 13,
+      "english": "label",
+      "korean": "(상)표, 라벨 / 라벨(표)을 붙이다",
+      "test_korean": "(상)표, 라벨; 라벨(표)을 붙이다",
+      "pos": "n./v.",
+      "no": 394
+    },
+    {
+      "number": 14,
+      "english": "heavenly",
+      "korean": "멋진, 훌륭한",
+      "test_korean": "멋진, 훌륭한",
+      "pos": "adj.",
+      "no": 386
+    },
+    {
+      "number": 15,
+      "english": "friendship",
+      "korean": "우정",
+      "test_korean": "우정",
+      "pos": "n.",
+      "no": 379
+    },
+    {
+      "number": 16,
+      "english": "microscope",
+      "korean": "현미경",
+      "test_korean": "현미경",
+      "pos": "n.",
+      "no": 384
+    },
+    {
+      "number": 17,
+      "english": "rock",
+      "korean": "바위, 암석 / 흔들다, 동요시키다",
+      "test_korean": "바위, 암석; 흔들다, 동요시키다",
+      "pos": "n./v.",
+      "no": 396
+    },
+    {
+      "number": 18,
+      "english": "fever",
+      "korean": "(몸의) 열",
+      "test_korean": "(몸의) 열",
+      "pos": "n.",
+      "no": 376
+    },
+    {
+      "number": 19,
+      "english": "drain",
+      "korean": "(액체를) 흘려보내다, 배수하다",
+      "test_korean": "(액체를) 흘려보내다, 배수하다",
+      "pos": "v.",
+      "no": 390
+    },
+    {
+      "number": 20,
+      "english": "historian",
+      "korean": "역사가, 역사학자",
+      "test_korean": "역사가, 역사학자",
+      "pos": "n.",
+      "no": 383
+    },
+    {
+      "number": 21,
+      "english": "animation",
+      "korean": "애니메이션, 만화 영화",
+      "test_korean": "애니메이션, 만화 영화",
+      "pos": "n.",
+      "no": 389
+    },
+    {
+      "number": 22,
+      "english": "herd",
+      "korean": "(동물의) 떼, 무리 / (짐승을) 몰다",
+      "test_korean": "(동물의) 떼, 무리; (짐승을) 몰다",
+      "pos": "n./v.",
+      "no": 385
+    },
+    {
+      "number": 23,
+      "english": "preference",
+      "korean": "더 좋아함, 선호",
+      "test_korean": "더 좋아함, 선호",
+      "pos": "n.",
+      "no": 399
+    },
+    {
+      "number": 24,
+      "english": "visible",
+      "korean": "눈에 보이는",
+      "test_korean": "눈에 보이는",
+      "pos": "adj.",
+      "no": 391
+    },
+    {
+      "number": 25,
+      "english": "store",
+      "korean": "가게, 상점 / 저장하다, 보관하다",
+      "test_korean": "가게, 상점; 저장하다, 보관하다",
+      "pos": "n./v.",
+      "no": 387
+    }
+  ],
+  "words": [
+    {
+      "no": 376,
+      "english": "fever",
+      "korean": "(몸의) 열",
+      "card_korean": "(몸의) 열",
+      "part-of-speech": "n.",
+      "emoji": "🤒"
+    },
+    {
+      "no": 377,
+      "english": "correctly",
+      "korean": "정확하게, 바르게",
+      "card_korean": "정확하게, 바르게",
+      "part-of-speech": "adv.",
+      "emoji": "✅"
+    },
+    {
+      "no": 378,
+      "english": "slope",
+      "korean": "경사, 슬로프",
+      "card_korean": "경사, 슬로프",
+      "part-of-speech": "n.",
+      "emoji": "⛷️"
+    },
+    {
+      "no": 379,
+      "english": "friendship",
+      "korean": "우정",
+      "card_korean": "우정",
+      "part-of-speech": "n.",
+      "emoji": "👫"
+    },
+    {
+      "no": 380,
+      "english": "heroism",
+      "korean": "영웅적 행위",
+      "card_korean": "영웅적 행위",
+      "part-of-speech": "n.",
+      "emoji": "🦸"
+    },
+    {
+      "no": 381,
+      "english": "rod",
+      "korean": "막대",
+      "card_korean": "막대",
+      "part-of-speech": "n.",
+      "emoji": "🎣"
+    },
+    {
+      "no": 382,
+      "english": "phrase",
+      "korean": "구, 구절, 관용구",
+      "card_korean": "구, 구절, 관용구",
+      "part-of-speech": "n.",
+      "emoji": "💬"
+    },
+    {
+      "no": 383,
+      "english": "historian",
+      "korean": "역사가, 역사학자",
+      "card_korean": "역사가, 역사학자",
+      "part-of-speech": "n.",
+      "emoji": "📜"
+    },
+    {
+      "no": 384,
+      "english": "microscope",
+      "korean": "현미경",
+      "card_korean": "현미경",
+      "part-of-speech": "n.",
+      "emoji": "🔬"
+    },
+    {
+      "no": 385,
+      "english": "herd",
+      "korean": "(동물의) 떼, 무리 / (짐승을) 몰다",
+      "card_korean": "(동물의) 떼, 무리; (짐승을) 몰다",
+      "part-of-speech": "n./v.",
+      "emoji": "🐐"
+    },
+    {
+      "no": 386,
+      "english": "heavenly",
+      "korean": "멋진, 훌륭한",
+      "card_korean": "멋진, 훌륭한",
+      "part-of-speech": "adj.",
+      "emoji": "🌟"
+    },
+    {
+      "no": 387,
+      "english": "store",
+      "korean": "가게, 상점 / 저장하다, 보관하다",
+      "card_korean": "가게, 상점; 저장하다, 보관하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🏪"
+    },
+    {
+      "no": 388,
+      "english": "overtime",
+      "korean": "초과 근무, 잔업",
+      "card_korean": "초과 근무, 잔업",
+      "part-of-speech": "n.",
+      "emoji": "🕰️"
+    },
+    {
+      "no": 389,
+      "english": "animation",
+      "korean": "애니메이션, 만화 영화",
+      "card_korean": "애니메이션, 만화 영화",
+      "part-of-speech": "n.",
+      "emoji": "🎞️"
+    },
+    {
+      "no": 390,
+      "english": "drain",
+      "korean": "(액체를) 흘려보내다, 배수하다",
+      "card_korean": "(액체를) 흘려보내다, 배수하다",
+      "part-of-speech": "v.",
+      "emoji": "🚰"
+    },
+    {
+      "no": 391,
+      "english": "visible",
+      "korean": "눈에 보이는",
+      "card_korean": "눈에 보이는",
+      "part-of-speech": "adj.",
+      "emoji": "👁️"
+    },
+    {
+      "no": 392,
+      "english": "refund",
+      "korean": "환불",
+      "card_korean": "환불",
+      "part-of-speech": "n.",
+      "emoji": "💸"
+    },
+    {
+      "no": 393,
+      "english": "posture",
+      "korean": "자세",
+      "card_korean": "자세",
+      "part-of-speech": "n.",
+      "emoji": "🧍"
+    },
+    {
+      "no": 394,
+      "english": "label",
+      "korean": "(상)표, 라벨 / 라벨(표)을 붙이다",
+      "card_korean": "(상)표, 라벨; 라벨(표)을 붙이다",
+      "part-of-speech": "n./v.",
+      "emoji": "🏷️"
+    },
+    {
+      "no": 395,
+      "english": "particular",
+      "korean": "특정한",
+      "card_korean": "특정한",
+      "part-of-speech": "adj.",
+      "emoji": "🎯"
+    },
+    {
+      "no": 396,
+      "english": "rock",
+      "korean": "바위, 암석 / 흔들다, 동요시키다",
+      "card_korean": "바위, 암석; 흔들다, 동요시키다",
+      "part-of-speech": "n./v.",
+      "emoji": "🪨"
+    },
+    {
+      "no": 397,
+      "english": "journey",
+      "korean": "여행, 여정",
+      "card_korean": "여행, 여정",
+      "part-of-speech": "n.",
+      "emoji": "🧳"
+    },
+    {
+      "no": 398,
+      "english": "hesitate",
+      "korean": "망설이다, 주저하다",
+      "card_korean": "망설이다, 주저하다",
+      "part-of-speech": "v.",
+      "emoji": "🤔"
+    },
+    {
+      "no": 399,
+      "english": "preference",
+      "korean": "더 좋아함, 선호",
+      "card_korean": "더 좋아함, 선호",
+      "part-of-speech": "n.",
+      "emoji": "❤️"
+    },
+    {
+      "no": 400,
+      "english": "recognize",
+      "korean": "알아보다, 인지하다",
+      "card_korean": "알아보다, 인지하다",
+      "part-of-speech": "v.",
+      "emoji": "💡"
+    }
+  ]
+}

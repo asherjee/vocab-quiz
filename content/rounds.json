@@ -102,6 +102,46 @@
       "shortLabel": "DAY 40",
       "topic": "Social Problems",
       "released": "2026-12-18"
+    },
+    {
+      "slug": "unit16",
+      "kid": "Ian",
+      "heading": "Unit 16",
+      "shortLabel": "Unit 16",
+      "topic": "Unit 16",
+      "released": "2026-12-11"
+    },
+    {
+      "slug": "unit17",
+      "kid": "Ian",
+      "heading": "Unit 17",
+      "shortLabel": "Unit 17",
+      "topic": "Unit 17",
+      "released": "2026-12-13"
+    },
+    {
+      "slug": "unit18",
+      "kid": "Ian",
+      "heading": "Unit 18",
+      "shortLabel": "Unit 18",
+      "topic": "Unit 18",
+      "released": "2026-12-15"
+    },
+    {
+      "slug": "unit19",
+      "kid": "Ian",
+      "heading": "Unit 19",
+      "shortLabel": "Unit 19",
+      "topic": "Unit 19",
+      "released": "2026-12-17"
+    },
+    {
+      "slug": "unit20",
+      "kid": "Ian",
+      "heading": "Unit 20",
+      "shortLabel": "Unit 20",
+      "topic": "Unit 20",
+      "released": "2026-12-19"
     }
   ],
   "boxes": {

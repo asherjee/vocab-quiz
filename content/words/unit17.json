@@ -1,0 +1,413 @@
+{
+  "unit": 17,
+  "title": "Unit 17",
+  "book_range": [
+    401,
+    425
+  ],
+  "shuffle_seed": 17,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "artwork",
+      "korean": "미술품, 예술품",
+      "test_korean": "미술품, 예술품",
+      "pos": "n.",
+      "no": 415
+    },
+    {
+      "number": 2,
+      "english": "mow",
+      "korean": "(잔디·풀 등을) 깎다, 베다",
+      "test_korean": "(잔디·풀 등을) 깎다, 베다",
+      "pos": "v.",
+      "no": 403
+    },
+    {
+      "number": 3,
+      "english": "nod",
+      "korean": "(고개를) 끄덕이다 / 끄덕임",
+      "test_korean": "(고개를) 끄덕이다; 끄덕임",
+      "pos": "v./n.",
+      "no": 421
+    },
+    {
+      "number": 4,
+      "english": "coal",
+      "korean": "석탄",
+      "test_korean": "석탄",
+      "pos": "n.",
+      "no": 408
+    },
+    {
+      "number": 5,
+      "english": "advise",
+      "korean": "조언하다, 충고하다",
+      "test_korean": "조언하다, 충고하다",
+      "pos": "v.",
+      "no": 416
+    },
+    {
+      "number": 6,
+      "english": "brightly",
+      "korean": "밝게, 빛나게",
+      "test_korean": "밝게, 빛나게",
+      "pos": "adv.",
+      "no": 411
+    },
+    {
+      "number": 7,
+      "english": "behavior",
+      "korean": "행동, 품행",
+      "test_korean": "행동, 품행",
+      "pos": "n.",
+      "no": 402
+    },
+    {
+      "number": 8,
+      "english": "magazine",
+      "korean": "잡지",
+      "test_korean": "잡지",
+      "pos": "n.",
+      "no": 413
+    },
+    {
+      "number": 9,
+      "english": "graceful",
+      "korean": "우아한",
+      "test_korean": "우아한",
+      "pos": "adj.",
+      "no": 420
+    },
+    {
+      "number": 10,
+      "english": "pronounce",
+      "korean": "발음하다",
+      "test_korean": "발음하다",
+      "pos": "v.",
+      "no": 419
+    },
+    {
+      "number": 11,
+      "english": "worth",
+      "korean": "~의 가치가 있는",
+      "test_korean": "~의 가치가 있는",
+      "pos": "adj.",
+      "no": 405
+    },
+    {
+      "number": 12,
+      "english": "neighborhood",
+      "korean": "이웃(동네), 부근",
+      "test_korean": "이웃(동네), 부근",
+      "pos": "n.",
+      "no": 424
+    },
+    {
+      "number": 13,
+      "english": "ban",
+      "korean": "금지하다",
+      "test_korean": "금지하다",
+      "pos": "v.",
+      "no": 422
+    },
+    {
+      "number": 14,
+      "english": "wagon",
+      "korean": "4륜마차, 짐마차",
+      "test_korean": "4륜마차, 짐마차",
+      "pos": "n.",
+      "no": 407
+    },
+    {
+      "number": 15,
+      "english": "determine",
+      "korean": "결정하다",
+      "test_korean": "결정하다",
+      "pos": "v.",
+      "no": 425
+    },
+    {
+      "number": 16,
+      "english": "match",
+      "korean": "경기, 시합 / 어울리다, 일치하다",
+      "test_korean": "경기, 시합; 어울리다, 일치하다",
+      "pos": "n./v.",
+      "no": 401
+    },
+    {
+      "number": 17,
+      "english": "land",
+      "korean": "육지, 땅 / 착륙하다",
+      "test_korean": "육지, 땅; 착륙하다",
+      "pos": "n./v.",
+      "no": 404
+    },
+    {
+      "number": 18,
+      "english": "mysterious",
+      "korean": "신비한, 불가사의한",
+      "test_korean": "신비한, 불가사의한",
+      "pos": "adj.",
+      "no": 409
+    },
+    {
+      "number": 19,
+      "english": "solar",
+      "korean": "태양의",
+      "test_korean": "태양의",
+      "pos": "adj.",
+      "no": 418
+    },
+    {
+      "number": 20,
+      "english": "depth",
+      "korean": "깊이",
+      "test_korean": "깊이",
+      "pos": "n.",
+      "no": 406
+    },
+    {
+      "number": 21,
+      "english": "predict",
+      "korean": "예측하다, 전망하다",
+      "test_korean": "예측하다, 전망하다",
+      "pos": "v.",
+      "no": 423
+    },
+    {
+      "number": 22,
+      "english": "servant",
+      "korean": "하인, 고용인",
+      "test_korean": "하인, 고용인",
+      "pos": "n.",
+      "no": 412
+    },
+    {
+      "number": 23,
+      "english": "stranger",
+      "korean": "낯선 사람, 타인",
+      "test_korean": "낯선 사람, 타인",
+      "pos": "n.",
+      "no": 410
+    },
+    {
+      "number": 24,
+      "english": "starve",
+      "korean": "굶주리다, 굶어 죽다",
+      "test_korean": "굶주리다, 굶어 죽다",
+      "pos": "v.",
+      "no": 414
+    },
+    {
+      "number": 25,
+      "english": "someday",
+      "korean": "언젠가, 훗날",
+      "test_korean": "언젠가, 훗날",
+      "pos": "adv.",
+      "no": 417
+    }
+  ],
+  "words": [
+    {
+      "no": 401,
+      "english": "match",
+      "korean": "경기, 시합 / 어울리다, 일치하다",
+      "card_korean": "경기, 시합; 어울리다, 일치하다",
+      "part-of-speech": "n./v.",
+      "emoji": "⚽"
+    },
+    {
+      "no": 402,
+      "english": "behavior",
+      "korean": "행동, 품행",
+      "card_korean": "행동, 품행",
+      "part-of-speech": "n.",
+      "emoji": "🙋"
+    },
+    {
+      "no": 403,
+      "english": "mow",
+      "korean": "(잔디·풀 등을) 깎다, 베다",
+      "card_korean": "(잔디·풀 등을) 깎다, 베다",
+      "part-of-speech": "v.",
+      "emoji": "🌱"
+    },
+    {
+      "no": 404,
+      "english": "land",
+      "korean": "육지, 땅 / 착륙하다",
+      "card_korean": "육지, 땅; 착륙하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🏝️"
+    },
+    {
+      "no": 405,
+      "english": "worth",
+      "korean": "~의 가치가 있는",
+      "card_korean": "~의 가치가 있는",
+      "part-of-speech": "adj.",
+      "emoji": "💰"
+    },
+    {
+      "no": 406,
+      "english": "depth",
+      "korean": "깊이",
+      "card_korean": "깊이",
+      "part-of-speech": "n.",
+      "emoji": "🌊"
+    },
+    {
+      "no": 407,
+      "english": "wagon",
+      "korean": "4륜마차, 짐마차",
+      "card_korean": "4륜마차, 짐마차",
+      "part-of-speech": "n.",
+      "emoji": "🛞"
+    },
+    {
+      "no": 408,
+      "english": "coal",
+      "korean": "석탄",
+      "card_korean": "석탄",
+      "part-of-speech": "n.",
+      "emoji": "⛏️"
+    },
+    {
+      "no": 409,
+      "english": "mysterious",
+      "korean": "신비한, 불가사의한",
+      "card_korean": "신비한, 불가사의한",
+      "part-of-speech": "adj.",
+      "emoji": "❓"
+    },
+    {
+      "no": 410,
+      "english": "stranger",
+      "korean": "낯선 사람, 타인",
+      "card_korean": "낯선 사람, 타인",
+      "part-of-speech": "n.",
+      "emoji": "👤"
+    },
+    {
+      "no": 411,
+      "english": "brightly",
+      "korean": "밝게, 빛나게",
+      "card_korean": "밝게, 빛나게",
+      "part-of-speech": "adv.",
+      "emoji": "☀️"
+    },
+    {
+      "no": 412,
+      "english": "servant",
+      "korean": "하인, 고용인",
+      "card_korean": "하인, 고용인",
+      "part-of-speech": "n.",
+      "emoji": "🤵"
+    },
+    {
+      "no": 413,
+      "english": "magazine",
+      "korean": "잡지",
+      "card_korean": "잡지",
+      "part-of-speech": "n.",
+      "emoji": "📖"
+    },
+    {
+      "no": 414,
+      "english": "starve",
+      "korean": "굶주리다, 굶어 죽다",
+      "card_korean": "굶주리다, 굶어 죽다",
+      "part-of-speech": "v.",
+      "emoji": "🍽️"
+    },
+    {
+      "no": 415,
+      "english": "artwork",
+      "korean": "미술품, 예술품",
+      "card_korean": "미술품, 예술품",
+      "part-of-speech": "n.",
+      "emoji": "🖼️"
+    },
+    {
+      "no": 416,
+      "english": "advise",
+      "korean": "조언하다, 충고하다",
+      "card_korean": "조언하다, 충고하다",
+      "part-of-speech": "v.",
+      "emoji": "🗨️"
+    },
+    {
+      "no": 417,
+      "english": "someday",
+      "korean": "언젠가, 훗날",
+      "card_korean": "언젠가, 훗날",
+      "part-of-speech": "adv.",
+      "emoji": "🌈"
+    },
+    {
+      "no": 418,
+      "english": "solar",
+      "korean": "태양의",
+      "card_korean": "태양의",
+      "part-of-speech": "adj.",
+      "emoji": "🌞"
+    },
+    {
+      "no": 419,
+      "english": "pronounce",
+      "korean": "발음하다",
+      "card_korean": "발음하다",
+      "part-of-speech": "v.",
+      "emoji": "🗣️"
+    },
+    {
+      "no": 420,
+      "english": "graceful",
+      "korean": "우아한",
+      "card_korean": "우아한",
+      "part-of-speech": "adj.",
+      "emoji": "🩰"
+    },
+    {
+      "no": 421,
+      "english": "nod",
+      "korean": "(고개를) 끄덕이다 / 끄덕임",
+      "card_korean": "(고개를) 끄덕이다; 끄덕임",
+      "part-of-speech": "v./n.",
+      "emoji": "🙂"
+    },
+    {
+      "no": 422,
+      "english": "ban",
+      "korean": "금지하다",
+      "card_korean": "금지하다",
+      "part-of-speech": "v.",
+      "emoji": "🚫"
+    },
+    {
+      "no": 423,
+      "english": "predict",
+      "korean": "예측하다, 전망하다",
+      "card_korean": "예측하다, 전망하다",
+      "part-of-speech": "v.",
+      "emoji": "🔮"
+    },
+    {
+      "no": 424,
+      "english": "neighborhood",
+      "korean": "이웃(동네), 부근",
+      "card_korean": "이웃(동네), 부근",
+      "part-of-speech": "n.",
+      "emoji": "🏘️"
+    },
+    {
+      "no": 425,
+      "english": "determine",
+      "korean": "결정하다",
+      "card_korean": "결정하다",
+      "part-of-speech": "v.",
+      "emoji": "✍️"
+    }
+  ]
+}

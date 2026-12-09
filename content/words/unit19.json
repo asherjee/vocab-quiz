@@ -1,0 +1,413 @@
+{
+  "unit": 19,
+  "title": "Unit 19",
+  "book_range": [
+    451,
+    475
+  ],
+  "shuffle_seed": 19,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "belief",
+      "korean": "신념, 믿음",
+      "test_korean": "신념, 믿음",
+      "pos": "n.",
+      "no": 461
+    },
+    {
+      "number": 2,
+      "english": "resident",
+      "korean": "거주민",
+      "test_korean": "거주민",
+      "pos": "n.",
+      "no": 475
+    },
+    {
+      "number": 3,
+      "english": "level",
+      "korean": "수준, 정도",
+      "test_korean": "수준, 정도",
+      "pos": "n.",
+      "no": 458
+    },
+    {
+      "number": 4,
+      "english": "able",
+      "korean": "~할 수 있는",
+      "test_korean": "~할 수 있는",
+      "pos": "adj.",
+      "no": 469
+    },
+    {
+      "number": 5,
+      "english": "belong",
+      "korean": "속하다",
+      "test_korean": "속하다",
+      "pos": "v.",
+      "no": 459
+    },
+    {
+      "number": 6,
+      "english": "model",
+      "korean": "모형 / (상품·의류의) 모델",
+      "test_korean": "모형; (상품·의류의) 모델",
+      "pos": "n.",
+      "no": 451
+    },
+    {
+      "number": 7,
+      "english": "soldier",
+      "korean": "군인, 병사",
+      "test_korean": "군인, 병사",
+      "pos": "n.",
+      "no": 464
+    },
+    {
+      "number": 8,
+      "english": "cure",
+      "korean": "낫게 하다, 치유하다",
+      "test_korean": "낫게 하다, 치유하다",
+      "pos": "v.",
+      "no": 456
+    },
+    {
+      "number": 9,
+      "english": "scramble",
+      "korean": "(달걀) 스크램블을 만들다",
+      "test_korean": "(달걀) 스크램블을 만들다",
+      "pos": "v.",
+      "no": 470
+    },
+    {
+      "number": 10,
+      "english": "pray",
+      "korean": "기도하다, 기원하다",
+      "test_korean": "기도하다, 기원하다",
+      "pos": "v.",
+      "no": 468
+    },
+    {
+      "number": 11,
+      "english": "crime",
+      "korean": "범죄",
+      "test_korean": "범죄",
+      "pos": "n.",
+      "no": 474
+    },
+    {
+      "number": 12,
+      "english": "overnight",
+      "korean": "밤사이에, 하룻밤 동안",
+      "test_korean": "밤사이에, 하룻밤 동안",
+      "pos": "adv.",
+      "no": 455
+    },
+    {
+      "number": 13,
+      "english": "gesture",
+      "korean": "몸짓, 제스처",
+      "test_korean": "몸짓, 제스처",
+      "pos": "n.",
+      "no": 465
+    },
+    {
+      "number": 14,
+      "english": "president",
+      "korean": "대통령, 회장",
+      "test_korean": "대통령, 회장",
+      "pos": "n.",
+      "no": 453
+    },
+    {
+      "number": 15,
+      "english": "organ",
+      "korean": "(인체의) 장기, 기관 / 오르간(악기)",
+      "test_korean": "(인체의) 장기, 기관; 오르간(악기)",
+      "pos": "n.",
+      "no": 466
+    },
+    {
+      "number": 16,
+      "english": "creature",
+      "korean": "생물, 창조물",
+      "test_korean": "생물, 창조물",
+      "pos": "n.",
+      "no": 460
+    },
+    {
+      "number": 17,
+      "english": "immediately",
+      "korean": "즉시, 당장에",
+      "test_korean": "즉시, 당장에",
+      "pos": "adv.",
+      "no": 471
+    },
+    {
+      "number": 18,
+      "english": "hexagon",
+      "korean": "육각형",
+      "test_korean": "육각형",
+      "pos": "n.",
+      "no": 462
+    },
+    {
+      "number": 19,
+      "english": "curious",
+      "korean": "궁금한, 호기심이 많은",
+      "test_korean": "궁금한, 호기심이 많은",
+      "pos": "adj.",
+      "no": 463
+    },
+    {
+      "number": 20,
+      "english": "lifetime",
+      "korean": "일생, 평생",
+      "test_korean": "일생, 평생",
+      "pos": "n.",
+      "no": 457
+    },
+    {
+      "number": 21,
+      "english": "somewhere",
+      "korean": "어딘가에, 어딘가로 / 대략",
+      "test_korean": "어딘가에, 어딘가로; 대략",
+      "pos": "adv.",
+      "no": 473
+    },
+    {
+      "number": 22,
+      "english": "call",
+      "korean": "부르다 / 이름을 지어주다",
+      "test_korean": "부르다; 이름을 지어주다",
+      "pos": "v.",
+      "no": 454
+    },
+    {
+      "number": 23,
+      "english": "allow",
+      "korean": "허락하다",
+      "test_korean": "허락하다",
+      "pos": "v.",
+      "no": 467
+    },
+    {
+      "number": 24,
+      "english": "aisle",
+      "korean": "통로, 복도",
+      "test_korean": "통로, 복도",
+      "pos": "n.",
+      "no": 452
+    },
+    {
+      "number": 25,
+      "english": "prevent",
+      "korean": "막다, 예방하다",
+      "test_korean": "막다, 예방하다",
+      "pos": "v.",
+      "no": 472
+    }
+  ],
+  "words": [
+    {
+      "no": 451,
+      "english": "model",
+      "korean": "모형 / (상품·의류의) 모델",
+      "card_korean": "모형; (상품·의류의) 모델",
+      "part-of-speech": "n.",
+      "emoji": "🏗️"
+    },
+    {
+      "no": 452,
+      "english": "aisle",
+      "korean": "통로, 복도",
+      "card_korean": "통로, 복도",
+      "part-of-speech": "n.",
+      "emoji": "🚶"
+    },
+    {
+      "no": 453,
+      "english": "president",
+      "korean": "대통령, 회장",
+      "card_korean": "대통령, 회장",
+      "part-of-speech": "n.",
+      "emoji": "🎩"
+    },
+    {
+      "no": 454,
+      "english": "call",
+      "korean": "부르다 / 이름을 지어주다",
+      "card_korean": "부르다; 이름을 지어주다",
+      "part-of-speech": "v.",
+      "emoji": "📣"
+    },
+    {
+      "no": 455,
+      "english": "overnight",
+      "korean": "밤사이에, 하룻밤 동안",
+      "card_korean": "밤사이에, 하룻밤 동안",
+      "part-of-speech": "adv.",
+      "emoji": "🌙"
+    },
+    {
+      "no": 456,
+      "english": "cure",
+      "korean": "낫게 하다, 치유하다",
+      "card_korean": "낫게 하다, 치유하다",
+      "part-of-speech": "v.",
+      "emoji": "💊"
+    },
+    {
+      "no": 457,
+      "english": "lifetime",
+      "korean": "일생, 평생",
+      "card_korean": "일생, 평생",
+      "part-of-speech": "n.",
+      "emoji": "⏳"
+    },
+    {
+      "no": 458,
+      "english": "level",
+      "korean": "수준, 정도",
+      "card_korean": "수준, 정도",
+      "part-of-speech": "n.",
+      "emoji": "📶"
+    },
+    {
+      "no": 459,
+      "english": "belong",
+      "korean": "속하다",
+      "card_korean": "속하다",
+      "part-of-speech": "v.",
+      "emoji": "👥"
+    },
+    {
+      "no": 460,
+      "english": "creature",
+      "korean": "생물, 창조물",
+      "card_korean": "생물, 창조물",
+      "part-of-speech": "n.",
+      "emoji": "🐢"
+    },
+    {
+      "no": 461,
+      "english": "belief",
+      "korean": "신념, 믿음",
+      "card_korean": "신념, 믿음",
+      "part-of-speech": "n.",
+      "emoji": "💭"
+    },
+    {
+      "no": 462,
+      "english": "hexagon",
+      "korean": "육각형",
+      "card_korean": "육각형",
+      "part-of-speech": "n.",
+      "emoji": "🐝"
+    },
+    {
+      "no": 463,
+      "english": "curious",
+      "korean": "궁금한, 호기심이 많은",
+      "card_korean": "궁금한, 호기심이 많은",
+      "part-of-speech": "adj.",
+      "emoji": "🧐"
+    },
+    {
+      "no": 464,
+      "english": "soldier",
+      "korean": "군인, 병사",
+      "card_korean": "군인, 병사",
+      "part-of-speech": "n.",
+      "emoji": "💂"
+    },
+    {
+      "no": 465,
+      "english": "gesture",
+      "korean": "몸짓, 제스처",
+      "card_korean": "몸짓, 제스처",
+      "part-of-speech": "n.",
+      "emoji": "👋"
+    },
+    {
+      "no": 466,
+      "english": "organ",
+      "korean": "(인체의) 장기, 기관 / 오르간(악기)",
+      "card_korean": "(인체의) 장기, 기관; 오르간(악기)",
+      "part-of-speech": "n.",
+      "emoji": "🫀"
+    },
+    {
+      "no": 467,
+      "english": "allow",
+      "korean": "허락하다",
+      "card_korean": "허락하다",
+      "part-of-speech": "v.",
+      "emoji": "🆗"
+    },
+    {
+      "no": 468,
+      "english": "pray",
+      "korean": "기도하다, 기원하다",
+      "card_korean": "기도하다, 기원하다",
+      "part-of-speech": "v.",
+      "emoji": "🙏"
+    },
+    {
+      "no": 469,
+      "english": "able",
+      "korean": "~할 수 있는",
+      "card_korean": "~할 수 있는",
+      "part-of-speech": "adj.",
+      "emoji": "💪"
+    },
+    {
+      "no": 470,
+      "english": "scramble",
+      "korean": "(달걀) 스크램블을 만들다",
+      "card_korean": "(달걀) 스크램블을 만들다",
+      "part-of-speech": "v.",
+      "emoji": "🍳"
+    },
+    {
+      "no": 471,
+      "english": "immediately",
+      "korean": "즉시, 당장에",
+      "card_korean": "즉시, 당장에",
+      "part-of-speech": "adv.",
+      "emoji": "⚡"
+    },
+    {
+      "no": 472,
+      "english": "prevent",
+      "korean": "막다, 예방하다",
+      "card_korean": "막다, 예방하다",
+      "part-of-speech": "v.",
+      "emoji": "🛡️"
+    },
+    {
+      "no": 473,
+      "english": "somewhere",
+      "korean": "어딘가에, 어딘가로 / 대략",
+      "card_korean": "어딘가에, 어딘가로; 대략",
+      "part-of-speech": "adv.",
+      "emoji": "🗺️"
+    },
+    {
+      "no": 474,
+      "english": "crime",
+      "korean": "범죄",
+      "card_korean": "범죄",
+      "part-of-speech": "n.",
+      "emoji": "🚨"
+    },
+    {
+      "no": 475,
+      "english": "resident",
+      "korean": "거주민",
+      "card_korean": "거주민",
+      "part-of-speech": "n.",
+      "emoji": "🏡"
+    }
+  ]
+}

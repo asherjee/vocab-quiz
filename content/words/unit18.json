@@ -1,0 +1,413 @@
+{
+  "unit": 18,
+  "title": "Unit 18",
+  "book_range": [
+    426,
+    450
+  ],
+  "shuffle_seed": 18,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "respond",
+      "korean": "대답하다, 응답하다",
+      "test_korean": "대답하다, 응답하다",
+      "pos": "v.",
+      "no": 446
+    },
+    {
+      "number": 2,
+      "english": "bother",
+      "korean": "괴롭히다, 귀찮게 하다",
+      "test_korean": "괴롭히다, 귀찮게 하다",
+      "pos": "v.",
+      "no": 428
+    },
+    {
+      "number": 3,
+      "english": "net",
+      "korean": "그물(망)",
+      "test_korean": "그물(망)",
+      "pos": "n.",
+      "no": 426
+    },
+    {
+      "number": 4,
+      "english": "basement",
+      "korean": "지하층, 지하실",
+      "test_korean": "지하층, 지하실",
+      "pos": "n.",
+      "no": 444
+    },
+    {
+      "number": 5,
+      "english": "backstage",
+      "korean": "무대 뒤로",
+      "test_korean": "무대 뒤로",
+      "pos": "adv.",
+      "no": 434
+    },
+    {
+      "number": 6,
+      "english": "lively",
+      "korean": "생기 있는, 활기찬",
+      "test_korean": "생기 있는, 활기찬",
+      "pos": "adj.",
+      "no": 438
+    },
+    {
+      "number": 7,
+      "english": "altogether",
+      "korean": "모두 합쳐 / 완전히, 아주",
+      "test_korean": "모두 합쳐; 완전히, 아주",
+      "pos": "adv.",
+      "no": 435
+    },
+    {
+      "number": 8,
+      "english": "current",
+      "korean": "현재의",
+      "test_korean": "현재의",
+      "pos": "adj.",
+      "no": 442
+    },
+    {
+      "number": 9,
+      "english": "witness",
+      "korean": "목격하다",
+      "test_korean": "목격하다",
+      "pos": "v.",
+      "no": 427
+    },
+    {
+      "number": 10,
+      "english": "lab",
+      "korean": "실험실, 연구실",
+      "test_korean": "실험실, 연구실",
+      "pos": "n.",
+      "no": 437
+    },
+    {
+      "number": 11,
+      "english": "nightfall",
+      "korean": "해 질 녘, 황혼",
+      "test_korean": "해 질 녘, 황혼",
+      "pos": "n.",
+      "no": 449
+    },
+    {
+      "number": 12,
+      "english": "attic",
+      "korean": "다락방",
+      "test_korean": "다락방",
+      "pos": "n.",
+      "no": 439
+    },
+    {
+      "number": 13,
+      "english": "relief",
+      "korean": "안도",
+      "test_korean": "안도",
+      "pos": "n.",
+      "no": 448
+    },
+    {
+      "number": 14,
+      "english": "kernel",
+      "korean": "(곡식의) 알맹이, 낟알",
+      "test_korean": "(곡식의) 알맹이, 낟알",
+      "pos": "n.",
+      "no": 430
+    },
+    {
+      "number": 15,
+      "english": "star",
+      "korean": "(인기) 스타 / 주연을 맡다",
+      "test_korean": "(인기) 스타; 주연을 맡다",
+      "pos": "n./v.",
+      "no": 445
+    },
+    {
+      "number": 16,
+      "english": "overcome",
+      "korean": "극복하다",
+      "test_korean": "극복하다",
+      "pos": "v.",
+      "no": 450
+    },
+    {
+      "number": 17,
+      "english": "improve",
+      "korean": "개선하다, 나아지다",
+      "test_korean": "개선하다, 나아지다",
+      "pos": "v.",
+      "no": 443
+    },
+    {
+      "number": 18,
+      "english": "railway",
+      "korean": "철도",
+      "test_korean": "철도",
+      "pos": "n.",
+      "no": 441
+    },
+    {
+      "number": 19,
+      "english": "horrible",
+      "korean": "끔찍한, 무서운",
+      "test_korean": "끔찍한, 무서운",
+      "pos": "adj.",
+      "no": 432
+    },
+    {
+      "number": 20,
+      "english": "purse",
+      "korean": "지갑",
+      "test_korean": "지갑",
+      "pos": "n.",
+      "no": 433
+    },
+    {
+      "number": 21,
+      "english": "locate",
+      "korean": "두다 / 찾아내다",
+      "test_korean": "두다; 찾아내다",
+      "pos": "v.",
+      "no": 436
+    },
+    {
+      "number": 22,
+      "english": "beloved",
+      "korean": "가장 사랑하는, 소중한",
+      "test_korean": "가장 사랑하는, 소중한",
+      "pos": "adj.",
+      "no": 440
+    },
+    {
+      "number": 23,
+      "english": "arrival",
+      "korean": "도착",
+      "test_korean": "도착",
+      "pos": "n.",
+      "no": 447
+    },
+    {
+      "number": 24,
+      "english": "aid",
+      "korean": "도움, 지원 / 돕다, 원조하다",
+      "test_korean": "도움, 지원; 돕다, 원조하다",
+      "pos": "n./v.",
+      "no": 429
+    },
+    {
+      "number": 25,
+      "english": "snatch",
+      "korean": "잡아채다, 빼앗다",
+      "test_korean": "잡아채다, 빼앗다",
+      "pos": "v.",
+      "no": 431
+    }
+  ],
+  "words": [
+    {
+      "no": 426,
+      "english": "net",
+      "korean": "그물(망)",
+      "card_korean": "그물(망)",
+      "part-of-speech": "n.",
+      "emoji": "🥅"
+    },
+    {
+      "no": 427,
+      "english": "witness",
+      "korean": "목격하다",
+      "card_korean": "목격하다",
+      "part-of-speech": "v.",
+      "emoji": "👀"
+    },
+    {
+      "no": 428,
+      "english": "bother",
+      "korean": "괴롭히다, 귀찮게 하다",
+      "card_korean": "괴롭히다, 귀찮게 하다",
+      "part-of-speech": "v.",
+      "emoji": "😩"
+    },
+    {
+      "no": 429,
+      "english": "aid",
+      "korean": "도움, 지원 / 돕다, 원조하다",
+      "card_korean": "도움, 지원; 돕다, 원조하다",
+      "part-of-speech": "n./v.",
+      "emoji": "🆘"
+    },
+    {
+      "no": 430,
+      "english": "kernel",
+      "korean": "(곡식의) 알맹이, 낟알",
+      "card_korean": "(곡식의) 알맹이, 낟알",
+      "part-of-speech": "n.",
+      "emoji": "🌽"
+    },
+    {
+      "no": 431,
+      "english": "snatch",
+      "korean": "잡아채다, 빼앗다",
+      "card_korean": "잡아채다, 빼앗다",
+      "part-of-speech": "v.",
+      "emoji": "🦅"
+    },
+    {
+      "no": 432,
+      "english": "horrible",
+      "korean": "끔찍한, 무서운",
+      "card_korean": "끔찍한, 무서운",
+      "part-of-speech": "adj.",
+      "emoji": "😖"
+    },
+    {
+      "no": 433,
+      "english": "purse",
+      "korean": "지갑",
+      "card_korean": "지갑",
+      "part-of-speech": "n.",
+      "emoji": "👛"
+    },
+    {
+      "no": 434,
+      "english": "backstage",
+      "korean": "무대 뒤로",
+      "card_korean": "무대 뒤로",
+      "part-of-speech": "adv.",
+      "emoji": "🎭"
+    },
+    {
+      "no": 435,
+      "english": "altogether",
+      "korean": "모두 합쳐 / 완전히, 아주",
+      "card_korean": "모두 합쳐; 완전히, 아주",
+      "part-of-speech": "adv.",
+      "emoji": "🧮"
+    },
+    {
+      "no": 436,
+      "english": "locate",
+      "korean": "두다 / 찾아내다",
+      "card_korean": "두다; 찾아내다",
+      "part-of-speech": "v.",
+      "emoji": "📍"
+    },
+    {
+      "no": 437,
+      "english": "lab",
+      "korean": "실험실, 연구실",
+      "card_korean": "실험실, 연구실",
+      "part-of-speech": "n.",
+      "emoji": "🧪"
+    },
+    {
+      "no": 438,
+      "english": "lively",
+      "korean": "생기 있는, 활기찬",
+      "card_korean": "생기 있는, 활기찬",
+      "part-of-speech": "adj.",
+      "emoji": "🎉"
+    },
+    {
+      "no": 439,
+      "english": "attic",
+      "korean": "다락방",
+      "card_korean": "다락방",
+      "part-of-speech": "n.",
+      "emoji": "🏠"
+    },
+    {
+      "no": 440,
+      "english": "beloved",
+      "korean": "가장 사랑하는, 소중한",
+      "card_korean": "가장 사랑하는, 소중한",
+      "part-of-speech": "adj.",
+      "emoji": "💕"
+    },
+    {
+      "no": 441,
+      "english": "railway",
+      "korean": "철도",
+      "card_korean": "철도",
+      "part-of-speech": "n.",
+      "emoji": "🛤️"
+    },
+    {
+      "no": 442,
+      "english": "current",
+      "korean": "현재의",
+      "card_korean": "현재의",
+      "part-of-speech": "adj.",
+      "emoji": "📅"
+    },
+    {
+      "no": 443,
+      "english": "improve",
+      "korean": "개선하다, 나아지다",
+      "card_korean": "개선하다, 나아지다",
+      "part-of-speech": "v.",
+      "emoji": "📈"
+    },
+    {
+      "no": 444,
+      "english": "basement",
+      "korean": "지하층, 지하실",
+      "card_korean": "지하층, 지하실",
+      "part-of-speech": "n.",
+      "emoji": "🪜"
+    },
+    {
+      "no": 445,
+      "english": "star",
+      "korean": "(인기) 스타 / 주연을 맡다",
+      "card_korean": "(인기) 스타; 주연을 맡다",
+      "part-of-speech": "n./v.",
+      "emoji": "⭐"
+    },
+    {
+      "no": 446,
+      "english": "respond",
+      "korean": "대답하다, 응답하다",
+      "card_korean": "대답하다, 응답하다",
+      "part-of-speech": "v.",
+      "emoji": "💬"
+    },
+    {
+      "no": 447,
+      "english": "arrival",
+      "korean": "도착",
+      "card_korean": "도착",
+      "part-of-speech": "n.",
+      "emoji": "🛬"
+    },
+    {
+      "no": 448,
+      "english": "relief",
+      "korean": "안도",
+      "card_korean": "안도",
+      "part-of-speech": "n.",
+      "emoji": "😌"
+    },
+    {
+      "no": 449,
+      "english": "nightfall",
+      "korean": "해 질 녘, 황혼",
+      "card_korean": "해 질 녘, 황혼",
+      "part-of-speech": "n.",
+      "emoji": "🌆"
+    },
+    {
+      "no": 450,
+      "english": "overcome",
+      "korean": "극복하다",
+      "card_korean": "극복하다",
+      "part-of-speech": "v.",
+      "emoji": "🧗"
+    }
+  ]
+}
