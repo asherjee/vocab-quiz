@@ -4,6 +4,7 @@ import * as C from "../../engine/credit.js";
 import { CONFIG } from "./generated/content.js";
 import { withKid, loadAll } from "./db.js";
 import { json } from "./api.js";
+import { sendReport, buildReport } from "./report.js";
 import ADMIN_HTML from "./admin.html";
 
 let jwksCache = { at: 0, keys: null };
@@ -172,6 +173,10 @@ export async function handleAdmin(request, env, url) {
     if (path === "/admin/api/action") {
       const r = await action(body, email, env);
       return json({ ok: !!r.ok, reason: r.reason, balance: r.balance }, r.ok ? 200 : 400);
+    }
+    if (path === "/admin/api/report") {
+      if (body.preview) return json({ ok: true, ...buildReport(await loadAll(env.DB), C.seoulParts().day) });
+      return json(await sendReport(env));
     }
     if (path === "/admin/api/import") return json(await importLedger(body, email, env));
   } catch (err) {

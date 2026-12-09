@@ -179,3 +179,19 @@ describe("생활 크레딧·일별 기록", () => {
     expect((await admin("/admin/api/action", { action: "life_set", name: "Ian", day, values: { nope: true } })).ok).toBe(false);
   });
 });
+
+describe("밤 11시 요약 메일", () => {
+  it("오늘 시험·생활 크레딧과 잔액을 요약하고, 연결이 없으면 보내지 않는다", async () => {
+    await submit({});
+    const { day } = seoulParts();
+    await admin("/admin/api/action", { action: "life_set", name: "Joy", day, values: { christina: "done", homework_eng: "missed" } });
+    const r = await admin("/admin/api/report", { preview: true });
+    expect(r.ok).toBe(true);
+    expect(r.subject).toContain("Joy +6");
+    expect(r.text).toContain("[생활] 크리스티나 수업 함 +3, 숙제 완료 (영어) 미완료 -5");
+    expect(r.text).toContain("[시험] DAY 33 30/30점 +5, DAY 33 만점 보너스 +3");
+    expect(r.text).toContain("잔액 6");
+    const sent = await admin("/admin/api/report", {});
+    expect(sent.ok).toBe(false);
+  });
+});

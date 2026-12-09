@@ -66,3 +66,10 @@ npm run gen && npx wrangler dev --env dev --port 8787   # 사이트 http://local
 로컬(localhost)에서는 결과 메일을 보내지 않습니다.
 
 인쇄물(카드·시험지·답안지)은 `tools/make_printables.py`, 오프라인 단일 파일 퀴즈는 `tools/make_quiz.py`.
+
+## 밤 11시 요약 메일
+
+매일 23:00 KST 에 vocab Worker 가 그날 아이별 시험·생활·보너스/차감·사용 크레딧과 잔액을 요약해 부모에게 메일로 보냅니다.
+발송은 부모 구글 계정의 Apps Script 웹앱(`tools/mail_relay.gs`)이 맡고, 받는 사람도 그 스크립트에만 적습니다.
+Worker 쪽 설정은 secret 두 개(`MAIL_HOOK_URL`, `MAIL_HOOK_SECRET`)이며 vocab·vocab-admin 양쪽에 넣습니다.
+관리 페이지 "일별 기록" 탭에서 미리보기와 즉시 발송을 할 수 있습니다.

@@ -1,6 +1,7 @@
-// vocab Worker 진입점: 라우팅 · CORS · 매일 백업.
+// vocab Worker 진입점: 라우팅 · CORS · 매일 백업 · 밤 11시 요약 메일.
 import { handleSubmit, handleStatus, handleLifeClaim, json } from "./api.js";
 import { handleAdmin, backup } from "./admin.js";
+import { sendReport } from "./report.js";
 
 function cors(request, env) {
   const origin = request.headers.get("origin") || "";
@@ -31,7 +32,11 @@ export default {
     for (const [k, v] of Object.entries(headers)) res.headers.set(k, v);
     return res;
   },
-  async scheduled(_event, env) {
-    await backup(env);
+  async scheduled(event, env) {
+    // 23:00 KST(14:00 UTC) 하루 요약 메일, 00:00 KST 백업
+    if (event.cron === "0 14 * * *") {
+      const r = await sendReport(env);
+      if (!r.ok) console.log("report:", r.reason);
+    } else await backup(env);
   },
 };
