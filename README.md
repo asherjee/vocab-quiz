@@ -1,21 +1,23 @@
 # 영어 단어 시험
 
-가족이 집에서 영어 단어를 연습하는 작은 사이트입니다. 시험을 내면 크레딧이 **바로** 계산되어 결과 화면과 아이 홈에 반영되고, 보호자는 관리 페이지에서 보너스·차감·사용을 기록합니다.
+가족이 집에서 영어 단어를 연습하는 작은 사이트입니다. 시험을 내면 크레딧이 **바로** 계산되어 결과 화면과 아이 홈에 반영되고, 보호자는 관리 페이지에서 보너스·차감·사용과 날마다의 생활 크레딧을 기록합니다.
 
 ## 주소
 
-- 처음 화면: https://asherjee.github.io/vocab-quiz/
-- Joy: https://asherjee.github.io/vocab-quiz/joy/ · Ian: https://asherjee.github.io/vocab-quiz/ian/
-- 크레딧: https://asherjee.github.io/vocab-quiz/credits.html
-- 보호자 관리: https://vocab-admin.asherjee.workers.dev/admin (이메일 코드 로그인, 허용된 보호자만)
+- 처음 화면: https://vocab.asherjee.workers.dev/
+- Joy: https://vocab.asherjee.workers.dev/joy/ · Ian: https://vocab.asherjee.workers.dev/ian/
+- 크레딧: https://vocab.asherjee.workers.dev/credits.html
+- 보호자 관리: https://vocab-admin.asherjee.workers.dev/admin (이메일 코드 로그인, 허용된 보호자만) — 탭: 단어시험 · 생활 크레딧 · 일별 기록
+- 예전 주소(https://asherjee.github.io/vocab-quiz/…)는 같은 경로의 새 주소로 넘어갑니다. 저장소 루트의 HTML 은 그 안내 페이지예요.
 
 ## 구조
 
 | 부분 | 위치 | 하는 일 |
 |---|---|---|
-| 사이트 (GitHub Pages) | `web/` 템플릿 → `python3 build.py` → 루트의 `index.html`, `joy/`, `ian/`, `quizzes/`, `assets/` | 시험·연습·외우기 화면. 결과를 API 로 보내고 받은 크레딧을 보여 줌 |
+| 사이트 | `web/` 템플릿 → `python3 build.py` → `dist/` (git 제외) → Worker `vocab` 가 정적 파일로 서빙 | 시험·연습·외우기 화면. 결과를 같은 주소의 API 로 보내고 받은 크레딧을 보여 줌 |
 | 크레딧 규칙 | `engine/credit.js` | 규칙 하나를 Worker 와 브라우저가 같이 씀 |
-| API + 장부 | `worker/` (Cloudflare Worker + D1) | 제출 검증·크레딧 기록·상태 조회·관리 페이지. 배포는 `worker/DEPLOY.md` |
+| API + 장부 | `worker/` (Cloudflare Worker `vocab` + 관리용 `vocab-admin`, D1 `vocab-ledger`) | 제출 검증·크레딧 기록·상태 조회·관리 페이지. 배포는 `worker/DEPLOY.md` |
+| 생활 크레딧 항목 | `content/rounds.json` 의 `life` | 항목 추가·점수 변경은 여기서 고치고 두 Worker 다시 배포 |
 | 원본 | `content/rounds.json`, `content/words/`, `content/icons/` | 아이·회차·단어·아이콘 |
 
 공개 사이트는 잔액·오늘 획득·회차별 가능 여부만 받습니다. 점수·오답 이력은 관리 페이지에서만 봅니다.
@@ -29,7 +31,7 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
   --heading "DAY 36 Title" --short-label "DAY 36" --topic "Title"
 ```
 
-`--released YYYY-MM-DD`를 주면 그날부터 보입니다(기본: 오늘). 바뀐 파일을 `main`에 올리면 사이트가 갱신됩니다. Worker 도 새 회차 단어를 알아야 하므로 `cd worker && npm run deploy && npm run deploy:admin` 도 함께 합니다.
+`--released YYYY-MM-DD`를 주면 그날부터 보입니다(기본: 오늘). 그다음 `cd worker && npm run deploy && npm run deploy:admin` 으로 사이트와 API 를 함께 올립니다(빌드 포함). `main` 에 push 하면 예전 주소 안내 페이지도 맞춰집니다.
 
 이미 있는 회차만 다시 만들 때는 `python3 build.py`.
 
@@ -58,10 +60,9 @@ cd worker && npm install && npm test         # API·관리 (로컬 workerd + D1)
 
 ```bash
 cd worker && npx wrangler d1 migrations apply vocab-ledger-dev --env dev --local
-npx wrangler dev --env dev --port 8787        # 관리 페이지: http://localhost:8787/admin (로그인 없이)
-python3 -m http.server 8000                   # 저장소 루트에서
+npm run gen && npx wrangler dev --env dev --port 8787   # 사이트 http://localhost:8787/joy/ · 관리 http://localhost:8787/admin (로그인 없이)
 ```
 
-`http://localhost:8000/joy/?api=http://localhost:8787` 로 열면 그 탭은 로컬 API 를 쓰고 결과 메일은 보내지 않습니다.
+로컬(localhost)에서는 결과 메일을 보내지 않습니다.
 
 인쇄물(카드·시험지·답안지)은 `tools/make_printables.py`, 오프라인 단일 파일 퀴즈는 `tools/make_quiz.py`.
