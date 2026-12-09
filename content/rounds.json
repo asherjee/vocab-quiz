@@ -97,7 +97,24 @@
     },
     {
       "id": "homework",
-      "label": "전날 숙제",
+      "label": "숙제 완료 (수학)",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "done",
+          "label": "완료",
+          "credits": 3
+        },
+        {
+          "value": "missed",
+          "label": "미완료",
+          "credits": -5
+        }
+      ]
+    },
+    {
+      "id": "homework_eng",
+      "label": "숙제 완료 (영어)",
       "kind": "choice",
       "options": [
         {
