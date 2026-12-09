@@ -142,7 +142,7 @@ def render_kid(kid: dict, rounds: list[dict], counts: dict[str, int]) -> str:
     cards = []
     for r in reversed(rounds):  # 최근 회차가 위로
         cards.append(
-            f'''      <div class="card" data-round="{r["shortLabel"]}">
+            f'''      <div class="card" data-round="{r["shortLabel"]}" data-released="{r.get("released") or ""}" hidden>
         <div class="label">{r["shortLabel"]}</div>
         <h2>{r.get("topic") or r["heading"]}</h2>
         <div class="meta">{counts[r["slug"]]}문제</div>

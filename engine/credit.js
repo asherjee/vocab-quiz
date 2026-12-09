@@ -431,8 +431,11 @@ export function kidStatus(entries, config, name, day) {
     return { label: p.label, rounds: p.rounds, submittedToday: submitted && !reopened.has(p.label), canEarn: !submitted && slotsLeft > 0 };
   });
   const step = (config.boxes && config.boxes.step) || RULES.boxStep;
+  const d = dailySummary(entries, name, { days: 1, today: day })[0] || { test: 0, life: 0, adjust: 0 };
   return {
     name, day, balance: balance(entries, name), today: todayEarned(entries, name, day),
+    // 아이 화면 "오늘 +N": 시험·생활·보너스(차감 포함)를 합친 값 (사용은 뺌)
+    todayParts: { test: d.test, life: d.life, adjust: d.adjust, total: d.test + d.life + d.adjust },
     slotsLeft, rounds, review, box: boxProgress(entries, name, step),
   };
 }

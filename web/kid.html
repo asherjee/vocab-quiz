@@ -282,7 +282,11 @@ __CARDS__
     } else {
       slot.innerHTML = '<div class="big">' + st.balance.toLocaleString("ko-KR") + "</div>";
     }
-    $("todayLine").textContent = "오늘 +" + st.today + " · 다음 보석 상자까지 " + st.box.left;
+    const tp = st.todayParts || { test: st.today, life: 0, adjust: 0, total: st.today };
+    const sg = (n) => (n < 0 ? "−" + -n : "+" + n);
+    const parts = [["시험", tp.test], ["생활", tp.life], ["보너스", tp.adjust]].filter(([, n], i) => i === 0 || n)
+      .map(([k, n]) => k + " " + sg(n)).join(" · ");
+    $("todayLine").textContent = "오늘 " + sg(tp.total) + " (" + parts + ") · 다음 보석 상자까지 " + st.box.left;
     const waiting = pendingCount(NAME);
     $("pendingLine").textContent = waiting ? "크레딧 반영 대기 중인 시험이 " + waiting + "개 있어요 ⏳" : "";
     $("pendingLine").classList.toggle("show", !!waiting);
@@ -424,6 +428,9 @@ __CARDS__
     render(st);
     if (st.life) renderLife(st.life);
   }, () => {
+    // 크레딧을 못 불러와도 공개일이 지난 회차는 보여 준다
+    const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    ROUND_CARDS.forEach((c) => { c.hidden = !!c.dataset.released && c.dataset.released > today; });
     document.querySelector("#creditBox .gem-slot").innerHTML = '<div class="eq">크레딧을 불러오지 못했어요. 시험은 바로 볼 수 있어요.</div>';
     $("reviewList").innerHTML = '<div class="card disabled"><div class="meta">인터넷 연결을 확인해 주세요.</div></div>';
   });

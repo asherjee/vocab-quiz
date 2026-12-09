@@ -320,3 +320,12 @@ test("크리스티나 질문 2개 이상 +2", () => {
   const r = C.setLife([], config, { name: "Joy", day: DAY, today: DAY, values: { christina: "done", christina_q: true } });
   assert.equal(r.total, 5);
 });
+
+test("오늘 +N: 시험·생활·보너스 합계 (사용은 뺌)", () => {
+  let entries = rec([], { name: "Joy", round: "DAY 35", firstScore: 30, total: 30, day: DAY }).entries; // +8
+  entries = applyLife(entries, C.setLife(entries, config, { name: "Joy", day: DAY, today: DAY, values: { christina: "done" } })); // +3
+  entries = entries.concat({ id: 900, name: "Joy", type: "adjust", credits: 8, date: DAY }, { id: 901, name: "Joy", type: "spend", credits: -5, date: DAY });
+  const st = C.kidStatus(entries, config, "Joy", DAY);
+  assert.deepEqual(st.todayParts, { test: 8, life: 3, adjust: 8, total: 19 });
+  assert.equal(st.today, 8);
+});
