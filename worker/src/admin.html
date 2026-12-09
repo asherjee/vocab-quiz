@@ -21,7 +21,7 @@
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
   input, select, button { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
   input[type=number] { width:90px; }
-  input.note { flex:1; min-width:120px; }
+  input.note { flex:1 1 100%; width:100%; min-width:0; }
   button { background:var(--navy); color:#fff; border-color:var(--navy); cursor:pointer; font-weight:700; }
   button.plus { background:var(--ok); border-color:var(--ok); }
   button.minus { background:var(--bad); border-color:var(--bad); }
@@ -174,7 +174,13 @@ async function act(body, confirmText) {
   if (confirmText && !confirm(confirmText)) return;
   const r = await api("/admin/api/action", body);
   toast(r.reason || (r.ok ? "완료" : "실패"), !r.ok);
-  if (r.ok) await load();
+  if (r.ok) {
+    if (body.name && (body.action === "adjust")) {
+      const card = document.querySelector(`#kids [data-kid="${body.name}"]`);
+      if (card) card.querySelector("input.note").value = "";
+    }
+    await load();
+  }
 }
 
 function kidCard(k) {
@@ -195,12 +201,13 @@ function kidCard(k) {
     ${boxes ? `<div class="row">${boxes}</div>` : ""}
 
     <div class="row">
-      <input type="number" min="1" step="1" value="5" class="amt" aria-label="크레딧">
-      <input class="note" placeholder="메모 (예: 방 정리 잘함)">
+      <input class="note" maxlength="30" placeholder="메모 (최대 30자, 예: 방 정리를 스스로 깨끗하게 잘함)">
     </div>
     <div class="row">
+      <input type="number" min="1" step="1" value="5" class="amt" aria-label="크레딧">
       <button class="plus" data-act="bonus">+ 보너스</button>
       <button class="minus" data-act="deduct">− 차감</button>
+      <span class="muted noteCount">0/30</span>
     </div>
 
     <details><summary>사용 기록</summary>
@@ -250,7 +257,26 @@ async function load() {
   if (!r.ok) { toast("불러오지 못했어요.", true); return; }
   S = r;
   $("#who").textContent = r.email + " · " + r.day;
+  // 30초 새로고침 때 입력 중인 메모·숫자·펼친 메뉴를 지키기
+  const keep = {};
+  document.querySelectorAll("#kids [data-kid]").forEach((card) => {
+    keep[card.dataset.kid] = {
+      vals: [...card.querySelectorAll("input, select")].map((el) => (el.type === "checkbox" ? el.checked : el.value)),
+      open: [...card.querySelectorAll("details")].map((d) => d.open),
+      focus: [...card.querySelectorAll("input, select")].indexOf(document.activeElement),
+    };
+  });
   $("#kids").innerHTML = r.kids.map(kidCard).join("");
+  document.querySelectorAll("#kids [data-kid]").forEach((card) => {
+    const k = keep[card.dataset.kid];
+    if (!k) return;
+    const fields = [...card.querySelectorAll("input, select")];
+    if (fields.length === k.vals.length) fields.forEach((el, i) => { if (el.type === "checkbox") el.checked = k.vals[i]; else el.value = k.vals[i]; });
+    card.querySelectorAll("details").forEach((d, i) => { if (k.open[i]) d.open = true; });
+    const note = card.querySelector("input.note"), cnt = card.querySelector(".noteCount");
+    if (note && cnt) cnt.textContent = `${note.value.length}/30`;
+    if (k.focus >= 0 && fields[k.focus]) fields[k.focus].focus();
+  });
   const f = $("#filter");
   if (f.options.length === 1) r.kids.forEach((k) => f.add(new Option(k.name, k.name)));
   $("#importBox").hidden = r.entries.length > 0;
@@ -439,6 +465,11 @@ document.addEventListener("click", (ev) => {
 });
 
 $("#filter").addEventListener("change", renderLog);
+document.addEventListener("input", (ev) => {
+  if (!ev.target.matches("input.note")) return;
+  const c = ev.target.closest("[data-kid]")?.querySelector(".noteCount");
+  if (c) c.textContent = `${ev.target.value.length}/30`;
+});
 $("#importBtn").addEventListener("click", async () => {
   const file = $("#importFile").files[0];
   if (!file) return toast("파일을 골라 주세요.", true);

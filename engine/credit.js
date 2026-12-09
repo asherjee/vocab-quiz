@@ -353,7 +353,7 @@ export function adjust(entries, { name, credits, note, day, time, actor = "" }) 
   if (!Number.isInteger(n) || n === 0) return { ok: false, reason: "0이 아닌 정수를 넣어 주세요.", balance: bal };
   if (bal + n < 0) return { ok: false, reason: `잔액이 ${bal} 크레딧이라 ${n}만큼 뺄 수 없어요.`, balance: bal };
   const entry = { name, type: "adjust", credits: n, date: day, datetime: `${day} ${time}`, actor,
-    note: String(note || "").trim() || (n > 0 ? "보너스" : "차감") };
+    note: String(note || "").trim().slice(0, 30) || (n > 0 ? "보너스" : "차감") };
   return { ok: true, add: [entry], balance: bal + n, reason: `${n > 0 ? "+" : ""}${n} 크레딧 반영했어요.` };
 }
 
