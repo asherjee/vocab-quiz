@@ -46,7 +46,12 @@ export function validate(body, entries, nowMs = Date.now()) {
   // 회차별 문제 수 / 알고 있는 단어
   const kidRounds = C.kidRounds(CONFIG, kid.name).filter((r) => C.isReleased(CONFIG, r, when.day, when.time));
   let known;
-  if (C.isReviewLabel(round)) {
+  if (C.isChallengeLabel(round)) {
+    // 도전 복습: 그날 정해진 단어 목록과 문제 수가 같아야 한다
+    const part = C.challengePart(CONFIG, entries, kid.name, when.day, WORDS);
+    if (!part || part.words.length !== total) return null;
+    known = part.words.map((w) => w.english);
+  } else if (C.isReviewLabel(round)) {
     const part = C.reviewParts(CONFIG, entries, kid.name, when.day).find((p) => p.label === round);
     const slugs = part ? part.rounds : kidRounds.map((r) => r.slug);
     known = slugs.flatMap((s) => (WORDS[s] || []).map((w) => w.english));
@@ -127,7 +132,8 @@ export async function handleStatus(url, env) {
   if (!kid) return json({ ok: false, error: "unknown kid" }, 404);
   const { entries } = await loadKid(env.DB, kid.name);
   const { day } = C.seoulParts();
-  const status = { ...C.kidStatus(entries, CONFIG, kid.name, day, C.seoulParts().time), life: C.lifeStatus(entries, CONFIG, kid.name, day) };
+  const status = { ...C.kidStatus(entries, CONFIG, kid.name, day, C.seoulParts().time), life: C.lifeStatus(entries, CONFIG, kid.name, day),
+    challenge: C.challengeStatus(CONFIG, entries, kid.name, day, WORDS) };
   return json({ ok: true, status }, 200, { "cache-control": "no-store" });
 }
 

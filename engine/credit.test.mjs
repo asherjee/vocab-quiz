@@ -33,7 +33,7 @@ test("오늘의 복습은 90% 기준(내림)", () => {
   // DAY 35 는 12-08 출시 → 12-10 복습은 DAY 34+35
   let r = rec([], { round: "오늘의 복습", firstScore: 54, total: 60 });
   assert.equal(r.result.kind, "review");
-  assert.equal(r.result.awarded, 5);
+  assert.equal(r.result.awarded, 4);
   r = rec([], { round: "오늘의 복습", firstScore: 53, total: 60 });
   assert.equal(r.result.awarded, 0);
 });
@@ -159,7 +159,7 @@ test("관리자 복습 분할: A/B 각각 복습으로 인정, 하루 한도는 
   let r = rec(entries, { round: "오늘의 복습 A" });
   assert.equal(r.result.kind, "review");
   r = rec(r.entries, { round: "오늘의복습 B" });
-  assert.equal(r.result.totalAwarded, 8);
+  assert.equal(r.result.totalAwarded, 6); // 복습 만점 4+2
   r = rec(r.entries, { round: "DAY 33" });
   assert.equal(r.result.totalAwarded, 0);
 });
@@ -430,7 +430,7 @@ test("오늘 복습 한 번 더: 라벨 '오늘의 복습 2', 한도 +1, 기존 
   assert.equal(st.review[0].canEarn, true);
   assert.equal(st.slotsLeft, 2);
   entries = rec(entries, { name: "Joy", round: "오늘의 복습 2", firstScore: 30, total: 30, day: "2026-12-09" }).entries;
-  assert.equal(C.balance(entries, "Joy"), bal + 8);
+  assert.equal(C.balance(entries, "Joy"), bal + 6);
   // 새 시험도 아직 받을 수 있음
   assert.equal(C.kidStatus(entries, config, "Joy", "2026-12-09").rounds["DAY 36"].canEarn, true);
 });
@@ -447,4 +447,41 @@ test("생활 체크 거절: 대기 해제, 거절 표시·이유, 다시 보내�
   entries = entries.concat(C.claimLife(entries, config, { name: "Ian", day: DAY, values: { lens: true }, time: "19:20" }).add.map((e) => ({ ...e, id: 3 })));
   c = C.lifeDay(entries, "Ian", DAY).claim;
   assert.deepEqual([c.pending, c.rejected], [true, false]);
+});
+
+test("보상표: 새 시험 5/7/8, 복습 4/5/6, 도전 복습 3/4/5", () => {
+  const d35 = rec([], { name: "Joy", round: "DAY 35", firstScore: 30, total: 30, day: "2026-12-08" }).entries;
+  const t = (round, score, total) => rec(d35, { name: "Joy", round, firstScore: score, total, day: "2026-12-10" }).result.totalAwarded;
+  assert.deepEqual([t("DAY 36", 24, 30), t("DAY 36", 29, 30), t("DAY 36", 30, 30)], [5, 7, 8]);
+  assert.deepEqual([t("오늘의 복습", 27, 30), t("오늘의 복습", 29, 30), t("오늘의 복습", 30, 30)], [4, 5, 6]);
+});
+
+test("도전 복습: 틀린 단어 먼저, 예전 회차로 15문제, 하루 한도와 따로, 하루 1번", () => {
+  const load = (s) => JSON.parse(readFileSync(new URL(`../content/words/${s}.json`, import.meta.url), "utf8")).words;
+  const W = Object.fromEntries(["day33", "day34", "day35", "day36"].map((s) => [s, load(s)]));
+  let e = rec([], { name: "Joy", round: "DAY 35", firstScore: 28, total: 30, day: "2026-12-08", wrongWords: ["end up", "sacred"] }).entries;
+  e = rec(e, { name: "Joy", round: "DAY 36", firstScore: 29, total: 30, day: "2026-12-09", wrongWords: ["sacred"] }).entries;
+  const p = C.challengePart(config, e, "Joy", "2026-12-10", W);
+  assert.equal(p.words.length, 15);
+  assert.equal(p.fromWrong, 2);
+  const eng = p.words.map((w) => w.english);
+  assert.ok(eng.includes("sacred") && eng.includes("end up"));
+  assert.equal(new Set(eng).size, 15);
+  // 같은 날은 같은 단어
+  assert.deepEqual(C.challengePart(config, e, "Joy", "2026-12-10", W).words, p.words);
+  // 오늘 복습 A 회차(목=최신 DAY 36)는 채우기에서 빠짐
+  assert.ok(!p.rounds.includes("day36"));
+  // 하루 2개 한도를 다 써도 도전 복습은 받음
+  e = rec(e, { name: "Joy", round: "오늘의 복습", firstScore: 30, total: 30, day: "2026-12-10" }).entries;
+  e = rec(e, { name: "Joy", round: "DAY 33", firstScore: 30, total: 30, day: "2026-12-10" }).entries;
+  let r = rec(e, { name: "Joy", round: "도전 복습", firstScore: 15, total: 15, day: "2026-12-10" });
+  assert.equal(r.result.kind, "challenge");
+  assert.equal(r.result.totalAwarded, 5);
+  r = rec(r.entries, { name: "Joy", round: "도전 복습", firstScore: 15, total: 15, day: "2026-12-10" });
+  assert.equal(r.result.totalAwarded, 0);
+  // 12/15개(80%) 통과, 11개 미달
+  assert.equal(rec(e, { name: "Joy", round: "도전 복습", firstScore: 12, total: 15, day: "2026-12-10" }).result.totalAwarded, 3);
+  assert.equal(rec(e, { name: "Joy", round: "도전 복습", firstScore: 11, total: 15, day: "2026-12-10" }).result.totalAwarded, 0);
+  // 주간 복습 일수에는 안 셈
+  assert.equal(C.reviewDays(r.entries, "Joy", C.weekStart("2026-12-10")).length, 1);
 });

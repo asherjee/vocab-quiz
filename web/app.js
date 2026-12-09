@@ -1,6 +1,6 @@
 // 사이트 공통 모듈: Worker API 호출 · 제출 대기열 · 결과 메일 백업 · 복습 문항 형식.
 // 크레딧 규칙 계산은 하지 않는다(서버가 계산해서 돌려준다). 복습 단어 목록만 엔진으로 계산.
-import { reviewWords, seoulParts } from "./credit.js";
+import { reviewWords, seoulParts, REWARDS } from "./credit.js";
 
 const BASE = new URL("../", import.meta.url); // 사이트 루트 (assets/ 의 부모)
 let configPromise = null;
@@ -252,8 +252,24 @@ export function assignMixedFormat(items, pool, name, day, label) {
   });
 }
 
-// 통과 기준 문구
-export function passLine(n, review) {
-  const need = review ? Math.floor((n * 9) / 10) : Math.floor((n * 8) / 10);
-  return `${n}문제 중 ${need}개 이상 맞히면 크레딧을 받아요. ${n - need}개까지 틀려도 통과예요. 다 맞히면 +3, 하나만 틀리면 +2 보너스예요.`;
+// 도전 복습 단어: 서버가 정한 [{slug, english}] 순서대로 시험 항목을 만든다
+export async function challengeItems(part) {
+  const bySlug = await loadWords([...new Set(part.words.map((w) => w.slug))]);
+  return part.words.map((w) => (bySlug[w.slug] || []).find((x) => x.english === w.english)).filter(Boolean);
+}
+
+// 도전 복습 형식: 3문제 중 1문제쯤 🔊 듣고 쓰기, 나머지는 한→영 쓰기 (하루 동안 고정)
+export function assignListenFormat(items, name, day, label) {
+  const rnd = mulberry32(fnv1a32(`${name}|${day}|${label}|listen`));
+  const idx = shuffleInPlace(items.map((_, i) => i), rnd);
+  const listenAt = new Set(idx.slice(0, Math.round(items.length / 3)));
+  return items.map((w, i) => ({ ...w, round: label, qtype: listenAt.has(i) ? "listen" : "type" }));
+}
+
+// 통과 기준 문구. kind: "new" | "review" | "challenge" (true = review, false = new)
+export function passLine(n, kind) {
+  const k = kind === true ? "review" : kind === false || !kind ? "new" : kind;
+  const R = REWARDS[k];
+  const need = Math.floor((n * R.pct) / 100);
+  return `${n}문제 중 ${need}개 이상 맞히면 크레딧을 받아요. ${n - need}개까지 틀려도 통과예요. 통과 +${R.base}, 하나만 틀리면 +${R.base + R.near}, 다 맞히면 +${R.base + R.perfect}예요.`;
 }

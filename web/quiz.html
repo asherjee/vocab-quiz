@@ -350,7 +350,9 @@
       header.app h1 { font-size: 2rem; }
       .q-ko { font-size: 1.28rem; }
     }
-  </style>
+      .q-listen { font: inherit; font-weight: 800; font-size: 1.05rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--navy, #1E3A5F); background: #fff; color: var(--navy, #1E3A5F); cursor: pointer; }
+    .q-listen:active { transform: scale(0.97); }
+</style>
 </head>
 <body>
   <header class="app">
@@ -423,7 +425,7 @@
 
   <script src="__ROOT__assets/gem.js"></script>
   <script type="module">
-  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today } from "__ROOT__assets/app.js";
+  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today, challengeItems, assignListenFormat } from "__ROOT__assets/app.js";
   const DATA = __DATA__;
 
   const $ = (id) => document.getElementById(id);
@@ -621,6 +623,18 @@
     if (first) first.focus();
   }
 
+  function speak(text) {
+    try {
+      const synth = window.speechSynthesis;
+      if (!synth) return;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.85;
+      synth.speak(u);
+    } catch (err) { /* 소리를 못 내는 기기 */ }
+  }
+
   function renderQuestions(items) {
     const list = $("questionList");
     list.replaceChildren();
@@ -639,6 +653,15 @@
         en.className = "q-en";
         en.textContent = w.english;
         top.appendChild(en);
+      } else if (w.qtype === "listen") {
+        // 🔊 듣고 쓰기: 뜻 없이 소리만 듣고 영어 철자를 쓴다 (여러 번 들어도 돼요)
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "q-listen";
+        play.textContent = "🔊 듣기";
+        play.setAttribute("aria-label", (i + 1) + "번 단어 듣기");
+        play.addEventListener("click", () => speak(w.english));
+        top.appendChild(play);
       } else {
         // 시험에는 이미지/아이콘을 넣지 않아요 (아이콘은 암기 단어장에만).
         const ko = document.createElement("div");
@@ -1089,8 +1112,21 @@
 
     // 오늘의 복습: 서버 상태의 part 로 단어를 만든다
     let part = null;
-    if (DATA.review) {
-      const want = new URLSearchParams(location.search).get("part") || "오늘의 복습";
+    const want = new URLSearchParams(location.search).get("part") || "오늘의 복습";
+    const challenge = DATA.review && want.replace(/\s+/g, "") === "도전복습";
+    if (challenge) {
+      part = status && status.challenge;
+      if (!part) {
+        $("startCount").textContent = status ? "오늘은 도전 복습이 없어요." : "복습 단어를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
+        return;
+      }
+      DATA.shortLabel = part.label;
+      DATA.subjectLabel = part.label;
+      $("kicker").textContent = "💪 " + part.label;
+      $("heading").textContent = part.label;
+      document.title = part.label + " (" + name + ")";
+      DATA.words = assignListenFormat(await challengeItems(part), name, status.day, part.label);
+    } else if (DATA.review) {
       part = status && status.review.find((p) => p.label === want);
       if (!part) {
         $("startCount").textContent = status ? "오늘은 복습할 시험이 없어요." : "복습 단어를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
@@ -1123,10 +1159,20 @@
     const info = DATA.review ? part : status.rounds[DATA.shortLabel];
     if (info && info.submittedToday) { lockToday(); return; }
     let line;
-    if (info && info.canEarn) line = passLine(DATA.words.length, !!DATA.review);
+    if (info && info.canEarn) line = passLine(DATA.words.length, challenge ? "challenge" : DATA.review ? "review" : "new");
     else if (info && info.practiceOnly) line = "이미 본 시험이라 연습이에요. 크레딧은 없어요.";
     else line = "오늘은 크레딧 받는 시험을 이미 두 개 해서, 크레딧은 없어요.";
     if (DATA.review) line += " 하루 동안 같은 단어로 나와요.";
+    if (challenge) {
+      const nListen = DATA.words.filter((w) => w.qtype === "listen").length;
+      const hero = document.querySelector(".hero");
+      if (hero) hero.innerHTML = "최근에 틀린 단어와 예전 회차 단어로 만든 도전 복습이에요.<br>🔊 듣기 문제는 소리를 듣고 영어로 쓰세요.";
+      $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 🔊 문제는 듣기 버튼을 눌러 들리는 단어를 쓰세요.";
+      $("startCount").textContent = "도전 복습은 " + DATA.words.length + "문제예요. 쓰기 " + (DATA.words.length - nListen) + "개, 듣고 쓰기 " + nListen + "개" +
+        (part.fromWrong ? " (내가 틀렸던 단어 " + part.fromWrong + "개 포함)" : "") + ". " + line;
+      $("btnStart").disabled = false;
+      return;
+    }
 
     // 이미 본 회차를 다시 볼 때는 복습처럼 쓰기+고르기 혼합
     const mixed = !!DATA.review || !!(info && info.practiceOnly);

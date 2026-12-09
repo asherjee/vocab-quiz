@@ -20,7 +20,19 @@ export const RULES = Object.freeze({
   saveRate: 0.4,           // 용돈(현금)으로 바꿀 때 40% 는 저금
   saveMatch: 0.5,          // 저금한 금액의 50% 를 아빠가 더 얹어 줌
   saveGoal: 30000,         // 저금통 목표 (채우면 실제 통장으로)
+  challengeSize: 15,       // 도전 복습 문제 수
+  challengeWrongDays: 14,  // 최근 며칠 동안 틀린 단어를 먼저
 });
+
+// 종류별 보상 {통과, 하나 틀림 추가, 만점 추가, 기준(%)}
+//   새 시험 5 / 7 / 8 (80%), 오늘의 복습 4 / 5 / 6 (90%), 도전 복습 3 / 4 / 5 (80%)
+export const REWARDS = Object.freeze({
+  new: { base: 5, near: 2, perfect: 3, pct: 80 },
+  review: { base: 4, near: 1, perfect: 2, pct: 90 },
+  challenge: { base: 3, near: 1, perfect: 2, pct: 80 },
+});
+export const CHALLENGE_LABEL = "도전 복습";
+export const isChallengeLabel = (label) => String(label || "").replace(/\s+/g, "") === "도전복습";
 
 export const REVIEW_LABEL = "오늘의 복습";
 const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok", "save_reset", "review_extra", "life_reject"]);
@@ -187,7 +199,7 @@ function firstRoundEntryToday(entries, name, label, day) {
 export function rewardedRoundsToday(entries, name, day) {
   const seen = [];
   for (const e of live(entries)) {
-    if (e.name === name && e.date === day && e.type === "earn" && Number(e.credits) > 0 && !seen.includes(e.round)) {
+    if (e.name === name && e.date === day && e.type === "earn" && Number(e.credits) > 0 && e.kind !== "challenge" && !seen.includes(e.round)) {
       seen.push(e.round);
     }
   }
@@ -274,6 +286,71 @@ function oldPick(config, name, rv, day, entries) {
     last[r.slug] = d;
   }
   return null;
+}
+
+// ---------- 도전 복습 (복습 B) ----------
+// 최근 14일(오늘 제외) 동안 틀린 단어를 많이 틀린 순·최근 순으로 먼저 넣고,
+// 모자라면 오늘의 복습(A)에 없는 예전 회차를 날마다 돌아가며 섞어서 채운다.
+// 오늘 결과는 빼고 계산하므로 하루 동안 같은 단어로 나온다.
+// wordsBySlug: {slug: [{english, ...}]}. 반환 {label, words:[{slug, english}], fromWrong, rounds:[slug]} 또는 null
+function seededShuffle(arr, key) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    h = (Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) >>> 0;
+    const j = h % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function challengePart(config, entries, name, day, wordsBySlug) {
+  const size = RULES.challengeSize;
+  const rounds = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(entries, name, r, day));
+  if (!rounds.length) return null;
+  const owner = new Map();
+  for (const r of rounds) for (const w of wordsBySlug[r.slug] || []) if (!owner.has(w.english)) owner.set(w.english, r.slug);
+  const from = new Date(Date.parse(`${day}T00:00:00Z`) - RULES.challengeWrongDays * 86400000).toISOString().slice(0, 10);
+  const count = new Map(), last = new Map();
+  for (const e of live(entries)) {
+    if (e.name !== name || e.type !== "earn" || e.date < from || e.date >= day || !Array.isArray(e.wrong_words)) continue;
+    for (const w of e.wrong_words) {
+      if (!owner.has(w)) continue;
+      count.set(w, (count.get(w) || 0) + 1);
+      if ((last.get(w) || "") < e.date) last.set(w, e.date);
+    }
+  }
+  const wrong = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || (last.get(b) < last.get(a) ? -1 : last.get(b) > last.get(a) ? 1 : 0) || (a < b ? -1 : 1));
+  const out = wrong.slice(0, size).map((english) => ({ slug: owner.get(english), english }));
+  const fromWrong = out.length;
+  const have = new Set(out.map((w) => w.english));
+  const aSlugs = new Set(reviewRounds(config, name, day, entries).map((r) => r.slug));
+  const cands = rounds.filter((r) => !aSlugs.has(r.slug));
+  const pool = cands.length ? cands : rounds;
+  const start = Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400000) % pool.length;
+  const used = [];
+  for (let k = 0; k < pool.length && out.length < size; k++) {
+    const r = pool[(start - k + pool.length * 2) % pool.length];
+    used.push(r.slug);
+    for (const w of seededShuffle(wordsBySlug[r.slug] || [], `${name}|${day}|${r.slug}`)) {
+      if (out.length >= size) break;
+      if (have.has(w.english)) continue;
+      have.add(w.english);
+      out.push({ slug: r.slug, english: w.english });
+    }
+  }
+  if (!out.length) return null;
+  return { label: CHALLENGE_LABEL, words: seededShuffle(out, `${name}|${day}|order`), fromWrong, rounds: used };
+}
+
+// 아이 화면용: 도전 복습 상태
+export function challengeStatus(config, entries, name, day, wordsBySlug) {
+  const part = challengePart(config, entries, name, day, wordsBySlug);
+  if (!part) return null;
+  const submitted = !!firstRoundEntryToday(entries, name, CHALLENGE_LABEL, day);
+  const label = (slug) => (kidRounds(config, name).find((r) => r.slug === slug) || {}).shortLabel || slug;
+  return { ...part, roundLabels: part.rounds.map(label), submittedToday: submitted, canEarn: !submitted };
 }
 
 // 관리자가 그날 복습을 직접 지정(review_override)했으면 그것을 쓴다.
@@ -376,7 +453,9 @@ export function recordResult(entries, config, input) {
   }
 
   let kind;
-  if (isReviewLabel(round)) {
+  if (isChallengeLabel(round)) {
+    kind = "challenge";
+  } else if (isReviewLabel(round)) {
     const parts = reviewParts(config, entries, name, day);
     const part = parts.find((p) => p.label === round);
     if (!part) {
@@ -395,24 +474,25 @@ export function recordResult(entries, config, input) {
   }
   result.kind = kind;
 
-  const need = kind === "review" ? Math.floor((total * 9) / 10) : Math.floor((total * 8) / 10);
-  const pct = kind === "review" ? "90%" : "80%";
+  const R = REWARDS[kind];
+  const need = Math.floor((total * R.pct) / 100);
+  const pct = R.pct + "%";
   if (!(total > 0 && score >= need)) {
     result.reason = `1차 ${scoreLabel}는 ${pct} 기준(${need}개) 미만이라 크레딧이 없어요.`;
     return finish([earn(0, kind, `${round} 1차 ${scoreLabel} (${pct} 미만)`)]);
   }
 
   const rewarded = rewardedRoundsToday(entries, name, day);
-  if (rewarded.length >= dailyCap(entries, name, day)) {
+  if (kind !== "challenge" && rewarded.length >= dailyCap(entries, name, day)) {
     result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day)}번 받았어요.`;
     return finish([earn(0, kind, `${round} 1차 ${scoreLabel} (하루 보상 한도)`)]);
   }
 
-  const add = [earn(RULES.rewardCredits, kind, `${round} 1차 ${scoreLabel}`)];
-  result.awarded = RULES.rewardCredits;
+  const add = [earn(R.base, kind, `${round} 1차 ${scoreLabel}`)];
+  result.awarded = R.base;
   let bonus = 0;
-  if (score === total) bonus = RULES.perfectBonus;
-  else if (score === total - 1) bonus = RULES.nearPerfectBonus;
+  if (score === total) bonus = R.perfect;
+  else if (score === total - 1) bonus = R.near;
   if (bonus) {
     add.push({ ...base, type: "bonus", kind, credits: bonus,
       note: score === total ? `${round} 만점 보너스` : `${round} 하나만 틀린 보너스` });
