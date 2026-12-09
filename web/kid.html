@@ -141,6 +141,7 @@
       color: var(--navy);
     }
     .card .actions .go.test { background: var(--navy); color: #fff; }
+    .card .actions .go[hidden] { display: none; }
     .rules {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -233,10 +234,13 @@
     <div id="todayNote"></div>
     <h3 class="section">오늘의 복습</h3>
     <div class="list" id="reviewList"><div class="card disabled"><div class="meta">불러오는 중…</div></div></div>
-    <h3 class="section">회차 <small>· 최근 회차가 위에 있어요</small></h3>
+    <h3 class="section">새 시험 <small>· 처음 보면 크레딧을 받아요</small></h3>
     <div class="list" id="roundList">
 __CARDS__
     </div>
+    <div class="card disabled" id="noNew" hidden><div class="meta">새 시험이 아직 없어요. 오늘의 복습을 해 보세요!</div></div>
+    <h3 class="section" id="pastHead" hidden>지난 회차 <small>· 외우기·연습만 (크레딧 없음)</small></h3>
+    <div class="list" id="pastList"></div>
     <div class="rules">
       <h2>크레딧은 이렇게 모여요</h2>
       <ul>
@@ -298,13 +302,21 @@ __CARDS__
         + '<a class="go study" href="review-study.html' + q + '">✨ 외우기</a></div></div>';
     }).join("") : '<div class="card disabled"><div class="meta">오늘은 복습이 없어요.</div></div>';
 
-    // 회차 배지
-    document.querySelectorAll("#roundList [data-round]").forEach((card) => {
+    // 회차: 아직 안 본 회차(또는 오늘 처음 본 회차)는 "새 시험", 전에 본 회차는 "지난 회차"(최근 3개, 외우기·연습만)
+    let fresh = 0, past = 0;
+    ROUND_CARDS.forEach((card) => {
+      const info = st.rounds[card.dataset.round];
+      const old = !!(info && info.practiceOnly && !info.submittedToday);
+      // 카드는 최근 회차부터 순서대로 있으므로 옮겨도 순서가 유지된다
+      (old ? $("pastList") : $("roundList")).appendChild(card);
+      card.querySelector(".go.test").hidden = old;
       // 아직 공개 전(released 가 미래)인 회차는 상태에 없으므로 숨긴다
-      card.hidden = !(card.dataset.round in st.rounds);
-      const el = card.querySelector(".label");
-      el.innerHTML = esc(card.dataset.round) + badge(st.rounds[card.dataset.round], st.slotsLeft);
+      card.hidden = !info || (old && ++past > 3);
+      if (info && !old) fresh++;
+      card.querySelector(".label").innerHTML = esc(card.dataset.round) + (old ? "" : badge(info, st.slotsLeft));
     });
+    $("noNew").hidden = fresh > 0;
+    $("pastHead").hidden = past === 0;
   }
 
   // ---------- 탭 ----------
@@ -402,6 +414,8 @@ __CARDS__
     renderLife();
   });
 
+  // 회차 카드 원래 순서(최근 회차가 위) — 목록 사이를 옮겨도 이 순서대로 다시 놓는다
+  const ROUND_CARDS = [...document.querySelectorAll("[data-round]")];
   const LABELS = __LABELS__;
   flushQueue();
   flushMail();
