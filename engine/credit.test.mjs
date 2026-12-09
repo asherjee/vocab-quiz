@@ -418,3 +418,18 @@ test("생활 승인 취소: 그날 생활 크레딧과 확인 표시를 취소, 
   assert.deepEqual([d.total, d.savedAt, d.claim.pending], [0, null, true]);
   assert.equal(C.lifeUndo(after, "Joy", DAY).ok, false);
 });
+
+test("오늘 복습 한 번 더: 라벨 '오늘의 복습 2', 한도 +1, 기존 크레딧 유지", () => {
+  const d35 = rec([], { name: "Joy", round: "DAY 35", firstScore: 30, total: 30, day: "2026-12-08" }).entries;
+  let entries = rec(d35, { name: "Joy", round: "오늘의 복습", firstScore: 30, total: 30, day: "2026-12-09" }).entries;
+  const bal = C.balance(entries, "Joy");
+  entries = entries.concat({ ...C.marker("review_extra", { name: "Joy", date: "2026-12-09" }), id: 500 });
+  const st = C.kidStatus(entries, config, "Joy", "2026-12-09");
+  assert.equal(st.review[0].label, "오늘의 복습 2");
+  assert.equal(st.review[0].canEarn, true);
+  assert.equal(st.slotsLeft, 2);
+  entries = rec(entries, { name: "Joy", round: "오늘의 복습 2", firstScore: 30, total: 30, day: "2026-12-09" }).entries;
+  assert.equal(C.balance(entries, "Joy"), bal + 8);
+  // 새 시험도 아직 받을 수 있음
+  assert.equal(C.kidStatus(entries, config, "Joy", "2026-12-09").rounds["DAY 36"].canEarn, true);
+});

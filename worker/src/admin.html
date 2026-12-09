@@ -250,6 +250,7 @@ function kidCard(k) {
         <button class="ghost" data-act="review1">한 번에 복습</button>
         <button class="ghost" data-act="review2">회차별로 나눠 복습</button>
       </div>
+      <div class="row"><button class="ghost" data-act="review_extra">오늘 복습 한 번 더 (크레딧 받게, 한도 +1)</button></div>
     </details>
   </section>`;
 }
@@ -260,7 +261,7 @@ function renderLog() {
     const what = [e.note || e.type, e.wrong_words && e.wrong_words.length ? "오답: " + e.wrong_words.join(", ") : "", e.actor ? "by " + e.actor : ""]
       .filter(Boolean).map(esc).join("<br><span class=muted>") + (e.wrong_words?.length || e.actor ? "</span>" : "");
     const c = Number(e.credits) || 0;
-    const canVoid = !e.voided && ["earn","bonus","spend","adjust","life","box_given","studied","reopen","review_override","save_reset"].includes(e.type);
+    const canVoid = !e.voided && ["earn","bonus","spend","adjust","life","box_given","studied","reopen","review_override","save_reset","review_extra"].includes(e.type);
     return `<tr class="${e.voided ? "voided" : ""}"><td>${esc(e.datetime || e.date)}</td><td>${esc(e.name)}</td><td>${what}</td>
       <td class="num">${c > 0 ? "+" + c : c || ""}</td>
       <td>${canVoid ? `<button class="ghost" data-void="${e.id}" data-name="${esc(e.name)}">취소</button>` : ""}</td></tr>`;
@@ -499,6 +500,7 @@ document.addEventListener("click", (ev) => {
     case "box": return act({ action:"box_given", name, milestone: Number(b.dataset.m) }, `${name}에게 ${b.dataset.m} 상자를 줬나요?`);
     case "reopen": return act({ action:"reopen", name, round });
     case "studied": return act({ action:"studied", name, round }, `${name}의 ${round}을 이미 공부한 회차로 표시할까요? (이후 연습만 가능)`);
+    case "review_extra": return act({ action:"review_extra", name }, `${name}: 오늘의 복습을 한 번 더 크레딧 받게 열까요? (오늘 크레딧 시험 한도 +1)`);
     case "review1": return slugs.length ? act({ action:"review_override", name, parts:[slugs] }) : toast("회차를 골라 주세요.", true);
     case "review2": return slugs.length ? act({ action:"review_override", name, parts: slugs.map((s) => [s]) }) : toast("회차를 골라 주세요.", true);
   }

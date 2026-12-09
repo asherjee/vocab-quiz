@@ -98,6 +98,9 @@ async function action(body, email, env) {
         const r = C.saveReset(entries, { name, day, time, actor: email });
         return r.ok ? r : { ...r, add: [] };
       }
+      case "review_extra":
+        return { ok: true, reason: "오늘의 복습을 한 번 더 크레딧 받을 수 있게 열었어요 (오늘 한도 +1).",
+          add: [C.marker("review_extra", { ...stamp })] };
       case "box_given":
         return { ok: true, reason: "상자 전달을 기록했어요.", add: [C.marker("box_given", { ...stamp, milestone: Number(body.milestone) })] };
       case "studied":

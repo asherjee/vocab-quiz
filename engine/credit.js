@@ -23,7 +23,7 @@ export const RULES = Object.freeze({
 });
 
 export const REVIEW_LABEL = "오늘의 복습";
-const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok", "save_reset"]);
+const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok", "save_reset", "review_extra"]);
 export const LIFE_TYPE = "life";
 
 // ---------- 날짜 ----------
@@ -279,6 +279,22 @@ function oldPick(config, name, rv, day, entries) {
 // 관리자가 그날 복습을 직접 지정(review_override)했으면 그것을 쓴다.
 // 반환: [{label, rounds:[slug...]}]  (보통 하나, 분할하면 "오늘의 복습 A", "오늘의 복습 B")
 export function reviewParts(config, entries, name, day) {
+  const parts = baseReviewParts(config, entries, name, day);
+  // 관리자 "오늘 복습 한 번 더": 라벨을 바꿔(오늘의 복습 2) 새 제출로 받고, 하루 한도도 그만큼 늘린다
+  const extra = extraReviews(entries, name, day);
+  return extra ? parts.map((p) => ({ ...p, label: `${p.label} ${extra + 1}` })) : parts;
+}
+
+export function extraReviews(entries, name, day) {
+  return live(entries).filter((e) => e.type === "review_extra" && e.name === name && e.date === day).length;
+}
+
+// 그날 크레딧 받는 시험 한도 (기본 2 + 관리자가 연 추가 복습 수)
+export function dailyCap(entries, name, day) {
+  return RULES.maxRewardedPerDay + extraReviews(entries, name, day);
+}
+
+function baseReviewParts(config, entries, name, day) {
   const override = live(entries).filter((e) => e.type === "review_override" && e.name === name && e.date === day).pop();
   if (override && Array.isArray(override.parts) && override.parts.length) {
     if (override.parts.length === 1) return [{ label: REVIEW_LABEL, rounds: override.parts[0] }];
@@ -387,8 +403,8 @@ export function recordResult(entries, config, input) {
   }
 
   const rewarded = rewardedRoundsToday(entries, name, day);
-  if (rewarded.length >= RULES.maxRewardedPerDay) {
-    result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${RULES.maxRewardedPerDay}번 받았어요.`;
+  if (rewarded.length >= dailyCap(entries, name, day)) {
+    result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day)}번 받았어요.`;
     return finish([earn(0, kind, `${round} 1차 ${scoreLabel} (하루 보상 한도)`)]);
   }
 
@@ -515,7 +531,7 @@ export function marker(type, fields) {
 
 export function kidStatus(entries, config, name, day, time = "23:59") {
   const rewarded = rewardedRoundsToday(entries, name, day);
-  const slotsLeft = Math.max(0, RULES.maxRewardedPerDay - rewarded.length);
+  const slotsLeft = Math.max(0, dailyCap(entries, name, day) - rewarded.length);
   const reopened = new Set(live(entries).filter((e) => e.type === "reopen" && e.name === name && e.date === day).map((e) => e.round));
   const rounds = {};
   for (const r of kidRounds(config, name)) {
