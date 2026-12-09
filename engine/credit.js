@@ -17,10 +17,13 @@ export const RULES = Object.freeze({
   weeklyReviewBonus: 10,   // 주간 보너스
   familyBonus: 5,          // 가족 목표: 아이 모두 이번 주 복습 5일 → 각자
   lifePenaltyCap: 8,       // 생활 크레딧 하루 차감 한도
+  saveRate: 0.4,           // 용돈(현금)으로 바꿀 때 40% 는 저금
+  saveMatch: 0.5,          // 저금한 금액의 50% 를 아빠가 더 얹어 줌
+  saveGoal: 30000,         // 저금통 목표 (채우면 실제 통장으로)
 });
 
 export const REVIEW_LABEL = "오늘의 복습";
-const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok"]);
+const ZERO_TYPES = new Set(["studied", "box_given", "review_override", "reopen", "life_claim", "life_ok", "save_reset"]);
 export const LIFE_TYPE = "life";
 
 // ---------- 날짜 ----------
@@ -450,7 +453,45 @@ export function spend(entries, { name, gameMin = null, won = null, day, time, ac
     game_min: gameMin != null ? gameMin : 0, won: won != null ? won : 0,
     note: gameMin != null ? `게임 ${gameMin}분 사용` : `${won}원 사용`,
   };
+  if (won != null) {
+    // 용돈: 40% 는 저금통으로, 저금한 만큼의 50% 를 아빠가 더 얹는다 (취소하면 저금도 같이 빠짐)
+    entry.saved = Math.round((won * RULES.saveRate) / 100) * 100;
+    entry.match = Math.round((entry.saved * RULES.saveMatch) / 100) * 100;
+    entry.cash = won - entry.saved;
+    entry.note = `${won}원 → 현금 ${entry.cash}원 · 저금 ${entry.saved}원 + 아빠 ${entry.match}원`;
+    return { ok: true, add: [entry], balance: bal - credits,
+      reason: `${credits} 크레딧: 현금 ${entry.cash}원, 저금 ${entry.saved + entry.match}원 (아빠 +${entry.match}원)` };
+  }
   return { ok: true, add: [entry], balance: bal - credits, reason: `${credits} 크레딧을 썼어요.` };
+}
+
+// 저금통: 마지막 통장 입금(save_reset) 뒤의 용돈 저금 + 아빠 보탬.
+// 반환 {principal, match, total, goal, left, reached, lifetime, deposited, deposits:[{date, amount}]}
+export function savings(entries, name) {
+  let principal = 0, match = 0, lifetime = 0, deposited = 0;
+  const deposits = [];
+  for (const e of live(entries)) {
+    if (e.name !== name) continue;
+    if (e.type === "spend") {
+      const p = Number(e.saved) || 0, m = Number(e.match) || 0;
+      principal += p; match += m; lifetime += p + m;
+    } else if (e.type === "save_reset") {
+      deposits.push({ date: e.date, amount: Number(e.amount) || 0 });
+      deposited += Number(e.amount) || 0;
+      principal = 0; match = 0;
+    }
+  }
+  const total = principal + match;
+  return { principal, match, total, goal: RULES.saveGoal, left: Math.max(0, RULES.saveGoal - total),
+    reached: total >= RULES.saveGoal, lifetime, deposited, deposits };
+}
+
+// 저금통을 실제 통장에 넣고 0 으로 (관리자)
+export function saveReset(entries, { name, day, time, actor = "" }) {
+  const s = savings(entries, name);
+  if (!s.total) return { ok: false, reason: "저금통이 비어 있어요.", add: [] };
+  return { ok: true, reason: `${s.total.toLocaleString("ko-KR")}원을 통장에 넣은 것으로 기록하고 저금통을 비웠어요.`,
+    add: [marker("save_reset", { name, date: day, time, actor, amount: s.total, principal: s.principal, match: s.match })] };
 }
 
 // 보너스(+)/차감(-). 차감은 잔액 범위 안에서만.
@@ -498,7 +539,7 @@ export function kidStatus(entries, config, name, day, time = "23:59") {
     name, day, balance: balance(entries, name), today: todayEarned(entries, name, day),
     // 아이 화면 "오늘 +N": 시험·생활·보너스(차감 포함)를 합친 값 (사용은 뺌)
     todayParts: { test: d.test, life: d.life, adjust: d.adjust, total: d.test + d.life + d.adjust },
-    slotsLeft, rounds, review, box: boxProgress(entries, name, step),
+    slotsLeft, rounds, review, box: boxProgress(entries, name, step), savings: savings(entries, name),
   };
 }
 

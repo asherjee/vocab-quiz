@@ -154,6 +154,19 @@
     .rules h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.15rem; }
     .rules ul { margin: 0; padding-left: 1.2em; }
     .rules li { margin: 6px 0; }
+    /* 저금통 */
+    .piggy { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0 16px; }
+    .piggy .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .piggy .amt { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+    .piggy .goal { color: var(--muted); font-size: 0.9rem; }
+    .piggy .bar { display: flex; height: 18px; border-radius: 9px; background: #E6E9EF; overflow: hidden; margin: 8px 0 6px; }
+    .piggy .bar i { display: block; height: 100%; transition: width .6s; }
+    .piggy .bar .p { background: var(--navy); }
+    .piggy .bar .m { background: var(--gold); }
+    .piggy .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+    .piggy .legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+    .piggy .how { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .piggy .done { color: var(--ok); font-weight: 700; }
     /* 크레딧 그림 설명 */
     .guide h2 { margin: 0 0 4px; }
     .guide .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
@@ -234,6 +247,14 @@
       <div class="pending-lines" id="pendingLine"></div>
       <a href="../credits.html?name=__NAME__">자세히 보기</a>
     </div>
+    <div class="piggy" id="piggy" hidden>
+      <div class="top"><div>🐷 <strong>내 저금통</strong></div><div class="goal" id="pgGoal"></div></div>
+      <div class="amt" id="pgAmt"></div>
+      <div class="bar"><i class="p" id="pgP"></i><i class="m" id="pgM"></i></div>
+      <div class="legend"><span><b style="background:var(--navy)"></b>내가 모은 돈 <span id="pgPv"></span></span><span><b style="background:var(--gold)"></b>아빠 보탬 <span id="pgMv"></span></span></div>
+      <div class="how" id="pgLife"></div>
+      <div class="how">크레딧을 용돈으로 바꾸면 <strong>60%는 현금</strong>, <strong>40%는 저금통</strong>에 들어가요. 저금한 만큼 아빠가 <strong>50%를 더</strong> 얹어 줘요! 3만 원이 차면 진짜 통장에 넣어 줘요.</div>
+    </div>
     <nav class="tabs">
       <a href="#vocab" data-tab="vocab">📚 단어 시험</a>
       <a href="#life" data-tab="life">🏠 생활 관리</a>
@@ -304,7 +325,8 @@ __CARDS__
         <div class="row"><div class="ic">🏠</div><div class="tx"><strong>가족 목표:</strong> 조이와 이안이 <strong>둘 다</strong> 5일을 채우면 둘 다 <strong>+5</strong> 더! 서로 응원해 줘요.</div></div>
         <div class="row"><div class="ic">💎</div><div class="tx">시험으로 모은 크레딧(🏫 학원 단어 시험 포함)이 <strong>300개</strong>가 될 때마다 보석 상자가 열려요. 상자 선물은 크레딧이 줄지 않아요. 열리면 아빠한테 보여 주세요.</div></div>
         <div class="row"><div class="ic">🛒</div><div class="tx">크레딧은 이렇게 써요. 쓰는 것은 아빠가 도와줘요 (게임은 하루 30분까지).
-          <div class="money"><span>🪙 5</span><span class="eq">=</span><span>500원</span><span class="eq">또는</span><span>🎮 게임 10분</span></div></div></div>
+          <div class="money"><span>🪙 5</span><span class="eq">=</span><span>500원</span><span class="eq">또는</span><span>🎮 게임 10분</span></div>
+          <div class="money" style="margin-top:6px;font-weight:600">💵 1,000원으로 바꾸면 → 현금 600원 + 🐷 저금 400원 + 아빠 200원</div></div></div>
       </div>
     </div>
     </div>
@@ -342,6 +364,15 @@ __CARDS__
     const parts = [["시험", tp.test], ["생활", tp.life], ["보너스", tp.adjust]].filter(([, n], i) => i === 0 || n)
       .map(([k, n]) => k + " " + sg(n)).join(" · ");
     $("todayLine").textContent = "오늘 " + sg(tp.total) + " (" + parts + ") · 다음 보석 상자까지 " + st.box.left;
+    if (st.savings) {
+      const sv = st.savings, w = (n) => n.toLocaleString("ko-KR") + "원", pc = (n) => Math.min(100, (n / sv.goal) * 100) + "%";
+      $("pgAmt").textContent = w(sv.total);
+      $("pgGoal").innerHTML = sv.reached ? '<span class="done">🎉 목표 달성! 통장에 넣어 줄게요</span>' : "목표 " + w(sv.goal) + "까지 " + w(sv.left);
+      $("pgP").style.width = pc(sv.principal); $("pgM").style.width = pc(sv.match);
+      $("pgPv").textContent = w(sv.principal); $("pgMv").textContent = w(sv.match);
+      $("pgLife").textContent = "지금까지 모은 돈 " + w(sv.lifetime) + (sv.deposited ? " (통장에 넣은 돈 " + w(sv.deposited) + ")" : "");
+      $("piggy").hidden = false;
+    }
     const waiting = pendingCount(NAME);
     $("pendingLine").textContent = waiting ? "크레딧 반영 대기 중인 시험이 " + waiting + "개 있어요 ⏳" : "";
     $("pendingLine").classList.toggle("show", !!waiting);

@@ -90,6 +90,9 @@
     .hint { font-size:.72rem; }
     .life-total { font-size:.95rem; }
   }
+  .save { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #FFF8EC; }
+  .sbar { display: flex; height: 14px; border-radius: 7px; background: #E6E9EF; overflow: hidden; margin: 6px 0; }
+  .sbar i { display: block; height: 100%; }
 </style>
 </head>
 <body>
@@ -193,6 +196,15 @@ function kidCard(k) {
   const tags = Object.entries(k.rounds).map(([label, r]) =>
     `<span class="${r.canEarn ? "yes" : r.submittedToday ? "" : "no"}">${esc(label)} · ${r.submittedToday ? "오늘 제출" : r.canEarn ? "크레딧 가능" : r.practiceOnly ? "연습" : "한도"}</span>`).join("");
   const review = k.review.map((p) => `<span class="${p.canEarn ? "yes" : ""}">${esc(p.label)}: ${esc(p.rounds.join(", "))}${p.submittedToday ? " · 제출" : ""}</span>`).join("") || '<span class="no">복습 없음</span>';
+  const sv = k.savings || { total: 0, principal: 0, match: 0, goal: 30000, lifetime: 0, deposited: 0, deposits: [] };
+  const won = (n) => n.toLocaleString("ko-KR") + "원";
+  const pct = (n) => Math.min(100, (n / sv.goal) * 100).toFixed(1) + "%";
+  const saveBox = `<div class="save">
+      <div><strong>🐷 저금통 ${won(sv.total)}</strong> <span class="muted">/ 목표 ${won(sv.goal)}${sv.reached ? " · 🎉 목표 달성! 통장에 넣어 주세요" : ""}</span></div>
+      <div class="sbar"><i style="width:${pct(sv.principal)};background:#1E3A5F"></i><i style="width:${pct(sv.match)};background:#C99438"></i></div>
+      <div class="muted">원금 ${won(sv.principal)} · 아빠 보탬 ${won(sv.match)} · 지금까지 모은 돈 ${won(sv.lifetime)} (통장 ${won(sv.deposited)}${sv.deposits.length ? ", " + sv.deposits.length + "번" : ""})</div>
+      ${sv.total ? `<div class="row"><button class="ghost" data-act="save_reset">통장에 저금함 → 저금통 비우기</button></div>` : ""}
+    </div>`;
   const boxes = k.box.unclaimed.map((m) =>
     `<button class="ghost" data-act="box" data-m="${m}">${m} 상자 전달함</button>`).join("");
   return `<section class="card" data-kid="${esc(k.name)}">
@@ -202,6 +214,7 @@ function kidCard(k) {
     <div class="tags" style="margin-top:8px">${tags}</div>
     <div class="tags">${review}</div>
     ${boxes ? `<div class="row">${boxes}</div>` : ""}
+    ${saveBox}
 
     <div class="row">
       <input class="note" maxlength="30" placeholder="메모 (최대 30자, 예: 방 정리를 스스로 깨끗하게 잘함)">
@@ -219,7 +232,7 @@ function kidCard(k) {
         <input type="number" class="spendAmt" value="10" min="10" step="10">
         <button data-act="spend">사용</button>
       </div>
-      <p class="muted">5크레딧 = 게임 10분 또는 500원. 게임은 하루 30분까지.</p>
+      <p class="muted">5크레딧 = 게임 10분 또는 500원. 게임은 하루 30분까지. 용돈은 60% 현금, 40% 저금통 (+ 저금액의 50% 아빠 보탬).</p>
     </details>
 
     <details><summary>회차 관리</summary>
@@ -247,7 +260,7 @@ function renderLog() {
     const what = [e.note || e.type, e.wrong_words && e.wrong_words.length ? "오답: " + e.wrong_words.join(", ") : "", e.actor ? "by " + e.actor : ""]
       .filter(Boolean).map(esc).join("<br><span class=muted>") + (e.wrong_words?.length || e.actor ? "</span>" : "");
     const c = Number(e.credits) || 0;
-    const canVoid = !e.voided && ["earn","bonus","spend","adjust","life","box_given","studied","reopen","review_override"].includes(e.type);
+    const canVoid = !e.voided && ["earn","bonus","spend","adjust","life","box_given","studied","reopen","review_override","save_reset"].includes(e.type);
     return `<tr class="${e.voided ? "voided" : ""}"><td>${esc(e.datetime || e.date)}</td><td>${esc(e.name)}</td><td>${what}</td>
       <td class="num">${c > 0 ? "+" + c : c || ""}</td>
       <td>${canVoid ? `<button class="ghost" data-void="${e.id}" data-name="${esc(e.name)}">취소</button>` : ""}</td></tr>`;
@@ -464,7 +477,14 @@ document.addEventListener("click", (ev) => {
     case "deduct": return act({ action:"adjust", name, credits: -amt, note: note || "차감" }, `${name}에게서 ${amt} 크레딧 차감?`);
     case "spend": {
       const kind = $(".spendKind", card).value, n = parseInt($(".spendAmt", card).value, 10);
-      return act({ action:"spend", name, [kind]: n }, `${name}: ${kind === "won" ? n + "원" : "게임 " + n + "분"} 사용?`);
+      const msg = kind === "won"
+        ? `${name}: ${n}원 용돈 → 현금 ${n - Math.round(n * 0.4 / 100) * 100}원 주고, 저금 ${Math.round(n * 0.4 / 100) * 100}원 + 아빠 ${Math.round(Math.round(n * 0.4 / 100) * 100 * 0.5 / 100) * 100}원?`
+        : `${name}: 게임 ${n}분 사용?`;
+      return act({ action:"spend", name, [kind]: n }, msg);
+    }
+    case "save_reset": {
+      const k = S.kids.find((x) => x.name === name);
+      return act({ action:"save_reset", name }, `${name} 저금통 ${k.savings.total.toLocaleString("ko-KR")}원을 통장에 넣었나요? 저금통이 0원으로 돌아가요.`);
     }
     case "box": return act({ action:"box_given", name, milestone: Number(b.dataset.m) }, `${name}에게 ${b.dataset.m} 상자를 줬나요?`);
     case "reopen": return act({ action:"reopen", name, round });

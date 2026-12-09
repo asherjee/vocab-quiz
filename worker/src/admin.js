@@ -94,6 +94,10 @@ async function action(body, email, env) {
           gameMin: body.gameMin ? Number(body.gameMin) : null, won: body.won ? Number(body.won) : null });
         return r.ok ? r : { ...r, add: [] };
       }
+      case "save_reset": {
+        const r = C.saveReset(entries, { name, day, time, actor: email });
+        return r.ok ? r : { ...r, add: [] };
+      }
       case "box_given":
         return { ok: true, reason: "상자 전달을 기록했어요.", add: [C.marker("box_given", { ...stamp, milestone: Number(body.milestone) })] };
       case "studied":
