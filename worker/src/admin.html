@@ -112,7 +112,7 @@
     <p class="muted">아이가 아이 화면 "생활 관리" 탭에서 체크해 보내면 여기 미리 채워져요. 확인·수정해서 저장하면 크레딧이 들어가요. 같은 날짜를 다시 저장하면 그날 기록이 바뀌어요. 하루 차감은 최대 8, 잔액은 0 아래로 안 내려가요. 생활 크레딧은 보석 상자 누적에는 안 들어가요.</p>
   </section>
   <div class="life-grid" id="lifeGrid"></div>
-  <div class="savebar"><span id="lifeDirty" class="dirty"></span><button id="lifeReset" class="ghost" type="button">되돌리기</button><button id="lifeSave" type="button">저장</button></div>
+  <div class="savebar"><span id="lifeDirty" class="dirty"></span><button id="lifeReset" class="ghost" type="button">되돌리기</button><button id="lifeSave" type="button">승인·저장 (메일 발송)</button></div>
 </main>
 
 <main class="pane" id="pane-daily" hidden>
@@ -120,7 +120,7 @@
     <h2>일별 기록</h2>
     <p class="muted">최근 60일, 크레딧이 바뀐 날만 보여요. 날짜 칸을 누르면 자세한 내역이 나와요.</p>
     <p><button type="button" id="reportPreview">오늘 요약 메일 미리보기</button> <button type="button" id="reportSend">지금 보내기</button>
-      <span class="muted">매일 23:00 에 자동으로 보내요.</span></p>
+      <span class="muted">생활 크레딧 탭에서 승인·저장하면 그날 요약이 자동으로 메일로 가요.</span></p>
     <pre id="reportBox" class="muted" style="white-space:pre-wrap;display:none"></pre>
     <div class="table-wrap"><table>
       <thead id="dailyHead"></thead>
@@ -407,14 +407,21 @@ $("#lifeDay").addEventListener("change", () => {
 $("#lifeReset").addEventListener("click", () => { L.day = null; editedByParent = false; renderLife(); });
 $("#lifeSave").addEventListener("click", async () => {
   const msgs = [];
-  let bad = false;
+  let bad = false, saved = false;
+  const day = L.day;
   $("#lifeSave").disabled = true;
   for (const k of S.kids) {
     const vals = L.edit[k.name] || {};
     if (!kidDirty(k.name)) continue;
     const r = await api("/admin/api/action", { action: "life_set", name: k.name, day: L.day, values: vals });
     msgs.push(r.reason || (r.ok ? "저장" : "실패"));
-    if (!r.ok) bad = true;
+    if (!r.ok) bad = true; else saved = true;
+  }
+  // 승인(저장)하면 그날 최종 요약을 부모 메일로 보낸다
+  if (saved) {
+    const m = await api("/admin/api/report", { day });
+    msgs.push(m.ok ? "📧 요약 메일 보냄" : "📧 " + (m.reason || "메일 실패"));
+    if (!m.ok) bad = true;
   }
   toast(msgs.join(" · ") || "바뀐 것이 없어요.", bad);
   L.day = null;

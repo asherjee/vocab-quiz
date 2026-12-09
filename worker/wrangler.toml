@@ -9,7 +9,7 @@ rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 directory = "../dist"
 
 [triggers]
-crons = ["0 15 * * *", "0 14 * * *"]   # 00:00 KST 백업, 23:00 KST 요약 메일 (MAIL_HOOK_URL/SECRET 은 secret)
+crons = ["0 15 * * *"]   # 매일 00:00 KST 백업
 
 [vars]
 ENVIRONMENT = "production"

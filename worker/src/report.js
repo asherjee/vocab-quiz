@@ -1,4 +1,5 @@
-// 밤 11시 하루 요약 메일: 그날 시험·생활·조정·사용 크레딧과 잔액.
+// 하루 요약 메일: 그날 시험·생활·조정·사용 크레딧과 잔액.
+// 부모가 관리 화면에서 생활 체크를 승인(저장)할 때 보낸다 (그때가 그날의 최종 결과).
 // 메일 발송은 부모 구글 계정의 Apps Script 웹앱(tools/mail_relay.gs)이 한다.
 // Worker 는 MAIL_HOOK_URL 로 {secret, subject, html, text} 를 POST 할 뿐, 받는 사람은 Apps Script 에 고정.
 import * as C from "../../engine/credit.js";
@@ -54,7 +55,7 @@ export function buildReport(entries, day) {
       (k.pending ? `<div style="margin-top:8px;background:#FFF8E8;padding:6px 10px;border-radius:8px">⏳ 아이가 보낸 생활 체크가 확인 대기 중이에요.</div>` : "") +
       (!k.net && !k.tried.length ? `<div style="margin-top:8px;color:#6B7785">오늘 기록 없음</div>` : "") +
       "</div>").join("") +
-    `<div style="color:#6B7785;font-size:12px">vocab.asherjee.workers.dev 에서 매일 23:00 자동 발송</div></div>`;
+    `<div style="color:#6B7785;font-size:12px">관리 페이지에서 승인할 때 자동 발송</div></div>`;
   return { subject, text, html, kids };
 }
 
