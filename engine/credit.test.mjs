@@ -124,7 +124,9 @@ test("보석 상자: 300 단위, 전달 기록", () => {
 
 test("복습 회차: 오늘 나온 회차는 빼고 직전 회차만", () => {
   assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-08").map((r) => r.slug), ["day34"]);
-  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-09").map((r) => r.slug), ["day34", "day35"]);
+  // DAY 36 이 12/9 에 나오므로 그날은 직전 DAY 35 만, 다음 날은 35·36
+  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-09").map((r) => r.slug), ["day35"]);
+  assert.deepEqual(C.reviewRounds(config, "Joy", "2026-12-10").map((r) => r.slug), ["day35", "day36"]);
   assert.deepEqual(C.reviewRounds(config, "Ian", "2026-12-07").map((r) => r.slug), ["unit14"]);
   assert.deepEqual(C.reviewRounds(config, "Ian", "2026-12-09").map((r) => r.slug), ["unit14", "unit15"]);
 });
