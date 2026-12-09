@@ -17,38 +17,40 @@ npx wrangler dev --env dev --port 8787   # 로컬 API, /admin 은 로그인 없�
 
 ## 1. 처음 한 번: Cloudflare 준비 (보호자가 직접)
 
-1. Cloudflare 계정을 만들어요(무료). 이 맥에서 `cd worker && npx wrangler login` 하고, 브라우저에서 승인해요.
-2. D1 데이터베이스를 만들어요. 나온 `database_id` 를 `wrangler.toml` 의 운영과 스테이징 칸에 넣어요.
+1. Cloudflare 계정을 만들어요(무료, asherjee@gmail.com). 이 맥에서 `cd worker && npx wrangler login` 하고, 브라우저에서 승인해요.
+2. D1 데이터베이스를 만들고 `database_id` 를 `wrangler.toml` 의 운영 칸과 `env.admin` 칸에 넣어요. 스키마도 적용해요.
    ```bash
    npx wrangler d1 create vocab-ledger
-   npx wrangler d1 create vocab-ledger-staging
-   ```
-3. 스키마를 적용해요.
-   ```bash
    npx wrangler d1 migrations apply vocab-ledger --remote
-   npx wrangler d1 migrations apply vocab-ledger-staging --env staging --remote
    ```
-4. 배포해요. 주소가 `https://vocab-api.<계정>.workers.dev` 형태로 나와요.
+3. 배포해요. Worker 가 두 개예요(같은 장부를 씀).
    ```bash
-   npm run deploy:staging
-   npm run deploy
+   npm run deploy         # vocab-api   : 아이들 제출·상태 (https://vocab-api.asherjee.workers.dev)
+   npm run deploy:admin   # vocab-admin : 부모 관리 페이지 (https://vocab-admin.asherjee.workers.dev/admin)
    ```
+   새 회차를 추가했을 때도 두 개 다 배포해요.
 
 ## 2. 관리 페이지 로그인 (Cloudflare Access)
 
-1. Cloudflare 대시보드에서 **Zero Trust** 를 켜요. 무료 플랜이고, 팀 이름을 정해요. 예: `harkor` → `harkor.cloudflareaccess.com`
-2. **Access → Applications → Add → Self-hosted** 로 앱을 하나 만들어요.
-   - 도메인: `vocab-api.<계정>.workers.dev`, 경로: `admin`
-   - 정책: **Allow**, 조건 *Emails* = 관리할 보호자 이메일
-   - 로그인 방식: 기본 **One-time PIN**(그 이메일로 코드가 와요)만으로도 돼요. Google 계정 버튼을 쓰려면 Settings → Authentication 에서 Google 을 추가해요.
-3. 앱의 **AUD 태그**를 복사해요. `wrangler.toml` 의 `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_EMAILS` 를 채우고 다시 `npm run deploy` 해요.
-   - Worker 도 Access 토큰을 직접 검증해요. 그래서 Access 설정이 빠지면 `/admin` 은 아무에게도 열리지 않아요(403).
+Access 의 Workers 대상은 경로(`/admin`)만 따로 잠글 수 없어서, 관리 페이지를 `vocab-admin` Worker 로 분리하고 그 Worker 전체를 잠가요. `vocab-api` 의 `/admin` 은 항상 403 이에요.
+
+1. Zero Trust → **Access controls → Applications → Create new application → Self-hosted and private → Workers**
+   - Scope: `vocab-admin`, Type: 기본값
+   - 정책: **Allow**, Include → *Emails* = 관리할 보호자 이메일 (지금: tommy.harkor, asherjee)
+   - 로그인 방식: 기본 **One-time PIN**(그 이메일로 코드가 와요)
+2. 팀 주소와 AUD 는 로그인 페이지로 넘어가는 주소에서 읽을 수 있어요.
+   ```bash
+   curl -sI https://vocab-admin.asherjee.workers.dev/admin | grep -i location   # https://<팀>.cloudflareaccess.com/...?kid=<AUD>
+   ```
+   `wrangler.toml` 의 `env.admin.vars` 에 `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_EMAILS` 를 넣고 `npm run deploy:admin`.
+   - Worker 도 Access 토큰을 직접 검증해요. Access 설정이 빠지면 관리 페이지는 아무에게도 열리지 않아요(403).
+   - 관리 이메일을 바꿀 때는 Cloudflare 정책과 `ADMIN_EMAILS` 둘 다 고쳐요.
 
 ## 3. 전환 (dot → Worker)
 
 1. **dot 의 주기 작업을 멈춰요.** 그 뒤 들어온 결과가 양쪽에 나뉘지 않게 하려는 거예요.
 2. Drive 의 최신 장부 `ledger.json` 을 받아요.
-3. `/admin` 에 들어가 **이전 장부 가져오기** 로 그 파일을 올려요. 가져온 잔액과 표시용 시트 마지막 값이 같은지 확인해요.
+3. `https://vocab-admin.asherjee.workers.dev/admin` 에 들어가 **이전 장부 가져오기** 로 그 파일을 올려요. 가져온 잔액과 표시용 시트 마지막 값이 같은지 확인해요.
 4. `content/rounds.json` 의 `api_url` 에 운영 Worker 주소를 넣고, `python3 build.py` 후 `main` 에 올려요.
 5. TEST 이름으로 시험 하나를 내 보고, 결과 화면에 응답이 바로 오는지 확인해요. TEST 는 장부에 남지 않아요.
 6. 예전 Apps Script, 결과 시트, 표시용 시트는 1~2주 읽기 전용으로 두었다가 정리해요.

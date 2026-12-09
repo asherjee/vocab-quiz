@@ -6,8 +6,8 @@
     "gen": "node scripts/gen-content.mjs",
     "dev": "npm run gen && wrangler dev",
     "test": "npm run gen && vitest run",
-    "deploy:staging": "npm run gen && wrangler deploy --env staging",
-    "deploy": "npm run gen && wrangler deploy"
+    "deploy:admin": "npm run gen && wrangler deploy --env admin",
+    "deploy": "npm run gen && wrangler deploy --env=\"\""
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.11.1",

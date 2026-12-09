@@ -10,31 +10,36 @@ crons = ["0 15 * * *"]   # 매일 00:00 KST 백업
 [vars]
 ENVIRONMENT = "production"
 ALLOWED_ORIGINS = "https://asherjee.github.io"
-ADMIN_EMAILS = "tommy.harkor@gmail.com"
-ACCESS_TEAM_DOMAIN = ""   # 예: <팀이름>.cloudflareaccess.com  (Zero Trust 설정 후 채움)
-ACCESS_AUD = ""           # Access 애플리케이션의 AUD 태그
+ADMIN_EMAILS = "tommy.harkor@gmail.com,asherjee@gmail.com"
+ACCESS_TEAM_DOMAIN = ""   # 비워 둠: 관리는 vocab-admin 에서
+ACCESS_AUD = ""
 
 [[d1_databases]]
 binding = "DB"
 database_name = "vocab-ledger"
-database_id = "00000000-0000-0000-0000-000000000000"   # wrangler d1 create 후 채움
+database_id = "1a00df05-6634-4a82-9c29-a93ecf0f8bc0"
 migrations_dir = "migrations"
 
-# ---- 스테이징 (운영 장부와 분리된 D1) ----
-[env.staging]
-name = "vocab-api-staging"
+# ---- 관리 페이지 전용 Worker (같은 장부, 전체를 Cloudflare Access 로 잠금) ----
+# Access 의 Workers 대상은 경로 단위로 못 잠가서, 관리 페이지만 별도 Worker 로 분리한다.
+# vocab-api 의 /admin 은 ACCESS_* 가 비어 있어 항상 403.
+[env.admin]
+name = "vocab-admin"
 
-[env.staging.vars]
-ENVIRONMENT = "staging"
-ALLOWED_ORIGINS = "https://asherjee.github.io,http://localhost:8000"
-ADMIN_EMAILS = "tommy.harkor@gmail.com"
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+[env.admin.triggers]
+crons = []   # 백업은 vocab-api 가 한다
 
-[[env.staging.d1_databases]]
+[env.admin.vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = ""
+ADMIN_EMAILS = "tommy.harkor@gmail.com,asherjee@gmail.com"
+ACCESS_TEAM_DOMAIN = "silent-night-39db.cloudflareaccess.com"
+ACCESS_AUD = "cb8ac0425dc52ace584d8188f2b1aa64dd74a7f409c623495490621097c89b22"   # vocab-admin Access 앱
+
+[[env.admin.d1_databases]]
 binding = "DB"
-database_name = "vocab-ledger-staging"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_name = "vocab-ledger"
+database_id = "1a00df05-6634-4a82-9c29-a93ecf0f8bc0"
 migrations_dir = "migrations"
 
 # ---- 로컬 개발 (wrangler dev --env dev) ----

@@ -7,7 +7,7 @@
 - 처음 화면: https://asherjee.github.io/vocab-quiz/
 - Joy: https://asherjee.github.io/vocab-quiz/joy/ · Ian: https://asherjee.github.io/vocab-quiz/ian/
 - 크레딧: https://asherjee.github.io/vocab-quiz/credits.html
-- 보호자 관리: `https://vocab-api.<계정>.workers.dev/admin` (Google/이메일 로그인, 허용된 보호자만)
+- 보호자 관리: https://vocab-admin.asherjee.workers.dev/admin (이메일 코드 로그인, 허용된 보호자만)
 
 ## 구조
 
@@ -29,7 +29,7 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
   --heading "DAY 36 Title" --short-label "DAY 36" --topic "Title"
 ```
 
-`--released YYYY-MM-DD`를 주면 그날부터 보입니다(기본: 오늘). 바뀐 파일을 `main`에 올리면 사이트가 갱신됩니다. Worker 도 새 회차 단어를 알아야 하므로 `cd worker && npm run deploy` 도 함께 합니다.
+`--released YYYY-MM-DD`를 주면 그날부터 보입니다(기본: 오늘). 바뀐 파일을 `main`에 올리면 사이트가 갱신됩니다. Worker 도 새 회차 단어를 알아야 하므로 `cd worker && npm run deploy && npm run deploy:admin` 도 함께 합니다.
 
 이미 있는 회차만 다시 만들 때는 `python3 build.py`.
 
