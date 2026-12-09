@@ -195,3 +195,17 @@ describe("밤 11시 요약 메일", () => {
     expect(sent.ok).toBe(false);
   });
 });
+
+describe("대시보드", () => {
+  it("아이별 이번 주 복습 도장·할 일·가족 목표를 주고 잔액은 주지 않는다", async () => {
+    await submit({});
+    const res = await exports.default.fetch("https://api.test/api/dashboard");
+    const { dashboard: d } = await res.json();
+    expect(d.weekDays.length).toBe(7);
+    expect(d.kids.map((k) => k.name)).toEqual(["Joy", "Ian"]);
+    expect(d.kids[0]).toMatchObject({ slug: "joy", life: "none" });
+    expect(d.kids[0].slotsLeft).toBe(1);
+    expect(JSON.stringify(d)).not.toContain("balance");
+    expect(d.family).toEqual({ bonus: 5, done: false });
+  });
+});

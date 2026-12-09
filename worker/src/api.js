@@ -1,7 +1,7 @@
 // 아이 화면용 공개 API: 결과 제출(즉시 크레딧 응답)과 상태 조회(집계만).
 import * as C from "../../engine/credit.js";
 import { CONFIG, WORDS } from "./generated/content.js";
-import { withKid, loadKid, logSubmission } from "./db.js";
+import { withKid, loadKid, loadAll, logSubmission } from "./db.js";
 
 const DATE_WINDOW_MS = 36 * 3600 * 1000; // 첫 시도 시각은 최근 36시간 안
 const FUTURE_GRACE_MS = 10 * 60 * 1000;
@@ -88,7 +88,35 @@ export async function handleSubmit(request, env) {
     invalid ? "invalid" : out.error ? "error" : out.result.duplicate ? "duplicate" : "ok").catch(() => {});
   if (invalid) return json({ ok: false, error: "invalid" }, 422);
   if (out.error) return json({ ok: false, error: out.error }, 503);
+  // 복습을 통과했으면 가족 목표(모두 이번 주 복습 5일) 확인
+  if (out.result.kind === "review" && out.result.awarded > 0) {
+    const got = await giveFamilyBonus(env).catch(() => []);
+    const kid = out.status.name;
+    if (got.includes(kid)) {
+      out.result.familyBonus = C.RULES.familyBonus;
+      out.result.reason += ` 🎉 가족 목표 달성! +${C.RULES.familyBonus}`;
+      out.status = C.kidStatus((await loadKid(env.DB, kid)).entries, CONFIG, kid, C.seoulParts().day);
+    }
+  }
   return json({ ok: true, result: out.result, status: out.status });
+}
+
+// 가족 목표 보너스: 조건이 되면 아직 못 받은 아이마다 한 번씩 (아이별 장부에서 다시 확인해 중복 방지)
+async function giveFamilyBonus(env) {
+  const { day, time } = C.seoulParts();
+  const due = C.familyBonusDue(await loadAll(env.DB), CONFIG, day);
+  const given = [];
+  for (const name of due) {
+    await withKid(env.DB, name, async (entries) =>
+      C.hasFamilyBonus(entries, name, C.weekStart(day)) ? { add: [] } : { add: [C.familyBonusEntry(name, day, time)] });
+    given.push(name);
+  }
+  return given;
+}
+
+export async function handleDashboard(env) {
+  const d = C.dashboard(await loadAll(env.DB), CONFIG, C.seoulParts().day);
+  return json({ ok: true, dashboard: d }, 200, { "cache-control": "no-store" });
 }
 
 export async function handleStatus(url, env) {

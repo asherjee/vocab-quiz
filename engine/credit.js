@@ -15,6 +15,7 @@ export const RULES = Object.freeze({
   boxStep: 300,
   weeklyReviewDays: 5,     // 한 주(월~일)에 복습을 통과한 날이 5일이 되면
   weeklyReviewBonus: 10,   // 주간 보너스
+  familyBonus: 5,          // 가족 목표: 아이 모두 이번 주 복습 5일 → 각자
   lifePenaltyCap: 8,       // 생활 크레딧 하루 차감 한도
 });
 
@@ -46,6 +47,51 @@ export function weekStart(day) {
   const t = Date.parse(`${day}T00:00:00Z`);
   const dow = new Date(t).getUTCDay(); // 0=일
   return new Date(t - ((dow + 6) % 7) * 86400000).toISOString().slice(0, 10);
+}
+
+// 그 주(월요일 week)에 복습을 통과(크레딧 받음)한 날짜들
+export function reviewDays(entries, name, week) {
+  return [...new Set(live(entries).filter((e) => e.name === name && e.type === "earn" && e.kind === "review" &&
+    Number(e.credits) > 0 && weekStart(e.date) === week).map((e) => e.date))].sort();
+}
+
+// 가족 목표: 모든 아이가 이번 주 복습 5일 → 아직 못 받은 아이들에게 각자 보너스.
+// entries 는 모든 아이 장부. 반환: 보너스를 줄 아이 이름 배열.
+export function familyBonusDue(entries, config, day) {
+  const week = weekStart(day);
+  const names = config.kids.map((k) => k.name);
+  if (!names.every((n) => reviewDays(entries, n, week).length >= RULES.weeklyReviewDays)) return [];
+  return names.filter((n) => !hasFamilyBonus(entries, n, week));
+}
+
+export function hasFamilyBonus(entries, name, week) {
+  return live(entries).some((e) => e.name === name && e.type === "bonus" && e.kind === "family" && e.week === week);
+}
+
+export function familyBonusEntry(name, day, time = "00:00") {
+  return { name, date: day, datetime: `${day} ${time}`, type: "bonus", kind: "family", week: weekStart(day),
+    credits: RULES.familyBonus, note: `가족 목표 달성: 모두 이번 주 복습 ${RULES.weeklyReviewDays}일` };
+}
+
+// 첫 화면 대시보드 (잔액·점수·차감은 넣지 않는다: 노력만 나란히)
+export function dashboard(entries, config, day) {
+  const week = weekStart(day);
+  const weekDays = Array.from({ length: 7 }, (_, i) => new Date(Date.parse(`${week}T00:00:00Z`) + i * 86400000).toISOString().slice(0, 10));
+  const kids = config.kids.map((k) => {
+    const mine = entries.filter((e) => e.name === k.name);
+    const st = kidStatus(mine, config, k.name, day);
+    const life = lifeDay(mine, k.name, day);
+    return {
+      name: k.name, slug: k.slug,
+      reviewDays: reviewDays(mine, k.name, week),
+      review: { total: st.review.length, done: st.review.filter((p) => p.submittedToday).length },
+      slotsLeft: st.slotsLeft,
+      life: life.claim && life.claim.pending ? "pending" : life.savedAt ? "ok" : life.claim ? "ok" : "none",
+      weekly: mine.some((e) => !e.voided && e.type === "bonus" && e.kind === "weekly" && e.week === week),
+    };
+  });
+  return { day, week, weekDays, need: RULES.weeklyReviewDays, kids,
+    family: { bonus: RULES.familyBonus, done: kids.every((k) => hasFamilyBonus(entries, k.name, week)) } };
 }
 
 // ---------- 라벨·이름 ----------
@@ -295,8 +341,7 @@ export function recordResult(entries, config, input) {
   let weekly = 0;
   if (kind === "review") {
     const week = weekStart(day);
-    const days = new Set(live(entries).filter((e) => e.name === name && e.type === "earn" && e.kind === "review" &&
-      Number(e.credits) > 0 && weekStart(e.date) === week).map((e) => e.date));
+    const days = new Set(reviewDays(entries, name, week));
     days.add(day);
     const already = live(entries).some((e) => e.name === name && e.type === "bonus" && e.kind === "weekly" && e.week === week);
     if (!already && days.size >= RULES.weeklyReviewDays) {

@@ -165,11 +165,10 @@ def render_index(cfg: dict) -> str:
     for k in cfg["kids"]:
         n = sum(1 for r in cfg["rounds"] if r.get("kid") == k["name"])
         cards.append(
-            f'''      <a class="card" href="{k["slug"]}/">
-        <div class="label">{k["name"]}</div>
-        <h2>{k["name"]}의 시험</h2>
-        <div class="meta">시험 {n}개</div>
-        <span class="go">들어가기</span>
+            f'''      <a class="card" href="{k["slug"]}/" data-kid="{k["slug"]}">
+        <h2>{k["name"]}</h2>
+        <div class="dash"><div class="meta">시험 {n}개</div></div>
+        <span class="go">{k["name"]} 들어가기 →</span>
       </a>''')
     return fill(template("index.html"), {"CARDS": "\n".join(cards)})
 

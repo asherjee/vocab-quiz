@@ -96,6 +96,12 @@
       ]
     },
     {
+      "id": "christina_q",
+      "label": "크리스티나 선생님께 질문 2개 이상",
+      "kind": "check",
+      "credits": 2
+    },
+    {
       "id": "homework",
       "label": "숙제 완료 (수학)",
       "kind": "choice",

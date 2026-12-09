@@ -1,5 +1,5 @@
 // vocab Worker 진입점: 라우팅 · CORS · 매일 백업.
-import { handleSubmit, handleStatus, handleLifeClaim, json } from "./api.js";
+import { handleSubmit, handleStatus, handleLifeClaim, handleDashboard, json } from "./api.js";
 import { handleAdmin, backup } from "./admin.js";
 
 function cors(request, env) {
@@ -26,6 +26,7 @@ export default {
     if (url.pathname === "/api/submit" && request.method === "POST") res = await handleSubmit(request, env);
     else if (url.pathname === "/api/status" && request.method === "GET") res = await handleStatus(url, env);
     else if (url.pathname === "/api/life" && request.method === "POST") res = await handleLifeClaim(request, env);
+    else if (url.pathname === "/api/dashboard" && request.method === "GET") res = await handleDashboard(env);
     else if (url.pathname === "/api/health") res = json({ ok: true });
     else res = json({ ok: false, error: "not found" }, 404);
     for (const [k, v] of Object.entries(headers)) res.headers.set(k, v);

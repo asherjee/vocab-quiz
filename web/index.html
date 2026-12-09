@@ -79,6 +79,34 @@
       padding: 10px 16px;
       border-radius: 10px;
     }
+    /* 대시보드 */
+    .kids { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 600px) { .kids { grid-template-columns: 1fr 1fr; } }
+    .family {
+      background: linear-gradient(135deg, #FFF8E8, #FFFEFB); border: 2px solid var(--gold-soft);
+      border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 8px 28px rgba(20, 40, 68, 0.08);
+    }
+    .family h2 { margin: 0; color: var(--navy); font-size: 1.15rem; }
+    .family .sub { color: var(--muted); font-weight: 600; font-size: 0.9rem; margin-top: 2px; }
+    .family .bars { display: grid; gap: 8px; margin-top: 12px; }
+    .family .bar { display: grid; grid-template-columns: 3.2em 1fr 3em; align-items: center; gap: 8px; font-weight: 800; color: var(--navy); }
+    .track { height: 12px; background: #EEE6D2; border-radius: 99px; overflow: hidden; }
+    .track i { display: block; height: 100%; background: var(--gold); border-radius: 99px; transition: width .4s; }
+    .family .done { margin-top: 10px; font-weight: 800; color: #2E7D4F; }
+    a.card .stamps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0 4px; }
+    .stamp { text-align: center; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .stamp b {
+      display: grid; place-items: center; margin: 0 auto 2px; width: 30px; height: 30px; border-radius: 50%;
+      border: 2px dashed var(--line); font-size: 1rem; background: #fff;
+    }
+    .stamp.on b { border: 2px solid var(--gold); background: #FFF3D6; }
+    .stamp.today { color: var(--navy); }
+    .stamp.today b { border-color: var(--navy); }
+    .todo { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+    .todo li { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; padding: 8px 10px; border-radius: 10px; background: #F4F6F9; }
+    .todo li.ok { background: #E7F4EC; color: #2E7D4F; }
+    .todo li.wait { background: #FFF8E8; color: #8A6A1F; }
+    .week-note { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
     footer {
       text-align: center;
       color: var(--muted);
@@ -89,18 +117,68 @@
 </head>
 <body>
   <header class="app">
-    <div class="kicker">영어 단어</div>
-    <h1>단어 시험</h1>
-    <p>누구의 시험인지 골라 보세요.</p>
+    <div class="kicker">우리 집 공부</div>
+    <h1>오늘의 대시보드</h1>
+    <p id="today">이름을 눌러 들어가요.</p>
   </header>
   <div class="wrap">
-    <div class="list">
+    <div class="family" id="family" hidden></div>
+    <div class="kids list">
 __CARDS__
     </div>
-    <p style="text-align:center;margin-top:22px;">
-      <a href="credits.html" style="color:#1E3A5F;font-weight:700;text-decoration:none;">💎 크레딧 장부 보기</a>
-    </p>
     <footer>아이콘: Twemoji (CC-BY 4.0)</footer>
   </div>
+  <script type="module">
+  import { apiBase } from "./assets/app.js";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const DOW = "월화수목금토일";
+
+  function render(d) {
+    const md = (x) => Number(x.slice(5, 7)) + "/" + Number(x.slice(8));
+    $("today").textContent = md(d.day) + " (" + DOW[d.weekDays.indexOf(d.day)] + ") · 이번 주 " + md(d.weekDays[0]) + "~" + md(d.weekDays[6]);
+    // 가족 목표
+    const fam = $("family");
+    fam.hidden = false;
+    fam.innerHTML = '<h2>🏠 가족 목표</h2><div class="sub">이번 주 모두 오늘의 복습 ' + d.need + '일 → 모두 +' + d.family.bonus + ' 크레딧</div>' +
+      '<div class="bars">' + d.kids.map((k) => {
+        const n = Math.min(k.reviewDays.length, d.need);
+        return '<div class="bar"><span>' + esc(k.name) + '</span><div class="track"><i style="width:' + (n / d.need * 100) + '%"></i></div><span>' + n + '/' + d.need + '</span></div>';
+      }).join("") + '</div>' +
+      (d.family.done ? '<div class="done">🎉 이번 주 가족 목표 달성! 모두 +' + d.family.bonus + '</div>'
+        : '<div class="sub" style="margin-top:8px">서로 "오늘 복습했어?" 하고 챙겨 주세요 💪</div>');
+    // 아이 카드
+    for (const k of d.kids) {
+      const card = document.querySelector('[data-kid="' + k.slug + '"] .dash');
+      if (!card) continue;
+      const stamps = d.weekDays.map((day, i) => {
+        const on = k.reviewDays.includes(day);
+        return '<div class="stamp' + (on ? " on" : "") + (day === d.day ? " today" : "") + '"><b>' + (on ? "⭐" : "") + "</b>" + DOW[i] + "</div>";
+      }).join("");
+      const rv = k.review.total === 0 ? ["오늘의 복습", "없음", "ok"]
+        : k.review.done >= k.review.total ? ["오늘의 복습", "✅ 완료", "ok"] : ["오늘의 복습", k.review.done + "/" + k.review.total, ""];
+      const tests = k.slotsLeft === 0 ? ["크레딧 받는 시험", "✅ 오늘 다 함", "ok"] : ["크레딧 받는 시험", k.slotsLeft + "개 남음", ""];
+      const life = k.life === "ok" ? ["생활 체크", "✅ 확인됨", "ok"] : k.life === "pending" ? ["생활 체크", "⏳ 확인 기다림", "wait"] : ["생활 체크", "아직 안 보냄", ""];
+      card.innerHTML = '<div class="week-note">이번 주 복습 도장 ' + k.reviewDays.length + "개" + (k.weekly ? " · 주간 보너스 받음 🎁" : "") + "</div>" +
+        '<div class="stamps">' + stamps + "</div>" +
+        '<ul class="todo">' + [rv, tests, life].map(([a, b, c]) => '<li class="' + c + '"><span>' + a + "</span><span>" + b + "</span></li>").join("") + "</ul>";
+    }
+  }
+
+  let busy = false;
+  async function load() {
+    if (busy) return;
+    busy = true;
+    try {
+      const res = await fetch((await apiBase()) + "/api/dashboard", { cache: "no-store" });
+      const body = await res.json();
+      if (body.ok) render(body.dashboard);
+    } catch (err) { /* 연결이 안 되면 이름 카드만 보인다 */ }
+    busy = false;
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(); });
+  window.addEventListener("pageshow", load);
+  setInterval(() => { if (document.visibilityState === "visible") load(); }, 30000);
+  </script>
 </body>
 </html>

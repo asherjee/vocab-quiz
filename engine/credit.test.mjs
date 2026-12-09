@@ -295,3 +295,26 @@ test("날짜별 요약: 시험·생활·조정·사용 나눠 합계", () => {
     ["2026-12-09", 8, -10, 0, 0, -2],
   ]);
 });
+
+test("가족 목표: 둘 다 이번 주 복습 5일이면 각자 +5, 한 번만", () => {
+  let entries = [];
+  const week = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"];
+  for (const day of week) entries = rec(entries, { name: "Ian", round: "오늘의 복습", firstScore: 25, total: 25, day }).entries;
+  for (const day of week.slice(0, 4)) entries = rec(entries, { name: "Joy", round: "오늘의 복습", firstScore: 30, total: 30, day }).entries;
+  assert.deepEqual(C.familyBonusDue(entries, config, "2026-12-11"), []); // Joy 는 4일
+  entries = rec(entries, { name: "Joy", round: "오늘의 복습", firstScore: 30, total: 30, day: "2026-12-12" }).entries;
+  assert.deepEqual(C.familyBonusDue(entries, config, "2026-12-12"), ["Joy", "Ian"]);
+  entries = entries.concat(C.familyBonusEntry("Joy", "2026-12-12"), C.familyBonusEntry("Ian", "2026-12-12"));
+  assert.deepEqual(C.familyBonusDue(entries, config, "2026-12-13"), []);
+  // 대시보드: 잔액 없이 노력만
+  const d = C.dashboard(entries, config, "2026-12-12");
+  assert.equal(d.weekDays.length, 7);
+  assert.equal(d.family.done, true);
+  assert.deepEqual(d.kids.map((k) => k.reviewDays.length), [5, 5]);
+  assert.equal("balance" in d.kids[0], false);
+});
+
+test("크리스티나 질문 2개 이상 +2", () => {
+  const r = C.setLife([], config, { name: "Joy", day: DAY, today: DAY, values: { christina: "done", christina_q: true } });
+  assert.equal(r.total, 5);
+});
