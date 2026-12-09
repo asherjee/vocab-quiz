@@ -353,3 +353,13 @@ test("공개 시각: Joy 는 공개일 19:00 부터", () => {
   // Ian 은 시각 설정 없음 → 0시
   assert.equal(C.isReleased(config, config.rounds.find((r) => r.slug === "unit16"), "2026-12-11", "00:00"), true);
 });
+
+test("복습: 아직 안 푼 새 회차는 다음 날 복습에 안 나온다", () => {
+  const d35 = rec([], { name: "Joy", round: "DAY 35", firstScore: 30, total: 30, day: "2026-12-08" }).entries;
+  // DAY 36 을 12/9 에 안 풀었으면 12/10(목, 최신) 복습은 DAY 35
+  assert.equal(C.reviewRounds(config, "Joy", "2026-12-10", d35).map((r) => r.slug).join(), "day35");
+  assert.deepEqual(C.reviewParts(config, d35, "Joy", "2026-12-10")[0].rounds, ["day35"]);
+  // 풀었으면(통과 못 해도) DAY 36
+  const done = rec(d35, { name: "Joy", round: "DAY 36", firstScore: 10, total: 30, day: "2026-12-09" }).entries;
+  assert.equal(C.reviewRounds(config, "Joy", "2026-12-10", done).map((r) => r.slug).join(), "day36");
+});

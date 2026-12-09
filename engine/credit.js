@@ -216,18 +216,24 @@ export function isReleased(config, r, day, time = "23:59") {
 //   "old" = 그보다 예전 회차를 돌아가며 (최근 oldWindow 개 안에서, 최근 것부터 거꾸로)
 // 오늘 공개되는 회차는 시각과 상관없이 그날 복습에 넣지 않는다(하루 종일 같은 복습).
 // plan 이 없으면 예전 규칙: 최근 count 개 (오늘 나온 회차가 있으면 그 직전 1개만).
-export function reviewRounds(config, name, day) {
+// entries 를 주면 어제까지 시험을 본(또는 "이미 공부함" 표시된) 회차만 복습에 넣는다.
+// (공개됐어도 아직 안 푼 새 회차는 복습에 나오지 않는다. 예전부터 있던 회차(released 없음)는 본 것으로 친다.)
+function reviewable(entries, name, r, day) {
+  return r.released == null || !entries || roundTakenBefore(entries, name, r.shortLabel, day);
+}
+
+export function reviewRounds(config, name, day, entries) {
   const kid = (config.kids || []).find((k) => k.name === name) || {};
   const rv = kid.review || {};
   if (Array.isArray(rv.plan) && rv.plan.length === 7) {
-    const pool = kidRounds(config, name).filter((r) => r.released == null || r.released < day);
+    const pool = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(entries, name, r, day));
     if (!pool.length) return [];
     const t = Date.parse(`${day}T00:00:00Z`);
     const kind = rv.plan[new Date(t).getUTCDay()];
     const keep = rv.keep || 2; // "old" 에서 뺄 최근 회차 수
     if (kind === "previous" && pool.length > 1) return [pool[pool.length - 2]];
     if (kind === "old") {
-      const pick = oldPick(config, name, rv, day);
+      const pick = oldPick(config, name, rv, day, entries);
       if (pick) return [pick];
     }
     return [pool[pool.length - 1]];
@@ -243,13 +249,13 @@ export function reviewRounds(config, name, day) {
 
 // "old" 요일에 고를 회차: 예전 회차(최근 keep 개 제외, 최근 oldWindow 개 안) 중
 // 계획상 가장 오래전에 복습한 것 (같으면 더 예전 회차). 28일 전부터 계획을 되짚어 계산한다.
-function oldPick(config, name, rv, day) {
+function oldPick(config, name, rv, day, entries) {
   const all = kidRounds(config, name);
   const last = {};
   const t0 = Date.parse(`${day}T00:00:00Z`);
   for (let k = 28; k >= 0; k--) {
     const d = new Date(t0 - k * 86400000).toISOString().slice(0, 10);
-    const pool = all.filter((r) => r.released == null || r.released < d);
+    const pool = all.filter((r) => (r.released == null || r.released < d) && reviewable(entries, name, r, d));
     if (!pool.length) continue;
     const kind = rv.plan[new Date(d + "T00:00:00Z").getUTCDay()];
     let r = pool[pool.length - 1];
@@ -273,7 +279,7 @@ export function reviewParts(config, entries, name, day) {
     if (override.parts.length === 1) return [{ label: REVIEW_LABEL, rounds: override.parts[0] }];
     return override.parts.map((rounds, i) => ({ label: `${REVIEW_LABEL} ${"ABCDEFGH"[i]}`, rounds }));
   }
-  const rounds = reviewRounds(config, name, day).map((r) => r.slug);
+  const rounds = reviewRounds(config, name, day, entries).map((r) => r.slug);
   return rounds.length ? [{ label: REVIEW_LABEL, rounds }] : [];
 }
 
