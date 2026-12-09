@@ -215,7 +215,12 @@
       "korean": "두꺼운",
       "card_korean": "두꺼운",
       "part-of-speech": "adj.",
-      "emoji": "📚"
+      "emoji": "📚",
+      "example": {
+        "en": "Please give me a thick book with many colorful pictures.",
+        "ko": "그림이 많은 두꺼운 책을 주세요.",
+        "answer": "thick"
+      }
     },
     {
       "no": 527,
@@ -223,7 +228,12 @@
       "korean": "실수, 잘못",
       "card_korean": "실수, 잘못",
       "part-of-speech": "n.",
-      "emoji": "❌"
+      "emoji": "❌",
+      "example": {
+        "en": "I made a mistake in the last problem on the test.",
+        "ko": "나는 시험 마지막 문제에서 실수를 했다.",
+        "answer": "mistake"
+      }
     },
     {
       "no": 528,
@@ -231,7 +241,12 @@
       "korean": "영수증",
       "card_korean": "영수증",
       "part-of-speech": "n.",
-      "emoji": "🧾"
+      "emoji": "🧾",
+      "example": {
+        "en": "Please keep the receipt after you buy the school book.",
+        "ko": "학교 책을 산 뒤에 영수증을 보관하세요.",
+        "answer": "receipt"
+      }
     },
     {
       "no": 529,
@@ -239,7 +254,12 @@
       "korean": "소책자, 브로슈어",
       "card_korean": "소책자, 브로슈어",
       "part-of-speech": "n.",
-      "emoji": "📰"
+      "emoji": "📰",
+      "example": {
+        "en": "The travel brochure shows photos of a quiet beach.",
+        "ko": "여행 소책자에는 조용한 해변 사진이 나와 있다.",
+        "answer": "brochure"
+      }
     },
     {
       "no": 530,
@@ -247,7 +267,12 @@
       "korean": "먹이, 사냥감",
       "card_korean": "먹이, 사냥감",
       "part-of-speech": "n.",
-      "emoji": "🐭"
+      "emoji": "🐭",
+      "example": {
+        "en": "The owl looks for prey in the field at night.",
+        "ko": "올빼미는 밤에 들판에서 먹이를 찾는다.",
+        "answer": "prey"
+      }
     },
     {
       "no": 531,
@@ -255,7 +280,12 @@
       "korean": "회사 / 친구들, 동료",
       "card_korean": "회사; 친구들, 동료",
       "part-of-speech": "n.",
-      "emoji": "🏢"
+      "emoji": "🏢",
+      "example": {
+        "en": "My uncle works at a company that makes bicycles.",
+        "ko": "삼촌은 자전거를 만드는 회사에서 일하신다.",
+        "answer": "company"
+      }
     },
     {
       "no": 532,
@@ -263,7 +293,12 @@
       "korean": "왕국",
       "card_korean": "왕국",
       "part-of-speech": "n.",
-      "emoji": "🏰"
+      "emoji": "🏰",
+      "example": {
+        "en": "The story is about a small kingdom in the mountains.",
+        "ko": "그 이야기는 산속에 있는 작은 왕국에 관한 것이다.",
+        "answer": "kingdom"
+      }
     },
     {
       "no": 533,
@@ -271,7 +306,12 @@
       "korean": "보호하는",
       "card_korean": "보호하는",
       "part-of-speech": "adj.",
-      "emoji": "🛡️"
+      "emoji": "🛡️",
+      "example": {
+        "en": "The protective case keeps my phone safe in my bag.",
+        "ko": "보호하는 케이스가 가방 속 휴대폰을 안전하게 지켜 준다.",
+        "answer": "protective"
+      }
     },
     {
       "no": 534,
@@ -279,7 +319,12 @@
       "korean": "가까운, 근처의",
       "card_korean": "가까운, 근처의",
       "part-of-speech": "adj.",
-      "emoji": "📍"
+      "emoji": "📍",
+      "example": {
+        "en": "There is a nearby park where we play soccer after school.",
+        "ko": "방과 후에 축구를 하는 가까운 공원이 있다.",
+        "answer": "nearby"
+      }
     },
     {
       "no": 535,
@@ -287,7 +332,12 @@
       "korean": "잠수함",
       "card_korean": "잠수함",
       "part-of-speech": "n.",
-      "emoji": "🌊"
+      "emoji": "🌊",
+      "example": {
+        "en": "A submarine can travel deep under the wide blue sea.",
+        "ko": "잠수함은 넓고 푸른 바다 깊은 곳을 여행할 수 있다.",
+        "answer": "submarine"
+      }
     },
     {
       "no": 536,
@@ -295,7 +345,12 @@
       "korean": "힘든, 어려운 / 강한, 굳센",
       "card_korean": "힘든, 어려운; 강한, 굳센",
       "part-of-speech": "adj.",
-      "emoji": "🏋️"
+      "emoji": "🏋️",
+      "example": {
+        "en": "This math problem is tough, but I will try my best.",
+        "ko": "이 수학 문제는 힘들지만 나는 최선을 다할 것이다.",
+        "answer": "tough"
+      }
     },
     {
       "no": 537,
@@ -303,7 +358,12 @@
       "korean": "방송하다",
       "card_korean": "방송하다",
       "part-of-speech": "v.",
-      "emoji": "📺"
+      "emoji": "📺",
+      "example": {
+        "en": "They will broadcast the school play on Friday evening.",
+        "ko": "그들은 금요일 저녁에 학교 연극을 방송할 것이다.",
+        "answer": "broadcast"
+      }
     },
     {
       "no": 538,
@@ -311,7 +371,12 @@
       "korean": "변형시키다",
       "card_korean": "변형시키다",
       "part-of-speech": "v.",
-      "emoji": "🦋"
+      "emoji": "🦋",
+      "example": {
+        "en": "A little paint can transform this old chair into something new.",
+        "ko": "페인트 조금이면 이 낡은 의자를 새것처럼 변형시킬 수 있다.",
+        "answer": "transform"
+      }
     },
     {
       "no": 539,
@@ -319,7 +384,12 @@
       "korean": "청중, 관중",
       "card_korean": "청중, 관중",
       "part-of-speech": "n.",
-      "emoji": "👏"
+      "emoji": "👏",
+      "example": {
+        "en": "The audience clapped after the school play ended last night.",
+        "ko": "어젯밤 학교 연극이 끝난 뒤에 관중이 박수를 쳤다.",
+        "answer": "audience"
+      }
     },
     {
       "no": 540,
@@ -327,7 +397,12 @@
       "korean": "생존하다, 살아남다",
       "card_korean": "생존하다, 살아남다",
       "part-of-speech": "v.",
-      "emoji": "🌵"
+      "emoji": "🌵",
+      "example": {
+        "en": "Plants cannot survive without water, light, and clean air.",
+        "ko": "식물은 물과 빛과 깨끗한 공기 없이는 살아남을 수 없다.",
+        "answer": "survive"
+      }
     },
     {
       "no": 541,
@@ -335,7 +410,12 @@
       "korean": "(아이들이 모여) 함께 자며 놀기, 밤샘 파티",
       "card_korean": "(아이들이 모여) 함께 자며 놀기, 밤샘 파티",
       "part-of-speech": "n.",
-      "emoji": "🛌"
+      "emoji": "🛌",
+      "example": {
+        "en": "I will have a sleepover at my best friend's house Friday.",
+        "ko": "금요일에 가장 친한 친구 집에서 함께 자며 놀 것이다.",
+        "answer": "sleepover"
+      }
     },
     {
       "no": 542,
@@ -343,7 +423,12 @@
       "korean": "논쟁하다, 말다툼하다",
       "card_korean": "논쟁하다, 말다툼하다",
       "part-of-speech": "v.",
-      "emoji": "🗣️"
+      "emoji": "🗣️",
+      "example": {
+        "en": "Please do not argue about such a small and silly thing.",
+        "ko": "그렇게 작고 시시한 일로 말다툼하지 마세요.",
+        "answer": "argue"
+      }
     },
     {
       "no": 543,
@@ -351,7 +436,12 @@
       "korean": "이상한 / 홀수의",
       "card_korean": "이상한; 홀수의",
       "part-of-speech": "adj.",
-      "emoji": "🤪"
+      "emoji": "🤪",
+      "example": {
+        "en": "That odd sound came from the kitchen fridge last night.",
+        "ko": "어젯밤 그 이상한 소리는 부엌 냉장고에서 났다.",
+        "answer": "odd"
+      }
     },
     {
       "no": 544,
@@ -359,7 +449,12 @@
       "korean": "가치",
       "card_korean": "가치",
       "part-of-speech": "n.",
-      "emoji": "💎"
+      "emoji": "💎",
+      "example": {
+        "en": "We should know the value of clean water and fresh air.",
+        "ko": "우리는 깨끗한 물과 신선한 공기의 가치를 알아야 한다.",
+        "answer": "value"
+      }
     },
     {
       "no": 545,
@@ -367,7 +462,12 @@
       "korean": "준비하다",
       "card_korean": "준비하다",
       "part-of-speech": "v.",
-      "emoji": "🎒"
+      "emoji": "🎒",
+      "example": {
+        "en": "I prepare my school bag before I go to bed.",
+        "ko": "나는 잠자리에 들기 전에 책가방을 준비한다.",
+        "answer": "prepare"
+      }
     },
     {
       "no": 546,
@@ -375,7 +475,12 @@
       "korean": "재미있는, 유쾌한",
       "card_korean": "재미있는, 유쾌한",
       "part-of-speech": "adj.",
-      "emoji": "🎭"
+      "emoji": "🎭",
+      "example": {
+        "en": "The puppet show was entertaining for every child in the hall.",
+        "ko": "인형극은 홀에 있는 모든 아이에게 재미있었다.",
+        "answer": "entertaining"
+      }
     },
     {
       "no": 547,
@@ -383,7 +488,12 @@
       "korean": "제안하다 / 청혼하다",
       "card_korean": "제안하다; 청혼하다",
       "part-of-speech": "v.",
-      "emoji": "💍"
+      "emoji": "💍",
+      "example": {
+        "en": "I propose a picnic in the park this Sunday afternoon.",
+        "ko": "나는 이번 일요일 오후에 공원에서 소풍하자고 제안한다.",
+        "answer": "propose"
+      }
     },
     {
       "no": 548,
@@ -391,7 +501,12 @@
       "korean": "사회, 집단",
       "card_korean": "사회, 집단",
       "part-of-speech": "n.",
-      "emoji": "🏙️"
+      "emoji": "🏙️",
+      "example": {
+        "en": "People in a society need to help one another every day.",
+        "ko": "사회의 사람들은 날마다 서로를 도울 필요가 있다.",
+        "answer": "society"
+      }
     },
     {
       "no": 549,
@@ -399,7 +514,12 @@
       "korean": "비용",
       "card_korean": "비용",
       "part-of-speech": "n.",
-      "emoji": "💸"
+      "emoji": "💸",
+      "example": {
+        "en": "The school trip was fun, but the expense was a little high.",
+        "ko": "수학여행은 재미있었지만 비용이 조금 높았다.",
+        "answer": "expense"
+      }
     },
     {
       "no": 550,
@@ -407,7 +527,12 @@
       "korean": "상황",
       "card_korean": "상황",
       "part-of-speech": "n.",
-      "emoji": "🚦"
+      "emoji": "🚦",
+      "example": {
+        "en": "Please stay calm in a difficult situation at school.",
+        "ko": "학교에서 어려운 상황이 와도 침착하세요.",
+        "answer": "situation"
+      }
     }
   ]
 }

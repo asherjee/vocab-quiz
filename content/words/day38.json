@@ -255,7 +255,12 @@
       "korean": "폭탄 / 폭격하다",
       "card_korean": "폭탄 / 폭격하다",
       "part-of-speech": "n./v.",
-      "emoji": "💣"
+      "emoji": "💣",
+      "example": {
+        "en": "Bombs started to fall on the battleground.",
+        "ko": "폭탄들이 전쟁터에 떨어지기 시작했다.",
+        "answer": "Bombs"
+      }
     },
     {
       "no": 1112,
@@ -263,7 +268,12 @@
       "korean": "총, 대포",
       "card_korean": "총, 대포",
       "part-of-speech": "n.",
-      "emoji": "🔫"
+      "emoji": "🔫",
+      "example": {
+        "en": "The sound of guns signaled the beginning of the war.",
+        "ko": "총소리가 전쟁의 시작을 알렸다.",
+        "answer": "guns"
+      }
     },
     {
       "no": 1113,
@@ -271,7 +281,12 @@
       "korean": "화살",
       "card_korean": "화살",
       "part-of-speech": "n.",
-      "emoji": "🏹"
+      "emoji": "🏹",
+      "example": {
+        "en": "Around 200 B.C., the emperor Qin Shi Huang conquered China using arrows.",
+        "ko": "기원전 200년경에, 진시황제가 화살을 사용해 중국을 정복했다.",
+        "answer": "arrows"
+      }
     },
     {
       "no": 1114,
@@ -279,7 +294,12 @@
       "korean": "총알",
       "card_korean": "총알",
       "part-of-speech": "n.",
-      "emoji": "🎯"
+      "emoji": "🎯",
+      "example": {
+        "en": "James was killed by a bullet in the war.",
+        "ko": "James는 전쟁에서 총알에 맞아 전사했다.",
+        "answer": "bullet"
+      }
     },
     {
       "no": 1115,
@@ -287,7 +307,12 @@
       "korean": "기, 깃발 / (중요한 정보에) 표시하다",
       "card_korean": "기, 깃발 / (중요한 정보에) 표시하다",
       "part-of-speech": "n./v.",
-      "emoji": "🚩"
+      "emoji": "🚩",
+      "example": {
+        "en": "The blue color in Rwanda's national flag symbolizes peace.",
+        "ko": "르완다",
+        "answer": "flag"
+      }
     },
     {
       "no": 1116,
@@ -295,7 +320,12 @@
       "korean": "위험 / 위태롭게 하다",
       "card_korean": "위험 / 위태롭게 하다",
       "part-of-speech": "n./v.",
-      "emoji": "⚠️"
+      "emoji": "⚠️",
+      "example": {
+        "en": "The general used a clever strategy to reduce risks during the battle.",
+        "ko": "장군은 전투 중에 위험을 줄이기 위해 현명한 전략을 썼다.",
+        "answer": "risks"
+      }
     },
     {
       "no": 1117,
@@ -303,7 +333,12 @@
       "korean": "군의, 군사의 / 군대, 군인들",
       "card_korean": "군의, 군사의 / 군대, 군인들",
       "part-of-speech": "adj./n.",
-      "emoji": "🪖"
+      "emoji": "🪖",
+      "example": {
+        "en": "A Hungarian military patrol was caught by a big snowstorm in the Alps.",
+        "ko": "헝가리 군의 정찰대가 알프스에서 거센 눈보라에 갇혔다.",
+        "answer": "military"
+      }
     },
     {
       "no": 1118,
@@ -311,7 +346,12 @@
       "korean": "무장시키다, 무장하다 / 팔",
       "card_korean": "무장시키다, 무장하다 / 팔",
       "part-of-speech": "v./n.",
-      "emoji": "🛡️"
+      "emoji": "🛡️",
+      "example": {
+        "en": "The soldiers were armed with their weapons.",
+        "ko": "군인들이 그들의 무기로 무장되었다.",
+        "answer": "armed"
+      }
     },
     {
       "no": 1119,
@@ -319,7 +359,12 @@
       "korean": "죽음, 사망, 종말",
       "card_korean": "죽음, 사망, 종말",
       "part-of-speech": "n.",
-      "emoji": "💀"
+      "emoji": "💀",
+      "example": {
+        "en": "Wars result in death and destruction.",
+        "ko": "전쟁은 죽음과 파괴를 초래한다.",
+        "answer": "death"
+      }
     },
     {
       "no": 1120,
@@ -327,7 +372,12 @@
       "korean": "무덤, 묘 / 심각한, 중대한",
       "card_korean": "무덤, 묘 / 심각한, 중대한",
       "part-of-speech": "n./adj.",
-      "emoji": "🪦"
+      "emoji": "🪦",
+      "example": {
+        "en": "Dead warriors were buried in graves in the cemetery.",
+        "ko": "죽은 전사들은 공동묘지의 무덤에 묻혔다.",
+        "answer": "graves"
+      }
     },
     {
       "no": 1121,
@@ -335,7 +385,12 @@
       "korean": "증오, 혐오 / 증오하다, 혐오하다",
       "card_korean": "증오, 혐오 / 증오하다, 혐오하다",
       "part-of-speech": "n./v.",
-      "emoji": "😠"
+      "emoji": "😠",
+      "example": {
+        "en": "Hate between countries often causes conflicts or wars.",
+        "ko": "국가들 사이의 증오는 종종 갈등이나 전쟁을 일으킨다.",
+        "answer": "Hate"
+      }
     },
     {
       "no": 1122,
@@ -343,7 +398,12 @@
       "korean": "죽이다, 없애다",
       "card_korean": "죽이다, 없애다",
       "part-of-speech": "v.",
-      "emoji": "☠️"
+      "emoji": "☠️",
+      "example": {
+        "en": "Many people were killed during the war.",
+        "ko": "전쟁 중에 많은 사람들이 죽임을 당했다.",
+        "answer": "killed"
+      }
     },
     {
       "no": 1123,
@@ -351,7 +411,12 @@
       "korean": "숨다, 잠복하다, 가리다",
       "card_korean": "숨다, 잠복하다, 가리다",
       "part-of-speech": "v.",
-      "emoji": "🙈"
+      "emoji": "🙈",
+      "example": {
+        "en": "The army hid in the forests to make a surprise attack.",
+        "ko": "군대가 기습 공격을 하기 위해 숲에 숨었다.",
+        "answer": "hid"
+      }
     },
     {
       "no": 1124,
@@ -359,7 +424,12 @@
       "korean": "경고하다, 주의를 주다",
       "card_korean": "경고하다, 주의를 주다",
       "part-of-speech": "v.",
-      "emoji": "📢"
+      "emoji": "📢",
+      "example": {
+        "en": "Some military experts warn about World War III.",
+        "ko": "일부 군사 전문가들은 제3차 세계대전에 대해 경고한다..",
+        "answer": "warn"
+      }
     },
     {
       "no": 1125,
@@ -367,7 +437,12 @@
       "korean": "정적, 고요함, 침묵",
       "card_korean": "정적, 고요함, 침묵",
       "part-of-speech": "n.",
-      "emoji": "🤫"
+      "emoji": "🤫",
+      "example": {
+        "en": "There was a long silence after the teacher asked the question.",
+        "ko": "선생님이 질문을 한 뒤 긴 침묵이 흘렀다.",
+        "answer": "silence"
+      }
     },
     {
       "no": 1126,
@@ -375,7 +450,12 @@
       "korean": "계속되다, 계속하다",
       "card_korean": "계속되다, 계속하다",
       "part-of-speech": "v.",
-      "emoji": "▶️"
+      "emoji": "▶️",
+      "example": {
+        "en": "The rain will continue until Sunday.",
+        "ko": "비는 일요일까지 계속될 것이다.",
+        "answer": "continue"
+      }
     },
     {
       "no": 1127,
@@ -383,7 +463,12 @@
       "korean": "살아남다, 생존하다",
       "card_korean": "살아남다, 생존하다",
       "part-of-speech": "v.",
-      "emoji": "🧗"
+      "emoji": "🧗",
+      "example": {
+        "en": "Camels can survive for days without water.",
+        "ko": "낙타는 물 없이 며칠 동안 살아남을 수 있다.",
+        "answer": "survive"
+      }
     },
     {
       "no": 1128,
@@ -391,7 +476,12 @@
       "korean": "나누다, 분할하다, 분배하다, 할당하다",
       "card_korean": "나누다, 분할하다, 분배하다, 할당하다",
       "part-of-speech": "v.",
-      "emoji": "➗"
+      "emoji": "➗",
+      "example": {
+        "en": "Please divide the pizza into eight pieces.",
+        "ko": "피자를 여덟 조각으로 나눠 주세요.",
+        "answer": "divide"
+      }
     },
     {
       "no": 1129,
@@ -399,7 +489,12 @@
       "korean": "군대, 군사력, 폭력 / 강요하다",
       "card_korean": "군대, 군사력, 폭력 / 강요하다",
       "part-of-speech": "n./v.",
-      "emoji": "💪"
+      "emoji": "💪",
+      "example": {
+        "en": "The country sent a large military force to the border.",
+        "ko": "그 나라는 국경으로 큰 군대를 보냈다.",
+        "answer": "force"
+      }
     },
     {
       "no": 1130,
@@ -407,7 +502,12 @@
       "korean": "잠시 동안, 잠깐",
       "card_korean": "잠시 동안, 잠깐",
       "part-of-speech": "phr.",
-      "emoji": "☕"
+      "emoji": "☕",
+      "example": {
+        "en": "Let's take a break for a while.",
+        "ko": "잠시 동안 쉬자.",
+        "answer": "for a while"
+      }
     },
     {
       "no": 1131,
@@ -415,7 +515,12 @@
       "korean": "(폭탄이) 폭발하다, 폭발시키다",
       "card_korean": "(폭탄이) 폭발하다, 폭발시키다",
       "part-of-speech": "v.",
-      "emoji": "💥"
+      "emoji": "💥",
+      "example": {
+        "en": "Hundreds of bombs exploded on the battleground.",
+        "ko": "수백 개의 폭탄들이 전장에서 폭발했다.",
+        "answer": "exploded"
+      }
     },
     {
       "no": 1132,
@@ -423,7 +528,12 @@
       "korean": "구조하다 / 구조",
       "card_korean": "구조하다 / 구조",
       "part-of-speech": "v./n.",
-      "emoji": "🚁"
+      "emoji": "🚁",
+      "example": {
+        "en": "Every soldier was rescued before the helicopter exploded.",
+        "ko": "모든 군인이 헬리콥터가 폭발하기 전에 구조되었다",
+        "answer": "rescued"
+      }
     },
     {
       "no": 1133,
@@ -431,7 +541,12 @@
       "korean": "익사하다, 잠기게 하다",
       "card_korean": "익사하다, 잠기게 하다",
       "part-of-speech": "v.",
-      "emoji": "🌊"
+      "emoji": "🌊",
+      "example": {
+        "en": "The warship was turned over, so lots of soldiers drowned.",
+        "ko": "군함이 뒤집혀서, 많은 군인들이 익사했다.",
+        "answer": "drowned"
+      }
     },
     {
       "no": 1134,
@@ -439,7 +554,12 @@
       "korean": "후퇴하다, 철수하다 / 후퇴, 철수",
       "card_korean": "후퇴하다, 철수하다 / 후퇴, 철수",
       "part-of-speech": "v./n.",
-      "emoji": "🔙"
+      "emoji": "🔙",
+      "example": {
+        "en": "The enemies were forced to retreat.",
+        "ko": "적군들은 후퇴할 수밖에 없었다.",
+        "answer": "retreat"
+      }
     },
     {
       "no": 1135,
@@ -447,7 +567,12 @@
       "korean": "외부의, 밖의",
       "card_korean": "외부의, 밖의",
       "part-of-speech": "adj.",
-      "emoji": "📤"
+      "emoji": "📤",
+      "example": {
+        "en": "The country has suffered several attacks from external forces.",
+        "ko": "국가가 외부 세력들로부터 몇 차례 공격을 받았다.",
+        "answer": "external"
+      }
     },
     {
       "no": 1136,
@@ -455,7 +580,12 @@
       "korean": "정복하다, 극복하다",
       "card_korean": "정복하다, 극복하다",
       "part-of-speech": "v.",
-      "emoji": "🏴"
+      "emoji": "🏴",
+      "example": {
+        "en": "Korea was once conquered by Japan in the Joseon period.",
+        "ko": "한국은 조선 시대에 일본에 의해 한때 정복되었다.",
+        "answer": "conquered"
+      }
     },
     {
       "no": 1137,
@@ -463,7 +593,12 @@
       "korean": "투쟁하다, 싸우다 / 투쟁",
       "card_korean": "투쟁하다, 싸우다 / 투쟁",
       "part-of-speech": "v./n.",
-      "emoji": "🤼"
+      "emoji": "🤼",
+      "example": {
+        "en": "DAY 38 Hong Kong is struggling for independence from China.",
+        "ko": "홍콩은 중국으로부터의 독립을 위해 투쟁하고 있다.",
+        "answer": "struggling"
+      }
     },
     {
       "no": 1138,
@@ -471,7 +606,12 @@
       "korean": "치료, 처치, 대우, 처리",
       "card_korean": "치료, 처치, 대우, 처리",
       "part-of-speech": "n.",
-      "emoji": "🩹"
+      "emoji": "🩹",
+      "example": {
+        "en": "The wounded naval officer received treatment from the medical team.",
+        "ko": "부상을 입은 해군 장교는 의료팀으로부터 치료를 받았다.",
+        "answer": "treatment"
+      }
     },
     {
       "no": 1139,
@@ -479,7 +619,12 @@
       "korean": "~에 속하다",
       "card_korean": "~에 속하다",
       "part-of-speech": "phr.",
-      "emoji": "🧩"
+      "emoji": "🧩",
+      "example": {
+        "en": "France and Germany belong to the European Continent.",
+        "ko": "프랑스와 독일은 유럽 대륙에 속한다.",
+        "answer": "belong to"
+      }
     },
     {
       "no": 1140,
@@ -487,7 +632,12 @@
       "korean": "(전쟁·질병 등이) 발발하다, 일어나다",
       "card_korean": "(전쟁·질병 등이) 발발하다, 일어나다",
       "part-of-speech": "phr.",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "example": {
+        "en": "World War I broke out in 1914.",
+        "ko": "제1차 세계대전은 1914년에 발발했다.",
+        "answer": "broke out"
+      }
     }
   ]
 }

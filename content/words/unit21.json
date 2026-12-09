@@ -215,7 +215,12 @@
       "korean": "가능성",
       "card_korean": "가능성",
       "part-of-speech": "n.",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "example": {
+        "en": "There is a good chance of rain this afternoon.",
+        "ko": "오늘 오후에 비가 올 가능성이 크다.",
+        "answer": "chance"
+      }
     },
     {
       "no": 502,
@@ -223,7 +228,12 @@
       "korean": "12개",
       "card_korean": "12개",
       "part-of-speech": "n.",
-      "emoji": "🥚"
+      "emoji": "🥚",
+      "example": {
+        "en": "Mom bought a dozen eggs at the market this morning.",
+        "ko": "엄마는 오늘 아침 시장에서 달걀 열두 개를 샀다.",
+        "answer": "dozen"
+      }
     },
     {
       "no": 503,
@@ -231,7 +241,12 @@
       "korean": "총명한, 똑똑한",
       "card_korean": "총명한, 똑똑한",
       "part-of-speech": "adj.",
-      "emoji": "🧠"
+      "emoji": "🧠",
+      "example": {
+        "en": "The intelligent student solved the hard puzzle very quickly.",
+        "ko": "그 총명한 학생은 어려운 퍼즐을 아주 빨리 풀었다.",
+        "answer": "intelligent"
+      }
     },
     {
       "no": 504,
@@ -239,7 +254,12 @@
       "korean": "승객",
       "card_korean": "승객",
       "part-of-speech": "n.",
-      "emoji": "🚌"
+      "emoji": "🚌",
+      "example": {
+        "en": "Each passenger on the train found a seat by the window.",
+        "ko": "기차의 승객마다 창가 자리를 찾았다.",
+        "answer": "passenger"
+      }
     },
     {
       "no": 505,
@@ -247,7 +267,12 @@
       "korean": "주제, 화제",
       "card_korean": "주제, 화제",
       "part-of-speech": "n.",
-      "emoji": "💭"
+      "emoji": "💭",
+      "example": {
+        "en": "Our topic today is the life cycle of a butterfly.",
+        "ko": "오늘 우리의 주제는 나비의 한살이다.",
+        "answer": "topic"
+      }
     },
     {
       "no": 506,
@@ -255,7 +280,12 @@
       "korean": "놀라게 하다",
       "card_korean": "놀라게 하다",
       "part-of-speech": "v.",
-      "emoji": "😲"
+      "emoji": "😲",
+      "example": {
+        "en": "Your magic tricks always amaze me at birthday parties.",
+        "ko": "네 마술 묘기는 생일 파티에서 언제나 나를 놀라게 한다.",
+        "answer": "amaze"
+      }
     },
     {
       "no": 507,
@@ -263,7 +293,12 @@
       "korean": "각도, 온도 / 학위",
       "card_korean": "각도, 온도; 학위",
       "part-of-speech": "n.",
-      "emoji": "🌡️"
+      "emoji": "🌡️",
+      "example": {
+        "en": "The temperature went up by one degree after lunch.",
+        "ko": "점심 후에 기온이 1도 올라갔다.",
+        "answer": "degree"
+      }
     },
     {
       "no": 508,
@@ -271,7 +306,12 @@
       "korean": "매력적인",
       "card_korean": "매력적인",
       "part-of-speech": "adj.",
-      "emoji": "😊"
+      "emoji": "😊",
+      "example": {
+        "en": "Her charming smile made the new student feel welcome.",
+        "ko": "그녀의 매력적인 미소는 전학생이 환영받는다고 느끼게 했다.",
+        "answer": "charming"
+      }
     },
     {
       "no": 509,
@@ -279,7 +319,12 @@
       "korean": "면밀하게, 자세히",
       "card_korean": "면밀하게, 자세히",
       "part-of-speech": "adv.",
-      "emoji": "🔍"
+      "emoji": "🔍",
+      "example": {
+        "en": "Please look closely at the picture and find the hidden cat.",
+        "ko": "그림을 자세히 보고 숨은 고양이를 찾으세요.",
+        "answer": "closely"
+      }
     },
     {
       "no": 510,
@@ -287,7 +332,12 @@
       "korean": "상대적인, 비교적인 / 친척",
       "card_korean": "상대적인, 비교적인; 친척",
       "part-of-speech": "adj./n.",
-      "emoji": "⚖️"
+      "emoji": "⚖️",
+      "example": {
+        "en": "Big and small are relative when we compare a cat and a tiger.",
+        "ko": "고양이와 호랑이를 비교하면 크고 작음은 상대적이다.",
+        "answer": "relative"
+      }
     },
     {
       "no": 511,
@@ -295,7 +345,12 @@
       "korean": "작가, 저자",
       "card_korean": "작가, 저자",
       "part-of-speech": "n.",
-      "emoji": "✍️"
+      "emoji": "✍️",
+      "example": {
+        "en": "The author of this book visited our school library.",
+        "ko": "이 책의 작가가 우리 학교 도서관을 방문했다.",
+        "answer": "author"
+      }
     },
     {
       "no": 512,
@@ -303,7 +358,12 @@
       "korean": "길, 오솔길",
       "card_korean": "길, 오솔길",
       "part-of-speech": "n.",
-      "emoji": "🛤️"
+      "emoji": "🛤️",
+      "example": {
+        "en": "We walked along a narrow path through the quiet woods.",
+        "ko": "우리는 조용한 숲속의 좁은 오솔길을 따라 걸었다.",
+        "answer": "path"
+      }
     },
     {
       "no": 513,
@@ -311,7 +371,12 @@
       "korean": "~ 옆에, 나란히",
       "card_korean": "~ 옆에, 나란히",
       "part-of-speech": "prep.",
-      "emoji": "👭"
+      "emoji": "👭",
+      "example": {
+        "en": "The little boat moved alongside the big ship in the harbor.",
+        "ko": "작은 배가 항구에서 큰 배 옆에 나란히 움직였다.",
+        "answer": "alongside"
+      }
     },
     {
       "no": 514,
@@ -319,7 +384,12 @@
       "korean": "마지막으로, 끝으로",
       "card_korean": "마지막으로, 끝으로",
       "part-of-speech": "adv.",
-      "emoji": "🏁"
+      "emoji": "🏁",
+      "example": {
+        "en": "Lastly, please write your name at the top of the page.",
+        "ko": "마지막으로, 종이 맨 위에 이름을 쓰세요.",
+        "answer": "Lastly"
+      }
     },
     {
       "no": 515,
@@ -327,7 +397,12 @@
       "korean": "발포, 발사",
       "card_korean": "발포, 발사",
       "part-of-speech": "n.",
-      "emoji": "🔫"
+      "emoji": "🔫",
+      "example": {
+        "en": "We heard a loud shot from the hunter in the forest.",
+        "ko": "우리는 숲에서 사냥꾼의 큰 총소리를 들었다.",
+        "answer": "shot"
+      }
     },
     {
       "no": 516,
@@ -335,7 +410,12 @@
       "korean": "화폭, 캔버스",
       "card_korean": "화폭, 캔버스",
       "part-of-speech": "n.",
-      "emoji": "🎨"
+      "emoji": "🎨",
+      "example": {
+        "en": "The artist painted a green tree on the white canvas.",
+        "ko": "화가는 하얀 캔버스에 초록 나무를 그렸다.",
+        "answer": "canvas"
+      }
     },
     {
       "no": 517,
@@ -343,7 +423,12 @@
       "korean": "비만의, 중량 초과의",
       "card_korean": "비만의, 중량 초과의",
       "part-of-speech": "adj.",
-      "emoji": "🍔"
+      "emoji": "🍔",
+      "example": {
+        "en": "The doctor said our cat is a little overweight after winter.",
+        "ko": "의사가 겨울이 지난 뒤 우리 고양이가 조금 비만이라고 했다.",
+        "answer": "overweight"
+      }
     },
     {
       "no": 518,
@@ -351,7 +436,12 @@
       "korean": "정확하게",
       "card_korean": "정확하게",
       "part-of-speech": "adv.",
-      "emoji": "🎯"
+      "emoji": "🎯",
+      "example": {
+        "en": "Please tell me exactly what the teacher said in class.",
+        "ko": "선생님이 수업에서 뭐라고 하셨는지 정확하게 말해 주세요.",
+        "answer": "exactly"
+      }
     },
     {
       "no": 519,
@@ -359,7 +449,12 @@
       "korean": "소비자",
       "card_korean": "소비자",
       "part-of-speech": "n.",
-      "emoji": "🛒"
+      "emoji": "🛒",
+      "example": {
+        "en": "A careful consumer reads the price before buying food.",
+        "ko": "신중한 소비자는 식품을 사기 전에 가격을 읽는다.",
+        "answer": "consumer"
+      }
     },
     {
       "no": 520,
@@ -367,7 +462,12 @@
       "korean": "지도자, 리더",
       "card_korean": "지도자, 리더",
       "part-of-speech": "n.",
-      "emoji": "🧑‍✈️"
+      "emoji": "🧑‍✈️",
+      "example": {
+        "en": "Our team leader helped us finish the project on time.",
+        "ko": "우리 팀 리더는 우리가 제시간에 과제를 마치도록 도왔다.",
+        "answer": "leader"
+      }
     },
     {
       "no": 521,
@@ -375,7 +475,12 @@
       "korean": "다루다, 대하다 / 치료하다 / 특별한 음식",
       "card_korean": "다루다, 대하다; 치료하다; 특별한 음식",
       "part-of-speech": "v./n.",
-      "emoji": "🩺"
+      "emoji": "🩺",
+      "example": {
+        "en": "Please treat every classmate with kindness and respect.",
+        "ko": "모든 반 친구를 친절과 존중으로 대하세요.",
+        "answer": "treat"
+      }
     },
     {
       "no": 522,
@@ -383,7 +488,12 @@
       "korean": "정확한",
       "card_korean": "정확한",
       "part-of-speech": "adj.",
-      "emoji": "📏"
+      "emoji": "📏",
+      "example": {
+        "en": "Please give a precise answer, not a long and unclear story.",
+        "ko": "길고 분명하지 않은 이야기가 아니라 정확한 답을 주세요.",
+        "answer": "precise"
+      }
     },
     {
       "no": 523,
@@ -391,7 +501,12 @@
       "korean": "~에도 불구하고",
       "card_korean": "~에도 불구하고",
       "part-of-speech": "prep.",
-      "emoji": "💪"
+      "emoji": "💪",
+      "example": {
+        "en": "We played soccer despite the light rain this afternoon.",
+        "ko": "가벼운 비가 왔음에도 불구하고 우리는 오후에 축구를 했다.",
+        "answer": "despite"
+      }
     },
     {
       "no": 524,
@@ -399,7 +514,12 @@
       "korean": "예상 밖의, 예기치 않은",
       "card_korean": "예상 밖의, 예기치 않은",
       "part-of-speech": "adj.",
-      "emoji": "🎁"
+      "emoji": "🎁",
+      "example": {
+        "en": "An unexpected visitor came to our classroom this morning.",
+        "ko": "오늘 아침 예상 밖의 손님이 우리 교실에 왔다.",
+        "answer": "unexpected"
+      }
     },
     {
       "no": 525,
@@ -407,7 +527,12 @@
       "korean": "끼워 넣다, 삽입하다",
       "card_korean": "끼워 넣다, 삽입하다",
       "part-of-speech": "v.",
-      "emoji": "🪙"
+      "emoji": "🪙",
+      "example": {
+        "en": "Please insert the card into the small slot on the machine.",
+        "ko": "기계의 작은 슬롯에 카드를 끼워 넣으세요.",
+        "answer": "insert"
+      }
     }
   ]
 }

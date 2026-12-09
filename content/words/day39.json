@@ -255,7 +255,12 @@
       "korean": "지식",
       "card_korean": "지식",
       "part-of-speech": "n.",
-      "emoji": "📚"
+      "emoji": "📚",
+      "example": {
+        "en": "If our knowledge is broad but shallow, it's like we really know nothing.",
+        "ko": "만약 우리의 지식이 넓지만 얕다면, 그것은 실제로는 우리가 아무것도 모르는 것과 같다.",
+        "answer": "knowledge"
+      }
     },
     {
       "no": 1142,
@@ -263,7 +268,12 @@
       "korean": "개념, 생각",
       "card_korean": "개념, 생각",
       "part-of-speech": "n.",
-      "emoji": "💡"
+      "emoji": "💡",
+      "example": {
+        "en": "The Diderot effect is the concept that purchasing a new item often causes more unplanned purchases.",
+        "ko": "디드로 효과는 새로운 물품을 구매하는 것이 종종 더 많은 계획되지 않은 구매를 야기한다는 개념이다.",
+        "answer": "concept"
+      }
     },
     {
       "no": 1143,
@@ -271,7 +281,12 @@
       "korean": "이론, 학설",
       "card_korean": "이론, 학설",
       "part-of-speech": "n.",
-      "emoji": "🧪"
+      "emoji": "🧪",
+      "example": {
+        "en": "Wormholes may be the things that exist only in theory.",
+        "ko": "웜홀은 이론에만 존재하는 것일 수 있다.",
+        "answer": "theory"
+      }
     },
     {
       "no": 1144,
@@ -279,7 +294,12 @@
       "korean": "방법, 방식, 체계, 절차",
       "card_korean": "방법, 방식, 체계, 절차",
       "part-of-speech": "n.",
-      "emoji": "🛠️"
+      "emoji": "🛠️",
+      "example": {
+        "en": "My parents have always thought about the best method to educate children.",
+        "ko": "나의 부모님은 아이들을 교육하는 가장 좋은 방법에 대해 항상 고민해왔다.",
+        "answer": "method"
+      }
     },
     {
       "no": 1145,
@@ -287,7 +307,12 @@
       "korean": "노력, 수고",
       "card_korean": "노력, 수고",
       "part-of-speech": "n.",
-      "emoji": "💦"
+      "emoji": "💦",
+      "example": {
+        "en": "His efforts at studying resulted in a high grade on the test.",
+        "ko": "공부에 대한 그의 노력들은 시험에서 높은 점수로 이어졌다.",
+        "answer": "efforts"
+      }
     },
     {
       "no": 1146,
@@ -295,7 +320,12 @@
       "korean": "학위, 정도, (온도·각도계의) 도",
       "card_korean": "학위, 정도, (온도·각도계의) 도",
       "part-of-speech": "n.",
-      "emoji": "🎓"
+      "emoji": "🎓",
+      "example": {
+        "en": "DAY 39 After earning a degree from Harvard, Peter returned to his hometown.",
+        "ko": "하버드 대학에서 학위를 받은 후, Peter는 그의 고향으로 돌아갔다.",
+        "answer": "degree"
+      }
     },
     {
       "no": 1147,
@@ -303,7 +333,12 @@
       "korean": "논리, 타당성",
       "card_korean": "논리, 타당성",
       "part-of-speech": "n.",
-      "emoji": "🧠"
+      "emoji": "🧠",
+      "example": {
+        "en": "There was no logic in his opinion.",
+        "ko": "그의 의견에는 논리가 없었다.",
+        "answer": "logic"
+      }
     },
     {
       "no": 1148,
@@ -311,7 +346,12 @@
       "korean": "(문제를) 풀다, 해석하다, 해결하다",
       "card_korean": "(문제를) 풀다, 해석하다, 해결하다",
       "part-of-speech": "v.",
-      "emoji": "🧩"
+      "emoji": "🧩",
+      "example": {
+        "en": "Dr. Kim asked students to solve math questions.",
+        "ko": "Dr. Kim은 학생들에게 수학 문제들을 풀 것을 요청했다.",
+        "answer": "solve"
+      }
     },
     {
       "no": 1149,
@@ -319,7 +359,12 @@
       "korean": "학업의, 학교의, 학문의",
       "card_korean": "학업의, 학교의, 학문의",
       "part-of-speech": "adj.",
-      "emoji": "🏫"
+      "emoji": "🏫",
+      "example": {
+        "en": "Amy was satisfied with her academic performance.",
+        "ko": "Amy는 그녀의 학업 성과에 만족했다.",
+        "answer": "academic"
+      }
     },
     {
       "no": 1150,
@@ -327,7 +372,12 @@
       "korean": "향상시키다, 나아지다",
       "card_korean": "향상시키다, 나아지다",
       "part-of-speech": "v.",
-      "emoji": "📈"
+      "emoji": "📈",
+      "example": {
+        "en": "Being exposed to nature can improve the concentration of children with ADHD.",
+        "ko": "자연에 노출되는 것은 주의력결핍 과잉행동장애(ADHD)을 가진 아이들의 집중력을 향상시킬 수 있다.",
+        "answer": "improve"
+      }
     },
     {
       "no": 1151,
@@ -335,7 +385,12 @@
       "korean": "원리, 원칙, 주의, 신념",
       "card_korean": "원리, 원칙, 주의, 신념",
       "part-of-speech": "n.",
-      "emoji": "📐"
+      "emoji": "📐",
+      "example": {
+        "en": "Students applied math principles to solving questions.",
+        "ko": "학생들은 수학 원리들을 문제를 푸는 것에 적용시켰다.",
+        "answer": "principles"
+      }
     },
     {
       "no": 1152,
@@ -343,7 +398,12 @@
       "korean": "알아차리다, 주목하다 / 주목, 공고",
       "card_korean": "알아차리다, 주목하다 / 주목, 공고",
       "part-of-speech": "v./n.",
-      "emoji": "👀"
+      "emoji": "👀",
+      "example": {
+        "en": "The teacher noticed that Ben was an intelligent student but received low grades.",
+        "ko": "선생님은 Ben이 똑똑한 학생이지만 낮은 점수를 받은 것을 알아차렸다.",
+        "answer": "noticed"
+      }
     },
     {
       "no": 1153,
@@ -351,7 +411,12 @@
       "korean": "철자를 말하다, 철자에 맞게 쓰다",
       "card_korean": "철자를 말하다, 철자에 맞게 쓰다",
       "part-of-speech": "v.",
-      "emoji": "🔤"
+      "emoji": "🔤",
+      "example": {
+        "en": "English isn't an easy language to spell in because the letters hardly match the sounds.",
+        "ko": "영어는 철자를 말하기 쉬운 언어가 아닌데 이는 글자들이 소리와 거의 일치하지 않기 때문이다.",
+        "answer": "spell"
+      }
     },
     {
       "no": 1154,
@@ -359,7 +424,12 @@
       "korean": "동기를 부여하다",
       "card_korean": "동기를 부여하다",
       "part-of-speech": "v.",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "example": {
+        "en": "Find what motivates you, and you will enjoy learning more..",
+        "ko": "너에게 동기를 부여하는 것을 찾아라, 그러면 너는 배우는 것을 더욱 즐기게 될 것이다.",
+        "answer": "motivates"
+      }
     },
     {
       "no": 1155,
@@ -367,7 +437,12 @@
       "korean": "암기하다, 기억하다",
       "card_korean": "암기하다, 기억하다",
       "part-of-speech": "v.",
-      "emoji": "📝"
+      "emoji": "📝",
+      "example": {
+        "en": "It can be hard to memorize lots of English words at one time.",
+        "ko": "한 번에 많은 영어 단어들을 암기하는 것은 힘들 수 있다.",
+        "answer": "memorize"
+      }
     },
     {
       "no": 1156,
@@ -375,7 +450,12 @@
       "korean": "예시, 경우, 보기",
       "card_korean": "예시, 경우, 보기",
       "part-of-speech": "n.",
-      "emoji": "📌"
+      "emoji": "📌",
+      "example": {
+        "en": "You can refer to this to find good instances of essays.",
+        "ko": "너는 에세이의 좋은 예시들을 찾기 위해 이것을 참고해도 된다.",
+        "answer": "instances"
+      }
     },
     {
       "no": 1157,
@@ -383,7 +463,12 @@
       "korean": "통찰력, 식견",
       "card_korean": "통찰력, 식견",
       "part-of-speech": "n.",
-      "emoji": "🔭"
+      "emoji": "🔭",
+      "example": {
+        "en": "James has great insight on the future of education.",
+        "ko": "James는 교육의 미래에 대해 뛰어난 통찰력을 갖고 있다.",
+        "answer": "insight"
+      }
     },
     {
       "no": 1158,
@@ -391,7 +476,12 @@
       "korean": "지능, 이해력",
       "card_korean": "지능, 이해력",
       "part-of-speech": "n.",
-      "emoji": "🧠"
+      "emoji": "🧠",
+      "example": {
+        "en": "Intelligence is the ability to reason, and to solve a problem by using previous experiences.",
+        "ko": "지능은 추론하는 능력이며, 이전의 경험들을 활용해 문제를 해결하는 능력이다.",
+        "answer": "Intelligence"
+      }
     },
     {
       "no": 1159,
@@ -399,7 +489,12 @@
       "korean": "결론을 내리다, 끝내다",
       "card_korean": "결론을 내리다, 끝내다",
       "part-of-speech": "v.",
-      "emoji": "🏁"
+      "emoji": "🏁",
+      "example": {
+        "en": "The professor concluded that humans became much better able to think.",
+        "ko": "그 교수는 인간이 훨씬 더 잘 생각할 수 있게 되었다고 결론을 내렸다.",
+        "answer": "concluded"
+      }
     },
     {
       "no": 1160,
@@ -407,7 +502,12 @@
       "korean": "마침내, 결국",
       "card_korean": "마침내, 결국",
       "part-of-speech": "phr.",
-      "emoji": "🎬"
+      "emoji": "🎬",
+      "example": {
+        "en": "I finished my thesis on Korean politics after all.",
+        "ko": "나는 마침내 한국 정치에 대한 나의 학위 논문을 끝냈다.",
+        "answer": "after all"
+      }
     },
     {
       "no": 1161,
@@ -415,7 +515,12 @@
       "korean": "정의하다, 뜻을 명확히 하다, 규정하다",
       "card_korean": "정의하다, 뜻을 명확히 하다, 규정하다",
       "part-of-speech": "v.",
-      "emoji": "📖"
+      "emoji": "📖",
+      "example": {
+        "en": "Emma tried to define the term \"love\" in her own perspective.",
+        "ko": "Emma는 그녀 자신의 관점에서 \"사랑\"이라는 용어를 정의하려고 했다.",
+        "answer": "define"
+      }
     },
     {
       "no": 1162,
@@ -423,7 +528,12 @@
       "korean": "참고하다, 참조하다, 가리키다, 언급하다",
       "card_korean": "참고하다, 참조하다, 가리키다, 언급하다",
       "part-of-speech": "v.",
-      "emoji": "📑"
+      "emoji": "📑",
+      "example": {
+        "en": "Students were asked to refer to the study guide for homework.",
+        "ko": "학생들은 숙제를 위해 학습 안내서를 참고할 것을 요청받았다.",
+        "answer": "refer"
+      }
     },
     {
       "no": 1163,
@@ -431,7 +541,12 @@
       "korean": "지적인, 지능의 / 지식인",
       "card_korean": "지적인, 지능의 / 지식인",
       "part-of-speech": "adj./n.",
-      "emoji": "🤓"
+      "emoji": "🤓",
+      "example": {
+        "en": "Too much use of digital devices can have a negative effect on intellectual abilities.",
+        "ko": "디지털 기기의 지나친 사용은 지적 능력에 부정적인 영향을 줄 수 있다.",
+        "answer": "intellectual"
+      }
     },
     {
       "no": 1164,
@@ -439,7 +554,12 @@
       "korean": "성취하다, 이루다",
       "card_korean": "성취하다, 이루다",
       "part-of-speech": "v.",
-      "emoji": "🏆"
+      "emoji": "🏆",
+      "example": {
+        "en": "The best way to accomplish a difficult goal is to stop thinking that it's impossible.",
+        "ko": "어려운 목표를 성취하는 최고의 방법은 그것이 불가능하다고 생각하는 것을 멈추는 것이다.",
+        "answer": "accomplish"
+      }
     },
     {
       "no": 1165,
@@ -447,7 +567,12 @@
       "korean": "계산하다, 산출하다, 추정하다",
       "card_korean": "계산하다, 산출하다, 추정하다",
       "part-of-speech": "v.",
-      "emoji": "🧮"
+      "emoji": "🧮",
+      "example": {
+        "en": "The man calculated the volume of the object.",
+        "ko": "남자는 그 물체의 부피를 계산했다.",
+        "answer": "calculated"
+      }
     },
     {
       "no": 1166,
@@ -455,7 +580,12 @@
       "korean": "기대하다, 예상하다",
       "card_korean": "기대하다, 예상하다",
       "part-of-speech": "v.",
-      "emoji": "🔮"
+      "emoji": "🔮",
+      "example": {
+        "en": "The study is anticipated to contribute to the progress of biology.",
+        "ko": "그 연구는 생물학의 진보에 기여할 것으로 기대된다.",
+        "answer": "anticipated"
+      }
     },
     {
       "no": 1167,
@@ -463,7 +593,12 @@
       "korean": "철학",
       "card_korean": "철학",
       "part-of-speech": "n.",
-      "emoji": "🤔"
+      "emoji": "🤔",
+      "example": {
+        "en": "Susan finished a philosophy paper an hour before class.",
+        "ko": "Susan이 수업 한 시간 전에 철학 과제물을 끝냈다.",
+        "answer": "philosophy"
+      }
     },
     {
       "no": 1168,
@@ -471,7 +606,12 @@
       "korean": "습득하다, 배우다, 얻다",
       "card_korean": "습득하다, 배우다, 얻다",
       "part-of-speech": "v.",
-      "emoji": "📥"
+      "emoji": "📥",
+      "example": {
+        "en": "Language skills can be acquired only through practice.",
+        "ko": "언어 능력은 오직 연습을 통해서만 습득될 수 있다.",
+        "answer": "acquired"
+      }
     },
     {
       "no": 1169,
@@ -479,7 +619,12 @@
       "korean": "상기시키다, 돌려주다",
       "card_korean": "상기시키다, 돌려주다",
       "part-of-speech": "phr.",
-      "emoji": "💭"
+      "emoji": "💭",
+      "example": {
+        "en": "The book brings back knowledge I learned in school.",
+        "ko": "그 책은 내가 학교에서 배운 지식을 상기시킨다.",
+        "answer": "brings back"
+      }
     },
     {
       "no": 1170,
@@ -487,7 +632,12 @@
       "korean": "우연히",
       "card_korean": "우연히",
       "part-of-speech": "phr.",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "example": {
+        "en": "Penicillin was discovered by a biologist by chance.",
+        "ko": "페니실린은 한 생물학자에 의해 우연히 발견되었다.",
+        "answer": "by chance"
+      }
     }
   ]
 }

@@ -255,7 +255,12 @@
       "korean": "신화, (근거 없는) 통념, 허구",
       "card_korean": "신화, (근거 없는) 통념, 허구",
       "part-of-speech": "n.",
-      "emoji": "🐉"
+      "emoji": "🐉",
+      "example": {
+        "en": "In the Mayan creation myth, Huracan is the weather god of wind storms, and fire.",
+        "ko": "마야 창조 신화에서, 우라칸은 바람, 폭풍, 그리고 불과 관련된 날씨의 신이다.",
+        "answer": "myth"
+      }
     },
     {
       "no": 1022,
@@ -263,7 +268,12 @@
       "korean": "전설",
       "card_korean": "전설",
       "part-of-speech": "n.",
-      "emoji": "📜"
+      "emoji": "📜",
+      "example": {
+        "en": "A legend from the island of Kauai explains how the naupaka flower got its uncommon shape.",
+        "ko": "카우아이 섬에서 생겨난 전설은 naupaka 꽃이 어떻게 희한한 모양을 가지게 되었는지를 설명한다.",
+        "answer": "legend"
+      }
     },
     {
       "no": 1023,
@@ -271,7 +281,12 @@
       "korean": "제국",
       "card_korean": "제국",
       "part-of-speech": "n.",
-      "emoji": "👑"
+      "emoji": "👑",
+      "example": {
+        "en": "Hammurabi made his empire more stable by settling some disagreements.",
+        "ko": "함무라비는 일부 의견 충돌을 해결함으로써 그의 제국을 더 안정되게 했다.",
+        "answer": "empire"
+      }
     },
     {
       "no": 1024,
@@ -279,7 +294,12 @@
       "korean": "십 년, 십 년간",
       "card_korean": "십 년, 십 년간",
       "part-of-speech": "n.",
-      "emoji": "🔟"
+      "emoji": "🔟",
+      "example": {
+        "en": "The French people didn't give up their free will, even in the dark decades of the Industrial Revolution.",
+        "ko": "프랑스 사람들은 산업 혁명의 어두운 수십 년 속에서도, 그들의 자유 의지를 포기하지 않았다.",
+        "answer": "decades"
+      }
     },
     {
       "no": 1025,
@@ -287,7 +307,12 @@
       "korean": "왕조, 왕가, (왕조의) 지배, 통치 기간",
       "card_korean": "왕조, 왕가, (왕조의) 지배, 통치 기간",
       "part-of-speech": "n.",
-      "emoji": "🏯"
+      "emoji": "🏯",
+      "example": {
+        "en": "Children in the Joseon dynasty learned the importance of harmony in family and society.",
+        "ko": "조선 왕조의 어린이들은 가족과 사회에서 조화의 중요성을 배웠다.",
+        "answer": "dynasty"
+      }
     },
     {
       "no": 1026,
@@ -295,7 +320,12 @@
       "korean": "유래, 기원",
       "card_korean": "유래, 기원",
       "part-of-speech": "n.",
-      "emoji": "🌱"
+      "emoji": "🌱",
+      "example": {
+        "en": "The origin of the first hamburger has not been found clearly.",
+        "ko": "최초의 햄버거의 유래는 명확하게 밝혀지지 않았다.",
+        "answer": "origin"
+      }
     },
     {
       "no": 1027,
@@ -303,7 +333,12 @@
       "korean": "유능한, 재능 있는, ~할 수 있는",
       "card_korean": "유능한, 재능 있는, ~할 수 있는",
       "part-of-speech": "adj.",
-      "emoji": "💪"
+      "emoji": "💪",
+      "example": {
+        "en": "King Sejong was an able leader of the Joseon dynasty.",
+        "ko": "세종대왕은 조선 왕조의 유능한 지도자였다.",
+        "answer": "able"
+      }
     },
     {
       "no": 1028,
@@ -311,7 +346,12 @@
       "korean": "풍습, 관습, (-s) 관세, 세관",
       "card_korean": "풍습, 관습, (-s) 관세, 세관",
       "part-of-speech": "n.",
-      "emoji": "🎎"
+      "emoji": "🎎",
+      "example": {
+        "en": "Celebrating Chuseok is an old Korean custom.",
+        "ko": "추석을 기념하는 것은 오래된 한국 풍습이다.",
+        "answer": "custom"
+      }
     },
     {
       "no": 1029,
@@ -319,7 +359,12 @@
       "korean": "고대의, 아주 오래된",
       "card_korean": "고대의, 아주 오래된",
       "part-of-speech": "adj.",
-      "emoji": "🏺"
+      "emoji": "🏺",
+      "example": {
+        "en": "Many ancient Egyptians lived around the Nile.",
+        "ko": "많은 고대 이집트인들은 나일강 주변에 살았다.",
+        "answer": "ancient"
+      }
     },
     {
       "no": 1030,
@@ -327,7 +372,12 @@
       "korean": "소수 민족, 소수",
       "card_korean": "소수 민족, 소수",
       "part-of-speech": "n.",
-      "emoji": "👥"
+      "emoji": "👥",
+      "example": {
+        "en": "Some Chinese minorities have been treated badly.",
+        "ko": "일부 중국 소수 민족들은 나쁘게 대우받아왔다.",
+        "answer": "minorities"
+      }
     },
     {
       "no": 1031,
@@ -335,7 +385,12 @@
       "korean": "이전의, 앞의",
       "card_korean": "이전의, 앞의",
       "part-of-speech": "adj.",
-      "emoji": "⏮"
+      "emoji": "⏮",
+      "example": {
+        "en": "King Jeongjo reformed the political system established by the previous king.",
+        "ko": "정조 왕은 이전 왕에 의해 확립된 정치 체계를 개혁했다.",
+        "answer": "previous"
+      }
     },
     {
       "no": 1032,
@@ -343,7 +398,12 @@
       "korean": "유적, (죽은 사람·동물의) 유해, 나머지",
       "card_korean": "유적, (죽은 사람·동물의) 유해, 나머지",
       "part-of-speech": "n.",
-      "emoji": "🦴"
+      "emoji": "🦴",
+      "example": {
+        "en": "Attila and the Huns caused massive destruction to the remains of the Roman Empire.",
+        "ko": "아틸라와 훈족들은 로마 제국의 유적에 엄청난 파괴를 일으켰다.",
+        "answer": "remains"
+      }
     },
     {
       "no": 1033,
@@ -351,7 +411,12 @@
       "korean": "(-s) 유적, 폐허, 파괴 / 파괴하다, 망치다",
       "card_korean": "(-s) 유적, 폐허, 파괴; 파괴하다, 망치다",
       "part-of-speech": "n./v.",
-      "emoji": "🏚"
+      "emoji": "🏚",
+      "example": {
+        "en": "Some Korean ruins were destroyed during the Japanese Invasion of Korea.",
+        "ko": "일본의 한국 침략 동안에 일부 한국의 유적들이 파괴되었다.",
+        "answer": "ruins"
+      }
     },
     {
       "no": 1034,
@@ -359,7 +424,12 @@
       "korean": "사전의, 앞의, 우선하는, 중요한",
       "card_korean": "사전의, 앞의, 우선하는, 중요한",
       "part-of-speech": "adj.",
-      "emoji": "☝"
+      "emoji": "☝",
+      "example": {
+        "en": "It is hard to understand a culture without prior knowledge.",
+        "ko": "사전 지식 없이 문화를 이해하는 것은 어렵다.",
+        "answer": "prior"
+      }
     },
     {
       "no": 1035,
@@ -367,7 +437,12 @@
       "korean": "없애다, 제거하다",
       "card_korean": "없애다, 제거하다",
       "part-of-speech": "v.",
-      "emoji": "🗑"
+      "emoji": "🗑",
+      "example": {
+        "en": "The dictator rid his people of political freedom.",
+        "ko": "독재자가 사람들에게서 정치적 자유를 없앴다.",
+        "answer": "rid"
+      }
     },
     {
       "no": 1036,
@@ -375,7 +450,12 @@
       "korean": "혁명",
       "card_korean": "혁명",
       "part-of-speech": "n.",
-      "emoji": "✊"
+      "emoji": "✊",
+      "example": {
+        "en": "The Russian Revolution began in 1917.",
+        "ko": "러시아 혁명은 1917년에 시작되었다.",
+        "answer": "Revolution"
+      }
     },
     {
       "no": 1037,
@@ -383,7 +463,12 @@
       "korean": "분리하다 / 분리된",
       "card_korean": "분리하다; 분리된",
       "part-of-speech": "v./adj.",
-      "emoji": "✂"
+      "emoji": "✂",
+      "example": {
+        "en": "Pakistan, which had been separated from India, became a Muslim country.",
+        "ko": "인도로부터 분리되어 있었던 파키스탄은 이슬람 국가가 되었다.",
+        "answer": "separated"
+      }
     },
     {
       "no": 1038,
@@ -391,7 +476,12 @@
       "korean": "보존하다, 보호하다",
       "card_korean": "보존하다, 보호하다",
       "part-of-speech": "v.",
-      "emoji": "🌳"
+      "emoji": "🌳",
+      "example": {
+        "en": "We have to conserve our historical heritage.",
+        "ko": "우리는 역사적인 유산을 보존해야 한다.",
+        "answer": "conserve"
+      }
     },
     {
       "no": 1039,
@@ -399,7 +489,12 @@
       "korean": "문명",
       "card_korean": "문명",
       "part-of-speech": "n.",
-      "emoji": "🏛"
+      "emoji": "🏛",
+      "example": {
+        "en": "The ancient Greek civilization was advanced.",
+        "ko": "고대 그리스 문명은 진보적이었다.",
+        "answer": "civilization"
+      }
     },
     {
       "no": 1040,
@@ -407,7 +502,12 @@
       "korean": "~을 찾다, 구하다",
       "card_korean": "~을 찾다, 구하다",
       "part-of-speech": "phr.",
-      "emoji": "🔍"
+      "emoji": "🔍",
+      "example": {
+        "en": "I'm looking for a few books about the Joseon dynasty.",
+        "ko": "나는 조선 왕조에 관한 몇 권의 책들을 찾고 있다.",
+        "answer": "looking for"
+      }
     },
     {
       "no": 1041,
@@ -415,7 +515,12 @@
       "korean": "근대의, 현대의",
       "card_korean": "근대의, 현대의",
       "part-of-speech": "adj.",
-      "emoji": "🏙"
+      "emoji": "🏙",
+      "example": {
+        "en": "He was the first modern European to reach the cities of West Africa.",
+        "ko": "그는 서아프리카의 도시들에 다다른 최초의 근대 유럽인이었다.",
+        "answer": "modern"
+      }
     },
     {
       "no": 1042,
@@ -423,7 +528,12 @@
       "korean": "신성한, 성스러운, 종교적인",
       "card_korean": "신성한, 성스러운, 종교적인",
       "part-of-speech": "adj.",
-      "emoji": "🙏"
+      "emoji": "🙏",
+      "example": {
+        "en": "In Hinduism, cows are considered sacred animals.",
+        "ko": "힌두교에서, 소들은 신성한 동물로 여겨진다.",
+        "answer": "sacred"
+      }
     },
     {
       "no": 1043,
@@ -431,7 +541,12 @@
       "korean": "골동품인, 고미술의 / 골동품, 고미술품",
       "card_korean": "골동품인, 고미술의; 골동품, 고미술품",
       "part-of-speech": "adj./n.",
-      "emoji": "🕰"
+      "emoji": "🕰",
+      "example": {
+        "en": "The antique ceramics are from ancient China.",
+        "ko": "그 골동품 도자기들은 고대 중국에서 왔다.",
+        "answer": "antique"
+      }
     },
     {
       "no": 1044,
@@ -439,7 +554,12 @@
       "korean": "여기다, 생각하다, 숙고하다, 고려하다",
       "card_korean": "여기다, 생각하다, 숙고하다, 고려하다",
       "part-of-speech": "v.",
-      "emoji": "🤔"
+      "emoji": "🤔",
+      "example": {
+        "en": "General MacArthur is considered a World War II hero.",
+        "ko": "맥아더 장군은 제2차 세계 대전의 영웅으로 여겨진다.",
+        "answer": "considered"
+      }
     },
     {
       "no": 1045,
@@ -447,7 +567,12 @@
       "korean": "세대, 동시대의 사람들, 발생",
       "card_korean": "세대, 동시대의 사람들, 발생",
       "part-of-speech": "n.",
-      "emoji": "👪"
+      "emoji": "👪",
+      "example": {
+        "en": "My generation has not experienced an invasion by foreign countries.",
+        "ko": "나의 세대는 외국에 의한 침략을 경험한 적이 없다.",
+        "answer": "generation"
+      }
     },
     {
       "no": 1046,
@@ -455,7 +580,12 @@
       "korean": "정착하다, 해결하다, 합의를 보다",
       "card_korean": "정착하다, 해결하다, 합의를 보다",
       "part-of-speech": "v.",
-      "emoji": "🏠"
+      "emoji": "🏠",
+      "example": {
+        "en": "After the war, Edith settled in France and finished writing The Age of Innocence there.",
+        "ko": "전쟁 이후, Edith는 프랑스에 정착했고 그곳에서 「순수의 시대,를 집필하는 것을 끝마쳤다.",
+        "answer": "settled"
+      }
     },
     {
       "no": 1047,
@@ -463,7 +593,12 @@
       "korean": "평가하다",
       "card_korean": "평가하다",
       "part-of-speech": "v.",
-      "emoji": "📝"
+      "emoji": "📝",
+      "example": {
+        "en": "The historical meaning of the Korean War has been newly evaluated.",
+        "ko": "한국 전쟁의 역사적 의미가 새롭게 평가되었다.",
+        "answer": "evaluated"
+      }
     },
     {
       "no": 1048,
@@ -471,7 +606,12 @@
       "korean": "점진적인, 점차적인",
       "card_korean": "점진적인, 점차적인",
       "part-of-speech": "adj.",
-      "emoji": "📈"
+      "emoji": "📈",
+      "example": {
+        "en": "Historically, there was a gradual improvement of human rights.",
+        "ko": "역사적으로, 인권의 점진적인 향상이 있었다.",
+        "answer": "gradual"
+      }
     },
     {
       "no": 1049,
@@ -479,7 +619,12 @@
       "korean": "결국 ~하게 되다",
       "card_korean": "결국 ~하게 되다",
       "part-of-speech": "phr.",
-      "emoji": "🏁"
+      "emoji": "🏁",
+      "example": {
+        "en": "Korea ended up becoming independent from Japan in 1945.",
+        "ko": "한국은 1945년에 결국 일본으로부터 독립하게 되었다.",
+        "answer": "ended up"
+      }
     },
     {
       "no": 1050,
@@ -487,7 +632,12 @@
       "korean": "(시간이) 지나다, (옆을) 지나가다",
       "card_korean": "(시간이) 지나다, (옆을) 지나가다",
       "part-of-speech": "phr.",
-      "emoji": "⏳"
+      "emoji": "⏳",
+      "example": {
+        "en": "As time goes by, it's easier to forget history.",
+        "ko": "시간이 지나면, 역사를 잊는 것이 더 쉽다.",
+        "answer": "goes by"
+      }
     }
   ]
 }

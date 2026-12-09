@@ -215,7 +215,12 @@
       "korean": "살피다, 확인하다",
       "card_korean": "살피다, 확인하다",
       "part-of-speech": "v.",
-      "emoji": "✔️"
+      "emoji": "✔️",
+      "example": {
+        "en": "Please check your answers before you turn in the test.",
+        "ko": "시험지를 내기 전에 답을 확인하세요.",
+        "answer": "check"
+      }
     },
     {
       "no": 552,
@@ -223,7 +228,12 @@
       "korean": "지위, 계급",
       "card_korean": "지위, 계급",
       "part-of-speech": "n.",
-      "emoji": "🥇"
+      "emoji": "🥇",
+      "example": {
+        "en": "A captain has a high rank on the school soccer team.",
+        "ko": "주장은 학교 축구팀에서 높은 지위를 가진다.",
+        "answer": "rank"
+      }
     },
     {
       "no": 553,
@@ -231,7 +241,12 @@
       "korean": "주의, 집중",
       "card_korean": "주의, 집중",
       "part-of-speech": "n.",
-      "emoji": "📢"
+      "emoji": "📢",
+      "example": {
+        "en": "Please pay attention to the teacher during the science lesson.",
+        "ko": "과학 수업 동안 선생님께 주의를 기울이세요.",
+        "answer": "attention"
+      }
     },
     {
       "no": 554,
@@ -239,7 +254,12 @@
       "korean": "시인",
       "card_korean": "시인",
       "part-of-speech": "n.",
-      "emoji": "📝"
+      "emoji": "📝",
+      "example": {
+        "en": "The poet wrote a short poem about the spring rain.",
+        "ko": "그 시인은 봄비에 대한 짧은 시를 썼다.",
+        "answer": "poet"
+      }
     },
     {
       "no": 555,
@@ -247,7 +267,12 @@
       "korean": "적, 경쟁 상대",
       "card_korean": "적, 경쟁 상대",
       "part-of-speech": "n.",
-      "emoji": "⚔️"
+      "emoji": "⚔️",
+      "example": {
+        "en": "In this board game, the enemy is a small blue robot.",
+        "ko": "이 보드게임에서 적은 작은 파란 로봇이다.",
+        "answer": "enemy"
+      }
     },
     {
       "no": 556,
@@ -255,7 +280,12 @@
       "korean": "~의 밑에, 아래에",
       "card_korean": "~의 밑에, 아래에",
       "part-of-speech": "prep.",
-      "emoji": "⬇️"
+      "emoji": "⬇️",
+      "example": {
+        "en": "The cat is sleeping underneath the kitchen table right now.",
+        "ko": "고양이가 지금 식탁 아래에서 자고 있다.",
+        "answer": "underneath"
+      }
     },
     {
       "no": 557,
@@ -263,7 +293,12 @@
       "korean": "초보자",
       "card_korean": "초보자",
       "part-of-speech": "n.",
-      "emoji": "🔰"
+      "emoji": "🔰",
+      "example": {
+        "en": "A beginner should start with easy songs on the piano.",
+        "ko": "초보자는 피아노로 쉬운 노래부터 시작해야 한다.",
+        "answer": "beginner"
+      }
     },
     {
       "no": 558,
@@ -271,7 +306,12 @@
       "korean": "자원, 재원",
       "card_korean": "자원, 재원",
       "part-of-speech": "n.",
-      "emoji": "⛏️"
+      "emoji": "⛏️",
+      "example": {
+        "en": "Water is an important resource for every living thing on Earth.",
+        "ko": "물은 지구상 모든 생물에게 중요한 자원이다.",
+        "answer": "resource"
+      }
     },
     {
       "no": 559,
@@ -279,7 +319,12 @@
       "korean": "고무",
       "card_korean": "고무",
       "part-of-speech": "n.",
-      "emoji": "🎈"
+      "emoji": "🎈",
+      "example": {
+        "en": "The ball is made of rubber so it can bounce very high.",
+        "ko": "그 공은 고무로 만들어져서 아주 높이 튈 수 있다.",
+        "answer": "rubber"
+      }
     },
     {
       "no": 560,
@@ -287,7 +332,12 @@
       "korean": "헷갈리는, 혼란한",
       "card_korean": "헷갈리는, 혼란한",
       "part-of-speech": "adj.",
-      "emoji": "😵"
+      "emoji": "😵",
+      "example": {
+        "en": "I felt confused after the long and very fast explanation.",
+        "ko": "길고 아주 빠른 설명 뒤에 나는 헷갈렸다.",
+        "answer": "confused"
+      }
     },
     {
       "no": 561,
@@ -295,7 +345,12 @@
       "korean": "앞에, 앞으로",
       "card_korean": "앞에, 앞으로",
       "part-of-speech": "adv.",
-      "emoji": "⏩"
+      "emoji": "⏩",
+      "example": {
+        "en": "Look ahead and you will see the school gate soon.",
+        "ko": "앞을 보면 곧 학교 정문이 보일 것이다.",
+        "answer": "ahead"
+      }
     },
     {
       "no": 562,
@@ -303,7 +358,12 @@
       "korean": "금발의",
       "card_korean": "금발의",
       "part-of-speech": "adj.",
-      "emoji": "👱"
+      "emoji": "👱",
+      "example": {
+        "en": "The blond girl sat next to me in art class today.",
+        "ko": "그 금발 소녀는 오늘 미술 시간에 내 옆에 앉았다.",
+        "answer": "blond"
+      }
     },
     {
       "no": 563,
@@ -311,7 +371,12 @@
       "korean": "관련시키다",
       "card_korean": "관련시키다",
       "part-of-speech": "v.",
-      "emoji": "🔗"
+      "emoji": "🔗",
+      "example": {
+        "en": "Can you relate this story to your own daily life?",
+        "ko": "이 이야기를 네 일상과 관련시킬 수 있니?",
+        "answer": "relate"
+      }
     },
     {
       "no": 564,
@@ -319,7 +384,12 @@
       "korean": "면도하다",
       "card_korean": "면도하다",
       "part-of-speech": "v.",
-      "emoji": "🪒"
+      "emoji": "🪒",
+      "example": {
+        "en": "Dad will shave his face every morning before he goes to work.",
+        "ko": "아빠는 출근하시기 전 매일 아침 얼굴을 면도하신다.",
+        "answer": "shave"
+      }
     },
     {
       "no": 565,
@@ -327,7 +397,12 @@
       "korean": "축복하다",
       "card_korean": "축복하다",
       "part-of-speech": "v.",
-      "emoji": "🙏"
+      "emoji": "🙏",
+      "example": {
+        "en": "We bless our family with kind words at dinner every night.",
+        "ko": "우리는 매일 저녁 식사 때 가족에게 따뜻한 말로 축복한다.",
+        "answer": "bless"
+      }
     },
     {
       "no": 566,
@@ -335,7 +410,12 @@
       "korean": "강조하다",
       "card_korean": "강조하다",
       "part-of-speech": "v.",
-      "emoji": "❗"
+      "emoji": "❗",
+      "example": {
+        "en": "Teachers always stress the importance of reading every day.",
+        "ko": "선생님들은 매일 읽는 일의 중요성을 항상 강조하신다.",
+        "answer": "stress"
+      }
     },
     {
       "no": 567,
@@ -343,7 +423,12 @@
       "korean": "소매",
       "card_korean": "소매",
       "part-of-speech": "n.",
-      "emoji": "👕"
+      "emoji": "👕",
+      "example": {
+        "en": "There is a small hole in the sleeve of my winter jacket.",
+        "ko": "내 겨울 재킷 소매에 작은 구멍이 있다.",
+        "answer": "sleeve"
+      }
     },
     {
       "no": 568,
@@ -351,7 +436,12 @@
       "korean": "이유, 근거",
       "card_korean": "이유, 근거",
       "part-of-speech": "n.",
-      "emoji": "❓"
+      "emoji": "❓",
+      "example": {
+        "en": "The reason I was late is that the bus was slow.",
+        "ko": "내가 늦은 이유는 버스가 느렸기 때문이다.",
+        "answer": "reason"
+      }
     },
     {
       "no": 569,
@@ -359,7 +449,12 @@
       "korean": "일정, 스케줄 / 시간 계획을 정하다",
       "card_korean": "일정, 스케줄; 시간 계획을 정하다",
       "part-of-speech": "n./v.",
-      "emoji": "📅"
+      "emoji": "📅",
+      "example": {
+        "en": "My schedule is full of classes on Monday afternoon.",
+        "ko": "내 월요일 오후 일정은 수업으로 가득하다.",
+        "answer": "schedule"
+      }
     },
     {
       "no": 570,
@@ -367,7 +462,12 @@
       "korean": "온도, 기온",
       "card_korean": "온도, 기온",
       "part-of-speech": "n.",
-      "emoji": "🌡️"
+      "emoji": "🌡️",
+      "example": {
+        "en": "The temperature is low, so please wear a warm coat.",
+        "ko": "기온이 낮으니 따뜻한 코트를 입으세요.",
+        "answer": "temperature"
+      }
     },
     {
       "no": 571,
@@ -375,7 +475,12 @@
       "korean": "눌러 부수다, 으깨다 / 반함, 짝사랑",
       "card_korean": "눌러 부수다, 으깨다; 반함, 짝사랑",
       "part-of-speech": "v./n.",
-      "emoji": "🥫"
+      "emoji": "🥫",
+      "example": {
+        "en": "Please crush the empty can before you recycle it.",
+        "ko": "빈 캔을 재활용하기 전에 눌러 부수세요.",
+        "answer": "crush"
+      }
     },
     {
       "no": 572,
@@ -383,7 +488,12 @@
       "korean": "전시하다",
       "card_korean": "전시하다",
       "part-of-speech": "v.",
-      "emoji": "🖼️"
+      "emoji": "🖼️",
+      "example": {
+        "en": "The museum will exhibit a famous painting next month.",
+        "ko": "박물관은 다음 달에 유명한 그림을 전시할 것이다.",
+        "answer": "exhibit"
+      }
     },
     {
       "no": 573,
@@ -391,7 +501,12 @@
       "korean": "걸쭉하게 하다, 두껍게 하다",
       "card_korean": "걸쭉하게 하다, 두껍게 하다",
       "part-of-speech": "v.",
-      "emoji": "🥣"
+      "emoji": "🥣",
+      "example": {
+        "en": "Heat the soup to thicken it before you put it in bowls.",
+        "ko": "수프를 그릇에 담기 전에 끓여서 걸쭉하게 하세요.",
+        "answer": "thicken"
+      }
     },
     {
       "no": 574,
@@ -399,7 +514,12 @@
       "korean": "자원봉사자 / 자원하다",
       "card_korean": "자원봉사자; 자원하다",
       "part-of-speech": "n./v.",
-      "emoji": "🙋"
+      "emoji": "🙋",
+      "example": {
+        "en": "A volunteer helped us clean the park on Saturday morning.",
+        "ko": "토요일 아침 한 자원봉사자가 공원 청소를 도와주었다.",
+        "answer": "volunteer"
+      }
     },
     {
       "no": 575,
@@ -407,7 +527,12 @@
       "korean": "피난처, 대피소",
       "card_korean": "피난처, 대피소",
       "part-of-speech": "n.",
-      "emoji": "⛺"
+      "emoji": "⛺",
+      "example": {
+        "en": "The bus stop was a shelter from the sudden afternoon rain.",
+        "ko": "버스 정류장은 갑자기 내린 오후 비의 피난처가 되었다.",
+        "answer": "shelter"
+      }
     }
   ]
 }

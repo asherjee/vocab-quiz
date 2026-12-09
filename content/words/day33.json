@@ -220,210 +220,360 @@
       "korean": "시장",
       "card_korean": "시장",
       "part-of-speech": "n.",
-      "emoji": "🏙️"
+      "emoji": "🏙️",
+      "example": {
+        "en": "The mayor of our city wants to build a new park.",
+        "ko": "우리 시의 시장은 새 공원을 짓고 싶어 한다.",
+        "answer": "mayor"
+      }
     },
     {
       "english": "official",
       "korean": "공무원, 임원 / 공식적인, 공무상의",
       "card_korean": "공무원, 임원; 공식적인",
       "part-of-speech": "n./adj.",
-      "emoji": "👔"
+      "emoji": "👔",
+      "example": {
+        "en": "A government official visited our school today.",
+        "ko": "정부 공무원 한 명이 오늘 우리 학교를 방문했다.",
+        "answer": "official"
+      }
     },
     {
       "english": "policy",
       "korean": "정책, 방침",
       "card_korean": "정책, 방침",
       "part-of-speech": "n.",
-      "emoji": "📜"
+      "emoji": "📜",
+      "example": {
+        "en": "The school has a new policy about using phones in class.",
+        "ko": "학교에는 수업 중 휴대폰 사용에 관한 새 정책이 있다.",
+        "answer": "policy"
+      }
     },
     {
       "english": "minister",
       "korean": "장관; 성직자, 목사",
       "card_korean": "장관; 성직자, 목사",
       "part-of-speech": "n.",
-      "emoji": "⛪"
+      "emoji": "⛪",
+      "example": {
+        "en": "The education minister announced a plan for new schools.",
+        "ko": "교육부 장관이 새 학교들에 대한 계획을 발표했다.",
+        "answer": "minister"
+      }
     },
     {
       "english": "election",
       "korean": "선거, 당선",
       "card_korean": "선거, 당선",
       "part-of-speech": "n.",
-      "emoji": "🗳️"
+      "emoji": "🗳️",
+      "example": {
+        "en": "Many people voted in the election for president.",
+        "ko": "많은 사람들이 대통령 선거에서 투표했다.",
+        "answer": "election"
+      }
     },
     {
       "english": "government",
       "korean": "정부, 정권; 통치, 행정",
       "card_korean": "정부, 정권; 통치, 행정",
       "part-of-speech": "n.",
-      "emoji": "🏛️"
+      "emoji": "🏛️",
+      "example": {
+        "en": "The government decided to lower taxes next year.",
+        "ko": "정부는 내년에 세금을 낮추기로 결정했다.",
+        "answer": "government"
+      }
     },
     {
       "english": "union",
       "korean": "연합, 연방; 조합, 협회",
       "card_korean": "연합, 연방; 조합, 협회",
       "part-of-speech": "n.",
-      "emoji": "🔗"
+      "emoji": "🔗",
+      "example": {
+        "en": "The European Union has many member countries.",
+        "ko": "유럽 연합에는 많은 회원국이 있다.",
+        "answer": "Union"
+      }
     },
     {
       "english": "republic",
       "korean": "공화국",
       "card_korean": "공화국",
       "part-of-speech": "n.",
-      "emoji": "🗽"
+      "emoji": "🗽",
+      "example": {
+        "en": "Korea is a republic, so the people choose their leaders.",
+        "ko": "한국은 공화국이어서 국민이 지도자를 뽑는다.",
+        "answer": "republic"
+      }
     },
     {
       "english": "council",
       "korean": "(지방) 의회; 회의, 협의",
       "card_korean": "(지방) 의회; 회의, 협의",
       "part-of-speech": "n.",
-      "emoji": "👥"
+      "emoji": "👥",
+      "example": {
+        "en": "The city council will meet to discuss the new road.",
+        "ko": "시 의회는 새 도로를 논의하기 위해 모일 것이다.",
+        "answer": "council"
+      }
     },
     {
       "english": "candidate",
       "korean": "후보자, 지원자",
       "card_korean": "후보자, 지원자",
       "part-of-speech": "n.",
-      "emoji": "🙋"
+      "emoji": "🙋",
+      "example": {
+        "en": "Each candidate gave a speech before the vote.",
+        "ko": "각 후보자는 투표 전에 연설을 했다.",
+        "answer": "candidate"
+      }
     },
     {
       "english": "committee",
       "korean": "위원회",
       "card_korean": "위원회",
       "part-of-speech": "n.",
-      "emoji": "📋"
+      "emoji": "📋",
+      "example": {
+        "en": "A small committee will choose the winner of the contest.",
+        "ko": "작은 위원회가 대회의 우승자를 고를 것이다.",
+        "answer": "committee"
+      }
     },
     {
       "english": "appeal",
       "korean": "애원하다, 상소하다 / 애원, 상소",
       "card_korean": "애원하다, 상소하다; 애원, 상소",
       "part-of-speech": "v./n.",
-      "emoji": "🙏"
+      "emoji": "🙏",
+      "example": {
+        "en": "The man decided to appeal to a higher court.",
+        "ko": "그 남자는 상급 법원에 상소하기로 결정했다.",
+        "answer": "appeal"
+      }
     },
     {
       "english": "unify",
       "korean": "통합하다, 통일하다",
       "card_korean": "통합하다, 통일하다",
       "part-of-speech": "v.",
-      "emoji": "🧩"
+      "emoji": "🧩",
+      "example": {
+        "en": "The king worked hard to unify the three kingdoms.",
+        "ko": "그 왕은 세 왕국을 통일하기 위해 열심히 노력했다.",
+        "answer": "unify"
+      }
     },
     {
       "english": "declare",
       "korean": "선언하다, 표명하다",
       "card_korean": "선언하다, 표명하다",
       "part-of-speech": "v.",
-      "emoji": "📢"
+      "emoji": "📢",
+      "example": {
+        "en": "The country will declare its independence tomorrow.",
+        "ko": "그 나라는 내일 독립을 선언할 것이다.",
+        "answer": "declare"
+      }
     },
     {
       "english": "deed",
       "korean": "업적, 위업; 행위",
       "card_korean": "업적, 위업; 행위",
       "part-of-speech": "n.",
-      "emoji": "🏅"
+      "emoji": "🏅",
+      "example": {
+        "en": "Helping the old man was a good deed.",
+        "ko": "그 할아버지를 도운 것은 좋은 행위였다.",
+        "answer": "deed"
+      }
     },
     {
       "english": "oppose",
       "korean": "반대하다, 대항하다",
       "card_korean": "반대하다, 대항하다",
       "part-of-speech": "v.",
-      "emoji": "🙅"
+      "emoji": "🙅",
+      "example": {
+        "en": "Many students oppose the plan to shorten lunch time.",
+        "ko": "많은 학생들이 점심시간을 줄이려는 계획에 반대한다.",
+        "answer": "oppose"
+      }
     },
     {
       "english": "authority",
       "korean": "권한, 권위; 당국",
       "card_korean": "권한, 권위; 당국",
       "part-of-speech": "n.",
-      "emoji": "🔑"
+      "emoji": "🔑",
+      "example": {
+        "en": "The principal has the authority to close the school.",
+        "ko": "교장 선생님은 학교를 휴교할 권한이 있다.",
+        "answer": "authority"
+      }
     },
     {
       "english": "insist",
       "korean": "주장하다, 고집하다; 강요하다",
       "card_korean": "주장하다, 고집하다; 강요하다",
       "part-of-speech": "v.",
-      "emoji": "🗯️"
+      "emoji": "🗯️",
+      "example": {
+        "en": "My parents insist that I finish my homework first.",
+        "ko": "부모님은 내가 숙제를 먼저 끝내야 한다고 주장하신다.",
+        "answer": "insist"
+      }
     },
     {
       "english": "civil",
       "korean": "시민의, 국내의",
       "card_korean": "시민의, 국내의",
       "part-of-speech": "adj.",
-      "emoji": "🧑‍🤝‍🧑"
+      "emoji": "🧑‍🤝‍🧑",
+      "example": {
+        "en": "Every citizen has civil rights that must be protected.",
+        "ko": "모든 시민에게는 보호받아야 할 시민의 권리가 있다.",
+        "answer": "civil"
+      }
     },
     {
       "english": "result in",
       "korean": "~을 초래하다, 야기하다",
       "card_korean": "~을 초래하다, 야기하다",
       "part-of-speech": "phr.v.",
-      "emoji": "➡️"
+      "emoji": "➡️",
+      "example": {
+        "en": "Too little sleep can result in poor grades.",
+        "ko": "너무 적은 잠은 낮은 성적을 초래할 수 있다.",
+        "answer": "result in"
+      }
     },
     {
       "english": "democracy",
       "korean": "민주주의; 민주 국가",
       "card_korean": "민주주의; 민주 국가",
       "part-of-speech": "n.",
-      "emoji": "🕊️"
+      "emoji": "🕊️",
+      "example": {
+        "en": "In a democracy, people vote to choose their leaders.",
+        "ko": "민주주의에서는 사람들이 투표로 지도자를 뽑는다.",
+        "answer": "democracy"
+      }
     },
     {
       "english": "permit",
       "korean": "허가하다, 허용하다",
       "card_korean": "허가하다, 허용하다",
       "part-of-speech": "v.",
-      "emoji": "✅"
+      "emoji": "✅",
+      "example": {
+        "en": "The teacher will permit us to use dictionaries.",
+        "ko": "선생님은 우리가 사전을 쓰는 것을 허락하실 것이다.",
+        "answer": "permit"
+      }
     },
     {
       "english": "approve",
       "korean": "승인하다, 찬성하다",
       "card_korean": "승인하다, 찬성하다",
       "part-of-speech": "v.",
-      "emoji": "👍"
+      "emoji": "👍",
+      "example": {
+        "en": "The council did not approve the new building plan.",
+        "ko": "의회는 새 건물 계획을 승인하지 않았다.",
+        "answer": "approve"
+      }
     },
     {
       "english": "assume",
       "korean": "추측하다, 가정하다",
       "card_korean": "추측하다, 가정하다",
       "part-of-speech": "v.",
-      "emoji": "🤔"
+      "emoji": "🤔",
+      "example": {
+        "en": "I assume you already know the answer.",
+        "ko": "나는 네가 이미 답을 알고 있다고 추측한다.",
+        "answer": "assume"
+      }
     },
     {
       "english": "convince",
       "korean": "설득하다, 납득시키다",
       "card_korean": "설득하다, 납득시키다",
       "part-of-speech": "v.",
-      "emoji": "🗣️"
+      "emoji": "🗣️",
+      "example": {
+        "en": "I tried to convince my brother to join the club.",
+        "ko": "나는 남동생이 동아리에 들어오도록 설득하려고 했다.",
+        "answer": "convince"
+      }
     },
     {
       "english": "command",
       "korean": "명령 / 명령하다, 지휘하다, 통솔하다",
       "card_korean": "명령; 명령하다, 지휘하다",
       "part-of-speech": "n./v.",
-      "emoji": "🎖️"
+      "emoji": "🎖️",
+      "example": {
+        "en": "The captain gave a command to stop the ship.",
+        "ko": "선장이 배를 멈추라는 명령을 내렸다.",
+        "answer": "command"
+      }
     },
     {
       "english": "conservative",
       "korean": "보수의, 보수적인 / 보수주의자",
       "card_korean": "보수적인; 보수주의자",
       "part-of-speech": "adj./n.",
-      "emoji": "📘"
+      "emoji": "📘",
+      "example": {
+        "en": "My grandfather has very conservative ideas about clothes.",
+        "ko": "할아버지는 옷에 대해 매우 보수적인 생각을 갖고 계신다.",
+        "answer": "conservative"
+      }
     },
     {
       "english": "postpone",
       "korean": "미루다, 연기하다",
       "card_korean": "미루다, 연기하다",
       "part-of-speech": "v.",
-      "emoji": "⏳"
+      "emoji": "⏳",
+      "example": {
+        "en": "We had to postpone the picnic because of the rain.",
+        "ko": "우리는 비 때문에 소풍을 연기해야 했다.",
+        "answer": "postpone"
+      }
     },
     {
       "english": "be known as",
       "korean": "~으로 알려져 있다",
       "card_korean": "~으로 알려져 있다",
       "part-of-speech": "phr.",
-      "emoji": "🌟"
+      "emoji": "🌟",
+      "example": {
+        "en": "This city used to be known as the city of light.",
+        "ko": "이 도시는 빛의 도시로 알려져 있었다.",
+        "answer": "be known as"
+      }
     },
     {
       "english": "make a decision",
       "korean": "결정하다",
       "card_korean": "결정하다",
       "part-of-speech": "phr.",
-      "emoji": "☑️"
+      "emoji": "☑️",
+      "example": {
+        "en": "You have to make a decision before Friday.",
+        "ko": "너는 금요일 전에 결정을 해야 한다.",
+        "answer": "make a decision"
+      }
     }
   ]
 }

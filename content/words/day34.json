@@ -218,152 +218,302 @@
     {
       "english": "law",
       "korean": "법, 법률",
-      "part-of-speech": "n."
+      "part-of-speech": "n.",
+      "example": {
+        "en": "Everyone must follow the law, even the president.",
+        "ko": "대통령을 포함해 모든 사람은 법을 따라야 한다.",
+        "answer": "law"
+      }
     },
     {
       "english": "trial",
       "korean": "재판, 시도·시험",
-      "part-of-speech": "n."
+      "part-of-speech": "n.",
+      "example": {
+        "en": "The trial will decide if the man is guilty.",
+        "ko": "그 재판에서 그 남자가 유죄인지 결정될 것이다.",
+        "answer": "trial"
+      }
     },
     {
       "english": "murder",
       "korean": "살인, 살해 / 살해하다",
-      "part-of-speech": "n./v."
+      "part-of-speech": "n./v.",
+      "example": {
+        "en": "The police are still looking into the murder.",
+        "ko": "경찰은 아직 그 살인 사건을 조사하고 있다.",
+        "answer": "murder"
+      }
     },
     {
       "english": "obey",
       "korean": "(명령·법 등을) 지키다, 복종하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "Drivers must obey the traffic signals.",
+        "ko": "운전자들은 교통 신호를 지켜야 한다.",
+        "answer": "obey"
+      }
     },
     {
       "english": "commit",
       "korean": "(죄를) 범하다, 위임하다·맡기다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "A good person would never commit a crime.",
+        "ko": "좋은 사람은 절대 범죄를 저지르지 않을 것이다.",
+        "answer": "commit"
+      }
     },
     {
       "english": "apologize",
       "korean": "사과하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "You should apologize to your sister for breaking her toy.",
+        "ko": "너는 여동생의 장난감을 망가뜨린 것에 대해 사과해야 한다.",
+        "answer": "apologize"
+      }
     },
     {
       "english": "guilty",
       "korean": "유죄의, 죄책감을 느끼는",
-      "part-of-speech": "adj."
+      "part-of-speech": "adj.",
+      "example": {
+        "en": "The judge said the thief was guilty.",
+        "ko": "판사는 그 도둑이 유죄라고 말했다.",
+        "answer": "guilty"
+      }
     },
     {
       "english": "innocent",
       "korean": "결백한·죄 없는, 순진한",
-      "part-of-speech": "adj."
+      "part-of-speech": "adj.",
+      "example": {
+        "en": "He was innocent, so the judge let him go.",
+        "ko": "그는 결백했기 때문에 판사가 그를 풀어 주었다.",
+        "answer": "innocent"
+      }
     },
     {
       "english": "clue",
       "korean": "단서, 실마리",
-      "part-of-speech": "n."
+      "part-of-speech": "n.",
+      "example": {
+        "en": "The detective found an important clue at the door.",
+        "ko": "탐정은 문에서 중요한 단서를 찾았다.",
+        "answer": "clue"
+      }
     },
     {
       "english": "illegal",
       "korean": "불법의, 비합법적인",
-      "part-of-speech": "adj."
+      "part-of-speech": "adj.",
+      "example": {
+        "en": "It is illegal to drive without a license.",
+        "ko": "면허 없이 운전하는 것은 불법이다.",
+        "answer": "illegal"
+      }
     },
     {
       "english": "accuse",
       "korean": "고발하다·기소하다, 비난하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "Don't accuse him without any proof.",
+        "ko": "아무 증거 없이 그를 고발하지 마라.",
+        "answer": "accuse"
+      }
     },
     {
       "english": "evidence",
       "korean": "증거, 흔적",
-      "part-of-speech": "n."
+      "part-of-speech": "n.",
+      "example": {
+        "en": "The police did not have enough evidence to arrest him.",
+        "ko": "경찰은 그를 체포할 충분한 증거가 없었다.",
+        "answer": "evidence"
+      }
     },
     {
       "english": "witness",
       "korean": "증인, 목격자 / 목격하다",
-      "part-of-speech": "n./v."
+      "part-of-speech": "n./v.",
+      "example": {
+        "en": "A witness saw the car hit the tree.",
+        "ko": "한 목격자가 그 차가 나무에 부딪히는 것을 보았다.",
+        "answer": "witness"
+      }
     },
     {
       "english": "victim",
       "korean": "피해자, 희생자",
-      "part-of-speech": "n."
+      "part-of-speech": "n.",
+      "example": {
+        "en": "The victim told the police what happened.",
+        "ko": "피해자는 경찰에게 무슨 일이 있었는지 말했다.",
+        "answer": "victim"
+      }
     },
     {
       "english": "jury",
       "korean": "배심원단, 심사위원단",
-      "part-of-speech": "n."
+      "part-of-speech": "n.",
+      "example": {
+        "en": "The jury listened carefully to both sides.",
+        "ko": "배심원단은 양쪽의 말을 주의 깊게 들었다.",
+        "answer": "jury"
+      }
     },
     {
       "english": "robbery",
       "korean": "강도 (사건), 강탈",
-      "part-of-speech": "n."
+      "part-of-speech": "n.",
+      "example": {
+        "en": "There was a robbery at the bank last night.",
+        "ko": "어젯밤 그 은행에서 강도 사건이 있었다.",
+        "answer": "robbery"
+      }
     },
     {
       "english": "prevent",
       "korean": "막다, 방해하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "Washing your hands can prevent colds.",
+        "ko": "손을 씻는 것은 감기를 막을 수 있다.",
+        "answer": "prevent"
+      }
     },
     {
       "english": "suspect",
       "korean": "의심하다 / 용의자, 혐의자",
-      "part-of-speech": "v./n."
+      "part-of-speech": "v./n.",
+      "example": {
+        "en": "The police caught the suspect near the station.",
+        "ko": "경찰은 역 근처에서 용의자를 잡았다.",
+        "answer": "suspect"
+      }
     },
     {
       "english": "sentence",
       "korean": "형·형벌·선고, 문장 / 선고하다",
-      "part-of-speech": "n./v."
+      "part-of-speech": "n./v.",
+      "example": {
+        "en": "The judge gave him a sentence of two years in prison.",
+        "ko": "판사는 그에게 징역 2년의 형을 선고했다.",
+        "answer": "sentence"
+      }
     },
     {
       "english": "stand for",
       "korean": "~을 나타내다, 상징하다",
-      "part-of-speech": "phr.v."
+      "part-of-speech": "phr.v.",
+      "example": {
+        "en": "The letters UN stand for United Nations.",
+        "ko": "UN이라는 글자는 국제 연합을 나타낸다.",
+        "answer": "stand for"
+      }
     },
     {
       "english": "identify",
       "korean": "식별하다·확인하다, 동일시하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "Can you identify the man in this photo?",
+        "ko": "이 사진 속 남자가 누구인지 확인할 수 있니?",
+        "answer": "identify"
+      }
     },
     {
       "english": "violate",
       "korean": "위반하다·어기다, 침해하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "If you violate the rules, you will be punished.",
+        "ko": "규칙을 어기면 벌을 받을 것이다.",
+        "answer": "violate"
+      }
     },
     {
       "english": "sue",
       "korean": "고소하다, 소송을 제기하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "She decided to sue the company for lying to her.",
+        "ko": "그녀는 자신에게 거짓말을 한 회사를 고소하기로 했다.",
+        "answer": "sue"
+      }
     },
     {
       "english": "deceive",
       "korean": "속이다, 기만하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "Don't let strangers deceive you online.",
+        "ko": "온라인에서 낯선 사람이 너를 속이게 두지 마라.",
+        "answer": "deceive"
+      }
     },
     {
       "english": "confess",
       "korean": "자백하다·고백하다, 인정하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "The boy decided to confess that he broke the window.",
+        "ko": "그 소년은 자신이 창문을 깼다고 자백하기로 했다.",
+        "answer": "confess"
+      }
     },
     {
       "english": "restrict",
       "korean": "통제하다, 제한하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "The city will restrict cars in the town center.",
+        "ko": "시는 도심에서 자동차를 제한할 것이다.",
+        "answer": "restrict"
+      }
     },
     {
       "english": "regulate",
       "korean": "규제하다·통제하다, (기계를) 조절하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "The government should regulate the use of plastic bags.",
+        "ko": "정부는 비닐봉지 사용을 규제해야 한다.",
+        "answer": "regulate"
+      }
     },
     {
       "english": "forbid",
       "korean": "금지하다, 금하다",
-      "part-of-speech": "v."
+      "part-of-speech": "v.",
+      "example": {
+        "en": "My parents forbid me to play games after ten.",
+        "ko": "부모님은 열 시 이후에 게임하는 것을 금지하신다.",
+        "answer": "forbid"
+      }
     },
     {
       "english": "sooner or later",
       "korean": "조만간, 머지않아",
-      "part-of-speech": "idiom"
+      "part-of-speech": "idiom",
+      "example": {
+        "en": "Sooner or later, the truth will come out.",
+        "ko": "조만간 진실이 밝혀질 것이다.",
+        "answer": "Sooner or later"
+      }
     },
     {
       "english": "look up",
       "korean": "(정보를) 찾아보다, 올려다보다",
-      "part-of-speech": "phr.v."
+      "part-of-speech": "phr.v.",
+      "example": {
+        "en": "You can look up the word in a dictionary.",
+        "ko": "너는 그 단어를 사전에서 찾아볼 수 있다.",
+        "answer": "look up"
+      }
     }
   ]
 }

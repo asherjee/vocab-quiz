@@ -215,7 +215,12 @@
       "korean": "(몸의) 열",
       "card_korean": "(몸의) 열",
       "part-of-speech": "n.",
-      "emoji": "🤒"
+      "emoji": "🤒",
+      "example": {
+        "en": "I stayed in bed because I had a high fever.",
+        "ko": "열이 높아서 나는 침대에 누워 있었다.",
+        "answer": "fever"
+      }
     },
     {
       "no": 377,
@@ -223,7 +228,12 @@
       "korean": "정확하게, 바르게",
       "card_korean": "정확하게, 바르게",
       "part-of-speech": "adv.",
-      "emoji": "✅"
+      "emoji": "✅",
+      "example": {
+        "en": "Please spell each word correctly on your English test.",
+        "ko": "영어 시험지에 각 단어를 정확하게 철자하세요.",
+        "answer": "correctly"
+      }
     },
     {
       "no": 378,
@@ -231,7 +241,12 @@
       "korean": "경사, 슬로프",
       "card_korean": "경사, 슬로프",
       "part-of-speech": "n.",
-      "emoji": "⛷️"
+      "emoji": "⛷️",
+      "example": {
+        "en": "We rode our sleds down the snowy slope behind the school.",
+        "ko": "우리는 학교 뒤 눈 덮인 슬로프에서 썰매를 탔다.",
+        "answer": "slope"
+      }
     },
     {
       "no": 379,
@@ -239,7 +254,12 @@
       "korean": "우정",
       "card_korean": "우정",
       "part-of-speech": "n.",
-      "emoji": "👫"
+      "emoji": "👫",
+      "example": {
+        "en": "True friendship grows when friends help each other.",
+        "ko": "참된 우정은 친구들이 서로 도울 때 자란다.",
+        "answer": "friendship"
+      }
     },
     {
       "no": 380,
@@ -247,7 +267,12 @@
       "korean": "영웅적 행위",
       "card_korean": "영웅적 행위",
       "part-of-speech": "n.",
-      "emoji": "🦸"
+      "emoji": "🦸",
+      "example": {
+        "en": "His heroism saved the little cat from the tall tree.",
+        "ko": "그의 영웅적 행위 덕분에 작은 고양이가 큰 나무에서 구해졌다.",
+        "answer": "heroism"
+      }
     },
     {
       "no": 381,
@@ -255,7 +280,12 @@
       "korean": "막대",
       "card_korean": "막대",
       "part-of-speech": "n.",
-      "emoji": "🎣"
+      "emoji": "🎣",
+      "example": {
+        "en": "Grandpa used a long rod to hang the wet clothes.",
+        "ko": "할아버지는 긴 막대로 젖은 옷을 널었다.",
+        "answer": "rod"
+      }
     },
     {
       "no": 382,
@@ -263,7 +293,12 @@
       "korean": "구, 구절, 관용구",
       "card_korean": "구, 구절, 관용구",
       "part-of-speech": "n.",
-      "emoji": "💬"
+      "emoji": "💬",
+      "example": {
+        "en": "Please learn this useful phrase before tomorrow's English class.",
+        "ko": "내일 영어 수업 전에 이 유용한 구를 외우세요.",
+        "answer": "phrase"
+      }
     },
     {
       "no": 383,
@@ -271,7 +306,12 @@
       "korean": "역사가, 역사학자",
       "card_korean": "역사가, 역사학자",
       "part-of-speech": "n.",
-      "emoji": "📜"
+      "emoji": "📜",
+      "example": {
+        "en": "A historian studies old maps and important past events.",
+        "ko": "역사학자는 오래된 지도와 중요한 과거 사건을 연구한다.",
+        "answer": "historian"
+      }
     },
     {
       "no": 384,
@@ -279,7 +319,12 @@
       "korean": "현미경",
       "card_korean": "현미경",
       "part-of-speech": "n.",
-      "emoji": "🔬"
+      "emoji": "🔬",
+      "example": {
+        "en": "We looked at a tiny leaf through a microscope in science.",
+        "ko": "우리는 과학 시간에 현미경으로 작은 잎을 보았다.",
+        "answer": "microscope"
+      }
     },
     {
       "no": 385,
@@ -287,7 +332,12 @@
       "korean": "(동물의) 떼, 무리 / (짐승을) 몰다",
       "card_korean": "(동물의) 떼, 무리; (짐승을) 몰다",
       "part-of-speech": "n./v.",
-      "emoji": "🐐"
+      "emoji": "🐐",
+      "example": {
+        "en": "A herd of cows walked slowly across the green field.",
+        "ko": "소 떼가 푸른 들판을 천천히 걸어갔다.",
+        "answer": "herd"
+      }
     },
     {
       "no": 386,
@@ -295,7 +345,12 @@
       "korean": "멋진, 훌륭한",
       "card_korean": "멋진, 훌륭한",
       "part-of-speech": "adj.",
-      "emoji": "🌟"
+      "emoji": "🌟",
+      "example": {
+        "en": "This cake has a heavenly taste after a long dinner.",
+        "ko": "이 케이크는 긴 저녁 식사 후에 맛이 아주 훌륭하다.",
+        "answer": "heavenly"
+      }
     },
     {
       "no": 387,
@@ -303,7 +358,12 @@
       "korean": "가게, 상점 / 저장하다, 보관하다",
       "card_korean": "가게, 상점; 저장하다, 보관하다",
       "part-of-speech": "n./v.",
-      "emoji": "🏪"
+      "emoji": "🏪",
+      "example": {
+        "en": "I bought fresh bread at the store near my house.",
+        "ko": "나는 집 근처 가게에서 신선한 빵을 샀다.",
+        "answer": "store"
+      }
     },
     {
       "no": 388,
@@ -311,7 +371,12 @@
       "korean": "초과 근무, 잔업",
       "card_korean": "초과 근무, 잔업",
       "part-of-speech": "n.",
-      "emoji": "🕰️"
+      "emoji": "🕰️",
+      "example": {
+        "en": "Dad did overtime at the office and came home late.",
+        "ko": "아빠는 사무실에서 초과 근무를 해서 집에 늦게 오셨다.",
+        "answer": "overtime"
+      }
     },
     {
       "no": 389,
@@ -319,7 +384,12 @@
       "korean": "애니메이션, 만화 영화",
       "card_korean": "애니메이션, 만화 영화",
       "part-of-speech": "n.",
-      "emoji": "🎞️"
+      "emoji": "🎞️",
+      "example": {
+        "en": "My sister loves animation about talking animals and magic.",
+        "ko": "여동생은 말하는 동물과 마법이 나오는 애니메이션을 좋아한다.",
+        "answer": "animation"
+      }
     },
     {
       "no": 390,
@@ -327,7 +397,12 @@
       "korean": "(액체를) 흘려보내다, 배수하다",
       "card_korean": "(액체를) 흘려보내다, 배수하다",
       "part-of-speech": "v.",
-      "emoji": "🚰"
+      "emoji": "🚰",
+      "example": {
+        "en": "Please drain the water from the sink after you wash.",
+        "ko": "설거지한 뒤에 싱크대 물을 흘려보내 주세요.",
+        "answer": "drain"
+      }
     },
     {
       "no": 391,
@@ -335,7 +410,12 @@
       "korean": "눈에 보이는",
       "card_korean": "눈에 보이는",
       "part-of-speech": "adj.",
-      "emoji": "👁️"
+      "emoji": "👁️",
+      "example": {
+        "en": "The moon is visible in the sky after sunset tonight.",
+        "ko": "오늘 밤 해가 진 뒤에 달이 하늘에 눈에 보인다.",
+        "answer": "visible"
+      }
     },
     {
       "no": 392,
@@ -343,7 +423,12 @@
       "korean": "환불",
       "card_korean": "환불",
       "part-of-speech": "n.",
-      "emoji": "💸"
+      "emoji": "💸",
+      "example": {
+        "en": "I got a refund because the new toy was broken.",
+        "ko": "새 장난감이 고장 나서 나는 환불을 받았다.",
+        "answer": "refund"
+      }
     },
     {
       "no": 393,
@@ -351,7 +436,12 @@
       "korean": "자세",
       "card_korean": "자세",
       "part-of-speech": "n.",
-      "emoji": "🧍"
+      "emoji": "🧍",
+      "example": {
+        "en": "Good posture helps your back during long hours of study.",
+        "ko": "바른 자세는 오래 공부할 때 등에 도움이 된다.",
+        "answer": "posture"
+      }
     },
     {
       "no": 394,
@@ -359,7 +449,12 @@
       "korean": "(상)표, 라벨 / 라벨(표)을 붙이다",
       "card_korean": "(상)표, 라벨; 라벨(표)을 붙이다",
       "part-of-speech": "n./v.",
-      "emoji": "🏷️"
+      "emoji": "🏷️",
+      "example": {
+        "en": "Please read the label on the bottle before you drink.",
+        "ko": "마시기 전에 병의 라벨을 읽으세요.",
+        "answer": "label"
+      }
     },
     {
       "no": 395,
@@ -367,7 +462,12 @@
       "korean": "특정한",
       "card_korean": "특정한",
       "part-of-speech": "adj.",
-      "emoji": "🎯"
+      "emoji": "🎯",
+      "example": {
+        "en": "I have a particular seat that I like in our classroom.",
+        "ko": "나는 우리 교실에서 내가 좋아하는 특정한 자리가 있다.",
+        "answer": "particular"
+      }
     },
     {
       "no": 396,
@@ -375,7 +475,12 @@
       "korean": "바위, 암석 / 흔들다, 동요시키다",
       "card_korean": "바위, 암석; 흔들다, 동요시키다",
       "part-of-speech": "n./v.",
-      "emoji": "🪨"
+      "emoji": "🪨",
+      "example": {
+        "en": "A large rock sat in the middle of the garden path.",
+        "ko": "큰 바위가 정원 길 한가운데에 놓여 있었다.",
+        "answer": "rock"
+      }
     },
     {
       "no": 397,
@@ -383,7 +488,12 @@
       "korean": "여행, 여정",
       "card_korean": "여행, 여정",
       "part-of-speech": "n.",
-      "emoji": "🧳"
+      "emoji": "🧳",
+      "example": {
+        "en": "Our journey to the mountain took three long hours by bus.",
+        "ko": "산으로 가는 우리의 여행은 버스로 세 시간이나 걸렸다.",
+        "answer": "journey"
+      }
     },
     {
       "no": 398,
@@ -391,7 +501,12 @@
       "korean": "망설이다, 주저하다",
       "card_korean": "망설이다, 주저하다",
       "part-of-speech": "v.",
-      "emoji": "🤔"
+      "emoji": "🤔",
+      "example": {
+        "en": "Please do not hesitate to ask me for extra help.",
+        "ko": "도움이 더 필요하면 망설이지 말고 나에게 물어보세요.",
+        "answer": "hesitate"
+      }
     },
     {
       "no": 399,
@@ -399,7 +514,12 @@
       "korean": "더 좋아함, 선호",
       "card_korean": "더 좋아함, 선호",
       "part-of-speech": "n.",
-      "emoji": "❤️"
+      "emoji": "❤️",
+      "example": {
+        "en": "My preference is tea, but my brother always chooses milk.",
+        "ko": "내가 더 좋아하는 것은 차이지만, 동생은 항상 우유를 고른다.",
+        "answer": "preference"
+      }
     },
     {
       "no": 400,
@@ -407,7 +527,12 @@
       "korean": "알아보다, 인지하다",
       "card_korean": "알아보다, 인지하다",
       "part-of-speech": "v.",
-      "emoji": "💡"
+      "emoji": "💡",
+      "example": {
+        "en": "I recognize my teacher even from the other side of the street.",
+        "ko": "나는 길 건너편에서도 우리 선생님을 알아본다.",
+        "answer": "recognize"
+      }
     }
   ]
 }

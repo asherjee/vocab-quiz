@@ -13,7 +13,12 @@
       "korean": "(도구·장비) 세트",
       "card_korean": "(도구·장비) 세트",
       "part-of-speech": "n.",
-      "emoji": "🧰"
+      "emoji": "🧰",
+      "example": {
+        "en": "I bought a science kit to make a small volcano at home.",
+        "ko": "나는 집에서 작은 화산을 만들려고 과학 세트를 샀다.",
+        "answer": "kit"
+      }
     },
     {
       "no": 327,
@@ -21,7 +26,12 @@
       "korean": "사실, 진리",
       "card_korean": "사실, 진리",
       "part-of-speech": "n.",
-      "emoji": "✅"
+      "emoji": "✅",
+      "example": {
+        "en": "Please tell the truth about the broken window in class.",
+        "ko": "수업 시간에 깨진 창문에 대해 사실을 말하세요.",
+        "answer": "truth"
+      }
     },
     {
       "no": 328,
@@ -29,7 +39,12 @@
       "korean": "서쪽의 / 서양의",
       "card_korean": "서쪽의; 서양의",
       "part-of-speech": "adj.",
-      "emoji": "🌇"
+      "emoji": "🌇",
+      "example": {
+        "en": "Our school is on the western side of the quiet town.",
+        "ko": "우리 학교는 조용한 마을의 서쪽에 있다.",
+        "answer": "western"
+      }
     },
     {
       "no": 329,
@@ -37,7 +52,12 @@
       "korean": "기분, 분위기",
       "card_korean": "기분, 분위기",
       "part-of-speech": "n.",
-      "emoji": "😌"
+      "emoji": "😌",
+      "example": {
+        "en": "I am in a good mood today because it is sunny.",
+        "ko": "오늘은 날씨가 맑아서 나는 기분이 좋다.",
+        "answer": "mood"
+      }
     },
     {
       "no": 330,
@@ -45,7 +65,12 @@
       "korean": "역사적으로 중요한",
       "card_korean": "역사적으로 중요한",
       "part-of-speech": "adj.",
-      "emoji": "🏛️"
+      "emoji": "🏛️",
+      "example": {
+        "en": "We visited a historic palace during our class trip last spring.",
+        "ko": "우리는 지난봄 현장 학습 때 역사적으로 중요한 궁전을 방문했다.",
+        "answer": "historic"
+      }
     },
     {
       "no": 331,
@@ -53,7 +78,12 @@
       "korean": "중력",
       "card_korean": "중력",
       "part-of-speech": "n.",
-      "emoji": "🍎"
+      "emoji": "🍎",
+      "example": {
+        "en": "Gravity pulls a thrown ball back down to the ground.",
+        "ko": "중력은 던진 공을 다시 땅으로 끌어당긴다.",
+        "answer": "Gravity"
+      }
     },
     {
       "no": 332,
@@ -61,7 +91,12 @@
       "korean": "(고양이 등의) 수염",
       "card_korean": "(고양이 등의) 수염",
       "part-of-speech": "n.",
-      "emoji": "🐱"
+      "emoji": "🐱",
+      "example": {
+        "en": "A long whisker helped the cat feel the wall in the dark.",
+        "ko": "긴 수염은 고양이가 어둠 속에서 벽을 느끼는 데 도움이 되었다.",
+        "answer": "whisker"
+      }
     },
     {
       "no": 333,
@@ -69,7 +104,12 @@
       "korean": "용서하다",
       "card_korean": "용서하다",
       "part-of-speech": "v.",
-      "emoji": "🤗"
+      "emoji": "🤗",
+      "example": {
+        "en": "Please forgive me for losing your blue colored pencil.",
+        "ko": "파란 색연필을 잃어버려서 나를 용서해 주세요.",
+        "answer": "forgive"
+      }
     },
     {
       "no": 334,
@@ -77,7 +117,12 @@
       "korean": "액수, 합계",
       "card_korean": "액수, 합계",
       "part-of-speech": "n.",
-      "emoji": "➕"
+      "emoji": "➕",
+      "example": {
+        "en": "Please write the sum of these three numbers at the bottom.",
+        "ko": "이 세 숫자의 합계를 맨 아래에 쓰세요.",
+        "answer": "sum"
+      }
     },
     {
       "no": 335,
@@ -85,7 +130,12 @@
       "korean": "얻다",
       "card_korean": "얻다",
       "part-of-speech": "v.",
-      "emoji": "📈"
+      "emoji": "📈",
+      "example": {
+        "en": "You can gain new friends if you are kind at school.",
+        "ko": "학교에서 친절하면 새로운 친구를 얻을 수 있다.",
+        "answer": "gain"
+      }
     },
     {
       "no": 336,
@@ -93,7 +143,12 @@
       "korean": "그만두다",
       "card_korean": "그만두다",
       "part-of-speech": "v.",
-      "emoji": "🚭"
+      "emoji": "🚭",
+      "example": {
+        "en": "Please do not quit piano after only two weeks of practice.",
+        "ko": "겨우 이 주 연습했다고 피아노를 그만두지 마세요.",
+        "answer": "quit"
+      }
     },
     {
       "no": 337,
@@ -101,7 +156,12 @@
       "korean": "가정, 가족",
       "card_korean": "가정, 가족",
       "part-of-speech": "n.",
-      "emoji": "👨‍👩‍👧‍👦"
+      "emoji": "👨‍👩‍👧‍👦",
+      "example": {
+        "en": "Every household on our street has a small garden.",
+        "ko": "우리 거리의 모든 가정에는 작은 정원이 있다.",
+        "answer": "household"
+      }
     },
     {
       "no": 338,
@@ -109,7 +169,12 @@
       "korean": "던지다 / 깁스",
       "card_korean": "던지다; 깁스",
       "part-of-speech": "v./n.",
-      "emoji": "🎣"
+      "emoji": "🎣",
+      "example": {
+        "en": "Please cast the fishing line far into the quiet lake.",
+        "ko": "낚시줄을 고요한 호수 멀리로 던지세요.",
+        "answer": "cast"
+      }
     },
     {
       "no": 339,
@@ -117,7 +182,12 @@
       "korean": "인기",
       "card_korean": "인기",
       "part-of-speech": "n.",
-      "emoji": "🌟"
+      "emoji": "🌟",
+      "example": {
+        "en": "The popularity of this song is growing at our school.",
+        "ko": "이 노래의 인기는 우리 학교에서 커지고 있다.",
+        "answer": "popularity"
+      }
     },
     {
       "no": 340,
@@ -125,7 +195,12 @@
       "korean": "손님, 고객",
       "card_korean": "손님, 고객",
       "part-of-speech": "n.",
-      "emoji": "🛍️"
+      "emoji": "🛍️",
+      "example": {
+        "en": "The shop helper smiled at the customer in the long line.",
+        "ko": "가게 점원은 긴 줄에 선 손님에게 미소를 지었다.",
+        "answer": "customer"
+      }
     },
     {
       "no": 341,
@@ -133,7 +208,12 @@
       "korean": "용감한, 두려움이 없는",
       "card_korean": "용감한, 두려움이 없는",
       "part-of-speech": "adj.",
-      "emoji": "🦁"
+      "emoji": "🦁",
+      "example": {
+        "en": "The fearless girl spoke clearly in front of the whole class.",
+        "ko": "그 용감한 소녀는 반 전체 앞에서 또박또박 말했다.",
+        "answer": "fearless"
+      }
     },
     {
       "no": 342,
@@ -141,7 +221,12 @@
       "korean": "유명인, 연예인",
       "card_korean": "유명인, 연예인",
       "part-of-speech": "n.",
-      "emoji": "📸"
+      "emoji": "📸",
+      "example": {
+        "en": "A famous celebrity visited our town library last weekend.",
+        "ko": "지난 주말에 유명한 연예인이 우리 마을 도서관을 방문했다.",
+        "answer": "celebrity"
+      }
     },
     {
       "no": 343,
@@ -149,7 +234,12 @@
       "korean": "배관공",
       "card_korean": "배관공",
       "part-of-speech": "n.",
-      "emoji": "🚰"
+      "emoji": "🚰",
+      "example": {
+        "en": "We need a plumber to fix the water in the kitchen.",
+        "ko": "부엌 물을 고치려면 배관공이 필요하다.",
+        "answer": "plumber"
+      }
     },
     {
       "no": 344,
@@ -157,7 +247,12 @@
       "korean": "봄 / 샘",
       "card_korean": "봄; 샘",
       "part-of-speech": "n.",
-      "emoji": "🌸"
+      "emoji": "🌸",
+      "example": {
+        "en": "Flowers come out in spring after the cold winter months.",
+        "ko": "추운 겨울이 지난 뒤 봄에 꽃이 핀다.",
+        "answer": "spring"
+      }
     },
     {
       "no": 345,
@@ -165,7 +260,12 @@
       "korean": "조수(밀물과 썰물)",
       "card_korean": "조수(밀물과 썰물)",
       "part-of-speech": "n.",
-      "emoji": "🌊"
+      "emoji": "🌊",
+      "example": {
+        "en": "The tide comes in twice a day near our beach.",
+        "ko": "우리 해변 근처에서는 조수가 하루에 두 번 밀려온다.",
+        "answer": "tide"
+      }
     },
     {
       "no": 346,
@@ -173,7 +273,12 @@
       "korean": "건축(학)",
       "card_korean": "건축(학)",
       "part-of-speech": "n.",
-      "emoji": "📐"
+      "emoji": "📐",
+      "example": {
+        "en": "I want to study architecture and design beautiful houses.",
+        "ko": "나는 건축을 공부해서 아름다운 집을 설계하고 싶다.",
+        "answer": "architecture"
+      }
     },
     {
       "no": 347,
@@ -181,7 +286,12 @@
       "korean": "다양한, 여러 가지의",
       "card_korean": "다양한, 여러 가지의",
       "part-of-speech": "adj.",
-      "emoji": "🌈"
+      "emoji": "🌈",
+      "example": {
+        "en": "You may choose various colors for your picture today.",
+        "ko": "오늘은 그림에 여러 가지 색을 골라도 된다.",
+        "answer": "various"
+      }
     },
     {
       "no": 348,
@@ -189,7 +299,12 @@
       "korean": "의미하다 / 비열한, 성질이 나쁜",
       "card_korean": "의미하다; 비열한, 성질이 나쁜",
       "part-of-speech": "v./adj.",
-      "emoji": "💭"
+      "emoji": "💭",
+      "example": {
+        "en": "What does this road sign mean in the picture?",
+        "ko": "그림 속에서 이 도로 표지판은 무엇을 의미합니까?",
+        "answer": "mean"
+      }
     },
     {
       "no": 349,
@@ -197,7 +312,12 @@
       "korean": "자부심",
       "card_korean": "자부심",
       "part-of-speech": "n.",
-      "emoji": "🏅"
+      "emoji": "🏅",
+      "example": {
+        "en": "I take pride in my neat and careful homework.",
+        "ko": "나는 단정하고 꼼꼼한 숙제에 자부심을 느낀다.",
+        "answer": "pride"
+      }
     },
     {
       "no": 350,
@@ -205,7 +325,12 @@
       "korean": "특히",
       "card_korean": "특히",
       "part-of-speech": "adv.",
-      "emoji": "❗"
+      "emoji": "❗",
+      "example": {
+        "en": "I like all fruit, especially sweet apples in the fall.",
+        "ko": "나는 모든 과일을 좋아하지만, 특히 가을의 달콤한 사과를 좋아한다.",
+        "answer": "especially"
+      }
     }
   ],
   "test_order": [

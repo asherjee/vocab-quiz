@@ -215,7 +215,12 @@
       "korean": "공격 / 공격하다",
       "card_korean": "공격, 공격하다",
       "part-of-speech": "n./v.",
-      "emoji": "🥊"
+      "emoji": "🥊",
+      "example": {
+        "en": "The team's attack in the soccer game was very strong.",
+        "ko": "축구 경기에서 우리 팀의 공격은 매우 강력했다.",
+        "answer": "attack"
+      }
     },
     {
       "no": 352,
@@ -223,7 +228,12 @@
       "korean": "부드러운, 매끄한",
       "card_korean": "부드러운, 매끄한",
       "part-of-speech": "adj.",
-      "emoji": "✨"
+      "emoji": "✨",
+      "example": {
+        "en": "The ice on the lake feels very smooth this morning.",
+        "ko": "오늘 아침 호수의 얼음은 매우 매끄럽다.",
+        "answer": "smooth"
+      }
     },
     {
       "no": 353,
@@ -231,7 +241,12 @@
       "korean": "(사람·동물의) 살, 고기",
       "card_korean": "(사람·동물의) 살, 고기",
       "part-of-speech": "n.",
-      "emoji": "🍗"
+      "emoji": "🍗",
+      "example": {
+        "en": "This fish has soft white flesh under the thin skin.",
+        "ko": "이 생선은 얇은 껍질 아래 부드럽고 흰 살이 있다.",
+        "answer": "flesh"
+      }
     },
     {
       "no": 354,
@@ -239,7 +254,12 @@
       "korean": "탈것, 운송 수단",
       "card_korean": "탈것, 운송 수단",
       "part-of-speech": "n.",
-      "emoji": "🚗"
+      "emoji": "🚗",
+      "example": {
+        "en": "A bus is a large vehicle that carries many people.",
+        "ko": "버스는 많은 사람을 태우는 큰 탈것이다.",
+        "answer": "vehicle"
+      }
     },
     {
       "no": 355,
@@ -247,7 +267,12 @@
       "korean": "셀 수 없는",
       "card_korean": "셀 수 없는",
       "part-of-speech": "adj.",
-      "emoji": "♾️"
+      "emoji": "♾️",
+      "example": {
+        "en": "There are countless stars in the clear night sky.",
+        "ko": "맑은 밤하늘에는 셀 수 없이 많은 별이 있다.",
+        "answer": "countless"
+      }
     },
     {
       "no": 356,
@@ -255,7 +280,12 @@
       "korean": "짧은",
       "card_korean": "짧은",
       "part-of-speech": "adj.",
-      "emoji": "⏱️"
+      "emoji": "⏱️",
+      "example": {
+        "en": "Please give a brief answer to this easy question.",
+        "ko": "이 쉬운 질문에는 짧은 답을 주세요.",
+        "answer": "brief"
+      }
     },
     {
       "no": 357,
@@ -263,7 +293,12 @@
       "korean": "배고픔, 굶주림",
       "card_korean": "배고픔, 굶주림",
       "part-of-speech": "n.",
-      "emoji": "🍞"
+      "emoji": "🍞",
+      "example": {
+        "en": "Hunger made me finish my lunch very quickly today.",
+        "ko": "배고픔 때문에 오늘 점심을 아주 빨리 다 먹었다.",
+        "answer": "Hunger"
+      }
     },
     {
       "no": 358,
@@ -271,7 +306,12 @@
       "korean": "동의하다",
       "card_korean": "동의하다",
       "part-of-speech": "v.",
-      "emoji": "🤝"
+      "emoji": "🤝",
+      "example": {
+        "en": "I agree with your idea about the class picnic.",
+        "ko": "나는 학급 소풍에 대한 네 생각에 동의한다.",
+        "answer": "agree"
+      }
     },
     {
       "no": 359,
@@ -279,7 +319,12 @@
       "korean": "고국, 조국",
       "card_korean": "고국, 조국",
       "part-of-speech": "n.",
-      "emoji": "🏡"
+      "emoji": "🏡",
+      "example": {
+        "en": "She sends letters to her family in her homeland.",
+        "ko": "그녀는 고국에 있는 가족에게 편지를 보낸다.",
+        "answer": "homeland"
+      }
     },
     {
       "no": 360,
@@ -287,7 +332,12 @@
       "korean": "참다, 견디다 / 가판대, 좌판",
       "card_korean": "참다, 견디다; 가판대, 좌판",
       "part-of-speech": "v./n.",
-      "emoji": "💪"
+      "emoji": "💪",
+      "example": {
+        "en": "I cannot stand loud noise while I do homework.",
+        "ko": "나는 숙제하는 동안 큰 소리를 참을 수 없다.",
+        "answer": "stand"
+      }
     },
     {
       "no": 361,
@@ -295,7 +345,12 @@
       "korean": "초등의, 초급의",
       "card_korean": "초등의, 초급의",
       "part-of-speech": "adj.",
-      "emoji": "🏫"
+      "emoji": "🏫",
+      "example": {
+        "en": "My younger sister goes to elementary school near our house.",
+        "ko": "내 여동생은 우리 집 근처 초등학교에 다닌다.",
+        "answer": "elementary"
+      }
     },
     {
       "no": 362,
@@ -303,7 +358,12 @@
       "korean": "활동, 운동",
       "card_korean": "활동, 운동",
       "part-of-speech": "n.",
-      "emoji": "🤸"
+      "emoji": "🤸",
+      "example": {
+        "en": "Our favorite activity on Sunday is riding a bicycle.",
+        "ko": "일요일에 우리가 가장 좋아하는 활동은 자전거 타기다.",
+        "answer": "activity"
+      }
     },
     {
       "no": 363,
@@ -311,7 +371,12 @@
       "korean": "보호하다",
       "card_korean": "보호하다",
       "part-of-speech": "v.",
-      "emoji": "🛡️"
+      "emoji": "🛡️",
+      "example": {
+        "en": "A hat can protect your face from the strong sun.",
+        "ko": "모자는 강한 햇볕으로부터 얼굴을 보호할 수 있다.",
+        "answer": "protect"
+      }
     },
     {
       "no": 364,
@@ -319,7 +384,12 @@
       "korean": "관심, 흥미 / 이자",
       "card_korean": "관심, 흥미; 이자",
       "part-of-speech": "n.",
-      "emoji": "💡"
+      "emoji": "💡",
+      "example": {
+        "en": "I have a strong interest in space and planets.",
+        "ko": "나는 우주와 행성에 강한 관심이 있다.",
+        "answer": "interest"
+      }
     },
     {
       "no": 365,
@@ -327,7 +397,12 @@
       "korean": "엔진",
       "card_korean": "엔진",
       "part-of-speech": "n.",
-      "emoji": "⚙️"
+      "emoji": "⚙️",
+      "example": {
+        "en": "The car did not start because the engine was too cold.",
+        "ko": "엔진이 너무 차가워서 차가 출발하지 않았다.",
+        "answer": "engine"
+      }
     },
     {
       "no": 366,
@@ -335,7 +410,12 @@
       "korean": "기억(력)",
       "card_korean": "기억(력)",
       "part-of-speech": "n.",
-      "emoji": "🧠"
+      "emoji": "🧠",
+      "example": {
+        "en": "I have a good memory for names and faces.",
+        "ko": "나는 이름과 얼굴을 잘 기억하는 편이다.",
+        "answer": "memory"
+      }
     },
     {
       "no": 367,
@@ -343,7 +423,12 @@
       "korean": "대신에",
       "card_korean": "대신에",
       "part-of-speech": "adv.",
-      "emoji": "🔄"
+      "emoji": "🔄",
+      "example": {
+        "en": "I will walk home instead of taking the bus today.",
+        "ko": "나는 오늘 버스를 타지 않고 걸어서 집에 갈 것이다.",
+        "answer": "instead"
+      }
     },
     {
       "no": 368,
@@ -351,7 +436,12 @@
       "korean": "편리한, 유용한",
       "card_korean": "편리한, 유용한",
       "part-of-speech": "adj.",
-      "emoji": "🛠️"
+      "emoji": "🛠️",
+      "example": {
+        "en": "This small bag is handy for a short trip.",
+        "ko": "이 작은 가방은 짧은 여행에 편리하다.",
+        "answer": "handy"
+      }
     },
     {
       "no": 369,
@@ -359,7 +449,12 @@
       "korean": "납작하게 하다, 평평하게 하다",
       "card_korean": "납작하게 하다, 평평하게 하다",
       "part-of-speech": "v.",
-      "emoji": "🥞"
+      "emoji": "🥞",
+      "example": {
+        "en": "Please flatten the paper before you put it in the drawer.",
+        "ko": "종이를 서랍에 넣기 전에 납작하게 펴 주세요.",
+        "answer": "flatten"
+      }
     },
     {
       "no": 370,
@@ -367,7 +462,12 @@
       "korean": "국가",
       "card_korean": "국가",
       "part-of-speech": "n.",
-      "emoji": "🌍"
+      "emoji": "🌍",
+      "example": {
+        "en": "People in this nation speak several different languages.",
+        "ko": "이 국가의 사람들은 여러 다른 언어를 말한다.",
+        "answer": "nation"
+      }
     },
     {
       "no": 371,
@@ -375,7 +475,12 @@
       "korean": "숨겨진, 비밀의",
       "card_korean": "숨겨진, 비밀의",
       "part-of-speech": "adj.",
-      "emoji": "🫣"
+      "emoji": "🫣",
+      "example": {
+        "en": "There is a hidden path behind the old garden tree.",
+        "ko": "오래된 정원 나무 뒤에 숨겨진 길이 있다.",
+        "answer": "hidden"
+      }
     },
     {
       "no": 372,
@@ -383,7 +488,12 @@
       "korean": "우울하게 하다",
       "card_korean": "우울하게 하다",
       "part-of-speech": "v.",
-      "emoji": "🌧️"
+      "emoji": "🌧️",
+      "example": {
+        "en": "Long rainy days can depress me during the cold winter.",
+        "ko": "긴 비 오는 날은 추운 겨울에 나를 우울하게 할 수 있다.",
+        "answer": "depress"
+      }
     },
     {
       "no": 373,
@@ -391,7 +501,12 @@
       "korean": "성적, 점수 / 학년",
       "card_korean": "성적, 점수; 학년",
       "part-of-speech": "n.",
-      "emoji": "📝"
+      "emoji": "📝",
+      "example": {
+        "en": "My math grade is better this month than last month.",
+        "ko": "이번 달 내 수학 성적은 지난달보다 더 좋다.",
+        "answer": "grade"
+      }
     },
     {
       "no": 374,
@@ -399,7 +514,12 @@
       "korean": "풀로 덮인, 풀이 우거진",
       "card_korean": "풀로 덮인, 풀이 우거진",
       "part-of-speech": "adj.",
-      "emoji": "🌿"
+      "emoji": "🌿",
+      "example": {
+        "en": "We ate lunch on the grassy hill near our school.",
+        "ko": "우리는 학교 근처의 풀이 우거진 언덕에서 점심을 먹었다.",
+        "answer": "grassy"
+      }
     },
     {
       "no": 375,
@@ -407,7 +527,12 @@
       "korean": "대학",
       "card_korean": "대학",
       "part-of-speech": "n.",
-      "emoji": "🎓"
+      "emoji": "🎓",
+      "example": {
+        "en": "My cousin will enter university after she finishes high school.",
+        "ko": "사촌은 고등학교를 마친 뒤에 대학에 갈 것이다.",
+        "answer": "university"
+      }
     }
   ]
 }

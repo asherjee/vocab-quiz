@@ -215,7 +215,12 @@
       "korean": "그물(망)",
       "card_korean": "그물(망)",
       "part-of-speech": "n.",
-      "emoji": "🥅"
+      "emoji": "🥅",
+      "example": {
+        "en": "The soccer ball went into the net in the last minute.",
+        "ko": "축구공이 마지막 순간에 그물 안으로 들어갔다.",
+        "answer": "net"
+      }
     },
     {
       "no": 427,
@@ -223,7 +228,12 @@
       "korean": "목격하다",
       "card_korean": "목격하다",
       "part-of-speech": "v.",
-      "emoji": "👀"
+      "emoji": "👀",
+      "example": {
+        "en": "You can witness a beautiful sunrise from this quiet hill.",
+        "ko": "이 조용한 언덕에서 아름다운 해돋이를 목격할 수 있다.",
+        "answer": "witness"
+      }
     },
     {
       "no": 428,
@@ -231,7 +241,12 @@
       "korean": "괴롭히다, 귀찮게 하다",
       "card_korean": "괴롭히다, 귀찮게 하다",
       "part-of-speech": "v.",
-      "emoji": "😩"
+      "emoji": "😩",
+      "example": {
+        "en": "Please do not bother your sister during her homework time.",
+        "ko": "숙제하는 동안 여동생을 귀찮게 하지 마세요.",
+        "answer": "bother"
+      }
     },
     {
       "no": 429,
@@ -239,7 +254,12 @@
       "korean": "도움, 지원 / 돕다, 원조하다",
       "card_korean": "도움, 지원; 돕다, 원조하다",
       "part-of-speech": "n./v.",
-      "emoji": "🆘"
+      "emoji": "🆘",
+      "example": {
+        "en": "The teacher gave aid to the new student on the first day.",
+        "ko": "선생님은 첫날에 전학생에게 도움을 주었다.",
+        "answer": "aid"
+      }
     },
     {
       "no": 430,
@@ -247,7 +267,12 @@
       "korean": "(곡식의) 알맹이, 낟알",
       "card_korean": "(곡식의) 알맹이, 낟알",
       "part-of-speech": "n.",
-      "emoji": "🌽"
+      "emoji": "🌽",
+      "example": {
+        "en": "Each popcorn kernel turned white in the hot pan.",
+        "ko": "팝콘 알맹이마다 뜨거운 팬에서 하얗게 변했다.",
+        "answer": "kernel"
+      }
     },
     {
       "no": 431,
@@ -255,7 +280,12 @@
       "korean": "잡아채다, 빼앗다",
       "card_korean": "잡아채다, 빼앗다",
       "part-of-speech": "v.",
-      "emoji": "🦅"
+      "emoji": "🦅",
+      "example": {
+        "en": "Please do not snatch the ball from your little brother.",
+        "ko": "남동생에게서 공을 잡아채지 마세요.",
+        "answer": "snatch"
+      }
     },
     {
       "no": 432,
@@ -263,7 +293,12 @@
       "korean": "끔찍한, 무서운",
       "card_korean": "끔찍한, 무서운",
       "part-of-speech": "adj.",
-      "emoji": "😖"
+      "emoji": "😖",
+      "example": {
+        "en": "The soup had a horrible taste, so I did not finish it.",
+        "ko": "수프 맛이 끔찍해서 나는 다 먹지 못했다.",
+        "answer": "horrible"
+      }
     },
     {
       "no": 433,
@@ -271,7 +306,12 @@
       "korean": "지갑",
       "card_korean": "지갑",
       "part-of-speech": "n.",
-      "emoji": "👛"
+      "emoji": "👛",
+      "example": {
+        "en": "Mom put her keys in her purse before we left home.",
+        "ko": "엄마는 집을 나서기 전에 열쇠를 지갑에 넣었다.",
+        "answer": "purse"
+      }
     },
     {
       "no": 434,
@@ -279,7 +319,12 @@
       "korean": "무대 뒤로",
       "card_korean": "무대 뒤로",
       "part-of-speech": "adv.",
-      "emoji": "🎭"
+      "emoji": "🎭",
+      "example": {
+        "en": "The actors waited backstage before the school play began.",
+        "ko": "배우들은 학교 연극이 시작되기 전에 무대 뒤에서 기다렸다.",
+        "answer": "backstage"
+      }
     },
     {
       "no": 435,
@@ -287,7 +332,12 @@
       "korean": "모두 합쳐 / 완전히, 아주",
       "card_korean": "모두 합쳐; 완전히, 아주",
       "part-of-speech": "adv.",
-      "emoji": "🧮"
+      "emoji": "🧮",
+      "example": {
+        "en": "There were twelve students altogether in the small classroom.",
+        "ko": "그 작은 교실에는 모두 합쳐 열두 명의 학생이 있었다.",
+        "answer": "altogether"
+      }
     },
     {
       "no": 436,
@@ -295,7 +345,12 @@
       "korean": "두다 / 찾아내다",
       "card_korean": "두다; 찾아내다",
       "part-of-speech": "v.",
-      "emoji": "📍"
+      "emoji": "📍",
+      "example": {
+        "en": "The school will locate the new library next to the gym.",
+        "ko": "학교는 새 도서관을 체육관 옆에 둘 것이다.",
+        "answer": "locate"
+      }
     },
     {
       "no": 437,
@@ -303,7 +358,12 @@
       "korean": "실험실, 연구실",
       "card_korean": "실험실, 연구실",
       "part-of-speech": "n.",
-      "emoji": "🧪"
+      "emoji": "🧪",
+      "example": {
+        "en": "We mixed red and blue in the science lab this morning.",
+        "ko": "오늘 아침 우리는 과학 실험실에서 빨간색과 파란색을 섞었다.",
+        "answer": "lab"
+      }
     },
     {
       "no": 438,
@@ -311,7 +371,12 @@
       "korean": "생기 있는, 활기찬",
       "card_korean": "생기 있는, 활기찬",
       "part-of-speech": "adj.",
-      "emoji": "🎉"
+      "emoji": "🎉",
+      "example": {
+        "en": "The lively music made everyone want to dance at the party.",
+        "ko": "생기 있는 음악 때문에 파티에서 모두가 춤추고 싶어 했다.",
+        "answer": "lively"
+      }
     },
     {
       "no": 439,
@@ -319,7 +384,12 @@
       "korean": "다락방",
       "card_korean": "다락방",
       "part-of-speech": "n.",
-      "emoji": "🏠"
+      "emoji": "🏠",
+      "example": {
+        "en": "Grandma keeps old photos in the attic above her bedroom.",
+        "ko": "할머니는 침실 위 다락방에 오래된 사진을 보관하신다.",
+        "answer": "attic"
+      }
     },
     {
       "no": 440,
@@ -327,7 +397,12 @@
       "korean": "가장 사랑하는, 소중한",
       "card_korean": "가장 사랑하는, 소중한",
       "part-of-speech": "adj.",
-      "emoji": "💕"
+      "emoji": "💕",
+      "example": {
+        "en": "I still keep my beloved teddy bear on my bed.",
+        "ko": "나는 가장 사랑하는 곰 인형을 아직 침대에 둔다.",
+        "answer": "beloved"
+      }
     },
     {
       "no": 441,
@@ -335,7 +410,12 @@
       "korean": "철도",
       "card_korean": "철도",
       "part-of-speech": "n.",
-      "emoji": "🛤️"
+      "emoji": "🛤️",
+      "example": {
+        "en": "The railway runs from our small town to the big city.",
+        "ko": "철도는 우리 작은 마을에서 큰 도시까지 이어진다.",
+        "answer": "railway"
+      }
     },
     {
       "no": 442,
@@ -343,7 +423,12 @@
       "korean": "현재의",
       "card_korean": "현재의",
       "part-of-speech": "adj.",
-      "emoji": "📅"
+      "emoji": "📅",
+      "example": {
+        "en": "My current favorite subject at school is science.",
+        "ko": "지금 내가 가장 좋아하는 학교 과목은 과학이다.",
+        "answer": "current"
+      }
     },
     {
       "no": 443,
@@ -351,7 +436,12 @@
       "korean": "개선하다, 나아지다",
       "card_korean": "개선하다, 나아지다",
       "part-of-speech": "v.",
-      "emoji": "📈"
+      "emoji": "📈",
+      "example": {
+        "en": "I want to improve my English this year with more reading.",
+        "ko": "올해는 책을 더 읽어서 영어를 개선하고 싶다.",
+        "answer": "improve"
+      }
     },
     {
       "no": 444,
@@ -359,7 +449,12 @@
       "korean": "지하층, 지하실",
       "card_korean": "지하층, 지하실",
       "part-of-speech": "n.",
-      "emoji": "🪜"
+      "emoji": "🪜",
+      "example": {
+        "en": "We keep old boxes in the basement during the winter.",
+        "ko": "우리는 겨울 동안 지하실에 낡은 상자를 보관한다.",
+        "answer": "basement"
+      }
     },
     {
       "no": 445,
@@ -367,7 +462,12 @@
       "korean": "(인기) 스타 / 주연을 맡다",
       "card_korean": "(인기) 스타; 주연을 맡다",
       "part-of-speech": "n./v.",
-      "emoji": "⭐"
+      "emoji": "⭐",
+      "example": {
+        "en": "The young star sang a song at the school festival.",
+        "ko": "그 어린 스타는 학교 축제에서 노래를 불렀다.",
+        "answer": "star"
+      }
     },
     {
       "no": 446,
@@ -375,7 +475,12 @@
       "korean": "대답하다, 응답하다",
       "card_korean": "대답하다, 응답하다",
       "part-of-speech": "v.",
-      "emoji": "💬"
+      "emoji": "💬",
+      "example": {
+        "en": "Please respond to my message before Friday afternoon.",
+        "ko": "금요일 오후 전에 내 메시지에 응답해 주세요.",
+        "answer": "respond"
+      }
     },
     {
       "no": 447,
@@ -383,7 +488,12 @@
       "korean": "도착",
       "card_korean": "도착",
       "part-of-speech": "n.",
-      "emoji": "🛬"
+      "emoji": "🛬",
+      "example": {
+        "en": "Everyone waited for the arrival of the yellow school bus.",
+        "ko": "모두가 노란 학교 버스의 도착을 기다렸다.",
+        "answer": "arrival"
+      }
     },
     {
       "no": 448,
@@ -391,7 +501,12 @@
       "korean": "안도",
       "card_korean": "안도",
       "part-of-speech": "n.",
-      "emoji": "😌"
+      "emoji": "😌",
+      "example": {
+        "en": "I felt great relief after I found my lost house keys.",
+        "ko": "잃어버린 집 열쇠를 찾은 뒤에 큰 안도를 느꼈다.",
+        "answer": "relief"
+      }
     },
     {
       "no": 449,
@@ -399,7 +514,12 @@
       "korean": "해 질 녘, 황혼",
       "card_korean": "해 질 녘, 황혼",
       "part-of-speech": "n.",
-      "emoji": "🌆"
+      "emoji": "🌆",
+      "example": {
+        "en": "We should walk home before nightfall after the picnic.",
+        "ko": "소풍이 끝난 뒤에는 해 질 녘 전에 걸어 집에 가야 한다.",
+        "answer": "nightfall"
+      }
     },
     {
       "no": 450,
@@ -407,7 +527,12 @@
       "korean": "극복하다",
       "card_korean": "극복하다",
       "part-of-speech": "v.",
-      "emoji": "🧗"
+      "emoji": "🧗",
+      "example": {
+        "en": "You can overcome this hard problem with more quiet practice.",
+        "ko": "더 조용히 연습하면 이 어려운 문제를 극복할 수 있다.",
+        "answer": "overcome"
+      }
     }
   ]
 }

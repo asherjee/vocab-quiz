@@ -215,7 +215,12 @@
       "korean": "모형 / (상품·의류의) 모델",
       "card_korean": "모형; (상품·의류의) 모델",
       "part-of-speech": "n.",
-      "emoji": "🏗️"
+      "emoji": "🏗️",
+      "example": {
+        "en": "He built a model of a ship with small pieces of wood.",
+        "ko": "그는 작은 나무 조각으로 배의 모형을 만들었다.",
+        "answer": "model"
+      }
     },
     {
       "no": 452,
@@ -223,7 +228,12 @@
       "korean": "통로, 복도",
       "card_korean": "통로, 복도",
       "part-of-speech": "n.",
-      "emoji": "🚶"
+      "emoji": "🚶",
+      "example": {
+        "en": "Please walk down the aisle and find your seat quickly.",
+        "ko": "통로를 따라 걸어서 자리를 빨리 찾으세요.",
+        "answer": "aisle"
+      }
     },
     {
       "no": 453,
@@ -231,7 +241,12 @@
       "korean": "대통령, 회장",
       "card_korean": "대통령, 회장",
       "part-of-speech": "n.",
-      "emoji": "🎩"
+      "emoji": "🎩",
+      "example": {
+        "en": "The president of our country planted a tree this morning.",
+        "ko": "우리 나라 대통령은 오늘 아침 나무를 심었다.",
+        "answer": "president"
+      }
     },
     {
       "no": 454,
@@ -239,7 +254,12 @@
       "korean": "부르다 / 이름을 지어주다",
       "card_korean": "부르다; 이름을 지어주다",
       "part-of-speech": "v.",
-      "emoji": "📣"
+      "emoji": "📣",
+      "example": {
+        "en": "Please call your brother because dinner is ready now.",
+        "ko": "저녁이 준비되었으니 남동생을 부르세요.",
+        "answer": "call"
+      }
     },
     {
       "no": 455,
@@ -247,7 +267,12 @@
       "korean": "밤사이에, 하룻밤 동안",
       "card_korean": "밤사이에, 하룻밤 동안",
       "part-of-speech": "adv.",
-      "emoji": "🌙"
+      "emoji": "🌙",
+      "example": {
+        "en": "We stayed overnight at grandma's house last Saturday.",
+        "ko": "우리는 지난 토요일 할머니 댁에서 하룻밤을 묵었다.",
+        "answer": "overnight"
+      }
     },
     {
       "no": 456,
@@ -255,7 +280,12 @@
       "korean": "낫게 하다, 치유하다",
       "card_korean": "낫게 하다, 치유하다",
       "part-of-speech": "v.",
-      "emoji": "💊"
+      "emoji": "💊",
+      "example": {
+        "en": "This warm tea can cure a sore throat in a few days.",
+        "ko": "이 따뜻한 차는 며칠 안에 목의 통증을 낫게 할 수 있다.",
+        "answer": "cure"
+      }
     },
     {
       "no": 457,
@@ -263,7 +293,12 @@
       "korean": "일생, 평생",
       "card_korean": "일생, 평생",
       "part-of-speech": "n.",
-      "emoji": "⏳"
+      "emoji": "⏳",
+      "example": {
+        "en": "I will remember this beautiful trip for a lifetime.",
+        "ko": "나는 이 아름다운 여행을 평생 기억할 것이다.",
+        "answer": "lifetime"
+      }
     },
     {
       "no": 458,
@@ -271,7 +306,12 @@
       "korean": "수준, 정도",
       "card_korean": "수준, 정도",
       "part-of-speech": "n.",
-      "emoji": "📶"
+      "emoji": "📶",
+      "example": {
+        "en": "This computer game starts at a very easy level.",
+        "ko": "이 컴퓨터 게임은 아주 쉬운 수준에서 시작한다.",
+        "answer": "level"
+      }
     },
     {
       "no": 459,
@@ -279,7 +319,12 @@
       "korean": "속하다",
       "card_korean": "속하다",
       "part-of-speech": "v.",
-      "emoji": "👥"
+      "emoji": "👥",
+      "example": {
+        "en": "I belong to the school soccer club this year.",
+        "ko": "나는 올해 학교 축구 클럽에 속해 있다.",
+        "answer": "belong"
+      }
     },
     {
       "no": 460,
@@ -287,7 +332,12 @@
       "korean": "생물, 창조물",
       "card_korean": "생물, 창조물",
       "part-of-speech": "n.",
-      "emoji": "🐢"
+      "emoji": "🐢",
+      "example": {
+        "en": "A dolphin is a smart creature that lives in the sea.",
+        "ko": "돌고래는 바다에 사는 똑똑한 생물이다.",
+        "answer": "creature"
+      }
     },
     {
       "no": 461,
@@ -295,7 +345,12 @@
       "korean": "신념, 믿음",
       "card_korean": "신념, 믿음",
       "part-of-speech": "n.",
-      "emoji": "💭"
+      "emoji": "💭",
+      "example": {
+        "en": "It is my belief that kind words can help people.",
+        "ko": "친절한 말이 사람을 도울 수 있다는 것이 나의 신념이다.",
+        "answer": "belief"
+      }
     },
     {
       "no": 462,
@@ -303,7 +358,12 @@
       "korean": "육각형",
       "card_korean": "육각형",
       "part-of-speech": "n.",
-      "emoji": "🐝"
+      "emoji": "🐝",
+      "example": {
+        "en": "A hexagon is a shape with six straight sides.",
+        "ko": "육각형은 곧은 변이 여섯 개인 도형이다.",
+        "answer": "hexagon"
+      }
     },
     {
       "no": 463,
@@ -311,7 +371,12 @@
       "korean": "궁금한, 호기심이 많은",
       "card_korean": "궁금한, 호기심이 많은",
       "part-of-speech": "adj.",
-      "emoji": "🧐"
+      "emoji": "🧐",
+      "example": {
+        "en": "The curious boy asked many questions about the night sky.",
+        "ko": "그 호기심 많은 소년은 밤하늘에 대해 많은 질문을 했다.",
+        "answer": "curious"
+      }
     },
     {
       "no": 464,
@@ -319,7 +384,12 @@
       "korean": "군인, 병사",
       "card_korean": "군인, 병사",
       "part-of-speech": "n.",
-      "emoji": "💂"
+      "emoji": "💂",
+      "example": {
+        "en": "The soldier helped people carry water after the heavy rain.",
+        "ko": "그 군인은 큰 비가 온 뒤에 사람들이 물을 나르도록 도왔다.",
+        "answer": "soldier"
+      }
     },
     {
       "no": 465,
@@ -327,7 +397,12 @@
       "korean": "몸짓, 제스처",
       "card_korean": "몸짓, 제스처",
       "part-of-speech": "n.",
-      "emoji": "👋"
+      "emoji": "👋",
+      "example": {
+        "en": "A wave of the hand is a friendly gesture to a neighbor.",
+        "ko": "손을 흔드는 것은 이웃에게 보내는 친근한 몸짓이다.",
+        "answer": "gesture"
+      }
     },
     {
       "no": 466,
@@ -335,7 +410,12 @@
       "korean": "(인체의) 장기, 기관 / 오르간(악기)",
       "card_korean": "(인체의) 장기, 기관; 오르간(악기)",
       "part-of-speech": "n.",
-      "emoji": "🫀"
+      "emoji": "🫀",
+      "example": {
+        "en": "The heart is an organ that moves blood through your body.",
+        "ko": "심장은 몸 안으로 피를 보내는 기관이다.",
+        "answer": "organ"
+      }
     },
     {
       "no": 467,
@@ -343,7 +423,12 @@
       "korean": "허락하다",
       "card_korean": "허락하다",
       "part-of-speech": "v.",
-      "emoji": "🆗"
+      "emoji": "🆗",
+      "example": {
+        "en": "My parents allow me to play outside after I finish homework.",
+        "ko": "부모님은 숙제를 끝낸 뒤에 밖에서 놀도록 허락하신다.",
+        "answer": "allow"
+      }
     },
     {
       "no": 468,
@@ -351,7 +436,12 @@
       "korean": "기도하다, 기원하다",
       "card_korean": "기도하다, 기원하다",
       "part-of-speech": "v.",
-      "emoji": "🙏"
+      "emoji": "🙏",
+      "example": {
+        "en": "We pray for health and peace every night before bed.",
+        "ko": "우리는 매일 밤 잠들기 전에 건강과 평화를 기도한다.",
+        "answer": "pray"
+      }
     },
     {
       "no": 469,
@@ -359,7 +449,12 @@
       "korean": "~할 수 있는",
       "card_korean": "~할 수 있는",
       "part-of-speech": "adj.",
-      "emoji": "💪"
+      "emoji": "💪",
+      "example": {
+        "en": "I am able to swim across the pool without any help.",
+        "ko": "나는 도움 없이 수영장을 가로질러 헤엄칠 수 있다.",
+        "answer": "able"
+      }
     },
     {
       "no": 470,
@@ -367,7 +462,12 @@
       "korean": "(달걀) 스크램블을 만들다",
       "card_korean": "(달걀) 스크램블을 만들다",
       "part-of-speech": "v.",
-      "emoji": "🍳"
+      "emoji": "🍳",
+      "example": {
+        "en": "I scramble eggs with a little milk every Sunday morning.",
+        "ko": "나는 매주 일요일 아침 우유를 조금 넣어 달걀 스크램블을 만든다.",
+        "answer": "scramble"
+      }
     },
     {
       "no": 471,
@@ -375,7 +475,12 @@
       "korean": "즉시, 당장에",
       "card_korean": "즉시, 당장에",
       "part-of-speech": "adv.",
-      "emoji": "⚡"
+      "emoji": "⚡",
+      "example": {
+        "en": "Please come to the front immediately after I call your name.",
+        "ko": "내가 네 이름을 부르면 즉시 앞으로 나오세요.",
+        "answer": "immediately"
+      }
     },
     {
       "no": 472,
@@ -383,7 +488,12 @@
       "korean": "막다, 예방하다",
       "card_korean": "막다, 예방하다",
       "part-of-speech": "v.",
-      "emoji": "🛡️"
+      "emoji": "🛡️",
+      "example": {
+        "en": "Washing your hands can prevent a cold in the winter.",
+        "ko": "손을 씻으면 겨울에 감기를 예방할 수 있다.",
+        "answer": "prevent"
+      }
     },
     {
       "no": 473,
@@ -391,7 +501,12 @@
       "korean": "어딘가에, 어딘가로 / 대략",
       "card_korean": "어딘가에, 어딘가로; 대략",
       "part-of-speech": "adv.",
-      "emoji": "🗺️"
+      "emoji": "🗺️",
+      "example": {
+        "en": "I left my hat somewhere in the classroom this morning.",
+        "ko": "나는 오늘 아침 교실 어딘가에 모자를 두고 왔다.",
+        "answer": "somewhere"
+      }
     },
     {
       "no": 474,
@@ -399,7 +514,12 @@
       "korean": "범죄",
       "card_korean": "범죄",
       "part-of-speech": "n.",
-      "emoji": "🚨"
+      "emoji": "🚨",
+      "example": {
+        "en": "Taking another person's bag without asking is a crime.",
+        "ko": "허락 없이 다른 사람 가방을 가져가는 것은 범죄이다.",
+        "answer": "crime"
+      }
     },
     {
       "no": 475,
@@ -407,7 +527,12 @@
       "korean": "거주민",
       "card_korean": "거주민",
       "part-of-speech": "n.",
-      "emoji": "🏡"
+      "emoji": "🏡",
+      "example": {
+        "en": "Every resident in this building must keep the hall clean.",
+        "ko": "이 건물의 모든 거주민은 복도를 깨끗이 유지해야 한다.",
+        "answer": "resident"
+      }
     }
   ]
 }

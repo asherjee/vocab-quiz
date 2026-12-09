@@ -215,7 +215,12 @@
       "korean": "수수료, 요금",
       "card_korean": "수수료, 요금",
       "part-of-speech": "n.",
-      "emoji": "💵"
+      "emoji": "💵",
+      "example": {
+        "en": "There is a small fee for a ticket to the museum.",
+        "ko": "박물관 입장권에는 작은 요금이 있다.",
+        "answer": "fee"
+      }
     },
     {
       "no": 577,
@@ -223,7 +228,12 @@
       "korean": "긁다, 할퀴다 / 긁힌 자국, 할퀸 상처",
       "card_korean": "긁다, 할퀴다; 긁힌 자국, 할퀸 상처",
       "part-of-speech": "v./n.",
-      "emoji": "🐈"
+      "emoji": "🐈",
+      "example": {
+        "en": "Please do not scratch the table with that sharp pencil.",
+        "ko": "그 뾰족한 연필로 책상을 긁지 마세요.",
+        "answer": "scratch"
+      }
     },
     {
       "no": 578,
@@ -231,7 +241,12 @@
       "korean": "지루하게 하다",
       "card_korean": "지루하게 하다",
       "part-of-speech": "v.",
-      "emoji": "🥱"
+      "emoji": "🥱",
+      "example": {
+        "en": "Long speeches can bore me after about ten minutes.",
+        "ko": "긴 연설은 십 분쯤 지나면 나를 지루하게 할 수 있다.",
+        "answer": "bore"
+      }
     },
     {
       "no": 579,
@@ -239,7 +254,12 @@
       "korean": "재활용하다",
       "card_korean": "재활용하다",
       "part-of-speech": "v.",
-      "emoji": "♻️"
+      "emoji": "♻️",
+      "example": {
+        "en": "We recycle paper and plastic bottles at our school every week.",
+        "ko": "우리는 매주 학교에서 종이와 플라스틱 병을 재활용한다.",
+        "answer": "recycle"
+      }
     },
     {
       "no": 580,
@@ -247,7 +267,12 @@
       "korean": "터지다",
       "card_korean": "터지다",
       "part-of-speech": "v.",
-      "emoji": "💥"
+      "emoji": "💥",
+      "example": {
+        "en": "The balloon will burst if you blow too much air into it.",
+        "ko": "공기를 너무 많이 넣으면 풍선이 터질 것이다.",
+        "answer": "burst"
+      }
     },
     {
       "no": 581,
@@ -255,7 +280,12 @@
       "korean": "수레, 카트",
       "card_korean": "수레, 카트",
       "part-of-speech": "n.",
-      "emoji": "🛒"
+      "emoji": "🛒",
+      "example": {
+        "en": "I pushed the cart full of food through the market.",
+        "ko": "나는 시장에서 음식이 가득한 카트를 밀었다.",
+        "answer": "cart"
+      }
     },
     {
       "no": 582,
@@ -263,7 +293,12 @@
       "korean": "임신한",
       "card_korean": "임신한",
       "part-of-speech": "adj.",
-      "emoji": "🤰"
+      "emoji": "🤰",
+      "example": {
+        "en": "The pregnant cat needs a quiet and warm box to rest.",
+        "ko": "임신한 고양이는 쉬려면 조용하고 따뜻한 상자가 필요하다.",
+        "answer": "pregnant"
+      }
     },
     {
       "no": 583,
@@ -271,7 +306,12 @@
       "korean": "줄이다, 낮추다",
       "card_korean": "줄이다, 낮추다",
       "part-of-speech": "v.",
-      "emoji": "📉"
+      "emoji": "📉",
+      "example": {
+        "en": "Please reduce the noise so the baby can sleep well.",
+        "ko": "아기가 잘 잘 수 있도록 소리를 줄여 주세요.",
+        "answer": "reduce"
+      }
     },
     {
       "no": 584,
@@ -279,7 +319,12 @@
       "korean": "선탠 (햇볕에 태우기) / 햇볕에 타다",
       "card_korean": "선탠 (햇볕에 태우기); 햇볕에 타다",
       "part-of-speech": "n./v.",
-      "emoji": "🏖️"
+      "emoji": "🏖️",
+      "example": {
+        "en": "She got a light tan after a day at the beach.",
+        "ko": "그녀는 해변에서 하루를 보낸 뒤 살짝 선탠이 되었다.",
+        "answer": "tan"
+      }
     },
     {
       "no": 585,
@@ -287,7 +332,12 @@
       "korean": "통로, 복도",
       "card_korean": "통로, 복도",
       "part-of-speech": "n.",
-      "emoji": "🚪"
+      "emoji": "🚪",
+      "example": {
+        "en": "A short passage led from the hall to the sunny garden.",
+        "ko": "짧은 통로가 복도에서 햇살 좋은 정원으로 이어졌다.",
+        "answer": "passage"
+      }
     },
     {
       "no": 586,
@@ -295,7 +345,12 @@
       "korean": "무의미한 말, 허튼소리",
       "card_korean": "무의미한 말, 허튼소리",
       "part-of-speech": "n.",
-      "emoji": "🙃"
+      "emoji": "🙃",
+      "example": {
+        "en": "That story is nonsense, and nobody in class believes it.",
+        "ko": "그 이야기는 허튼소리여서 반에서 아무도 믿지 않는다.",
+        "answer": "nonsense"
+      }
     },
     {
       "no": 587,
@@ -303,7 +358,12 @@
       "korean": "토대, 기초 / 재단",
       "card_korean": "토대, 기초; 재단",
       "part-of-speech": "n.",
-      "emoji": "🧱"
+      "emoji": "🧱",
+      "example": {
+        "en": "Reading is the foundation of all other school subjects.",
+        "ko": "읽기는 다른 모든 학교 과목의 토대이다.",
+        "answer": "foundation"
+      }
     },
     {
       "no": 588,
@@ -311,7 +371,12 @@
       "korean": "맛, 풍미",
       "card_korean": "맛, 풍미",
       "part-of-speech": "n.",
-      "emoji": "🍦"
+      "emoji": "🍦",
+      "example": {
+        "en": "This yogurt has a nice strawberry flavor that I love.",
+        "ko": "이 요구르트는 내가 좋아하는 맛있는 딸기 맛이 난다.",
+        "answer": "flavor"
+      }
     },
     {
       "no": 589,
@@ -319,7 +384,12 @@
       "korean": "여러 번 치다",
       "card_korean": "여러 번 치다",
       "part-of-speech": "v.",
-      "emoji": "🔨"
+      "emoji": "🔨",
+      "example": {
+        "en": "I pound the clay with my hands to make it soft.",
+        "ko": "나는 진흙을 부드럽게 하려고 손으로 여러 번 두드린다.",
+        "answer": "pound"
+      }
     },
     {
       "no": 590,
@@ -327,7 +397,12 @@
       "korean": "(열대) 우림",
       "card_korean": "(열대) 우림",
       "part-of-speech": "n.",
-      "emoji": "🌴"
+      "emoji": "🌴",
+      "example": {
+        "en": "Many colorful birds live in the rainforest far from our city.",
+        "ko": "많은 알록달록한 새들이 우리 도시에서 먼 열대 우림에 산다.",
+        "answer": "rainforest"
+      }
     },
     {
       "no": 591,
@@ -335,7 +410,12 @@
       "korean": "부끄러운, 꺼려지는",
       "card_korean": "부끄러운, 꺼려지는",
       "part-of-speech": "adj.",
-      "emoji": "😳"
+      "emoji": "😳",
+      "example": {
+        "en": "I felt ashamed after I forgot my best friend's birthday.",
+        "ko": "가장 친한 친구 생일을 잊은 뒤에 나는 부끄러웠다.",
+        "answer": "ashamed"
+      }
     },
     {
       "no": 592,
@@ -343,7 +423,12 @@
       "korean": "파괴하다",
       "card_korean": "파괴하다",
       "part-of-speech": "v.",
-      "emoji": "💣"
+      "emoji": "💣",
+      "example": {
+        "en": "Please do not destroy the sand castle on the beach.",
+        "ko": "해변의 모래성을 파괴하지 마세요.",
+        "answer": "destroy"
+      }
     },
     {
       "no": 593,
@@ -351,7 +436,12 @@
       "korean": "확신하는, 자신감 있는",
       "card_korean": "확신하는, 자신감 있는",
       "part-of-speech": "adj.",
-      "emoji": "😎"
+      "emoji": "😎",
+      "example": {
+        "en": "I feel confident about the test after a lot of practice.",
+        "ko": "많이 연습한 뒤에 나는 시험에 자신감이 있다.",
+        "answer": "confident"
+      }
     },
     {
       "no": 594,
@@ -359,7 +449,12 @@
       "korean": "보상",
       "card_korean": "보상",
       "part-of-speech": "n.",
-      "emoji": "🏆"
+      "emoji": "🏆",
+      "example": {
+        "en": "A kind word can be a reward for honest hard work.",
+        "ko": "따뜻한 말 한 마디는 정직한 노력에 대한 보상이 될 수 있다.",
+        "answer": "reward"
+      }
     },
     {
       "no": 595,
@@ -367,7 +462,12 @@
       "korean": "피해 / 피해를 입히다",
       "card_korean": "피해; 피해를 입히다",
       "part-of-speech": "n./v.",
-      "emoji": "🏚️"
+      "emoji": "🏚️",
+      "example": {
+        "en": "The strong wind caused little damage to our garden fence.",
+        "ko": "강한 바람이 우리 정원 울타리에 작은 피해를 주었다.",
+        "answer": "damage"
+      }
     },
     {
       "no": 596,
@@ -375,7 +475,12 @@
       "korean": "(비록) ~이지만",
       "card_korean": "(비록) ~이지만",
       "part-of-speech": "conj.",
-      "emoji": "🤷"
+      "emoji": "🤷",
+      "example": {
+        "en": "I was tired, though I still finished all of my homework.",
+        "ko": "피곤했지만 나는 숙제를 모두 끝냈다.",
+        "answer": "though"
+      }
     },
     {
       "no": 597,
@@ -383,7 +488,12 @@
       "korean": "목수",
       "card_korean": "목수",
       "part-of-speech": "n.",
-      "emoji": "🪚"
+      "emoji": "🪚",
+      "example": {
+        "en": "The carpenter made a wooden desk for my bedroom.",
+        "ko": "목수가 내 침실에 나무 책상을 만들어 주었다.",
+        "answer": "carpenter"
+      }
     },
     {
       "no": 598,
@@ -391,7 +501,12 @@
       "korean": "불가능한",
       "card_korean": "불가능한",
       "part-of-speech": "adj.",
-      "emoji": "🚫"
+      "emoji": "🚫",
+      "example": {
+        "en": "It is impossible to fly to the moon without a rocket.",
+        "ko": "로켓 없이는 달까지 날아가는 것이 불가능하다.",
+        "answer": "impossible"
+      }
     },
     {
       "no": 599,
@@ -399,7 +514,12 @@
       "korean": "계속하다, 계속되다",
       "card_korean": "계속하다, 계속되다",
       "part-of-speech": "v.",
-      "emoji": "▶️"
+      "emoji": "▶️",
+      "example": {
+        "en": "Please continue the story after our short water break.",
+        "ko": "짧은 물 마시기 쉬는 시간 뒤에 이야기를 계속하세요.",
+        "answer": "continue"
+      }
     },
     {
       "no": 600,
@@ -407,7 +527,12 @@
       "korean": "부정적인",
       "card_korean": "부정적인",
       "part-of-speech": "adj.",
-      "emoji": "👎"
+      "emoji": "👎",
+      "example": {
+        "en": "Please do not say negative things about your classmates.",
+        "ko": "반 친구에 대해 부정적인 말을 하지 마세요.",
+        "answer": "negative"
+      }
     }
   ]
 }

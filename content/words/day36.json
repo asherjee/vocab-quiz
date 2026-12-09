@@ -255,7 +255,12 @@
       "korean": "종교",
       "card_korean": "종교",
       "part-of-speech": "n.",
-      "emoji": "⛪"
+      "emoji": "⛪",
+      "example": {
+        "en": "In 1620, the pilgrims traveled from England to the United States to keep their religion.",
+        "ko": "1620년에, 순례자들이 그들의 종교를 지키기 위해 영국에서 미국으로 이동했다.",
+        "answer": "religion"
+      }
     },
     {
       "no": 1052,
@@ -263,7 +268,12 @@
       "korean": "사제, 성직자",
       "card_korean": "사제, 성직자",
       "part-of-speech": "n.",
-      "emoji": "🧑‍⚖️"
+      "emoji": "🧑‍⚖️",
+      "example": {
+        "en": "The priest devoted his life to religion.",
+        "ko": "사제는 종교에 그의 삶을 헌신했다.",
+        "answer": "priest"
+      }
     },
     {
       "no": 1053,
@@ -271,7 +281,12 @@
       "korean": "천국",
       "card_korean": "천국",
       "part-of-speech": "n.",
-      "emoji": "☁️"
+      "emoji": "☁️",
+      "example": {
+        "en": "Some religions say there's a heaven where people go after death.",
+        "ko": "일부 종교들은 사람들이 죽음 이후에 가는 천국이 있다고 말한다",
+        "answer": "heaven"
+      }
     },
     {
       "no": 1054,
@@ -279,7 +294,12 @@
       "korean": "축복하다",
       "card_korean": "축복하다",
       "part-of-speech": "v.",
-      "emoji": "🙏"
+      "emoji": "🙏",
+      "example": {
+        "en": "Bless people around you, and blessings will come back to you.",
+        "ko": "네 주위의 사람들을 축복해라, 그러면 축복이 네게 돌아올 것이다.",
+        "answer": "Bless"
+      }
     },
     {
       "no": 1055,
@@ -287,7 +307,12 @@
       "korean": "기도하다, 빌다",
       "card_korean": "기도하다, 빌다",
       "part-of-speech": "v.",
-      "emoji": "🙏"
+      "emoji": "🙏",
+      "example": {
+        "en": "DAY 36 Wherever they are, Muslims face the direction of Mecca when they pray.",
+        "ko": "그들이 어디에 있든지, 이슬람교도들은 기도할 때 메카의 방향을 바라본다.",
+        "answer": "pray"
+      }
     },
     {
       "no": 1056,
@@ -295,7 +320,12 @@
       "korean": "날개",
       "card_korean": "날개",
       "part-of-speech": "n.",
-      "emoji": "🪽"
+      "emoji": "🪽",
+      "example": {
+        "en": "Angels are believed to have wings.",
+        "ko": "천사들은 날개를 가지고 있다고 믿어진다.",
+        "answer": "wings"
+      }
     },
     {
       "no": 1057,
@@ -303,7 +333,12 @@
       "korean": "악마, 마귀",
       "card_korean": "악마, 마귀",
       "part-of-speech": "n.",
-      "emoji": "😈"
+      "emoji": "😈",
+      "example": {
+        "en": "Some people believe that there's a devil that punishes bad people.",
+        "ko": "어떤 사람들은 나쁜 사람들을 벌하는 악마가 있다고 믿는다.",
+        "answer": "devil"
+      }
     },
     {
       "no": 1058,
@@ -311,7 +346,12 @@
       "korean": "기적, 불가사의한 일, 경이",
       "card_korean": "기적, 불가사의한 일, 경이",
       "part-of-speech": "n.",
-      "emoji": "✨"
+      "emoji": "✨",
+      "example": {
+        "en": "The Bible tells us the miracles of Jesus Christ.",
+        "ko": "성경은 우리에게 예수 그리스도의 기적들을 말해준다.",
+        "answer": "miracles"
+      }
     },
     {
       "no": 1059,
@@ -319,7 +359,12 @@
       "korean": "신성한, 경건한, 독실한",
       "card_korean": "신성한, 경건한, 독실한",
       "part-of-speech": "adj.",
-      "emoji": "😇"
+      "emoji": "😇",
+      "example": {
+        "en": "Churches and temples are considered to be holy places.",
+        "ko": "교회와 절은 신성한 장소들로 여겨진다.",
+        "answer": "holy"
+      }
     },
     {
       "no": 1060,
@@ -327,7 +372,12 @@
       "korean": "십자가 / 건너다, 횡단하다",
       "card_korean": "십자가 / 건너다, 횡단하다",
       "part-of-speech": "n./v.",
-      "emoji": "✝️"
+      "emoji": "✝️",
+      "example": {
+        "en": "Some people believe Jesus Christ died on the cross to save people.",
+        "ko": "어떤 사람들은 예수 그리스도가 사람들을 구하기 위해 십자가 위에서 죽었다고 믿는다.",
+        "answer": "cross"
+      }
     },
     {
       "no": 1061,
@@ -335,7 +385,12 @@
       "korean": "지혜, 현명함",
       "card_korean": "지혜, 현명함",
       "part-of-speech": "n.",
-      "emoji": "🦉"
+      "emoji": "🦉",
+      "example": {
+        "en": "I was moved by the pastor's kindness and learned from his wisdom.",
+        "ko": "나는 목사님의 친절함에 감동했고 그의 지혜로부터 배웠다.",
+        "answer": "wisdom"
+      }
     },
     {
       "no": 1062,
@@ -343,7 +398,12 @@
       "korean": "(마음·태도 등이) 따뜻함, 온정, 온기",
       "card_korean": "(마음·태도 등이) 따뜻함, 온정, 온기",
       "part-of-speech": "n.",
-      "emoji": "🤗"
+      "emoji": "🤗",
+      "example": {
+        "en": "The man was touched by the warmth of the church.",
+        "ko": "남자는 교회의 따뜻함에 감동받았다.",
+        "answer": "warmth"
+      }
     },
     {
       "no": 1063,
@@ -351,7 +411,12 @@
       "korean": "귀신, 유령",
       "card_korean": "귀신, 유령",
       "part-of-speech": "n.",
-      "emoji": "👻"
+      "emoji": "👻",
+      "example": {
+        "en": "Some believe that people become ghosts after death.",
+        "ko": "어떤 이들은 사람들이 죽은 뒤에 귀신이 된다고 생각한다.",
+        "answer": "ghosts"
+      }
     },
     {
       "no": 1064,
@@ -359,7 +424,12 @@
       "korean": "용서하다",
       "card_korean": "용서하다",
       "part-of-speech": "v.",
-      "emoji": "🤝"
+      "emoji": "🤝",
+      "example": {
+        "en": "Religions typically teach people to forgive their enemies.",
+        "ko": "종교는 일반적으로 사람들에게 그들의 적을 용서하라고 가르친다.",
+        "answer": "forgive"
+      }
     },
     {
       "no": 1065,
@@ -367,7 +437,12 @@
       "korean": "(인심이) 후한, 관대한",
       "card_korean": "(인심이) 후한, 관대한",
       "part-of-speech": "adj.",
-      "emoji": "🎁"
+      "emoji": "🎁",
+      "example": {
+        "en": "The pope required people to give generous donations to the church.",
+        "ko": "교황이 사람들에게 성당에 후한 기부를 할 것을 요청했다.",
+        "answer": "generous"
+      }
     },
     {
       "no": 1066,
@@ -375,7 +450,12 @@
       "korean": "(신의) 은총, 자비, 연민",
       "card_korean": "(신의) 은총, 자비, 연민",
       "part-of-speech": "n.",
-      "emoji": "💖"
+      "emoji": "💖",
+      "example": {
+        "en": "I'm always grateful for God's mercy.",
+        "ko": "나는 언제나 신의 은총에 감사한다.",
+        "answer": "mercy"
+      }
     },
     {
       "no": 1067,
@@ -383,7 +463,12 @@
       "korean": "제한, 한계 / 제한하다",
       "card_korean": "제한, 한계 / 제한하다",
       "part-of-speech": "n./v.",
-      "emoji": "🚧"
+      "emoji": "🚧",
+      "example": {
+        "en": "A few religions place limits on what people can eat.",
+        "ko": "몇몇 종교들은 사람들이 먹을 수 있는 것에 제한을 둔다.",
+        "answer": "limits"
+      }
     },
     {
       "no": 1068,
@@ -391,7 +476,12 @@
       "korean": "개인적인, 개인의",
       "card_korean": "개인적인, 개인의",
       "part-of-speech": "adj.",
-      "emoji": "🙋"
+      "emoji": "🙋",
+      "example": {
+        "en": "Each person's religion is their own personal choice.",
+        "ko": "각 사람의 종교는 그들 자신의 개인적인 선택이다.",
+        "answer": "personal"
+      }
     },
     {
       "no": 1069,
@@ -399,7 +489,12 @@
       "korean": "진심 어린, 진실된",
       "card_korean": "진심 어린, 진실된",
       "part-of-speech": "adj.",
-      "emoji": "💌"
+      "emoji": "💌",
+      "example": {
+        "en": "The woman expressed sincere appreciation to God.",
+        "ko": "여자는 신에게 진심 어린 감사를 표현했다.",
+        "answer": "sincere"
+      }
     },
     {
       "no": 1070,
@@ -407,7 +502,12 @@
       "korean": "되풀이해서, 몇 번이고",
       "card_korean": "되풀이해서, 몇 번이고",
       "part-of-speech": "phr.",
-      "emoji": "🔁"
+      "emoji": "🔁",
+      "example": {
+        "en": "Ted prayed again and again.",
+        "ko": "Ted는 되풀이해서 기도했다.",
+        "answer": "again and again"
+      }
     },
     {
       "no": 1071,
@@ -415,7 +515,12 @@
       "korean": "예배하다, 숭배하다 / 예배, 숭배",
       "card_korean": "예배하다, 숭배하다 / 예배, 숭배",
       "part-of-speech": "v./n.",
-      "emoji": "🛐"
+      "emoji": "🛐",
+      "example": {
+        "en": "Religious people worship at a church or temple.",
+        "ko": "종교인들은 교회나 사원에서 예배한다.",
+        "answer": "worship"
+      }
     },
     {
       "no": 1072,
@@ -423,7 +528,12 @@
       "korean": "~을 향하여, ~쪽으로, ~에 대하여",
       "card_korean": "~을 향하여, ~쪽으로, ~에 대하여",
       "part-of-speech": "prep.",
-      "emoji": "➡️"
+      "emoji": "➡️",
+      "example": {
+        "en": "The people went toward the temple.",
+        "ko": "사람들이 사원을 향해 갔다.",
+        "answer": "toward"
+      }
     },
     {
       "no": 1073,
@@ -431,7 +541,12 @@
       "korean": "뜻, 의미, 의의, 중요성",
       "card_korean": "뜻, 의미, 의의, 중요성",
       "part-of-speech": "n.",
-      "emoji": "💬"
+      "emoji": "💬",
+      "example": {
+        "en": "The monk tried to understand the meaning of the Buddha's teachings.",
+        "ko": "수도승은 부처의 가르침의 뜻을 이해하기 위해 노력했다.",
+        "answer": "meaning"
+      }
     },
     {
       "no": 1074,
@@ -439,7 +554,12 @@
       "korean": "책임이 있는, 책임지고 있는",
       "card_korean": "책임이 있는, 책임지고 있는",
       "part-of-speech": "adj.",
-      "emoji": "🧑‍✈️"
+      "emoji": "🧑‍✈️",
+      "example": {
+        "en": "I feel responsible for praying for my family.",
+        "ko": "나는 내 가족을 위해 기도할 책임이 있다고 느낀다.",
+        "answer": "responsible"
+      }
     },
     {
       "no": 1075,
@@ -447,7 +567,12 @@
       "korean": "제물, 희생 / 제물로 바치다, 희생하다",
       "card_korean": "제물, 희생 / 제물로 바치다, 희생하다",
       "part-of-speech": "n./v.",
-      "emoji": "🕯️"
+      "emoji": "🕯️",
+      "example": {
+        "en": "In ancient Greece, people offered sacrifices to their gods.",
+        "ko": "고대 그리스에서, 사람들은 그들의 신에게 제물들을 바쳤다.",
+        "answer": "sacrifices"
+      }
     },
     {
       "no": 1076,
@@ -455,7 +580,12 @@
       "korean": "선행, 선",
       "card_korean": "선행, 선",
       "part-of-speech": "n.",
-      "emoji": "😊"
+      "emoji": "😊",
+      "example": {
+        "en": "Buddhists believe that their virtues will lead them to paradise.",
+        "ko": "불교도들은 선행이 자신들을 극락으로 인도할 것이라고 믿는다.",
+        "answer": "virtues"
+      }
     },
     {
       "no": 1077,
@@ -463,7 +593,12 @@
       "korean": "선교사",
       "card_korean": "선교사",
       "part-of-speech": "n.",
-      "emoji": "🧳"
+      "emoji": "🧳",
+      "example": {
+        "en": "In 1885, two missionaries came to Korea to spread the gospel.",
+        "ko": "1885년에, 두 명의 선교사들이 복음을 전파하기 위해 한국에 왔다.",
+        "answer": "missionaries"
+      }
     },
     {
       "no": 1078,
@@ -471,7 +606,12 @@
       "korean": "받아들이다, 인정하다",
       "card_korean": "받아들이다, 인정하다",
       "part-of-speech": "v.",
-      "emoji": "👍"
+      "emoji": "👍",
+      "example": {
+        "en": "The priest accepted God's will without question.",
+        "ko": "사제가 의문 없이 신의 뜻을 받아들였다.",
+        "answer": "accepted"
+      }
     },
     {
       "no": 1079,
@@ -479,7 +619,12 @@
       "korean": "제자리에, 적소에",
       "card_korean": "제자리에, 적소에",
       "part-of-speech": "phr.",
-      "emoji": "📍"
+      "emoji": "📍",
+      "example": {
+        "en": "She put the candles in place after the prayer.",
+        "ko": "그녀는 기도가 끝난 후 양초들을 제자리에 놓았다.",
+        "answer": "in place"
+      }
     },
     {
       "no": 1080,
@@ -487,7 +632,12 @@
       "korean": "~하는 한",
       "card_korean": "~하는 한",
       "part-of-speech": "phr.",
-      "emoji": "⏳"
+      "emoji": "⏳",
+      "example": {
+        "en": "They believe that they'll find the answers as long as they keep praying.",
+        "ko": "그들은 자신들이 기도하기를 계속하는 한 답을 발견할 것이라고 믿는다.",
+        "answer": "as long as"
+      }
     }
   ]
 }

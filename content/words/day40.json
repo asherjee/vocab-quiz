@@ -255,7 +255,12 @@
       "korean": "문제, 쟁점, 발행 / 발행하다",
       "card_korean": "문제, 쟁점, 발행 / 발행하다",
       "part-of-speech": "n./v.",
-      "emoji": "❗"
+      "emoji": "❗",
+      "example": {
+        "en": "It is necessary for medical centers to fight the growing health-security issue.",
+        "ko": "의료 센터들이 커지는 의료 보장 문제와 투쟁하는 것은 필수적이다.",
+        "answer": "issue"
+      }
     },
     {
       "no": 1172,
@@ -263,7 +268,12 @@
       "korean": "해결책, 해법",
       "card_korean": "해결책, 해법",
       "part-of-speech": "n.",
-      "emoji": "🔑"
+      "emoji": "🔑",
+      "example": {
+        "en": "When we are faced with a social problem, we seek to find a solution.",
+        "ko": "우리는 사회 문제에 직면하면, 해결책을 찾으려고 한다.",
+        "answer": "solution"
+      }
     },
     {
       "no": 1173,
@@ -271,7 +281,12 @@
       "korean": "해치다, 손상시키다 / 피해, 손해",
       "card_korean": "해치다, 손상시키다 / 피해, 손해",
       "part-of-speech": "v./n.",
-      "emoji": "🤕"
+      "emoji": "🤕",
+      "example": {
+        "en": "Data spill can harm people's right to privacy.",
+        "ko": "개인 정보 유출은 사람들의 사생활 권리를 해칠 수 있다.",
+        "answer": "harm"
+      }
     },
     {
       "no": 1174,
@@ -279,7 +294,12 @@
       "korean": "피해, 손상 / 피해를 끼치다",
       "card_korean": "피해, 손상 / 피해를 끼치다",
       "part-of-speech": "n./v.",
-      "emoji": "🏚️"
+      "emoji": "🏚️",
+      "example": {
+        "en": "A climber is worried about the damage to the world's mountains from both climate change and waste.",
+        "ko": "한 등반가는 기후 변화와 쓰레기로 인한 세계의 산이 입는 피해를 걱정한다.",
+        "answer": "damage"
+      }
     },
     {
       "no": 1175,
@@ -287,7 +307,12 @@
       "korean": "공해, 오염",
       "card_korean": "공해, 오염",
       "part-of-speech": "n.",
-      "emoji": "🏭"
+      "emoji": "🏭",
+      "example": {
+        "en": "Light pollution can have serious effects on humans and wildlife.",
+        "ko": "빛 공해가 인간과 야생에 심각한 영향을 미칠 수 있다.",
+        "answer": "pollution"
+      }
     },
     {
       "no": 1176,
@@ -295,7 +320,12 @@
       "korean": "집이 없는, 노숙자의 / 노숙자",
       "card_korean": "집이 없는, 노숙자의 / 노숙자",
       "part-of-speech": "adj./n.",
-      "emoji": "⛺"
+      "emoji": "⛺",
+      "example": {
+        "en": "The government created a plan to reduce the number of homeless people.",
+        "ko": "정부는 집이 없는 사람들의 수를 줄이기 위한 계획을 세웠다.",
+        "answer": "homeless"
+      }
     },
     {
       "no": 1177,
@@ -303,7 +333,12 @@
       "korean": "빈곤, 가난, 부족",
       "card_korean": "빈곤, 가난, 부족",
       "part-of-speech": "n.",
-      "emoji": "🪙"
+      "emoji": "🪙",
+      "example": {
+        "en": "One of the keys to reducing poverty in developing nations is improving educational opportunities.",
+        "ko": "개발 도상국에서 빈곤을 줄이는 해결책들 중 하나는 교육의 기회를 증진하는 것이다.",
+        "answer": "poverty"
+      }
     },
     {
       "no": 1178,
@@ -311,7 +346,12 @@
       "korean": "폭력적인, 격렬한",
       "card_korean": "폭력적인, 격렬한",
       "part-of-speech": "adj.",
-      "emoji": "👊"
+      "emoji": "👊",
+      "example": {
+        "en": "Violent crimes have been increasing in the city.",
+        "ko": "도시에서 폭력적인 범죄들이 증가하고 있다.",
+        "answer": "Violent"
+      }
     },
     {
       "no": 1179,
@@ -319,7 +359,12 @@
       "korean": "보호하다, 보존하다",
       "card_korean": "보호하다, 보존하다",
       "part-of-speech": "v.",
-      "emoji": "🫙"
+      "emoji": "🫙",
+      "example": {
+        "en": "We must preserve forests for our children.",
+        "ko": "우리는 아이들을 위해 숲을 보존해야 한다.",
+        "answer": "preserve"
+      }
     },
     {
       "no": 1180,
@@ -327,7 +372,12 @@
       "korean": "공황 / 공황 상태에 빠지다",
       "card_korean": "공황 / 공황 상태에 빠지다",
       "part-of-speech": "n./v.",
-      "emoji": "😱"
+      "emoji": "😱",
+      "example": {
+        "en": "COVID-19 caused an international panic.",
+        "ko": "코로나 19는 국제적인 공황을 야기했다.",
+        "answer": "panic"
+      }
     },
     {
       "no": 1181,
@@ -335,7 +385,12 @@
       "korean": "중요성",
       "card_korean": "중요성",
       "part-of-speech": "n.",
-      "emoji": "⭐"
+      "emoji": "⭐",
+      "example": {
+        "en": "The importance of using less plastic is being emphasized.",
+        "ko": "플라스틱을 덜 사용하는 것의 중요성이 강조되고 있다.",
+        "answer": "importance"
+      }
     },
     {
       "no": 1182,
@@ -343,7 +398,12 @@
       "korean": "개인의, 개인적인 / 개인",
       "card_korean": "개인의, 개인적인 / 개인",
       "part-of-speech": "adj./n.",
-      "emoji": "🧍"
+      "emoji": "🧍",
+      "example": {
+        "en": "The invasion of individual privacy is becoming an issue.",
+        "ko": "개인 사생활의 침해가 문제가 되고 있다.",
+        "answer": "individual"
+      }
     },
     {
       "no": 1183,
@@ -351,7 +411,12 @@
       "korean": "보안, 안전, 보장",
       "card_korean": "보안, 안전, 보장",
       "part-of-speech": "n.",
-      "emoji": "🔒"
+      "emoji": "🔒",
+      "example": {
+        "en": "As the danger of terrorism increased, airport security was tightened.",
+        "ko": "테러의 위험이 증가해서, 공항 보안이 강화되었다.",
+        "answer": "security"
+      }
     },
     {
       "no": 1184,
@@ -359,7 +424,12 @@
       "korean": "싫어하다 / 싫음",
       "card_korean": "싫어하다 / 싫음",
       "part-of-speech": "v./n.",
-      "emoji": "👎"
+      "emoji": "👎",
+      "example": {
+        "en": "I dislike people who smoke in streets because they can damage others.",
+        "ko": "나는 길에서 흡연하는 사람들을 싫어하는데 이는 그들이 다른 사람들에게 피해를 끼칠 수 있기 때문이다.",
+        "answer": "dislike"
+      }
     },
     {
       "no": 1185,
@@ -367,7 +437,12 @@
       "korean": "적절히, 제대로, 올바르게",
       "card_korean": "적절히, 제대로, 올바르게",
       "part-of-speech": "adv.",
-      "emoji": "👌"
+      "emoji": "👌",
+      "example": {
+        "en": "We have to use natural resources properly for the next generation.",
+        "ko": "우리는 다음 세대를 위해 천연자원을 적절히 사용해야 한다.",
+        "answer": "properly"
+      }
     },
     {
       "no": 1186,
@@ -375,7 +450,12 @@
       "korean": "측면, 관점, 외관",
       "card_korean": "측면, 관점, 외관",
       "part-of-speech": "n.",
-      "emoji": "🔍"
+      "emoji": "🔍",
+      "example": {
+        "en": "One of the aspects of detergents is that they harm the environment.",
+        "ko": "세제의 측면들 중 한 가지는 환경을 손상시킨다는 것이다.",
+        "answer": "aspects"
+      }
     },
     {
       "no": 1187,
@@ -383,7 +463,12 @@
       "korean": "서두름, 급함",
       "card_korean": "서두름, 급함",
       "part-of-speech": "n.",
-      "emoji": "🏃"
+      "emoji": "🏃",
+      "example": {
+        "en": "We should make haste to stop global warming.",
+        "ko": "우리는 지구 온난화를 멈추기 위해서 서둘러야 한다.",
+        "answer": "haste"
+      }
     },
     {
       "no": 1188,
@@ -391,7 +476,12 @@
       "korean": "장애물, 장애",
       "card_korean": "장애물, 장애",
       "part-of-speech": "n.",
-      "emoji": "🚧"
+      "emoji": "🚧",
+      "example": {
+        "en": "Societies should help the disabled overcome their obstacles to getting a job.",
+        "ko": "사회는 장애인들이 일자리를 얻는 데 있어서 장애물을 극복하도록 도와야 한다.",
+        "answer": "obstacles"
+      }
     },
     {
       "no": 1189,
@@ -399,7 +489,12 @@
       "korean": "멸종된, 사라진, 활동을 멈춘",
       "card_korean": "멸종된, 사라진, 활동을 멈춘",
       "part-of-speech": "adj.",
-      "emoji": "🦤"
+      "emoji": "🦤",
+      "example": {
+        "en": "As the sea level rises, more and more plants and animals will become extinct.",
+        "ko": "해수면이 상승하면서, 점점 더 많은 식물들과 동물들이 멸종될 것이다",
+        "answer": "extinct"
+      }
     },
     {
       "no": 1190,
@@ -407,7 +502,12 @@
       "korean": "찾아내다, 해결하다, 운동하다",
       "card_korean": "찾아내다, 해결하다, 운동하다",
       "part-of-speech": "phr.",
-      "emoji": "🏋️"
+      "emoji": "🏋️",
+      "example": {
+        "en": "The world should work out a solution to poverty together.",
+        "ko": "세계는 빈곤에 대한 해결책을 함께 찾아내야 한다.",
+        "answer": "work out"
+      }
     },
     {
       "no": 1191,
@@ -415,7 +515,12 @@
       "korean": "온실",
       "card_korean": "온실",
       "part-of-speech": "n.",
-      "emoji": "🌡️"
+      "emoji": "🌡️",
+      "example": {
+        "en": "Car engines are the chief cause of air pollution and the greenhouse effect.",
+        "ko": "자동차 엔진은 대기 오염과 온실 효과의 주요 원인이다.",
+        "answer": "greenhouse"
+      }
     },
     {
       "no": 1192,
@@ -423,7 +528,12 @@
       "korean": "방지하다, 피하다",
       "card_korean": "방지하다, 피하다",
       "part-of-speech": "v.",
-      "emoji": "🙅"
+      "emoji": "🙅",
+      "example": {
+        "en": "To avoid water pollution, we should use detergents less.",
+        "ko": "수질 오염을 방지하기 위해서, 우리는 세제를 덜 사용해야 한다.",
+        "answer": "avoid"
+      }
     },
     {
       "no": 1193,
@@ -431,7 +541,12 @@
       "korean": "발생하다, 일어나다",
       "card_korean": "발생하다, 일어나다",
       "part-of-speech": "v.",
-      "emoji": "⚡"
+      "emoji": "⚡",
+      "example": {
+        "en": "Car accidents are more likely to occur when drinking and driving.",
+        "ko": "음주 운전할 때 차 사고가 발생할 가능성이 더 크다.",
+        "answer": "occur"
+      }
     },
     {
       "no": 1194,
@@ -439,7 +554,12 @@
       "korean": "고립시키다, 격리하다, 분리하다",
       "card_korean": "고립시키다, 격리하다, 분리하다",
       "part-of-speech": "v.",
-      "emoji": "🏝️"
+      "emoji": "🏝️",
+      "example": {
+        "en": "According to the report, more and more elderly people are being isolated from society.",
+        "ko": "보고서에 따르면, 점점 더 많은 노인들이 사회로부터 고립되고 있다.",
+        "answer": "isolated"
+      }
     },
     {
       "no": 1195,
@@ -447,7 +567,12 @@
       "korean": "버리다, 유기하다, 포기하다",
       "card_korean": "버리다, 유기하다, 포기하다",
       "part-of-speech": "v.",
-      "emoji": "🐕"
+      "emoji": "🐕",
+      "example": {
+        "en": "People should never abandon their pets.",
+        "ko": "사람들은 절대 애완동물을 버려서는 안 된다.",
+        "answer": "abandon"
+      }
     },
     {
       "no": 1196,
@@ -455,7 +580,12 @@
       "korean": "편견, 선입견",
       "card_korean": "편견, 선입견",
       "part-of-speech": "n.",
-      "emoji": "🙄"
+      "emoji": "🙄",
+      "example": {
+        "en": "We should not judge people with prejudice.",
+        "ko": "우리는 편견을 가지고 사람들을 판단해서는 안 된다.",
+        "answer": "prejudice"
+      }
     },
     {
       "no": 1197,
@@ -463,7 +593,12 @@
       "korean": "찾다, 구하다",
       "card_korean": "찾다, 구하다",
       "part-of-speech": "v.",
-      "emoji": "🔎"
+      "emoji": "🔎",
+      "example": {
+        "en": "Many families seek help from the government.",
+        "ko": "많은 가정이 정부에 도움을 구한다.",
+        "answer": "seek"
+      }
     },
     {
       "no": 1198,
@@ -471,7 +606,12 @@
       "korean": "중단시키다, 방해하다",
       "card_korean": "중단시키다, 방해하다",
       "part-of-speech": "v.",
-      "emoji": "✋"
+      "emoji": "✋",
+      "example": {
+        "en": "Please don't interrupt me while I am talking.",
+        "ko": "내가 말하는 동안 끼어들지 마세요.",
+        "answer": "interrupt"
+      }
     },
     {
       "no": 1199,
@@ -479,7 +619,12 @@
       "korean": "균형이 잡혀, 조화하여",
       "card_korean": "균형이 잡혀, 조화하여",
       "part-of-speech": "phr.",
-      "emoji": "⚖️"
+      "emoji": "⚖️",
+      "example": {
+        "en": "Nature stays in balance when every animal has its place.",
+        "ko": "모든 동물이 자기 자리를 가질 때 자연은 균형을 이룬다.",
+        "answer": "in balance"
+      }
     },
     {
       "no": 1200,
@@ -487,7 +632,12 @@
       "korean": "~으로 이어지다",
       "card_korean": "~으로 이어지다",
       "part-of-speech": "phr.",
-      "emoji": "🛤️"
+      "emoji": "🛤️",
+      "example": {
+        "en": "Too much plastic waste can lead to serious pollution.",
+        "ko": "너무 많은 플라스틱 쓰레기는 심각한 오염으로 이어질 수 있다.",
+        "answer": "lead to"
+      }
     }
   ]
 }

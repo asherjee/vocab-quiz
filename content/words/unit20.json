@@ -215,7 +215,12 @@
       "korean": "힘",
       "card_korean": "힘",
       "part-of-speech": "n.",
-      "emoji": "🔋"
+      "emoji": "🔋",
+      "example": {
+        "en": "The wind has enough power to move a small boat.",
+        "ko": "바람은 작은 배를 움직일 만큼의 힘이 있다.",
+        "answer": "power"
+      }
     },
     {
       "no": 477,
@@ -223,7 +228,12 @@
       "korean": "(빵 등의) 부스러기, 조각",
       "card_korean": "(빵 등의) 부스러기, 조각",
       "part-of-speech": "n.",
-      "emoji": "🍞"
+      "emoji": "🍞",
+      "example": {
+        "en": "A little bird ate every crumb of bread on the bench.",
+        "ko": "작은 새가 벤치 위의 빵 부스러기를 다 먹었다.",
+        "answer": "crumb"
+      }
     },
     {
       "no": 478,
@@ -231,7 +241,12 @@
       "korean": "가능한",
       "card_korean": "가능한",
       "part-of-speech": "adj.",
-      "emoji": "✔️"
+      "emoji": "✔️",
+      "example": {
+        "en": "Is it possible to walk to the library from here?",
+        "ko": "여기서 도서관까지 걸어가는 것이 가능합니까?",
+        "answer": "possible"
+      }
     },
     {
       "no": 479,
@@ -239,7 +254,12 @@
       "korean": "온화한, 따뜻한",
       "card_korean": "온화한, 따뜻한",
       "part-of-speech": "adj.",
-      "emoji": "🌤️"
+      "emoji": "🌤️",
+      "example": {
+        "en": "Today we have mild weather and a warm slow breeze.",
+        "ko": "오늘은 날씨가 온화하고 따뜻한 바람이 천천히 분다.",
+        "answer": "mild"
+      }
     },
     {
       "no": 480,
@@ -247,7 +267,12 @@
       "korean": "(운동 경기의) 심판",
       "card_korean": "(운동 경기의) 심판",
       "part-of-speech": "n.",
-      "emoji": "🟨"
+      "emoji": "🟨",
+      "example": {
+        "en": "The referee blew the whistle to start the soccer game.",
+        "ko": "심판이 호루라기를 불어 축구 경기를 시작했다.",
+        "answer": "referee"
+      }
     },
     {
       "no": 481,
@@ -255,7 +280,12 @@
       "korean": "내기, 도박",
       "card_korean": "내기, 도박",
       "part-of-speech": "n.",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "example": {
+        "en": "We made a small bet about who would win the race.",
+        "ko": "우리는 누가 경주에서 이길지에 대해 작은 내기를 했다.",
+        "answer": "bet"
+      }
     },
     {
       "no": 482,
@@ -263,7 +293,12 @@
       "korean": "신청하다, 지원하다 / 바르다 / 적용하다",
       "card_korean": "신청하다, 지원하다; 바르다; 적용하다",
       "part-of-speech": "v.",
-      "emoji": "📝"
+      "emoji": "📝",
+      "example": {
+        "en": "I will apply for the art club at school next week.",
+        "ko": "나는 다음 주에 학교 미술 동아리에 지원할 것이다.",
+        "answer": "apply"
+      }
     },
     {
       "no": 483,
@@ -271,7 +306,12 @@
       "korean": "처벌하다, 벌주다",
       "card_korean": "처벌하다, 벌주다",
       "part-of-speech": "v.",
-      "emoji": "⛔"
+      "emoji": "⛔",
+      "example": {
+        "en": "The teacher will not punish you for an honest mistake.",
+        "ko": "선생님은 정직한 실수 때문에 너를 벌주지 않을 것이다.",
+        "answer": "punish"
+      }
     },
     {
       "no": 484,
@@ -279,7 +319,12 @@
       "korean": "주전자",
       "card_korean": "주전자",
       "part-of-speech": "n.",
-      "emoji": "🫖"
+      "emoji": "🫖",
+      "example": {
+        "en": "Please boil water in the kettle for our afternoon tea.",
+        "ko": "오후 차를 위해 주전자에 물을 끓여 주세요.",
+        "answer": "kettle"
+      }
     },
     {
       "no": 485,
@@ -287,7 +332,12 @@
       "korean": "의미 있는, 중요한",
       "card_korean": "의미 있는, 중요한",
       "part-of-speech": "adj.",
-      "emoji": "💎"
+      "emoji": "💎",
+      "example": {
+        "en": "A short letter can be a meaningful gift to your grandma.",
+        "ko": "짧은 편지는 할머니께 의미 있는 선물이 될 수 있다.",
+        "answer": "meaningful"
+      }
     },
     {
       "no": 486,
@@ -295,7 +345,12 @@
       "korean": "여권",
       "card_korean": "여권",
       "part-of-speech": "n.",
-      "emoji": "🛂"
+      "emoji": "🛂",
+      "example": {
+        "en": "You need a passport to travel to another country.",
+        "ko": "다른 나라로 여행하려면 여권이 필요하다.",
+        "answer": "passport"
+      }
     },
     {
       "no": 487,
@@ -303,7 +358,12 @@
       "korean": "솜털의, 푹신한",
       "card_korean": "솜털의, 푹신한",
       "part-of-speech": "adj.",
-      "emoji": "🐑"
+      "emoji": "🐑",
+      "example": {
+        "en": "The fluffy cat slept on the warm sofa all afternoon.",
+        "ko": "푹신한 고양이가 오후 내내 따뜻한 소파에서 잤다.",
+        "answer": "fluffy"
+      }
     },
     {
       "no": 488,
@@ -311,7 +371,12 @@
       "korean": "결정체 / 크리스털, 수정",
       "card_korean": "결정체; 크리스털, 수정",
       "part-of-speech": "n.",
-      "emoji": "❄️"
+      "emoji": "❄️",
+      "example": {
+        "en": "A snow crystal has a beautiful shape under a strong lens.",
+        "ko": "눈 결정체는 강한 렌즈 아래에서 아름다운 모양을 가진다.",
+        "answer": "crystal"
+      }
     },
     {
       "no": 489,
@@ -319,7 +384,12 @@
       "korean": "속상한, 화난 / 속상하게 하다",
       "card_korean": "속상한, 화난; 속상하게 하다",
       "part-of-speech": "adj./v.",
-      "emoji": "😢"
+      "emoji": "😢",
+      "example": {
+        "en": "I felt upset when I lost my favorite blue pencil.",
+        "ko": "좋아하는 파란 연필을 잃어버렸을 때 나는 속상했다.",
+        "answer": "upset"
+      }
     },
     {
       "no": 490,
@@ -327,7 +397,12 @@
       "korean": "여기다",
       "card_korean": "여기다",
       "part-of-speech": "v.",
-      "emoji": "🤗"
+      "emoji": "🤗",
+      "example": {
+        "en": "I regard this teacher as a kind and patient helper.",
+        "ko": "나는 이 선생님을 친절하고 참을성 있는 도우미로 여긴다.",
+        "answer": "regard"
+      }
     },
     {
       "no": 491,
@@ -335,7 +410,12 @@
       "korean": "즐겁게 해주다",
       "card_korean": "즐겁게 해주다",
       "part-of-speech": "v.",
-      "emoji": "🤹"
+      "emoji": "🤹",
+      "example": {
+        "en": "Funny stories can entertain little children after dinner.",
+        "ko": "재미있는 이야기는 저녁 식사 후에 어린아이들을 즐겁게 해줄 수 있다.",
+        "answer": "entertain"
+      }
     },
     {
       "no": 492,
@@ -343,7 +423,12 @@
       "korean": "(신문·잡지의) 글, 기사",
       "card_korean": "(신문·잡지의) 글, 기사",
       "part-of-speech": "n.",
-      "emoji": "📰"
+      "emoji": "📰",
+      "example": {
+        "en": "I wrote an article about our school festival for the newspaper.",
+        "ko": "나는 학교 축제에 관한 기사를 신문에 썼다.",
+        "answer": "article"
+      }
     },
     {
       "no": 493,
@@ -351,7 +436,12 @@
       "korean": "(신문 기사의) 제목, 헤드라인",
       "card_korean": "(신문 기사의) 제목, 헤드라인",
       "part-of-speech": "n.",
-      "emoji": "🗞️"
+      "emoji": "🗞️",
+      "example": {
+        "en": "The newspaper headline was about our school's science fair.",
+        "ko": "신문 헤드라인은 우리 학교 과학 박람회에 대한 것이었다.",
+        "answer": "headline"
+      }
     },
     {
       "no": 494,
@@ -359,7 +449,12 @@
       "korean": "(도서관의) 사서",
       "card_korean": "(도서관의) 사서",
       "part-of-speech": "n.",
-      "emoji": "📚"
+      "emoji": "📚",
+      "example": {
+        "en": "The librarian helped me find a book about dinosaurs.",
+        "ko": "사서가 공룡에 관한 책을 찾도록 도와주었다.",
+        "answer": "librarian"
+      }
     },
     {
       "no": 495,
@@ -367,7 +462,12 @@
       "korean": "방해하다",
       "card_korean": "방해하다",
       "part-of-speech": "v.",
-      "emoji": "🔊"
+      "emoji": "🔊",
+      "example": {
+        "en": "Please do not disturb me during the important math test.",
+        "ko": "중요한 수학 시험 동안 나를 방해하지 마세요.",
+        "answer": "disturb"
+      }
     },
     {
       "no": 496,
@@ -375,7 +475,12 @@
       "korean": "마차",
       "card_korean": "마차",
       "part-of-speech": "n.",
-      "emoji": "🐴"
+      "emoji": "🐴",
+      "example": {
+        "en": "The old carriage was pulled by a brown horse down the road.",
+        "ko": "낡은 마차는 갈색 말이 길을 따라 끌었다.",
+        "answer": "carriage"
+      }
     },
     {
       "no": 497,
@@ -383,7 +488,12 @@
       "korean": "사라지다",
       "card_korean": "사라지다",
       "part-of-speech": "v.",
-      "emoji": "💨"
+      "emoji": "💨",
+      "example": {
+        "en": "The snow will disappear when the warm sun comes out.",
+        "ko": "따뜻한 해가 나오면 눈이 사라질 것이다.",
+        "answer": "disappear"
+      }
     },
     {
       "no": 498,
@@ -391,7 +501,12 @@
       "korean": "운동 선수",
       "card_korean": "운동 선수",
       "part-of-speech": "n.",
-      "emoji": "🏃"
+      "emoji": "🏃",
+      "example": {
+        "en": "The athlete practiced running every morning before breakfast.",
+        "ko": "그 운동 선수는 아침 식사 전에 매일 달리기를 연습했다.",
+        "answer": "athlete"
+      }
     },
     {
       "no": 499,
@@ -399,7 +514,12 @@
       "korean": "관계",
       "card_korean": "관계",
       "part-of-speech": "n.",
-      "emoji": "🤝"
+      "emoji": "🤝",
+      "example": {
+        "en": "A good relationship with friends makes school more enjoyable.",
+        "ko": "친구와의 좋은 관계는 학교를 더 즐겁게 만든다.",
+        "answer": "relationship"
+      }
     },
     {
       "no": 500,
@@ -407,7 +527,12 @@
       "korean": "발음",
       "card_korean": "발음",
       "part-of-speech": "n.",
-      "emoji": "👄"
+      "emoji": "👄",
+      "example": {
+        "en": "Clear pronunciation helps people understand your spoken English.",
+        "ko": "정확한 발음은 사람들이 네 영어를 이해하는 데 도움이 된다.",
+        "answer": "pronunciation"
+      }
     }
   ]
 }

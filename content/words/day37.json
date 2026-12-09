@@ -255,7 +255,12 @@
       "korean": "국가, 국민, 민족",
       "card_korean": "국가, 국민, 민족",
       "part-of-speech": "n.",
-      "emoji": "🏳️"
+      "emoji": "🏳️",
+      "example": {
+        "en": "India became a nation free from British rule in 1947.",
+        "ko": "인도는 1947년에 영국의 통치에서 벗어난 국가가 되었다.",
+        "answer": "nation"
+      }
     },
     {
       "no": 1082,
@@ -263,7 +268,12 @@
       "korean": "국경, 경계 / (국경·경계를) 접하다",
       "card_korean": "국경, 경계 / (국경·경계를) 접하다",
       "part-of-speech": "n./v.",
-      "emoji": "🛂"
+      "emoji": "🛂",
+      "example": {
+        "en": "Softer borders between countries in the EU have increased passage by car, bus, and train.",
+        "ko": "유럽 연합 국가들 사이의 더 유연한 국경들은 차, 버스, 그리고 기차를 통한 통행을 증가시켰다.",
+        "answer": "borders"
+      }
     },
     {
       "no": 1083,
@@ -271,7 +281,12 @@
       "korean": "식민지",
       "card_korean": "식민지",
       "part-of-speech": "n.",
-      "emoji": "🗺️"
+      "emoji": "🗺️",
+      "example": {
+        "en": "Hong Kong used to be a British colony in the past.",
+        "ko": "홍콩은 과거에 영국의 식민지였다.",
+        "answer": "colony"
+      }
     },
     {
       "no": 1084,
@@ -279,7 +294,12 @@
       "korean": "국제의, 국제적인",
       "card_korean": "국제의, 국제적인",
       "part-of-speech": "adj.",
-      "emoji": "🌐"
+      "emoji": "🌐",
+      "example": {
+        "en": "The UN is an international organization.",
+        "ko": "유엔은 국제 기구이다.",
+        "answer": "international"
+      }
     },
     {
       "no": 1085,
@@ -287,7 +307,12 @@
       "korean": "관계",
       "card_korean": "관계",
       "part-of-speech": "n.",
-      "emoji": "🤝"
+      "emoji": "🤝",
+      "example": {
+        "en": "The two countries have a good relation with each other.",
+        "ko": "두 나라는 서로 좋은 관계를 맺고 있다.",
+        "answer": "relation"
+      }
     },
     {
       "no": 1086,
@@ -295,7 +320,12 @@
       "korean": "지역의, 현지의 / 주민, 현지인",
       "card_korean": "지역의, 현지의 / 주민, 현지인",
       "part-of-speech": "adj./n.",
-      "emoji": "🏘️"
+      "emoji": "🏘️",
+      "example": {
+        "en": "We bought fresh vegetables at the local market.",
+        "ko": "우리는 지역 시장에서 신선한 채소를 샀다.",
+        "answer": "local"
+      }
     },
     {
       "no": 1087,
@@ -303,7 +333,12 @@
       "korean": "항구, 항만",
       "card_korean": "항구, 항만",
       "part-of-speech": "n.",
-      "emoji": "⚓"
+      "emoji": "⚓",
+      "example": {
+        "en": "Many fishing boats were waiting in the harbor.",
+        "ko": "많은 어선들이 항구에서 기다리고 있었다.",
+        "answer": "harbor"
+      }
     },
     {
       "no": 1088,
@@ -311,7 +346,12 @@
       "korean": "내부의, 내면의",
       "card_korean": "내부의, 내면의",
       "part-of-speech": "adj.",
-      "emoji": "🎯"
+      "emoji": "🎯",
+      "example": {
+        "en": "She found inner peace by writing in her diary.",
+        "ko": "그녀는 일기를 쓰면서 내면의 평화를 찾았다.",
+        "answer": "inner"
+      }
     },
     {
       "no": 1089,
@@ -319,7 +359,12 @@
       "korean": "싸움, 전투 / 싸우다",
       "card_korean": "싸움, 전투 / 싸우다",
       "part-of-speech": "n./v.",
-      "emoji": "⚔️"
+      "emoji": "⚔️",
+      "example": {
+        "en": "The soldiers won the battle after three days.",
+        "ko": "군인들은 사흘 후에 그 전투에서 이겼다.",
+        "answer": "battle"
+      }
     },
     {
       "no": 1090,
@@ -327,7 +372,12 @@
       "korean": "인구, (일정 지역의) 주민",
       "card_korean": "인구, (일정 지역의) 주민",
       "part-of-speech": "n.",
-      "emoji": "👨‍👩‍👧‍👦"
+      "emoji": "👨‍👩‍👧‍👦",
+      "example": {
+        "en": "The population of Seoul is about ten million.",
+        "ko": "서울의 인구는 약 천만 명이다.",
+        "answer": "population"
+      }
     },
     {
       "no": 1091,
@@ -335,7 +385,12 @@
       "korean": "(타국으로) 이주하다, 이주시키다",
       "card_korean": "(타국으로) 이주하다, 이주시키다",
       "part-of-speech": "v.",
-      "emoji": "🛫"
+      "emoji": "🛫",
+      "example": {
+        "en": "John emigrated from Korea to Canada for a new job.",
+        "ko": "John은 새 직장을 위해 한국에서 캐나다로 이주했다",
+        "answer": "emigrated"
+      }
     },
     {
       "no": 1092,
@@ -343,7 +398,12 @@
       "korean": "(타국에서) 이주해 오다, 이주시키다",
       "card_korean": "(타국에서) 이주해 오다, 이주시키다",
       "part-of-speech": "v.",
-      "emoji": "🛬"
+      "emoji": "🛬",
+      "example": {
+        "en": "The man immigrated to the US.",
+        "ko": "남자는 미국에서 이주해 왔다.",
+        "answer": "immigrated"
+      }
     },
     {
       "no": 1093,
@@ -351,7 +411,12 @@
       "korean": "동일한, 공평한",
       "card_korean": "동일한, 공평한",
       "part-of-speech": "adj.",
-      "emoji": "🟰"
+      "emoji": "🟰",
+      "example": {
+        "en": "African exports and imports were equal in 1999.",
+        "ko": "1999년에 아프리카의 수출량과 수입량은 동일했다.",
+        "answer": "equal"
+      }
     },
     {
       "no": 1094,
@@ -359,7 +424,12 @@
       "korean": "전반적인, 일반적인",
       "card_korean": "전반적인, 일반적인",
       "part-of-speech": "adj.",
-      "emoji": "📊"
+      "emoji": "📊",
+      "example": {
+        "en": "There has been a general decrease in the unemployment rate.",
+        "ko": "실업률에 전반적인 감소가 있어 왔다.",
+        "answer": "general"
+      }
     },
     {
       "no": 1095,
@@ -367,7 +437,12 @@
       "korean": "상호적인, 공동의",
       "card_korean": "상호적인, 공동의",
       "part-of-speech": "adj.",
-      "emoji": "🔄"
+      "emoji": "🔄",
+      "example": {
+        "en": "To improve relationships between the government and the people, mutual trust is needed.",
+        "ko": "정부와 국민 사이의 관계를 개선하기 위해, 상호적인 신뢰가 필요하다.",
+        "answer": "mutual"
+      }
     },
     {
       "no": 1096,
@@ -375,7 +450,12 @@
       "korean": "독립, 자립",
       "card_korean": "독립, 자립",
       "part-of-speech": "n.",
-      "emoji": "🗽"
+      "emoji": "🗽",
+      "example": {
+        "en": "Korea achieved independence from Japan in 1945.",
+        "ko": "한국은 1945년에 일본으로부터 독립을 이루었다.",
+        "answer": "independence"
+      }
     },
     {
       "no": 1097,
@@ -383,7 +463,12 @@
       "korean": "평화적인, 평온한",
       "card_korean": "평화적인, 평온한",
       "part-of-speech": "adj.",
-      "emoji": "🕊️"
+      "emoji": "🕊️",
+      "example": {
+        "en": "There was an international meeting to promote the peaceful use of nuclear energy.",
+        "ko": "핵에너지의 평화적인 이용을 촉구하기 위한 국제적인 회의가 있었다.",
+        "answer": "peaceful"
+      }
     },
     {
       "no": 1098,
@@ -391,7 +476,12 @@
       "korean": "(특정한) 경우, 때, 특별한 일, 행사",
       "card_korean": "(특정한) 경우, 때, 특별한 일, 행사",
       "part-of-speech": "n.",
-      "emoji": "🎉"
+      "emoji": "🎉",
+      "example": {
+        "en": "It's a special occasion that both countries signed the free trade agreement.",
+        "ko": "두 국가 모두가 자유 무역 협정에 서명한 것은 특별한 경우이다.",
+        "answer": "occasion"
+      }
     },
     {
       "no": 1099,
@@ -399,7 +489,12 @@
       "korean": "대표하다, 대리하다, 나타내다, 상징하다",
       "card_korean": "대표하다, 대리하다, 나타내다, 상징하다",
       "part-of-speech": "v.",
-      "emoji": "🎤"
+      "emoji": "🎤",
+      "example": {
+        "en": "Ambassadors represent the countries they work for.",
+        "ko": "대사들은 그들이 일하는 국가를 대표한다.",
+        "answer": "represent"
+      }
     },
     {
       "no": 1100,
@@ -415,7 +510,12 @@
       "korean": "국내의, 가정의",
       "card_korean": "국내의, 가정의",
       "part-of-speech": "adj.",
-      "emoji": "🏠"
+      "emoji": "🏠",
+      "example": {
+        "en": "It's important to establish fair domestic housing policies.",
+        "ko": "공정한 국내 주택 공급 정책을 수립하는 것이 중요하다.",
+        "answer": "domestic"
+      }
     },
     {
       "no": 1102,
@@ -423,7 +523,12 @@
       "korean": "저항하다, (열·힘·유혹 등을) 견디다",
       "card_korean": "저항하다, (열·힘·유혹 등을) 견디다",
       "part-of-speech": "v.",
-      "emoji": "🛡️"
+      "emoji": "🛡️",
+      "example": {
+        "en": "The protestors resisted the police.",
+        "ko": "시위자들이 경찰에 저항했다.",
+        "answer": "resisted"
+      }
     },
     {
       "no": 1103,
@@ -431,7 +536,12 @@
       "korean": "일시적인, 임시의",
       "card_korean": "일시적인, 임시의",
       "part-of-speech": "adj.",
-      "emoji": "⏱️"
+      "emoji": "⏱️",
+      "example": {
+        "en": "The economic policy had a temporary effect on the employment rate.",
+        "ko": "경제 정책은 취업률에 일시적인 영향을 미쳤다.",
+        "answer": "temporary"
+      }
     },
     {
       "no": 1104,
@@ -439,7 +549,12 @@
       "korean": "시도 / 시도하다",
       "card_korean": "시도 / 시도하다",
       "part-of-speech": "n./v.",
-      "emoji": "🎯"
+      "emoji": "🎯",
+      "example": {
+        "en": "There have been attempts to move the capital to another city.",
+        "ko": "수도를 다른 도시로 옮기려는 시도들이 있어 왔다.",
+        "answer": "attempts"
+      }
     },
     {
       "no": 1105,
@@ -447,7 +562,12 @@
       "korean": "인종의, 민족의",
       "card_korean": "인종의, 민족의",
       "part-of-speech": "adj.",
-      "emoji": "🧑‍🤝‍🧑"
+      "emoji": "🧑‍🤝‍🧑",
+      "example": {
+        "en": "Martin worked hard for racial equality in South Africa.",
+        "ko": "Martin은 남아프리카에서 인종 평등을 위해 열심히 일했다.",
+        "answer": "racial"
+      }
     },
     {
       "no": 1106,
@@ -455,7 +575,12 @@
       "korean": "장벽, 장애물",
       "card_korean": "장벽, 장애물",
       "part-of-speech": "n.",
-      "emoji": "🚧"
+      "emoji": "🚧",
+      "example": {
+        "en": "The trade barriers between two countries were removed through the agreement.",
+        "ko": "두 국가 사이의 무역 장벽들이 협정을 통해 제거되었다.",
+        "answer": "barriers"
+      }
     },
     {
       "no": 1107,
@@ -463,7 +588,12 @@
       "korean": "지배하다, 우세하다",
       "card_korean": "지배하다, 우세하다",
       "part-of-speech": "v.",
-      "emoji": "👑"
+      "emoji": "👑",
+      "example": {
+        "en": "Great Britain dominated a few European countries.",
+        "ko": "대영 제국은 몇몇 유럽 국가들을 지배했다",
+        "answer": "dominated"
+      }
     },
     {
       "no": 1108,
@@ -471,7 +601,12 @@
       "korean": "협력하다, 협동하다",
       "card_korean": "협력하다, 협동하다",
       "part-of-speech": "v.",
-      "emoji": "🤜"
+      "emoji": "🤜",
+      "example": {
+        "en": "Each department cooperated with each other to overcome the political crisis.",
+        "ko": "각 부서는 정치적 위기를 극복하기 위해 서로 협력했다.",
+        "answer": "cooperated"
+      }
     },
     {
       "no": 1109,
@@ -479,7 +614,12 @@
       "korean": "~에 따르면",
       "card_korean": "~에 따르면",
       "part-of-speech": "phr.",
-      "emoji": "📰"
+      "emoji": "📰",
+      "example": {
+        "en": "According to the report, the total population of the country increased.",
+        "ko": "보고서에 따르면, 그 나라의 총인구가 증가했다.",
+        "answer": "According to"
+      }
     },
     {
       "no": 1110,
@@ -487,7 +627,12 @@
       "korean": "반드시 ~하다, 확인하다",
       "card_korean": "반드시 ~하다, 확인하다",
       "part-of-speech": "phr.",
-      "emoji": "✅"
+      "emoji": "✅",
+      "example": {
+        "en": "A nation should make sure to protect its people.",
+        "ko": "국가는 자국민을 반드시 보호해야 한다.",
+        "answer": "make sure"
+      }
     }
   ]
 }

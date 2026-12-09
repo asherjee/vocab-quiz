@@ -657,9 +657,9 @@
         en.className = "q-en";
         en.textContent = w.english;
         top.appendChild(en);
-      } else if (w.qtype === "cloze" && clozeParts(w.example.en, w.english)) {
+      } else if (w.qtype === "cloze" && clozeParts(w.example.en, w.example.answer || w.english)) {
         // 📝 예문 빈칸: 문장 속 빈칸에 알맞은 영어 단어를 쓴다 (뜻은 힌트로)
-        const [pre, post] = clozeParts(w.example.en, w.english);
+        const [pre, post] = clozeParts(w.example.en, w.example.answer || w.english);
         const box = document.createElement("div");
         box.className = "q-cloze";
         const sent = document.createElement("div");
@@ -757,7 +757,9 @@
       } else {
         const input = q.querySelector("input.answer");
         given = input ? input.value : "";
-        ok = normalize(given) === normalize(word.english);
+        // 예문 빈칸은 문장 속 형태(예: hid)나 원형(hide) 둘 다 정답
+        ok = normalize(given) === normalize(word.english) ||
+          (word.qtype === "cloze" && !!word.example && normalize(given) === normalize(word.example.answer || ""));
         if (input) input.setAttribute("readonly", "readonly");
       }
       q.classList.add(ok ? "ok" : "bad");
@@ -775,7 +777,9 @@
         );
         const ans = document.createElement("span");
         ans.className = "ans";
-        ans.textContent = word.qtype === "choice" ? word.korean : word.english;
+        const form = word.qtype === "cloze" && word.example && word.example.answer;
+        ans.textContent = word.qtype === "choice" ? word.korean
+          : form && form.toLowerCase() !== word.english.toLowerCase() ? form + " (" + word.english + ")" : word.english;
         verdict.appendChild(prefix);
         verdict.appendChild(ans);
         wrong.push(word);
