@@ -17,7 +17,7 @@ export const RULES = Object.freeze({
   weeklyReviewBonus: 10,   // 주간 보너스
   familyBonus: 5,          // 가족 목표: 아이 모두 이번 주 복습 5일 → 각자
   lifePenaltyCap: 8,       // 생활 크레딧 하루 차감 한도
-  saveRate: 0.4,           // 용돈(현금)으로 바꿀 때 40% 는 저금
+  saveRate: 0.3,           // 용돈(현금)으로 바꿀 때 30% 는 저금 (현금 7 : 저금 3)
   saveMatch: 0.5,          // 저금한 금액의 50% 를 아빠가 더 얹어 줌
   saveGoal: 30000,         // 저금통 목표 (채우면 실제 통장으로)
   challengeSize: 20,       // 도전 복습 문제 수
@@ -557,9 +557,9 @@ export function spend(entries, { name, gameMin = null, won = null, day, time, ac
     note: gameMin != null ? `게임 ${gameMin}분 사용` : `${won}원 사용`,
   };
   if (won != null) {
-    // 용돈: 40% 는 저금통으로, 저금한 만큼의 50% 를 아빠가 더 얹는다 (취소하면 저금도 같이 빠짐)
-    entry.saved = Math.round((won * RULES.saveRate) / 100) * 100;
-    entry.match = Math.round((entry.saved * RULES.saveMatch) / 100) * 100;
+    // 용돈: 30% 는 저금통으로, 저금한 만큼의 50% 를 아빠가 더 얹는다 (취소하면 저금도 같이 빠짐)
+    entry.saved = Math.round((won * RULES.saveRate) / 10) * 10;   // 10원 단위 (500원 → 150원)
+    entry.match = Math.round((entry.saved * RULES.saveMatch) / 10) * 10;
     entry.cash = won - entry.saved;
     entry.note = `${won}원 → 현금 ${entry.cash}원 · 저금 ${entry.saved}원 + 아빠 ${entry.match}원`;
     return { ok: true, add: [entry], balance: bal - credits,

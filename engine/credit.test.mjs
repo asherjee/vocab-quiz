@@ -374,32 +374,35 @@ test("학원 시험: 생활에서 통과 5 / 만점 10, 보석 상자에 쌓임"
   assert.equal(C.boxProgress(p, "Ian").earned, 5);
 });
 
-test("용돈 저금: 40% 저금 + 아빠 50%, 3만원 목표, 통장 입금 리셋, 누적", () => {
+test("용돈 저금: 30% 저금 (현금 7:저금 3) + 아빠 50%, 3만원 목표, 통장 입금 리셋, 누적", () => {
   let entries = [{ id: 1, name: "Joy", type: "adjust", credits: 1000, date: DAY }];
   const r = C.spend(entries, { name: "Joy", won: 1000, day: DAY, time: "10:00" });
   assert.equal(r.ok, true);
-  assert.deepEqual([r.add[0].cash, r.add[0].saved, r.add[0].match, r.add[0].credits], [600, 400, 200, -10]);
+  assert.deepEqual([r.add[0].cash, r.add[0].saved, r.add[0].match, r.add[0].credits], [700, 300, 150, -10]);
   entries = entries.concat(r.add.map((e, i) => ({ ...e, id: 10 + i })));
   let s = C.savings(entries, "Joy");
-  assert.deepEqual([s.principal, s.match, s.total, s.left, s.reached], [400, 200, 600, 29400, false]);
+  assert.deepEqual([s.principal, s.match, s.total, s.left, s.reached], [300, 150, 450, 29550, false]);
   // 게임은 저금 없음
   const g = C.spend(entries, { name: "Joy", gameMin: 10, day: DAY, time: "10:01" });
   assert.equal(g.add[0].saved, undefined);
-  // 5만원 용돈 → 저금 2만 + 아빠 1만 → 합계 3만 600 → 목표 달성
-  const big = C.spend(entries, { name: "Joy", won: 50000, day: DAY, time: "10:02" });
+  // 최소 단위 500원도 7:3 (현금 350 · 저금 150 · 아빠 80)
+  const small = C.spend(entries, { name: "Joy", won: 500, day: DAY, time: "10:01" });
+  assert.deepEqual([small.add[0].cash, small.add[0].saved, small.add[0].match], [350, 150, 80]);
+  // 7만원 용돈 → 저금 2만1천 + 아빠 1만500 → 합계 3만1950 → 목표 달성
+  const big = C.spend(entries, { name: "Joy", won: 70000, day: DAY, time: "10:02" });
   entries = entries.concat(big.add.map((e) => ({ ...e, id: 20 })));
   s = C.savings(entries, "Joy");
-  assert.equal(s.total, 30600);
+  assert.equal(s.total, 31950);
   assert.equal(s.reached, true);
   // 통장 입금 → 0, 누적은 유지
   const reset = C.saveReset(entries, { name: "Joy", day: DAY, time: "11:00" });
   entries = entries.concat(reset.add.map((e) => ({ ...e, id: 30 })));
   s = C.savings(entries, "Joy");
-  assert.deepEqual([s.total, s.lifetime, s.deposited, s.deposits.length], [0, 30600, 30600, 1]);
+  assert.deepEqual([s.total, s.lifetime, s.deposited, s.deposits.length], [0, 31950, 31950, 1]);
   assert.equal(C.saveReset(entries, { name: "Joy", day: DAY, time: "11:01" }).ok, false);
   // 용돈 기록을 취소하면 저금도 빠짐
   const v = entries.map((e) => (e.id === 10 ? { ...e, voided: true } : e));
-  assert.equal(C.savings(v, "Joy").lifetime, 30000);
+  assert.equal(C.savings(v, "Joy").lifetime, 31500);
 });
 
 test("생활 승인 취소: 그날 생활 크레딧과 확인 표시를 취소, 아이 체크는 다시 대기", () => {
