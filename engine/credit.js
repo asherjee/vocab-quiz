@@ -586,7 +586,7 @@ export function formatCreditOr(credits) {
 }
 
 // 사용: gameMin 또는 won 중 하나. 5크레딧 단위, 게임은 하루 30분, 잔액 아래로 못 감.
-export function spend(entries, { name, gameMin = null, won = null, day, time, actor = "" }) {
+export function spend(entries, { name, gameMin = null, won = null, day, time, actor = "", memo = "" }) {
   const bal = balance(entries, name);
   if ((gameMin == null) === (won == null)) return { ok: false, reason: "게임 시간 또는 금액 중 하나만 넣어 주세요.", balance: bal };
   let credits;
@@ -608,14 +608,14 @@ export function spend(entries, { name, gameMin = null, won = null, day, time, ac
   const entry = {
     name, type: "spend", credits: -credits, date: day, datetime: `${day} ${time}`, actor,
     game_min: gameMin != null ? gameMin : 0, won: won != null ? won : 0,
-    note: gameMin != null ? `게임 ${gameMin}분 사용` : `${won}원 사용`,
+    note: (gameMin != null ? `게임 ${gameMin}분 사용` : `${won}원 사용`) + (memo ? ` (${String(memo).slice(0, 30)})` : ""),
   };
   if (won != null) {
     // 용돈: 30% 는 저금통으로, 저금한 만큼의 50% 를 아빠가 더 얹는다 (취소하면 저금도 같이 빠짐)
     entry.saved = Math.round((won * RULES.saveRate) / 10) * 10;   // 10원 단위 (500원 → 150원)
     entry.match = Math.round((entry.saved * RULES.saveMatch) / 10) * 10;
     entry.cash = won - entry.saved;
-    entry.note = `${won}원 → 현금 ${entry.cash}원 · 저금 ${entry.saved}원 + 아빠 ${entry.match}원`;
+    entry.note = `${won}원 → 현금 ${entry.cash}원 · 저금 ${entry.saved}원 + 아빠 ${entry.match}원` + (memo ? ` (${String(memo).slice(0, 30)})` : "");
     return { ok: true, add: [entry], balance: bal - credits,
       reason: `${credits} 크레딧: 현금 ${entry.cash}원, 저금 ${entry.saved + entry.match}원 (아빠 +${entry.match}원)` };
   }
@@ -696,7 +696,8 @@ export function kidStatus(entries, config, name, day, time = "23:59") {
   return {
     name, day, balance: balance(entries, name), today: todayEarned(entries, name, day),
     // 아이 화면 "오늘 +N": 시험·생활·보너스(차감 포함)를 합친 값 (사용은 뺌)
-    todayParts: { test: d.test, life: d.life, adjust: d.adjust, total: d.test + d.life + d.adjust },
+    // 사용(게임·용돈)은 따로 보여 준다
+    todayParts: { test: d.test, life: d.life, adjust: d.adjust, spend: d.spend || 0, total: d.test + d.life + d.adjust + (d.spend || 0) },
     slotsLeft, rounds, review, box: boxProgress(entries, name, step), savings: savings(entries, name),
   };
 }

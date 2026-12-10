@@ -91,7 +91,7 @@ async function action(body, email, env) {
       }
       case "spend": {
         const r = C.spend(entries, { name, day, time, actor: email,
-          gameMin: body.gameMin ? Number(body.gameMin) : null, won: body.won ? Number(body.won) : null });
+          gameMin: body.gameMin ? Number(body.gameMin) : null, won: body.won ? Number(body.won) : null, memo: body.note || "" });
         return r.ok ? r : { ...r, add: [] };
       }
       case "save_reset": {

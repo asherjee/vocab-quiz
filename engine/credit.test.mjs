@@ -362,13 +362,16 @@ test("크리스티나 질문 2개 이상 +2", () => {
   assert.equal(r.total, 5);
 });
 
-test("오늘 +N: 시험·생활·보너스 합계 (사용은 뺌)", () => {
+test("오늘 +N: 시험·생활·보너스·사용 합계 (사용은 따로 보임)", () => {
   let entries = rec([], { name: "Joy", round: "DAY 35", firstScore: 30, total: 30, day: DAY }).entries; // +8
   entries = applyLife(entries, C.setLife(entries, config, { name: "Joy", day: DAY, today: DAY, values: { christina: "done" } })); // +3
   entries = entries.concat({ id: 900, name: "Joy", type: "adjust", credits: 8, date: DAY }, { id: 901, name: "Joy", type: "spend", credits: -5, date: DAY });
   const st = C.kidStatus(entries, config, "Joy", DAY);
-  assert.deepEqual(st.todayParts, { test: 8, life: 3, adjust: 8, total: 19 });
+  assert.deepEqual(st.todayParts, { test: 8, life: 3, adjust: 8, spend: -5, total: 14 });
   assert.equal(st.today, 8);
+  // 사용 메모가 기록에 남는다
+  const sp = C.spend(entries, { name: "Joy", gameMin: 10, day: DAY, time: "20:00", memo: "유투브" });
+  assert.equal(sp.add[0].note, "게임 10분 사용 (유투브)");
 });
 
 test("공개 시각: Joy 는 공개일 17:00 부터", () => {

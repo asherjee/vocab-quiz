@@ -380,7 +380,7 @@ __CARDS__
     }
     const tp = st.todayParts || { test: st.today, life: 0, adjust: 0, total: st.today };
     const sg = (n) => (n < 0 ? "−" + -n : "+" + n);
-    const parts = [["시험", tp.test], ["생활", tp.life], ["보너스", tp.adjust]].filter(([, n], i) => i === 0 || n)
+    const parts = [["시험", tp.test], ["생활", tp.life], ["보너스", tp.adjust], ["사용", tp.spend || 0]].filter(([, n], i) => i === 0 || n)
       .map(([k, n]) => k + " " + sg(n)).join(" · ");
     $("todayLine").textContent = "오늘 " + sg(tp.total) + " (" + parts + ") · 다음 보석 상자까지 " + st.box.left;
     if (st.savings) {
