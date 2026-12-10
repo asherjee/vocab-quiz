@@ -31,13 +31,16 @@
         "keep": 1,
         "plan": [
           "latest",
-          "old",
           "latest",
           "latest",
-          "old",
+          "latest",
+          "latest",
           "latest",
           "latest"
         ]
+      },
+      "challenge": {
+        "rounds": "previous"
       },
       "release_time": "17:00"
     }

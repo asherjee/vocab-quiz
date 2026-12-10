@@ -122,7 +122,7 @@ test("보석 상자: 300 단위, 전달 기록", () => {
   assert.deepEqual(p.unclaimed, []);
 });
 
-test("복습 회차: 요일별 계획 (Joy 월수 / Ian 월목, 예전 회차 순환)", () => {
+test("복습 회차: 요일별 계획 (Joy 월수 예전 회차 순환 / Ian 매일 최신)", () => {
   const rr = (n, d) => C.reviewRounds(config, n, d).map((r) => r.slug).join("+");
   // Joy: 목 최신, 금 직전, 토·일 예전 회차, 오늘 공개 회차는 그날 복습에 없음
   assert.equal(rr("Joy", "2026-12-10"), "day36");
@@ -131,13 +131,11 @@ test("복습 회차: 요일별 계획 (Joy 월수 / Ian 월목, 예전 회차 �
   assert.equal(rr("Joy", "2026-12-13"), "day34");
   assert.equal(rr("Joy", "2026-12-14"), "day36"); // DAY 37 은 그날 17시 공개 → 아직 아님
   assert.equal(rr("Joy", "2026-12-15"), "day37");
-  // Ian: 월·목 예전 회차, 나머지 최신 한 Unit (새 Unit 은 매주 월 17:00)
-  assert.equal(rr("Ian", "2026-12-10"), "unit14");
-  assert.equal(rr("Ian", "2026-12-11"), "unit16");
-  assert.equal(rr("Ian", "2026-12-13"), "unit16");
-  assert.equal(rr("Ian", "2026-12-14"), "unit15");
+  // Ian: 매일 시험 본 최신 Unit (새 Unit 은 매주 월 17:00, 공개 다음 날부터)
+  assert.equal(rr("Ian", "2026-12-10"), "unit16");
+  assert.equal(rr("Ian", "2026-12-14"), "unit16");
   assert.equal(rr("Ian", "2026-12-15"), "unit17");
-  assert.equal(rr("Ian", "2026-12-17"), "unit14");
+  assert.equal(rr("Ian", "2026-12-17"), "unit17");
   // 같은 날은 언제 불러도 같다
   assert.equal(rr("Ian", "2026-12-21"), rr("Ian", "2026-12-21"));
 });
@@ -484,4 +482,26 @@ test("도전 복습: 틀린 단어 먼저, 예전 회차로 20문제, 하루 한
   assert.equal(rec(e, { name: "Joy", round: "도전 복습", firstScore: 15, total: 20, day: "2026-12-10" }).result.totalAwarded, 0);
   // 주간 복습 일수에는 안 셈
   assert.equal(C.reviewDays(r.entries, "Joy", C.weekStart("2026-12-10")).length, 1);
+});
+
+test("Ian: 오늘의 복습은 시험 본 최신 Unit, 도전 복습은 그 앞 Unit", () => {
+  const W = (slug) => Array.from({ length: 25 }, (_, i) => ({ english: `${slug}-w${i}` }));
+  const bySlug = { unit14: W("unit14"), unit15: W("unit15"), unit16: W("unit16") };
+  const day = "2026-12-10";
+  // 16 은 공개됐지만 아직 안 봄 → 복습 15, 도전 14 (15 에서 틀린 단어는 도전에 안 들어감)
+  let entries = [
+    { name: "Ian", type: "earn", round: "Unit 15", date: "2026-12-08", credits: 5, wrong_words: ["unit15-w1", "unit14-w3"] },
+  ];
+  assert.deepEqual(C.reviewRounds(config, "Ian", day, entries).map((r) => r.slug), ["unit15"]);
+  let ch = C.challengePart(config, entries, "Ian", day, bySlug);
+  assert.equal(ch.words.length, 20);
+  assert.ok(ch.words.every((w) => w.slug === "unit14"));
+  assert.ok(ch.words.some((w) => w.english === "unit14-w3"));
+  assert.equal(ch.fromWrong, 1);
+  // 16 을 본 다음 날 → 복습 16, 도전 15
+  entries = entries.concat({ name: "Ian", type: "earn", round: "Unit 16", date: "2026-12-10", credits: 5, wrong_words: [] });
+  const next = "2026-12-11";
+  assert.deepEqual(C.reviewRounds(config, "Ian", next, entries).map((r) => r.slug), ["unit16"]);
+  ch = C.challengePart(config, entries, "Ian", next, bySlug);
+  assert.ok(ch.words.every((w) => w.slug === "unit15"));
 });

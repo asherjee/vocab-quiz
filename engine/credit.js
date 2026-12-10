@@ -307,8 +307,15 @@ function seededShuffle(arr, key) {
 
 export function challengePart(config, entries, name, day, wordsBySlug) {
   const size = RULES.challengeSize;
-  const rounds = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(entries, name, r, day));
+  let rounds = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(entries, name, r, day));
   if (!rounds.length) return null;
+  // kid.challenge.rounds === "previous": 오늘의 복습(A) 바로 앞 회차 하나만 쓴다 (Ian: 복습 15 → 도전 14).
+  const kid = (config.kids || []).find((k) => k.name === name) || {};
+  if ((kid.challenge || {}).rounds === "previous") {
+    const aSet = new Set(reviewRounds(config, name, day, entries).map((r) => r.slug));
+    const i = rounds.findIndex((r) => aSet.has(r.slug));
+    if (i > 0) rounds = [rounds[i - 1]];
+  }
   const owner = new Map();
   for (const r of rounds) for (const w of wordsBySlug[r.slug] || []) if (!owner.has(w.english)) owner.set(w.english, r.slug);
   const from = new Date(Date.parse(`${day}T00:00:00Z`) - RULES.challengeWrongDays * 86400000).toISOString().slice(0, 10);
