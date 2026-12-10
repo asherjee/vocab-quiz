@@ -54,6 +54,17 @@
   .seg button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
   .seg button.on.neg { background:var(--bad); border-color:var(--bad); }
   .seg button.on.pos { background:var(--ok); border-color:var(--ok); }
+  .use { margin-top:14px; padding:12px; border:2px solid var(--line); border-radius:12px; background:#FBFCFE; }
+  .use-head { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:baseline; }
+  .use .seg { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .use .use-kind button { flex:1; font-size:1.05rem; padding:12px 8px; }
+  .use .use-amt button { flex:1; min-width:72px; display:flex; flex-direction:column; align-items:center; padding:10px 6px; }
+  .use .use-amt button small { font-weight:500; opacity:.75; font-size:.75rem; }
+  .use .use-amt button:disabled { opacity:.35; cursor:not-allowed; }
+  .use .use-go { width:100%; padding:12px; font-size:1.05rem; background:var(--bad); border-color:var(--bad); }
+  .use .use-go:disabled { background:#C9D1DB; border-color:#C9D1DB; cursor:not-allowed; }
+  .use .use-prev { margin-top:6px; font-size:.9rem; }
+  .use .useMemo { flex:1; }
   .stepper { display:flex; gap:6px; align-items:center; margin-top:6px; }
   .stepper button { min-width:44px; background:#fff; color:var(--navy); border-color:var(--line); }
   .stepper output { min-width:70px; text-align:center; font-weight:700; }
@@ -189,6 +200,42 @@ async function act(body, confirmText) {
   }
 }
 
+// 사용하기: 게임·유투브·용돈 고르고 → 양 버튼 하나 → 기록
+const USE = {
+  game: { icon: "🎮", label: "게임", amts: [10, 20, 30], unit: "분", cr: (n) => n / 2 },
+  youtube: { icon: "📺", label: "유투브", amts: [10, 20, 30], unit: "분", cr: (n) => n / 2 },
+  won: { icon: "💵", label: "용돈", amts: [500, 1000, 2000, 3000, 5000], unit: "원", cr: (n) => n / 100 },
+};
+const useCap = 30;
+function useBox(k, kind = "game", amt = 0) {
+  const u = k.used || { game: 0, youtube: 0, won: 0 };
+  const U = USE[kind];
+  const left = kind === "won" ? Infinity : useCap - u[kind];
+  const chips = U.amts.map((n) => {
+    const off = U.cr(n) > k.balance || n > left;
+    return `<button class="${n === amt ? "on" : ""}" data-use-amt="${n}" ${off ? "disabled" : ""}>${n.toLocaleString("ko-KR")}${U.unit}<small>${U.cr(n)}크레딧</small></button>`;
+  }).join("");
+  let preview = "양을 고르세요";
+  if (amt) {
+    const c = U.cr(amt);
+    if (kind === "won") {
+      const sv = Math.round(amt * 0.3 / 10) * 10, m = Math.round(sv * 0.5 / 10) * 10;
+      preview = `−${c} 크레딧 → 현금 ${(amt - sv).toLocaleString("ko-KR")}원 주기 · 저금통 ${sv}원 + 아빠 ${m}원`;
+    } else preview = `−${c} 크레딧 → ${U.label} ${amt}분`;
+    preview += ` · 남는 잔액 ${k.balance - c}`;
+  }
+  return `<div class="use" data-kind="${kind}" data-amt="${amt}">
+      <div class="use-head"><strong>💸 사용하기</strong>
+        <span class="muted">오늘 게임 ${u.game}/${useCap}분 · 유투브 ${u.youtube}/${useCap}분${u.won ? " · 용돈 " + u.won.toLocaleString("ko-KR") + "원" : ""}</span></div>
+      <div class="seg use-kind">${Object.entries(USE).map(([key, x]) => `<button class="${key === kind ? "on" : ""}" data-use-kind="${key}">${x.icon} ${x.label}</button>`).join("")}</div>
+      <div class="seg use-amt">${chips}</div>
+      ${kind !== "won" && left <= 0 ? `<div class="muted">오늘 ${U.label}은 ${useCap}분을 다 썼어요.</div>` : ""}
+      <div class="row"><input class="useMemo" maxlength="30" placeholder="메모 (선택, 예: 마인크래프트)"></div>
+      <div class="row"><button class="use-go" data-act="use" ${amt ? "" : "disabled"}>${amt ? `${U.icon} ${U.label} ${amt.toLocaleString("ko-KR")}${U.unit} 사용 기록` : "사용 기록"}</button></div>
+      <div class="use-prev muted">${preview}</div>
+    </div>`;
+}
+
 function kidCard(k) {
   const rounds = S.rounds.filter((r) => r.kid === k.name);
   const opts = rounds.map((r) => `<option value="${esc(r.label)}">${esc(r.label)}</option>`).join("");
@@ -226,14 +273,7 @@ function kidCard(k) {
       <span class="muted noteCount">0/30</span>
     </div>
 
-    <details><summary>사용 기록</summary>
-      <div class="row">
-        <select class="spendKind"><option value="gameMin">게임 (분)</option><option value="won">용돈 (원)</option></select>
-        <input type="number" class="spendAmt" value="10" min="10" step="10">
-        <button data-act="spend">사용</button>
-      </div>
-      <p class="muted">위 메모 칸에 적은 내용(예: 유투브)이 사용 기록에 같이 남아요. 5크레딧 = 게임 10분 또는 500원. 게임은 하루 30분까지. 용돈은 70% 현금, 30% 저금통 (+ 저금액의 50% 아빠 보탬).</p>
-    </details>
+    ${useBox(k)}
 
     <details><summary>회차 관리</summary>
       <div class="row">
@@ -484,6 +524,18 @@ function renderDaily() {
 }
 
 document.addEventListener("click", (ev) => {
+  // 사용하기: 종류·양 고르기 (메모는 그대로 둔다)
+  const pick = ev.target.closest("[data-use-kind],[data-use-amt]");
+  if (pick) {
+    const box = pick.closest(".use"), card = pick.closest("[data-kid]");
+    const k = S.kids.find((x) => x.name === card.dataset.kid);
+    const kind = pick.dataset.useKind || box.dataset.kind;
+    const amt = pick.dataset.useKind ? 0 : Number(pick.dataset.useAmt);
+    const memo = $(".useMemo", box).value;
+    box.outerHTML = useBox(k, kind, amt);
+    $(".useMemo", card).value = memo;
+    return;
+  }
   const v = ev.target.closest("[data-void]");
   if (v) return act({ action:"void", name: v.dataset.name, id: Number(v.dataset.void) }, "이 기록을 취소할까요? 같은 시험의 보너스도 함께 취소돼요.");
   const b = ev.target.closest("[data-act]");
@@ -497,12 +549,12 @@ document.addEventListener("click", (ev) => {
   switch (b.dataset.act) {
     case "bonus": return act({ action:"adjust", name, credits: amt, note: note || "보너스" }, `${name}에게 +${amt} 크레딧?`);
     case "deduct": return act({ action:"adjust", name, credits: -amt, note: note || "차감" }, `${name}에게서 ${amt} 크레딧 차감?`);
-    case "spend": {
-      const kind = $(".spendKind", card).value, n = parseInt($(".spendAmt", card).value, 10);
-      const msg = kind === "won"
-        ? (() => { const sv = Math.round(n * 0.3 / 10) * 10; return `${name}: ${n}원 용돈 → 현금 ${n - sv}원 주고, 저금 ${sv}원 + 아빠 ${Math.round(sv * 0.5 / 10) * 10}원?`; })()
-        : `${name}: 게임 ${n}분 사용?`;
-      return act({ action:"spend", name, [kind]: n, note }, msg + (note ? ` (메모: ${note})` : ""));
+    case "use": {
+      const box = $(".use", card), kind = box.dataset.kind, n = Number(box.dataset.amt);
+      if (!n) return;
+      const memo = $(".useMemo", box).value.trim();
+      const field = kind === "won" ? "won" : kind === "youtube" ? "youtubeMin" : "gameMin";
+      return act({ action:"spend", name, [field]: n, note: memo }, `${name}: ${$(".use-prev", box).textContent}${memo ? " (메모: " + memo + ")" : ""}\n기록할까요?`);
     }
     case "save_reset": {
       const k = S.kids.find((x) => x.name === name);

@@ -585,41 +585,63 @@ export function formatCreditOr(credits) {
   return `${credits * RULES.wonPerCredit}원 또는 게임 ${credits * RULES.minPerCredit}분`;
 }
 
-// 사용: gameMin 또는 won 중 하나. 5크레딧 단위, 게임은 하루 30분, 잔액 아래로 못 감.
-export function spend(entries, { name, gameMin = null, won = null, day, time, actor = "", memo = "" }) {
+// 사용: 게임(gameMin)·유투브(youtubeMin)·용돈(won) 중 하나. 5크레딧 단위(10분 또는 500원),
+// 게임·유투브는 각각 하루 30분까지, 잔액 아래로 못 감. memo 는 기록에 괄호로 붙는다.
+export const SPEND_KINDS = Object.freeze({
+  game: { label: "게임", field: "game_min", unit: "분" },
+  youtube: { label: "유투브", field: "youtube_min", unit: "분" },
+  won: { label: "용돈", field: "won", unit: "원" },
+});
+
+// 그날 이미 쓴 양 {game, youtube, won}
+export function usedToday(entries, name, day) {
+  const out = { game: 0, youtube: 0, won: 0 };
+  for (const e of live(entries)) {
+    if (e.name !== name || e.date !== day || e.type !== "spend") continue;
+    out.game += Number(e.game_min) || 0;
+    out.youtube += Number(e.youtube_min) || 0;
+    out.won += Number(e.won) || 0;
+  }
+  return out;
+}
+
+export function spend(entries, { name, gameMin = null, youtubeMin = null, won = null, day, time, actor = "", memo = "" }) {
   const bal = balance(entries, name);
-  if ((gameMin == null) === (won == null)) return { ok: false, reason: "게임 시간 또는 금액 중 하나만 넣어 주세요.", balance: bal };
+  const given = [["game", gameMin], ["youtube", youtubeMin], ["won", won]].filter(([, v]) => v != null);
+  if (given.length !== 1) return { ok: false, reason: "게임·유투브·용돈 중 하나만 골라 주세요.", balance: bal };
+  const [kind, amount] = given[0];
+  const K = SPEND_KINDS[kind];
+  const tail = memo ? ` (${String(memo).slice(0, 30)})` : "";
   let credits;
-  if (gameMin != null) {
+  if (kind !== "won") {
     const unit = RULES.spendUnitCredits * RULES.minPerCredit;
-    if (!(gameMin > 0) || gameMin % unit) return { ok: false, reason: `게임 시간은 ${unit}분 단위로만 쓸 수 있어요.`, balance: bal };
-    credits = gameMin / RULES.minPerCredit;
-    const already = live(entries).filter((e) => e.name === name && e.date === day && e.type === "spend")
-      .reduce((s, e) => s + (Number(e.game_min) || 0), 0);
-    if (already + gameMin > RULES.dailyGameMinCap) {
-      return { ok: false, reason: `오늘 게임 시간은 ${RULES.dailyGameMinCap}분까지예요. 이미 ${already}분 썼어요.`, balance: bal };
+    if (!(amount > 0) || amount % unit) return { ok: false, reason: `${K.label} 시간은 ${unit}분 단위로만 쓸 수 있어요.`, balance: bal };
+    credits = amount / RULES.minPerCredit;
+    const already = usedToday(entries, name, day)[kind];
+    if (already + amount > RULES.dailyGameMinCap) {
+      return { ok: false, reason: `오늘 ${K.label}은 ${RULES.dailyGameMinCap}분까지예요. 이미 ${already}분 썼어요.`, balance: bal };
     }
   } else {
     const unit = RULES.spendUnitCredits * RULES.wonPerCredit;
-    if (!(won > 0) || won % unit) return { ok: false, reason: `금액은 ${unit}원 단위로만 쓸 수 있어요.`, balance: bal };
-    credits = won / RULES.wonPerCredit;
+    if (!(amount > 0) || amount % unit) return { ok: false, reason: `금액은 ${unit}원 단위로만 쓸 수 있어요.`, balance: bal };
+    credits = amount / RULES.wonPerCredit;
   }
   if (credits > bal) return { ok: false, reason: `잔액이 ${bal} 크레딧뿐이라 ${credits} 크레딧을 쓸 수 없어요.`, balance: bal };
   const entry = {
-    name, type: "spend", credits: -credits, date: day, datetime: `${day} ${time}`, actor,
-    game_min: gameMin != null ? gameMin : 0, won: won != null ? won : 0,
-    note: (gameMin != null ? `게임 ${gameMin}분 사용` : `${won}원 사용`) + (memo ? ` (${String(memo).slice(0, 30)})` : ""),
+    name, type: "spend", spend_kind: kind, credits: -credits, date: day, datetime: `${day} ${time}`, actor,
+    game_min: kind === "game" ? amount : 0, youtube_min: kind === "youtube" ? amount : 0, won: kind === "won" ? amount : 0,
+    note: `${K.label} ${kind === "won" ? amount + "원" : amount + "분"} 사용` + tail,
   };
-  if (won != null) {
+  if (kind === "won") {
     // 용돈: 30% 는 저금통으로, 저금한 만큼의 50% 를 아빠가 더 얹는다 (취소하면 저금도 같이 빠짐)
-    entry.saved = Math.round((won * RULES.saveRate) / 10) * 10;   // 10원 단위 (500원 → 150원)
+    entry.saved = Math.round((amount * RULES.saveRate) / 10) * 10;   // 10원 단위 (500원 → 150원)
     entry.match = Math.round((entry.saved * RULES.saveMatch) / 10) * 10;
-    entry.cash = won - entry.saved;
-    entry.note = `${won}원 → 현금 ${entry.cash}원 · 저금 ${entry.saved}원 + 아빠 ${entry.match}원` + (memo ? ` (${String(memo).slice(0, 30)})` : "");
+    entry.cash = amount - entry.saved;
+    entry.note = `용돈 ${amount}원 → 현금 ${entry.cash}원 · 저금 ${entry.saved}원 + 아빠 ${entry.match}원` + tail;
     return { ok: true, add: [entry], balance: bal - credits,
       reason: `${credits} 크레딧: 현금 ${entry.cash}원, 저금 ${entry.saved + entry.match}원 (아빠 +${entry.match}원)` };
   }
-  return { ok: true, add: [entry], balance: bal - credits, reason: `${credits} 크레딧을 썼어요.` };
+  return { ok: true, add: [entry], balance: bal - credits, reason: `${K.label} ${amount}분 · ${credits} 크레딧을 썼어요.` };
 }
 
 // 저금통: 마지막 통장 입금(save_reset) 뒤의 용돈 저금 + 아빠 보탬.
@@ -699,6 +721,7 @@ export function kidStatus(entries, config, name, day, time = "23:59") {
     // 사용(게임·용돈)은 따로 보여 준다
     todayParts: { test: d.test, life: d.life, adjust: d.adjust, spend: d.spend || 0, total: d.test + d.life + d.adjust + (d.spend || 0) },
     slotsLeft, rounds, review, box: boxProgress(entries, name, step), savings: savings(entries, name),
+    used: usedToday(entries, name, day),
   };
 }
 

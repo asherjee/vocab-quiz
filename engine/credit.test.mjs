@@ -372,6 +372,16 @@ test("오늘 +N: 시험·생활·보너스·사용 합계 (사용은 따로 보�
   // 사용 메모가 기록에 남는다
   const sp = C.spend(entries, { name: "Joy", gameMin: 10, day: DAY, time: "20:00", memo: "유투브" });
   assert.equal(sp.add[0].note, "게임 10분 사용 (유투브)");
+  // 유투브는 게임과 따로 하루 30분
+  let e2 = entries.concat({ ...sp.add[0], id: 950 }, { id: 949, name: "Joy", type: "adjust", credits: 50, date: DAY });
+  const yt = C.spend(e2, { name: "Joy", youtubeMin: 30, day: DAY, time: "20:05" });
+  assert.equal(yt.ok, true);
+  assert.equal(yt.add[0].note, "유투브 30분 사용");
+  assert.equal(yt.add[0].credits, -15);
+  e2 = e2.concat({ ...yt.add[0], id: 951 });
+  assert.deepEqual(C.usedToday(e2, "Joy", DAY), { game: 10, youtube: 30, won: 0 });
+  assert.equal(C.spend(e2, { name: "Joy", youtubeMin: 10, day: DAY, time: "20:06" }).ok, false);
+  assert.equal(C.spend(e2, { name: "Joy", gameMin: 10, youtubeMin: 10, day: DAY, time: "20:06" }).ok, false);
 });
 
 test("공개 시각: Joy 는 공개일 17:00 부터", () => {
