@@ -144,6 +144,7 @@
     .card .actions .go.test { background: var(--navy); color: #fff; }
     .card .actions .go[hidden] { display: none; }
     .card .actions.solo { grid-template-columns: 1fr; }
+    .card .actions.tested .go.practice { grid-column: 1 / -1; }
     /* 지난 회차: 작은 카드, 외우기·연습하기 두 버튼을 나란히 */
     #pastList { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .card.past { padding: 14px 16px; box-shadow: 0 4px 14px rgba(20, 40, 68, 0.06); }
@@ -396,6 +397,10 @@ __CARDS__
     $("todayNote").innerHTML = st.slotsLeft === 0
       ? '<div class="today-note">오늘 크레딧 받는 시험을 두 개 다 했어요! 더 풀어도 연습이에요.</div>' : "";
 
+    // 복습 카드 버튼: 시험보기, 오늘 이미 냈으면 연습하기
+    const soloButton = (done, q) => done
+      ? '<div class="actions solo"><a class="go practice" href="review-practice.html' + q + '">연습하기</a></div>'
+      : '<div class="actions solo"><a class="go test" href="review.html' + q + '">시험보기</a></div>';
     // 오늘의 복습
     $("reviewList").innerHTML = st.review.length ? st.review.map((p) => {
       const q = "?part=" + encodeURIComponent(p.label);
@@ -403,12 +408,8 @@ __CARDS__
         : p.canEarn ? '<span class="badge reward">크레딧 받아요</span>' : '<span class="badge none">오늘 한도 도달</span>';
       return '<div class="card featured"><div class="label">' + esc(p.label) + state + '</div>'
         + '<h2>' + esc(p.label) + '</h2><div class="sub-round">' + esc(p.roundLabels.join(" + ")) + '</div>'
-        // 오늘의 복습 2 는 시험만 (연습·외우기는 지난 회차에서)
-        + (p.label === "오늘의 복습"
-          ? '<div class="actions"><a class="go practice" href="review-practice.html' + q + '">연습하기</a>'
-            + '<a class="go test" href="review.html' + q + '">시험보기</a>'
-            + '<a class="go study" href="review-study.html' + q + '">✨ 외우기</a></div></div>'
-          : '<div class="actions solo"><a class="go test" href="review.html' + q + '">시험보기</a></div></div>');
+        // 복습은 시험 버튼 하나 (연습·외우기는 지난 회차에서). 오늘 냈으면 연습하기로 바뀐다
+        + soloButton(p.submittedToday, q) + '</div>';
     }).join("") : '<div class="card disabled"><div class="meta">오늘은 복습이 없어요.</div></div>';
     // 도전 복습 (복습 B): 틀렸던 단어 + 예전 회차, 듣고 쓰기 포함. 하루 한도와 따로 하루 1번
     const ch = st.challenge;
@@ -416,10 +417,10 @@ __CARDS__
       const q = "?part=" + encodeURIComponent(ch.label);
       const state = ch.submittedToday ? '<span class="badge done">오늘 제출함</span>' : '<span class="badge reward">크레딧 받아요</span>';
       const from = [ch.fromWrong ? "내가 틀렸던 단어 " + ch.fromWrong + "개" : "", ch.roundLabels.length && ch.words.length > ch.fromWrong ? ch.roundLabels.join(" + ") : ""].filter(Boolean).join(" + ");
-      $("reviewList").insertAdjacentHTML("beforeend", '<div class="card"><div class="label">💪 ' + esc(ch.label) + state + '</div>'
+      $("reviewList").insertAdjacentHTML("beforeend", '<div class="card featured"><div class="label">💪 ' + esc(ch.label) + state + '</div>'
         + '<h2>' + esc(ch.label) + ' <small style="font-size:.9rem;color:var(--muted)">' + ch.words.length + '문제 · 📝 빈칸 · 🔊 듣기</small></h2>'
         + '<div class="sub-round">' + esc(from) + '</div>'
-        + '<div class="actions solo"><a class="go test" href="review.html' + q + '">시험보기</a></div></div>');
+        + soloButton(ch.submittedToday, q) + '</div>');
     }
 
     // 회차: 아직 안 본 회차(또는 오늘 처음 본 회차)는 "새 시험", 전에 본 회차는 "지난 회차"(최근 3개, 외우기·연습만)
@@ -429,8 +430,12 @@ __CARDS__
       const old = !!(info && info.practiceOnly && !info.submittedToday);
       // 카드는 최근 회차부터 순서대로 있으므로 옮겨도 순서가 유지된다
       (old ? $("pastList") : $("roundList")).appendChild(card);
-      card.querySelector(".go.test").hidden = old;
+      // 오늘 이미 낸 새 시험은 시험보기를 숨기고 연습하기만 (시험보기 → 연습하기)
+      const doneToday = !!(info && info.submittedToday);
+      card.querySelector(".go.test").hidden = old || doneToday;
+      card.querySelector(".actions").classList.toggle("tested", doneToday && !old);
       card.classList.toggle("past", old);
+      card.classList.toggle("featured", !old);
       // 아직 공개 전(released 가 미래)인 회차는 상태에 없으므로 숨긴다
       card.hidden = !info || (old && ++past > 3);
       if (info && !old) fresh++;
