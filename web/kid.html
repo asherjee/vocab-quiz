@@ -297,7 +297,7 @@
     <div id="todayNote"></div>
     <h3 class="section">오늘의 복습</h3>
     <div class="list" id="reviewList"><div class="card disabled"><div class="meta">불러오는 중…</div></div></div>
-    <h3 class="section">새 시험 <small>· 처음 보면 크레딧을 받아요</small></h3>
+    <h3 class="section">새 시험 <small>· 처음 보면 크레딧을 받아요 · 기회 2번</small></h3>
     <div class="list" id="roundList">
 __CARDS__
     </div>
@@ -315,11 +315,12 @@ __CARDS__
       </div>
       <div class="tiles">
         <div class="tile">
-          <h3>🆕 새 시험 <small>(처음 한 번)</small></h3>
+          <h3>🆕 새 시험 <small>(기회 2번)</small></h3>
           <div class="meter"><i style="width:20%"></i></div>
           <div class="scale"><span>0</span><span>80% 넘으면 통과 ✅</span></div>
           <div class="pass" id="gNew"></div>
           <div class="prize"><div><b>+5</b>통과</div><div><b>+7</b>하나만 틀림</div><div><b>+8</b>다 맞힘 🎯</div></div>
+          <div class="pass">🔁 한 번 더 볼 수 있어요. <strong>둘 중 높은 점수</strong>로 크레딧을 줘요 (다 맞히면 끝)</div>
         </div>
         <div class="tile">
           <h3>🔁 오늘의 복습 <small>(하루 한 번)</small></h3>
@@ -337,7 +338,7 @@ __CARDS__
         </div>
       </div>
       <div style="margin-top:12px">
-        <div class="row"><div class="ic">✌️</div><div class="tx">크레딧 받는 시험은 <strong>하루 2개까지</strong> (새 시험 + 오늘의 복습). 💪 도전 복습은 이것과 <strong>따로</strong> 하루 1번 더 받을 수 있어요. 같은 시험을 또 보면 연습이라 크레딧은 없어요.</div></div>
+        <div class="row"><div class="ic">✌️</div><div class="tx">크레딧 받는 시험은 <strong>하루 2개까지</strong> (새 시험 + 오늘의 복습). 💪 도전 복습은 이것과 <strong>따로</strong> 하루 1번 더 받을 수 있어요. 새 시험은 두 번째 기회까지, 그 뒤로 또 보면 연습이라 크레딧은 없어요.</div></div>
         <div class="row"><div class="ic">📅</div><div class="tx">한 주(월~일)에 오늘의 복습을 <strong>5일</strong> 통과하면 <strong>+10</strong><br><span class="stamps">⭐⭐⭐⭐⭐⬜⬜</span></div></div>
         <div class="row"><div class="ic">🏠</div><div class="tx"><strong>가족 목표:</strong> 조이와 이안이 <strong>둘 다</strong> 5일을 채우면 둘 다 <strong>+5</strong> 더! 서로 응원해 줘요.</div></div>
         <div class="row"><div class="ic">💎</div><div class="tx">시험으로 모은 크레딧(🏫 학원 시험 포함)이 <strong>300개</strong>가 될 때마다 보석 상자가 열려요. 상자 선물은 크레딧이 줄지 않아요. 열리면 아빠한테 보여 주세요.</div></div>
@@ -362,6 +363,7 @@ __CARDS__
   // 회차 카드에 오늘 상태 배지를 단다
   function badge(info, slotsLeft) {
     if (!info) return "";
+    if (info.retake) return '<span class="badge reward">🔁 한 번 더 기회 (1차 ' + esc(info.firstScore) + ')</span>';
     if (info.submittedToday) return '<span class="badge done">오늘 제출함</span>';
     if (info.canEarn) return '<span class="badge reward">크레딧 받을 수 있어요</span>';
     if (info.practiceOnly) return '<span class="badge none">연습</span>';

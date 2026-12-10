@@ -38,12 +38,43 @@ test("오늘의 복습은 90% 기준(내림)", () => {
   assert.equal(r.result.awarded, 0);
 });
 
-test("기준 미달은 그 회차를 잠그지만 보상 횟수는 쓰지 않는다", () => {
+test("새 시험 두 번째 기회: 둘 중 높은 점수로, 세 번째는 0", () => {
+  // 1차 미달(10/30) → 두 번째 30/30 이면 만점 보상 8, 이때 하루 한도 1칸 사용
   let { entries } = rec([], { round: "DAY 35", firstScore: 10 });
+  assert.equal(C.rewardedRoundsToday(entries, "Joy", "2026-12-10").length, 0);
+  assert.deepEqual(C.kidStatus(entries, config, "Joy", "2026-12-10").rounds["DAY 35"].retake, true);
   let r = rec(entries, { round: "DAY 35", firstScore: 30 });
+  assert.equal(r.result.kind, "retake");
+  assert.equal(r.result.totalAwarded, 8);
+  assert.equal(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-10").length, 1);
+  // 세 번째는 같은 날 반복
+  r = rec(r.entries, { round: "DAY 35", firstScore: 30 });
   assert.equal(r.result.kind, "repeat");
   assert.equal(r.result.totalAwarded, 0);
-  assert.equal(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-10").length, 0);
+
+  // 1차 24/30(5) → 두 번째 29/30(7): 차이 2 만 더, 한도 칸은 그대로 1
+  ({ entries } = rec([], { round: "DAY 35", firstScore: 24 }));
+  assert.match(rec([], { round: "DAY 35", firstScore: 24 }).result.reason, /한 번 더/);
+  r = rec(entries, { round: "DAY 35", firstScore: 29 });
+  assert.equal(r.result.totalAwarded, 2);
+  assert.equal(C.balance(r.entries, "Joy"), 7);
+  assert.equal(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-10").length, 1);
+  // 두 번째가 더 낮으면 그대로
+  r = rec(entries, { round: "DAY 35", firstScore: 20 });
+  assert.equal(r.result.totalAwarded, 0);
+  assert.equal(C.balance(r.entries, "Joy"), 5);
+  assert.equal(C.retakeInfo(r.entries, "Joy", "DAY 35", "2026-12-10"), null);
+
+  // 두 번째 기회는 다음 날에도 쓸 수 있고, 1차에 받았으면 그날 한도를 안 쓴다
+  r = rec(entries, { round: "DAY 35", firstScore: 30, day: "2026-12-11" });
+  assert.equal(r.result.totalAwarded, 3);
+  assert.equal(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-11").length, 0);
+
+  // 만점이면 두 번째 기회 없음, 규칙 시작일(12-10) 전에 본 시험도 없음
+  ({ entries } = rec([], { round: "DAY 35", firstScore: 30 }));
+  assert.equal(C.retakeInfo(entries, "Joy", "DAY 35", "2026-12-10"), null);
+  ({ entries } = rec([], { round: "DAY 35", firstScore: 20, day: "2026-12-09" }));
+  assert.equal(C.retakeInfo(entries, "Joy", "DAY 35", "2026-12-10"), null);
 });
 
 test("하루 보상은 두 개까지", () => {

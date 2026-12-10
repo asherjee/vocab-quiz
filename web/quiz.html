@@ -1180,7 +1180,8 @@
     const info = DATA.review ? part : status.rounds[DATA.shortLabel];
     if (info && info.submittedToday) { lockToday(); return; }
     let line;
-    if (info && info.canEarn) line = passLine(DATA.words.length, challenge ? "challenge" : DATA.review ? "review" : "new");
+    if (info && info.retake) line = "🔁 두 번째 기회예요! 1차 " + info.firstScore + "보다 잘 보면 더 높은 점수로 크레딧을 줘요." + (info.canEarn ? "" : " (오늘은 한도가 차서 지금 보면 연습이에요. 내일 보면 크레딧을 받을 수 있어요)");
+    else if (info && info.canEarn) line = passLine(DATA.words.length, challenge ? "challenge" : DATA.review ? "review" : "new");
     else if (info && info.practiceOnly) line = "이미 본 시험이라 연습이에요. 크레딧은 없어요.";
     else line = "오늘은 크레딧 받는 시험을 이미 두 개 해서, 크레딧은 없어요.";
     if (DATA.review) line += " 하루 동안 같은 단어로 나와요.";
