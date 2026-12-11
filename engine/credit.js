@@ -22,7 +22,7 @@ export const RULES = Object.freeze({
   saveGoal: 30000,         // 저금통 목표 (채우면 실제 통장으로)
   challengeSize: 20,       // 도전 복습 문제 수
   challengeWrongDays: 14,  // 최근 며칠 동안 틀린 단어를 먼저
-  retakeFrom: "2026-12-10", // 이 날부터 처음 본 새 시험은 한 번 더 볼 수 있다 (둘 중 높은 점수로)
+  retakeFrom: "2026-12-10", // 이 날부터 처음 본 새 시험은 다음 날 한 번 더 볼 수 있다 (둘 중 높은 점수로)
 });
 
 // 종류별 보상 {통과, 하나 틀림 추가, 만점 추가, 기준(%)}
@@ -209,23 +209,43 @@ export function rewardedRoundsToday(entries, name, day) {
 }
 
 // ---------- 새 시험 두 번째 기회 ----------
-// 새 시험은 한 번 더 볼 수 있고, 두 번 중 높은 점수로 크레딧을 준다.
+// 새 시험은 처음 본 다음 날 한 번 더 볼 수 있고, 두 번 중 높은 점수로 크레딧을 준다.
 // 두 번째에 점수가 오르면 (높은 점수의 보상 - 1차에 받은 보상) 만큼 더 준다. 만점이면 두 번째 기회 없음.
+// 다음 날에 새 회차가 나와 있으면(공개일 <= 그날) 두 번째 기회 없이 바로 복습으로 간다.
+// 두 번째 기회 날에는 그 회차를 오늘의 복습·도전 복습에 넣지 않는다(그날은 하루 종일 같은 화면).
 function scoreReward(kind, score, total) {
   const R = REWARDS[kind];
   if (!(total > 0 && score >= Math.floor((total * R.pct) / 100))) return 0;
   return R.base + (score === total ? R.perfect : score === total - 1 ? R.near : 0);
 }
 
-// 두 번째 기회가 남았으면 {firstScore, total, got(1차에 받은 크레딧)}, 아니면 null
-export function retakeInfo(entries, name, label, day) {
-  const mine = live(entries).filter((e) => e.name === name && e.round === label);
-  const firsts = mine.filter((e) => e.type === "earn" && e.kind === "new");
-  if (firsts.length !== 1 || mine.some((e) => e.kind === "retake")) return null;
+function addDays(day, n) {
+  return new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+}
+
+// 오늘이 그 회차의 두 번째 기회 날인가 (오늘 이미 썼는지와 상관없이). 맞으면 1차 기록, 아니면 null
+function retakeFirst(config, entries, name, label, day) {
+  const firsts = live(entries).filter((e) => e.name === name && e.round === label && e.type === "earn" && e.kind === "new");
+  if (firsts.length !== 1) return null;
   const first = firsts[0];
-  if (first.date < RULES.retakeFrom || first.date > day) return null;
+  if (first.date < RULES.retakeFrom || addDays(first.date, 1) !== day) return null;
   const [s, t] = String(first.first_score || "").split("/").map(Number);
   if (!(t > 0) || s >= t) return null;
+  if (config) {
+    const all = kidRounds(config, name);
+    const i = all.findIndex((r) => r.shortLabel === label);
+    if (i >= 0 && all.slice(i + 1).some((r) => r.released != null && r.released <= day)) return null;
+  }
+  return first;
+}
+
+// 두 번째 기회가 남았으면 {firstScore, total, got(1차에 받은 크레딧)}, 아니면 null
+export function retakeInfo(entries, name, label, day, config) {
+  const first = retakeFirst(config, entries, name, label, day);
+  if (!first) return null;
+  const mine = live(entries).filter((e) => e.name === name && e.round === label);
+  if (mine.some((e) => e.kind === "retake")) return null;
+  const [s, t] = String(first.first_score).split("/").map(Number);
   const got = mine.filter((e) => (e.type === "earn" || e.type === "bonus") && e.kind === "new")
     .reduce((a, e) => a + Math.max(0, Number(e.credits) || 0), 0);
   return { firstScore: s, total: t, got };
@@ -260,15 +280,16 @@ export function isReleased(config, r, day, time = "23:59") {
 // plan 이 없으면 예전 규칙: 최근 count 개 (오늘 나온 회차가 있으면 그 직전 1개만).
 // entries 를 주면 어제까지 시험을 본(또는 "이미 공부함" 표시된) 회차만 복습에 넣는다.
 // (공개됐어도 아직 안 푼 새 회차는 복습에 나오지 않는다. 예전부터 있던 회차(released 없음)는 본 것으로 친다.)
-function reviewable(entries, name, r, day) {
-  return r.released == null || !entries || roundTakenBefore(entries, name, r.shortLabel, day);
+function reviewable(config, entries, name, r, day) {
+  if (r.released == null || !entries) return true;
+  return roundTakenBefore(entries, name, r.shortLabel, day) && !retakeFirst(config, entries, name, r.shortLabel, day);
 }
 
 export function reviewRounds(config, name, day, entries) {
   const kid = (config.kids || []).find((k) => k.name === name) || {};
   const rv = kid.review || {};
   if (Array.isArray(rv.plan) && rv.plan.length === 7) {
-    const pool = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(entries, name, r, day));
+    const pool = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(config, entries, name, r, day));
     if (!pool.length) return [];
     const t = Date.parse(`${day}T00:00:00Z`);
     const kind = rv.plan[new Date(t).getUTCDay()];
@@ -297,7 +318,7 @@ function oldPick(config, name, rv, day, entries) {
   const t0 = Date.parse(`${day}T00:00:00Z`);
   for (let k = 28; k >= 0; k--) {
     const d = new Date(t0 - k * 86400000).toISOString().slice(0, 10);
-    const pool = all.filter((r) => (r.released == null || r.released < d) && reviewable(entries, name, r, d));
+    const pool = all.filter((r) => (r.released == null || r.released < d) && reviewable(config, entries, name, r, d));
     if (!pool.length) continue;
     const kind = rv.plan[new Date(d + "T00:00:00Z").getUTCDay()];
     let r = pool[pool.length - 1];
@@ -332,7 +353,7 @@ function seededShuffle(arr, key) {
 
 export function challengePart(config, entries, name, day, wordsBySlug) {
   const size = RULES.challengeSize;
-  let rounds = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(entries, name, r, day));
+  let rounds = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(config, entries, name, r, day));
   if (!rounds.length) return null;
   // kid.challenge.rounds === "previous": 오늘의 복습(A) 바로 앞 회차 하나만 쓴다 (Ian: 복습 15 → 도전 14).
   const kid = (config.kids || []).find((k) => k.name === name) || {};
@@ -480,7 +501,7 @@ export function recordResult(entries, config, input) {
 
   // 새 시험 두 번째 기회: 둘 중 높은 점수로
   if (!isChallengeLabel(round) && !isReviewLabel(round)) {
-    const rt = retakeInfo(entries, name, round, day);
+    const rt = retakeInfo(entries, name, round, day, config);
     if (rt) {
       const best = Math.max(score, rt.firstScore);
       const delta = Math.max(0, scoreReward("new", best, rt.total) - rt.got);
@@ -488,7 +509,7 @@ export function recordResult(entries, config, input) {
       // 1차에 크레딧을 못 받았으면 이번이 그 회차의 첫 보상이라 하루 한도를 센다
       if (delta > 0 && rt.got === 0 && rewardedRoundsToday(entries, name, day).length >= dailyCap(entries, name, day)) {
         result.kind = "practice";
-        result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day)}번 받았어요. 두 번째 기회는 내일 다시 쓸 수 있어요.`;
+        result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day)}번 받았어요.`;
         return finish([earn(0, "practice", `${round} 두 번째 ${scoreLabel} (하루 보상 한도)`)]);
       }
       result.kind = "retake";
@@ -533,7 +554,7 @@ export function recordResult(entries, config, input) {
   }
   result.kind = kind;
   const again = kind === "new" && day >= RULES.retakeFrom && score < total
-    ? " 한 번 더 볼 수 있어요. 둘 중 높은 점수로 크레딧을 줘요." : "";
+    ? " 내일 한 번 더 볼 수 있어요(내일 새 단어가 나오면 복습으로 가요). 둘 중 높은 점수로 크레딧을 줘요." : "";
 
   const R = REWARDS[kind];
   const need = Math.floor((total * R.pct) / 100);
@@ -702,7 +723,7 @@ export function kidStatus(entries, config, name, day, time = "23:59") {
     const label = r.shortLabel;
     const submitted = !!firstRoundEntryToday(entries, name, label, day);
     const taken = roundTakenBefore(entries, name, label, day);
-    const rt = retakeInfo(entries, name, label, day);
+    const rt = retakeInfo(entries, name, label, day, config);
     rounds[label] = rt
       // 두 번째 기회가 남은 새 시험: 다시 볼 수 있음 (1차에 받았으면 하루 한도와 상관없음)
       ? { submittedToday: false, canEarn: rt.got > 0 || slotsLeft > 0, practiceOnly: false,
