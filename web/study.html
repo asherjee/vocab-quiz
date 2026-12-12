@@ -250,7 +250,7 @@
       const score = (v) => (/^en[-_]US/i.test(v.lang) ? 4 : /^en[-_](GB|AU|CA)/i.test(v.lang) ? 2 : 0)
         + (/google/i.test(v.name) ? 3 : 0)
         + (/natural|neural|enhanced|premium|samantha|ava|allison/i.test(v.name) ? 2 : 0)
-        + (/compact|eloquence|novelty|whisper|bad news|bells|bubbles|cellos|zarvox|trinoids|jester|organ|boing|albert|fred|junior|ralph|kathy|superstar|grandma|grandpa|rocko|shelley|sandy|flo|reed|eddy/i.test(v.name) ? -6 : 0);
+        + (/compact|eloquence|novelty|whisper|bad news|bells|bubbles|cellos|zarvox|trinoids|jester|organ|boing|albert|fred|junior|ralph|kathy|superstar|grandma|grandpa|rocko|shelley|sandy|flo|reed|eddy|bahh|good news|wobble|hysterical|deranged|pipe organ/i.test(v.name) ? -6 : 0);
       enVoice = vs.sort((a, b) => score(b) - score(a))[0] || null;
     } catch (err) { enVoice = null; }
   }
