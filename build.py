@@ -230,7 +230,7 @@ def build_all() -> list[Path]:
         written.append(SITE / rel)
 
     # 단어·아이콘 원본을 그대로 복사 (복습 화면이 content/words 를 읽고, 외우기 화면이 아이콘을 씀)
-    for sub in ("words", "icons"):
+    for sub in ("words", "icons", "audio"):
         sync_tree(CONTENT / sub, SITE / "content" / sub)
     out("robots.txt", "User-agent: *\nDisallow: /\n")
 

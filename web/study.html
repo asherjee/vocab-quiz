@@ -263,7 +263,27 @@
     return typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
   }
 
-  function speak(word) {
+  // 발음: 미리 만든 Aiden 목소리 파일(content/audio/<key>.m4a, tools/make_audio.py)을 먼저 틀고,
+  // 파일이 없거나 못 틀면 기기 목소리로 읽는다. key 규칙은 make_audio.py 의 audio_key 와 같다.
+  const audioKey = (t) => String(t || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  let player = null;
+  function playWord(text, base, fallback) {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (err) {}
+    if (player) { try { player.pause(); } catch (err) {} }
+    const key = audioKey(text);
+    if (!key || typeof Audio === "undefined") { fallback(text); return; }
+    const a = new Audio(base + "content/audio/" + key + ".m4a");
+    player = a;
+    let done = false;
+    const fail = () => { if (done || player !== a) return; done = true; fallback(text); };
+    a.addEventListener("error", fail);
+    const p = a.play();
+    if (p && p.catch) p.catch(fail);
+  }
+
+  function speak(word) { if (word) playWord(word, DATA.root, ttsSpeak); }
+
+  function ttsSpeak(word) {
     if (!canSpeak() || !word) return;
     try {
       window.speechSynthesis.cancel();
@@ -313,7 +333,7 @@
   }
 
   function speakBtn(word) {
-    if (!canSpeak()) return "";
+    if (!canSpeak() && typeof Audio === "undefined") return "";
     return '<button type="button" class="speak" data-speak="' + escapeAttr(word) + '">소리 듣기</button>';
   }
 
