@@ -711,7 +711,7 @@
         box.append(sent, hint);
         top.appendChild(box);
       } else if (w.qtype === "listen") {
-        // 🔊 듣고 쓰기: 뜻 없이 소리만 듣고 영어 철자를 쓴다 (여러 번 들어도 돼요)
+        // 🔊 듣고 쓰기: 소리를 듣고 영어 철자를 쓴다 (여러 번 들어도 돼요). 한글 뜻도 같이 보여 준다.
         const play = document.createElement("button");
         play.type = "button";
         play.className = "q-listen";
@@ -719,6 +719,12 @@
         play.setAttribute("aria-label", (i + 1) + "번 단어 듣기");
         play.addEventListener("click", () => speak(w.english));
         top.appendChild(play);
+        if (w.korean) {
+          const ko = document.createElement("div");
+          ko.className = "q-ko";
+          ko.textContent = w.korean;
+          top.appendChild(ko);
+        }
       } else {
         // 시험에는 이미지/아이콘을 넣지 않아요 (아이콘은 암기 단어장에만).
         const ko = document.createElement("div");
