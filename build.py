@@ -88,8 +88,20 @@ def quiz_items(data: dict, label: str) -> list[dict]:
     return out
 
 
+_PARTS: dict | None = None
+
+
+def word_parts(eng: str) -> dict | None:
+    """content/parts.json: 접두사·어원·접미사 풀이 {p: 조각, g: 그래서, l: 같은 조각 단어}. 풀이가 분명한 단어만."""
+    global _PARTS
+    if _PARTS is None:
+        f = CONTENT / "parts.json"
+        _PARTS = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    return _PARTS.get(eng.strip().lower())
+
+
 def study_items(data: dict, slug: str, icon_prefix: str) -> list[dict]:
-    """외우기용 단어: 카드 뜻과 아이콘 포함."""
+    """외우기용 단어: 카드 뜻과 아이콘, 단어 풀이(있으면) 포함."""
     out, seen = [], set()
     for row in data.get("words") or []:
         eng = (row.get("english") or "").strip()
@@ -103,6 +115,9 @@ def study_items(data: dict, slug: str, icon_prefix: str) -> list[dict]:
             "korean": (row.get("card_korean") or row.get("korean") or "").strip(),
             "icon": f"{icon_prefix}{slug}/{stem}.png" if icon.is_file() else "",
         })
+        parts = word_parts(eng)
+        if parts:
+            out[-1]["parts"] = parts
     return out
 
 

@@ -1,0 +1,1199 @@
+{
+ "accept": {
+  "g": "내 쪽으로 잡다 → 받아들이다",
+  "l": "concept",
+  "p": "ac(~쪽으로) + cept(잡다)"
+ },
+ "accomplish": {
+  "g": "끝까지 완성하다 → 해내다",
+  "l": "complete",
+  "p": "ac(~까지) + complish(완성하다)"
+ },
+ "accuse": {
+  "g": "남에게 탓을 돌리다 → 고발하다",
+  "l": "excuse, cause",
+  "p": "ac(~에게) + cuse(탓)"
+ },
+ "acquire": {
+  "g": "구해서 얻다 → 획득하다",
+  "p": "ac(~에) + quire(구하다)"
+ },
+ "activity": {
+  "g": "활동",
+  "p": "active(활동적인) + -ity(명사)"
+ },
+ "ahead": {
+  "g": "앞에",
+  "p": "a(~에) + head(앞)"
+ },
+ "alongside": {
+  "g": "~ 옆에 나란히",
+  "p": "along(~을 따라) + side(옆)"
+ },
+ "altogether": {
+  "g": "모두 합쳐, 완전히",
+  "p": "all(모두) + together(함께)"
+ },
+ "animation": {
+  "g": "생명을 불어넣음 → 만화 영화",
+  "l": "animal",
+  "p": "anim(생명) + -ation(명사)"
+ },
+ "anticipate": {
+  "g": "미리 잡아 보다 → 예상하다",
+  "p": "anti(먼저) + cip(잡다) + -ate"
+ },
+ "apart": {
+  "g": "따로따로 → 떨어져",
+  "l": "separate",
+  "p": "a(~로) + part(부분)"
+ },
+ "apologize": {
+  "g": "사과하다",
+  "p": "apology(사과) + -ize(~하다)"
+ },
+ "approve": {
+  "g": "옳다고 인정하다 → 찬성하다",
+  "l": "prove",
+  "p": "ap(~에) + prove(옳다고 증명하다)"
+ },
+ "architecture": {
+  "g": "으뜸 목수의 일 → 건축",
+  "p": "archi(으뜸) + tect(짓는 사람) + -ure(일)"
+ },
+ "arrival": {
+  "g": "도착",
+  "p": "arrive(도착하다) + -al(명사)"
+ },
+ "artwork": {
+  "g": "미술품",
+  "p": "art(미술) + work(작품)"
+ },
+ "ashamed": {
+  "g": "부끄러운",
+  "p": "a(아주) + shame(부끄러움) + -ed"
+ },
+ "aspect": {
+  "g": "바라보는 쪽 → 측면",
+  "l": "inspect",
+  "p": "a(~쪽으로) + spect(보다)"
+ },
+ "attention": {
+  "g": "마음을 쭉 뻗음 → 주의",
+  "l": "attend",
+  "p": "at(~에) + tend(뻗다) + -tion"
+ },
+ "audience": {
+  "g": "듣는 사람들 → 청중",
+  "l": "audio",
+  "p": "audi(듣다) + -ence(명사)"
+ },
+ "authority": {
+  "g": "정할 수 있는 힘 → 권위, 당국",
+  "p": "author(정하는 사람) + -ity(명사)"
+ },
+ "backstage": {
+  "g": "무대 뒤",
+  "p": "back(뒤) + stage(무대)"
+ },
+ "barrier": {
+  "g": "막대로 막는 것 → 장벽",
+  "p": "bar(막대) + -ier(것)"
+ },
+ "basement": {
+  "g": "바닥 아래 → 지하실",
+  "p": "base(바닥) + -ment(명사)"
+ },
+ "beginner": {
+  "g": "이제 막 시작한 사람 → 초보자",
+  "p": "begin(시작하다) + -er(사람)"
+ },
+ "behavior": {
+  "g": "행동",
+  "p": "behave(행동하다) + -ior(명사)"
+ },
+ "belief": {
+  "g": "믿음",
+  "p": "believe(믿다)의 명사"
+ },
+ "beloved": {
+  "g": "사랑하는",
+  "p": "be(아주) + loved(사랑받는)"
+ },
+ "brightly": {
+  "g": "밝게",
+  "p": "bright(밝은) + -ly(~하게)"
+ },
+ "broadcast": {
+  "g": "넓게 퍼뜨리다 → 방송하다",
+  "p": "broad(넓게) + cast(던지다)"
+ },
+ "calculate": {
+  "g": "옛날엔 작은 돌로 셈을 했어요 → 계산하다",
+  "p": "calcul(작은 돌) + -ate(~하다)"
+ },
+ "candidate": {
+  "g": "옛 로마 후보자는 하얀 옷을 입었어요 → 후보자",
+  "p": "candid(하얀) + -ate"
+ },
+ "carriage": {
+  "g": "사람을 나르는 것 → 마차",
+  "p": "carry(나르다) + -age(것)"
+ },
+ "celebrity": {
+  "g": "유명한 사람 → 유명 인사",
+  "l": "celebrate",
+  "p": "celebr(유명한, 축하받는) + -ity"
+ },
+ "charming": {
+  "g": "매력적인",
+  "p": "charm(매력) + -ing(~한)"
+ },
+ "civilization": {
+  "g": "사람들이 모여 사는 사회 → 문명",
+  "l": "city",
+  "p": "civil(시민의) + -ize(~하게 하다) + -ation(명사)"
+ },
+ "closely": {
+  "g": "가까이, 자세히",
+  "p": "close(가까운) + -ly(~하게)"
+ },
+ "committee": {
+  "g": "일을 맡은 사람들 → 위원회",
+  "l": "employee",
+  "p": "commit(맡기다) + -ee(맡은 사람)"
+ },
+ "company": {
+  "g": "빵을 함께 먹는 사람들 → 동료, 회사",
+  "p": "com(함께) + pan(빵) + -y"
+ },
+ "concept": {
+  "g": "생각을 한데 붙잡은 것 → 개념",
+  "l": "accept",
+  "p": "con(함께) + cept(잡다)"
+ },
+ "conclude": {
+  "g": "완전히 닫다 → 결론을 내리다",
+  "l": "include",
+  "p": "con(완전히) + clude(닫다)"
+ },
+ "confess": {
+  "g": "다 털어놓다 → 자백하다",
+  "p": "con(완전히) + fess(말하다)"
+ },
+ "confident": {
+  "g": "자신을 완전히 믿는 → 자신 있는",
+  "p": "con(완전히) + fid(믿다) + -ent"
+ },
+ "confused": {
+  "g": "한데 부어 뒤섞인 → 혼란스러운",
+  "p": "con(함께) + fuse(붓다) + -ed"
+ },
+ "conquer": {
+  "g": "완전히 차지하다 → 정복하다",
+  "p": "con(완전히) + quer(얻다)"
+ },
+ "conservative": {
+  "g": "원래 것을 지키려는 → 보수적인",
+  "l": "conserve",
+  "p": "conserve(지키다) + -ative(~하려는)"
+ },
+ "conserve": {
+  "g": "잘 지키다 → 보존하다",
+  "l": "preserve",
+  "p": "con(완전히) + serve(지키다)"
+ },
+ "consumer": {
+  "g": "소비자",
+  "p": "consume(소비하다) + -er(사람)"
+ },
+ "continuous": {
+  "g": "끊임없는 → 계속되는",
+  "l": "continue",
+  "p": "continue(계속하다) + -ous(~한)"
+ },
+ "convince": {
+  "g": "말로 완전히 이기다 → 납득시키다",
+  "l": "victory 승리",
+  "p": "con(완전히) + vince(이기다)"
+ },
+ "cooperate": {
+  "g": "함께 일하다 → 협력하다",
+  "p": "co(함께) + operate(일하다)"
+ },
+ "correctly": {
+  "g": "정확하게",
+  "p": "correct(정확한) + -ly(~하게)"
+ },
+ "countless": {
+  "g": "셀 수 없는 → 무수한",
+  "p": "count(세다) + -less(없는)"
+ },
+ "creature": {
+  "g": "만들어진 것 → 생물",
+  "p": "create(창조하다) + -ure(것)"
+ },
+ "customer": {
+  "g": "늘 찾아오는 사람 → 손님",
+  "p": "custom(늘 하는 습관) + -er(사람)"
+ },
+ "death": {
+  "g": "-th 는 명사를 만드는 꼬리",
+  "l": "warmth, truth",
+  "p": "die(죽다) → death(죽음)"
+ },
+ "decade": {
+  "g": "10년",
+  "p": "deca(10) + -ade"
+ },
+ "deceive": {
+  "g": "속여서 빼앗다 → 속이다",
+  "l": "receive",
+  "p": "de(떼어) + ceive(잡다)"
+ },
+ "declare": {
+  "g": "분명하게 말하다 → 선언하다",
+  "l": "clear",
+  "p": "de(완전히) + clare(분명한)"
+ },
+ "define": {
+  "g": "경계를 정하다 → 정의하다",
+  "l": "final",
+  "p": "de(완전히) + fine(끝, 경계)"
+ },
+ "degree": {
+  "g": "한 단계 → 정도, 온도, 학위",
+  "l": "grade",
+  "p": "de(아래로) + gree(단계)"
+ },
+ "democracy": {
+  "g": "국민이 다스림 → 민주주의",
+  "p": "demo(국민) + cracy(다스림)"
+ },
+ "depress": {
+  "g": "기분을 내리누르다 → 우울하게 하다",
+  "p": "de(아래로) + press(누르다)"
+ },
+ "depth": {
+  "g": "깊이",
+  "l": "width, length",
+  "p": "deep(깊은) + -th(명사)"
+ },
+ "destroy": {
+  "g": "쌓은 것을 무너뜨리다 → 파괴하다",
+  "l": "structure",
+  "p": "de(반대로) + stroy(쌓다)"
+ },
+ "determine": {
+  "g": "끝을 정하다 → 결정하다",
+  "p": "de(완전히) + termin(끝)"
+ },
+ "disappear": {
+  "g": "사라지다",
+  "l": "appear",
+  "p": "dis(반대) + appear(나타나다)"
+ },
+ "discover": {
+  "g": "덮개를 벗기다 → 발견하다",
+  "p": "dis(벗기다) + cover(덮개)"
+ },
+ "dislike": {
+  "g": "싫어하다",
+  "p": "dis(반대) + like(좋아하다)"
+ },
+ "disturb": {
+  "g": "어지럽히다 → 방해하다",
+  "p": "dis(완전히) + turb(어지럽히다)"
+ },
+ "domestic": {
+  "g": "집 안의, 나라 안의 → 국내의, 가정의",
+  "p": "dom(집) + -estic(~의)"
+ },
+ "dominate": {
+  "g": "주인처럼 다스리다 → 지배하다",
+  "p": "domin(주인) + -ate(~하다)"
+ },
+ "effort": {
+  "g": "힘을 밖으로 내는 것 → 노력",
+  "l": "force",
+  "p": "ef(밖으로) + fort(힘)"
+ },
+ "election": {
+  "g": "뽑는 일 → 선거",
+  "l": "selection 선택",
+  "p": "elect(뽑다) + -ion(명사)"
+ },
+ "elementary": {
+  "g": "기초의 → 초등의",
+  "p": "element(기초) + -ary(~의)"
+ },
+ "emigrate": {
+  "g": "다른 나라로 나가 살다 → 이민 가다",
+  "l": "immigrate",
+  "p": "e(밖으로) + migrate(옮겨 살다)"
+ },
+ "enemy": {
+  "g": "친구가 아닌 사람 → 적",
+  "p": "en(아닌) + emy(친구)"
+ },
+ "entertain": {
+  "g": "사람들을 붙잡아 두다 → 즐겁게 하다",
+  "l": "entertaining",
+  "p": "enter(사이에) + tain(붙잡다)"
+ },
+ "entertaining": {
+  "g": "재미있는",
+  "p": "entertain(즐겁게 하다) + -ing(~한)"
+ },
+ "especially": {
+  "g": "특히",
+  "l": "special",
+  "p": "especial(특별한) + -ly(~하게)"
+ },
+ "evaluate": {
+  "g": "가치를 매기다 → 평가하다",
+  "l": "value",
+  "p": "e(밖으로) + valu(가치) + -ate(~하다)"
+ },
+ "evidence": {
+  "g": "밖으로 보이는 것 → 증거",
+  "l": "video, evident",
+  "p": "e(밖으로) + vid(보다) + -ence(명사)"
+ },
+ "exactly": {
+  "g": "정확히",
+  "p": "exact(정확한) + -ly(~하게)"
+ },
+ "exhibit": {
+  "g": "밖에 내놓다 → 전시하다",
+  "p": "ex(밖으로) + hibit(두다)"
+ },
+ "expense": {
+  "g": "밖으로 나가는 돈 → 비용",
+  "l": "spend",
+  "p": "ex(밖으로) + pense(돈을 내다)"
+ },
+ "explode": {
+  "g": "밖으로 터지다 → 폭발하다",
+  "p": "ex(밖으로) + plode(터지다)"
+ },
+ "external": {
+  "g": "바깥의 → 외부의",
+  "l": "extra",
+  "p": "extern(바깥) + -al(~의)"
+ },
+ "extinct": {
+  "g": "불이 꺼지듯 사라진 → 멸종된",
+  "p": "ex(완전히) + tinct(불을 끄다)"
+ },
+ "fearless": {
+  "g": "두려움이 없는",
+  "l": "homeless",
+  "p": "fear(두려움) + -less(없는)"
+ },
+ "flatten": {
+  "g": "평평하게 하다",
+  "l": "thicken",
+  "p": "flat(평평한) + -en(~하게 만들다)"
+ },
+ "fluffy": {
+  "g": "솜털 같은 → 보송보송한",
+  "p": "fluff(솜털) + -y(~한)"
+ },
+ "forbid": {
+  "g": "하지 말라고 명령하다 → 금지하다",
+  "p": "for(반대로) + bid(명령하다)"
+ },
+ "forgive": {
+  "g": "잘못을 완전히 내주다 → 용서하다",
+  "p": "for(완전히) + give(주다)"
+ },
+ "foundation": {
+  "g": "세운 바탕 → 기초, 재단",
+  "p": "found(세우다) + -ation(명사)"
+ },
+ "friendship": {
+  "g": "우정",
+  "l": "leadership, membership",
+  "p": "friend(친구) + -ship(관계)"
+ },
+ "generation": {
+  "g": "같은 때 태어난 사람들 → 세대",
+  "l": "generate",
+  "p": "gener(낳다) + -ation(명사)"
+ },
+ "generous": {
+  "g": "좋은 집안답게 베푸는 → 후한",
+  "p": "gener(좋은 집안) + -ous(~한)"
+ },
+ "government": {
+  "g": "나라를 다스리는 곳 → 정부",
+  "l": "movement",
+  "p": "govern(다스리다) + -ment(명사)"
+ },
+ "graceful": {
+  "g": "우아한",
+  "p": "grace(우아함) + -ful(가득한)"
+ },
+ "gradual": {
+  "g": "한 단계씩 → 점진적인",
+  "l": "grade, graduate",
+  "p": "grad(단계) + -ual(~의)"
+ },
+ "grassy": {
+  "g": "풀이 우거진",
+  "p": "grass(풀) + -y(~가 많은)"
+ },
+ "gravity": {
+  "g": "무거워서 끌어당기는 힘 → 중력",
+  "p": "grav(무거운) + -ity(명사)"
+ },
+ "greenhouse": {
+  "g": "식물을 키우는 유리집 → 온실",
+  "p": "green(초록) + house(집)"
+ },
+ "guilty": {
+  "g": "죄가 있는 → 유죄의",
+  "p": "guilt(죄) + -y(~한)"
+ },
+ "handy": {
+  "g": "손에 쓰기 좋은 → 편리한",
+  "p": "hand(손) + -y(~한)"
+ },
+ "headline": {
+  "g": "맨 위 줄 → (신문) 제목",
+  "p": "head(머리) + line(줄)"
+ },
+ "heavenly": {
+  "g": "천국 같은 → 멋진",
+  "l": "friendly, lovely",
+  "p": "heaven(천국) + -ly(~ 같은)"
+ },
+ "heroism": {
+  "g": "영웅적 행위",
+  "p": "hero(영웅) + -ism(행동)"
+ },
+ "hexagon": {
+  "g": "육각형",
+  "l": "pentagon 오각형",
+  "p": "hexa(6) + gon(각)"
+ },
+ "hidden": {
+  "g": "숨겨진",
+  "p": "hide(숨다) + -en"
+ },
+ "historian": {
+  "g": "역사가",
+  "l": "musician, magician",
+  "p": "history(역사) + -ian(~하는 사람)"
+ },
+ "historic": {
+  "g": "역사에 남을 → 역사적인",
+  "l": "historian",
+  "p": "history(역사) + -ic(~의)"
+ },
+ "homeland": {
+  "g": "고국",
+  "p": "home(고향) + land(땅)"
+ },
+ "homeless": {
+  "g": "집이 없는 → 노숙자의",
+  "l": "careless",
+  "p": "home(집) + -less(없는)"
+ },
+ "horrible": {
+  "g": "무서운 → 끔찍한",
+  "l": "horror",
+  "p": "horr(무서워 떨다) + -ible(~할 만한)"
+ },
+ "household": {
+  "g": "한 집에 사는 식구들 → 가정",
+  "p": "house(집) + hold(갖고 있다)"
+ },
+ "identify": {
+  "g": "같은 사람인지 알아보다 → 확인하다",
+  "l": "identity",
+  "p": "identi(같은) + -fy(~하게 하다)"
+ },
+ "ignore": {
+  "g": "모르는 척하다 → 무시하다",
+  "p": "i(아닌) + gnore(알다)"
+ },
+ "illegal": {
+  "g": "법에 맞지 않는 → 불법의",
+  "l": "legal",
+  "p": "il(아닌) + legal(법에 맞는)"
+ },
+ "immediately": {
+  "g": "중간 단계 없이 → 즉시",
+  "p": "im(없이) + mediate(중간의) + -ly"
+ },
+ "immigrate": {
+  "g": "다른 나라로 들어와 살다 → 이민 오다",
+  "l": "emigrate",
+  "p": "im(안으로) + migrate(옮겨 살다)"
+ },
+ "importance": {
+  "g": "중요함",
+  "p": "important(중요한) + -ance(명사)"
+ },
+ "impossible": {
+  "g": "불가능한",
+  "l": "possible",
+  "p": "im(아닌) + possible(가능한)"
+ },
+ "independence": {
+  "g": "기대지 않음 → 독립",
+  "l": "depend",
+  "p": "in(아닌) + depend(기대다) + -ence(명사)"
+ },
+ "individual": {
+  "g": "더 나눌 수 없는 한 사람 → 개인",
+  "l": "divide",
+  "p": "in(아닌) + divid(나누다) + -ual"
+ },
+ "inner": {
+  "g": "더 안쪽의 → 내부의",
+  "l": "outer",
+  "p": "in(안) + -er(더)"
+ },
+ "innocent": {
+  "g": "해치지 않은 → 죄 없는",
+  "p": "in(아닌) + nocent(해치는)"
+ },
+ "insert": {
+  "g": "안에 끼워 넣다 → 삽입하다",
+  "p": "in(안에) + sert(끼우다)"
+ },
+ "insight": {
+  "g": "속을 꿰뚫어 봄 → 통찰력",
+  "p": "in(안을) + sight(봄)"
+ },
+ "insist": {
+  "g": "버티고 서다 → 고집하다, 주장하다",
+  "l": "resist",
+  "p": "in(위에) + sist(서다)"
+ },
+ "instead": {
+  "g": "그 자리에 → 대신에",
+  "p": "in(안에) + stead(자리)"
+ },
+ "intellectual": {
+  "g": "지적인",
+  "p": "intellect(지성) + -ual(~의)"
+ },
+ "intelligence": {
+  "g": "여럿 중에서 골라 아는 힘 → 지능",
+  "l": "intelligent",
+  "p": "intel(사이에서) + lig(고르다) + -ence(명사)"
+ },
+ "intelligent": {
+  "g": "여럿 중에서 골라 아는 → 똑똑한",
+  "l": "intelligence",
+  "p": "intel(사이에서) + lig(고르다) + -ent(~한)"
+ },
+ "international": {
+  "g": "나라와 나라 사이의 → 국제적인",
+  "l": "internet",
+  "p": "inter(사이의) + nation(나라) + -al(~의)"
+ },
+ "interrupt": {
+  "g": "사이를 깨고 끼어들다 → 방해하다",
+  "p": "inter(사이에) + rupt(깨다)"
+ },
+ "isolate": {
+  "g": "섬처럼 떨어뜨리다 → 고립시키다",
+  "l": "island",
+  "p": "isol(섬) + -ate(~하다)"
+ },
+ "kingdom": {
+  "g": "왕국",
+  "l": "wisdom, freedom",
+  "p": "king(왕) + -dom(영역)"
+ },
+ "knowledge": {
+  "g": "아는 것 → 지식",
+  "p": "know(알다) + -ledge"
+ },
+ "lastly": {
+  "g": "마지막으로",
+  "p": "last(마지막) + -ly"
+ },
+ "leader": {
+  "g": "지도자",
+  "p": "lead(이끌다) + -er(사람)"
+ },
+ "librarian": {
+  "g": "사서",
+  "l": "historian",
+  "p": "library(도서관) + -ian(~하는 사람)"
+ },
+ "lifetime": {
+  "g": "평생",
+  "p": "life(삶) + time(시간)"
+ },
+ "lively": {
+  "g": "활기찬",
+  "p": "live(살아 있는) + -ly(~한)"
+ },
+ "local": {
+  "g": "그 장소의 → 지역의",
+  "l": "location",
+  "p": "loc(장소) + -al(~의)"
+ },
+ "locate": {
+  "g": "장소를 찾다 → 위치를 알아내다",
+  "l": "local, location",
+  "p": "loc(장소) + -ate(~하다)"
+ },
+ "meaning": {
+  "g": "뜻",
+  "p": "mean(뜻하다) + -ing(명사)"
+ },
+ "meaningful": {
+  "g": "의미 있는",
+  "p": "meaning(뜻) + -ful(가득한)"
+ },
+ "memorize": {
+  "g": "기억해 두다 → 외우다",
+  "l": "memory",
+  "p": "memory(기억) + -ize(~하다)"
+ },
+ "microscope": {
+  "g": "작은 것을 보는 기구 → 현미경",
+  "l": "telescope 망원경",
+  "p": "micro(작은) + scope(보는 기구)"
+ },
+ "minority": {
+  "g": "더 적은 쪽 → 소수",
+  "l": "majority 다수",
+  "p": "minor(더 적은) + -ity(명사)"
+ },
+ "miracle": {
+  "g": "놀라운 일 → 기적",
+  "l": "mirror",
+  "p": "mir(놀라다) + -acle(것)"
+ },
+ "missionary": {
+  "g": "보내진 사람 → 선교사",
+  "l": "mission, missile",
+  "p": "miss(보내다) + -ion + -ary(사람)"
+ },
+ "mistake": {
+  "g": "잘못 잡음 → 실수",
+  "p": "mis(잘못) + take(잡다)"
+ },
+ "motivate": {
+  "g": "하고 싶게 만들다 → 동기를 주다",
+  "l": "motion",
+  "p": "motive(움직이게 하는 이유) + -ate(~하다)"
+ },
+ "mysterious": {
+  "g": "수수께끼 같은 → 신비한",
+  "p": "mystery(수수께끼) + -ous(~한)"
+ },
+ "nation": {
+  "g": "같은 곳에서 태어난 사람들 → 국가",
+  "l": "native, nature",
+  "p": "nat(태어나다) + -ion"
+ },
+ "nationality": {
+  "g": "국적",
+  "l": "nation",
+  "p": "national(국가의) + -ity(명사)"
+ },
+ "nearby": {
+  "g": "근처의",
+  "p": "near(가까이) + by(옆에)"
+ },
+ "neighborhood": {
+  "g": "이웃들이 사는 곳 → 동네",
+  "l": "childhood",
+  "p": "neighbor(이웃) + -hood(무리)"
+ },
+ "nightfall": {
+  "g": "밤이 내려옴 → 해 질 녘",
+  "p": "night(밤) + fall(내려옴)"
+ },
+ "nonsense": {
+  "g": "뜻이 안 통하는 말 → 터무니없는 말",
+  "p": "non(아닌) + sense(뜻)"
+ },
+ "obstacle": {
+  "g": "앞을 막고 선 것 → 장애물",
+  "p": "ob(앞을 막아) + sta(서다) + -cle(것)"
+ },
+ "obvious": {
+  "g": "길 앞에 있어 잘 보이는 → 분명한",
+  "p": "ob(앞에) + vi(길) + -ous"
+ },
+ "official": {
+  "g": "직무를 맡은 → 공무원, 공식적인",
+  "l": "special",
+  "p": "office(직무) + -ial(~의)"
+ },
+ "oppose": {
+  "g": "맞서게 놓다 → 반대하다",
+  "l": "opposite 반대의",
+  "p": "op(맞서) + pose(놓다)"
+ },
+ "overcome": {
+  "g": "넘어서 오다 → 극복하다",
+  "p": "over(넘어서) + come(오다)"
+ },
+ "overnight": {
+  "g": "밤을 넘겨 → 밤새",
+  "p": "over(넘어서) + night(밤)"
+ },
+ "overtime": {
+  "g": "정해진 시간을 넘어서 일함 → 초과 근무",
+  "p": "over(넘어서) + time(시간)"
+ },
+ "overweight": {
+  "g": "과체중의",
+  "p": "over(넘어서) + weight(몸무게)"
+ },
+ "particular": {
+  "g": "한 부분에 해당하는 → 특정한",
+  "l": "part",
+  "p": "part(부분) + -icular(~의)"
+ },
+ "passage": {
+  "g": "지나가는 길 → 통로, (글의) 구절",
+  "p": "pass(지나가다) + -age(곳)"
+ },
+ "passenger": {
+  "g": "타고 지나가는 사람 → 승객",
+  "p": "pass(지나가다) + -enger(사람)"
+ },
+ "passport": {
+  "g": "항구를 지나갈 수 있는 증명서 → 여권",
+  "p": "pass(지나가다) + port(항구)"
+ },
+ "peaceful": {
+  "g": "평화로운",
+  "p": "peace(평화) + -ful(가득한)"
+ },
+ "perhaps": {
+  "g": "우연에 따라 → 아마",
+  "l": "happen",
+  "p": "per(~로) + haps(우연)"
+ },
+ "permit": {
+  "g": "통과해 보내 주다 → 허락하다",
+  "l": "submit",
+  "p": "per(통과해) + mit(보내다)"
+ },
+ "personal": {
+  "g": "한 사람의 → 개인적인",
+  "p": "person(사람) + -al(~의)"
+ },
+ "philosophy": {
+  "g": "지혜를 사랑함 → 철학",
+  "p": "philo(사랑) + sophy(지혜)"
+ },
+ "picky": {
+  "g": "너무 골라서 → 까다로운",
+  "p": "pick(고르다) + -y(~한)"
+ },
+ "plumber": {
+  "g": "옛날 납 파이프를 다루던 사람 → 배관공",
+  "p": "plumb(납) + -er(사람)"
+ },
+ "pollution": {
+  "g": "더럽힘 → 오염",
+  "p": "pollute(더럽히다) + -ion(명사)"
+ },
+ "popularity": {
+  "g": "인기",
+  "p": "popular(인기 있는) + -ity(명사)"
+ },
+ "population": {
+  "g": "사람의 수 → 인구",
+  "l": "popular, people",
+  "p": "popul(사람들) + -ation(명사)"
+ },
+ "possible": {
+  "g": "가능한",
+  "l": "impossible",
+  "p": "poss(할 수 있다) + -ible(~할 수 있는)"
+ },
+ "postpone": {
+  "g": "뒤로 놓다 → 미루다",
+  "p": "post(뒤에) + pone(놓다)"
+ },
+ "posture": {
+  "g": "몸을 놓은 모양 → 자세",
+  "l": "position, pose",
+  "p": "pos(놓다) + -ture(명사)"
+ },
+ "poverty": {
+  "g": "가난",
+  "l": "poor",
+  "p": "pover(가난한, =poor) + -ty(명사)"
+ },
+ "precise": {
+  "g": "딱 맞게 잘라 낸 → 정확한",
+  "p": "pre(앞에서) + cise(자르다)"
+ },
+ "predict": {
+  "g": "미리 말하다 → 예측하다",
+  "l": "dictionary",
+  "p": "pre(미리) + dict(말하다)"
+ },
+ "preference": {
+  "g": "앞에 두는 것 → 선호",
+  "l": "prefer",
+  "p": "pre(앞에) + fer(두다) + -ence(명사)"
+ },
+ "pregnant": {
+  "g": "아기가 태어나기 전인 → 임신한",
+  "p": "pre(전에) + gnant(태어나다)"
+ },
+ "prejudice": {
+  "g": "미리 판단함 → 편견",
+  "l": "judge",
+  "p": "pre(미리) + judice(판단)"
+ },
+ "prepare": {
+  "g": "미리 준비하다",
+  "p": "pre(미리) + pare(준비하다)"
+ },
+ "preserve": {
+  "g": "미리 지켜 두다 → 보존하다",
+  "l": "conserve",
+  "p": "pre(미리) + serve(지키다)"
+ },
+ "president": {
+  "g": "맨 앞에 앉은 사람 → 대통령",
+  "l": "resident",
+  "p": "pre(앞에) + sid(앉다) + -ent(사람)"
+ },
+ "prevent": {
+  "g": "먼저 와서 막다 → 막다, 예방하다",
+  "l": "event",
+  "p": "pre(먼저) + vent(오다)"
+ },
+ "previous": {
+  "g": "앞선 길의 → 이전의",
+  "p": "pre(앞에) + vi(길) + -ous(~의)"
+ },
+ "pronounce": {
+  "g": "소리 내어 말하다 → 발음하다",
+  "l": "announce",
+  "p": "pro(앞으로) + nounce(말하다)"
+ },
+ "pronunciation": {
+  "g": "발음 (철자 주의: pronoun-가 아니라 pronun-)",
+  "l": "pronounce",
+  "p": "pronounce(발음하다)의 명사"
+ },
+ "properly": {
+  "g": "알맞게, 제대로",
+  "p": "proper(알맞은) + -ly(~하게)"
+ },
+ "propose": {
+  "g": "앞에 내놓다 → 제안하다",
+  "l": "oppose",
+  "p": "pro(앞에) + pose(놓다)"
+ },
+ "protect": {
+  "g": "앞을 막아 덮다 → 보호하다",
+  "l": "protective",
+  "p": "pro(앞에서) + tect(덮다)"
+ },
+ "protective": {
+  "g": "보호하는",
+  "p": "protect(보호하다) + -ive(~하는)"
+ },
+ "racial": {
+  "g": "인종의",
+  "p": "race(인종) + -ial(~의)"
+ },
+ "railway": {
+  "g": "철도",
+  "p": "rail(철로) + way(길)"
+ },
+ "rainforest": {
+  "g": "비가 많이 오는 숲 → 열대 우림",
+  "p": "rain(비) + forest(숲)"
+ },
+ "recognize": {
+  "g": "다시 알아보다 → 인지하다",
+  "p": "re(다시) + cogn(알다) + -ize(~하다)"
+ },
+ "recycle": {
+  "g": "다시 돌려 쓰다 → 재활용하다",
+  "p": "re(다시) + cycle(돌다)"
+ },
+ "reduce": {
+  "g": "뒤로 끌어내리다 → 줄이다",
+  "l": "produce",
+  "p": "re(뒤로) + duce(이끌다)"
+ },
+ "refer": {
+  "g": "다시 가져가 보다 → 참고하다, 가리키다",
+  "l": "prefer",
+  "p": "re(다시) + fer(나르다)"
+ },
+ "referee": {
+  "g": "판단을 맡은 사람 → 심판",
+  "p": "refer(맡기다) + -ee(맡은 사람)"
+ },
+ "refund": {
+  "g": "돈을 되돌려 줌 → 환불",
+  "p": "re(되돌려) + fund(돈)"
+ },
+ "regulate": {
+  "g": "규칙으로 다스리다 → 규제하다",
+  "l": "regular, rule",
+  "p": "regul(규칙) + -ate(~하다)"
+ },
+ "relation": {
+  "g": "관계",
+  "l": "relationship",
+  "p": "relate(관련시키다) + -ion(명사)"
+ },
+ "relationship": {
+  "g": "관계",
+  "l": "friendship",
+  "p": "relation(관계) + -ship(관계·상태)"
+ },
+ "relative": {
+  "g": "나와 관련된 사람 → 친척",
+  "p": "relate(관련되다) + -ive"
+ },
+ "remains": {
+  "g": "뒤에 남은 것 → 유적, 나머지",
+  "l": "remain",
+  "p": "re(뒤에) + main(머무르다)"
+ },
+ "represent": {
+  "g": "대신해서 보여 주다 → 대표하다",
+  "p": "re(대신) + present(보여 주다)"
+ },
+ "republic": {
+  "g": "국민 모두의 것인 나라 → 공화국",
+  "l": "public",
+  "p": "re(것, 일) + public(국민의)"
+ },
+ "resident": {
+  "g": "눌러앉아 사는 사람 → 주민",
+  "l": "president",
+  "p": "re(뒤에) + sid(앉다) + -ent(사람)"
+ },
+ "resist": {
+  "g": "맞서 서다 → 저항하다",
+  "l": "insist",
+  "p": "re(맞서) + sist(서다)"
+ },
+ "resource": {
+  "g": "다시 솟아나는 샘 → 자원",
+  "p": "re(다시) + source(샘)"
+ },
+ "respond": {
+  "g": "되받아 말하다 → 대답하다",
+  "l": "response",
+  "p": "re(되돌려) + spond(약속하다)"
+ },
+ "responsible": {
+  "g": "대답할 수 있는 → 책임이 있는",
+  "l": "response",
+  "p": "response(대답) + -ible(~할 수 있는)"
+ },
+ "restrict": {
+  "g": "꽉 묶어 두다 → 제한하다",
+  "l": "strict 엄격한",
+  "p": "re(뒤로) + strict(꽉 묶다)"
+ },
+ "retreat": {
+  "g": "뒤로 물러나다 → 후퇴하다",
+  "p": "re(뒤로) + treat(끌다)"
+ },
+ "revolution": {
+  "g": "완전히 뒤집어 돌림 → 혁명",
+  "l": "revolve",
+  "p": "re(다시) + volu(돌다) + -tion(명사)"
+ },
+ "robbery": {
+  "g": "빼앗는 일 → 강도 사건",
+  "p": "rob(빼앗다) + -ery(일)"
+ },
+ "rubber": {
+  "g": "문질러 지우는 것(지우개)에서 → 고무",
+  "p": "rub(문지르다) + -er(것)"
+ },
+ "sacrifice": {
+  "g": "신성하게 바치다 → 희생하다",
+  "p": "sacr(신성한) + fic(만들다)"
+ },
+ "security": {
+  "g": "안전, 보안",
+  "p": "secure(안전한) + -ity(명사)"
+ },
+ "select": {
+  "g": "따로 골라내다 → 선택하다",
+  "l": "collect",
+  "p": "se(따로) + lect(고르다)"
+ },
+ "separate": {
+  "g": "따로 떼어 두다 → 분리하다",
+  "p": "se(떨어져) + par(준비하다) + -ate"
+ },
+ "servant": {
+  "g": "섬기는 사람 → 하인",
+  "p": "serve(섬기다) + -ant(사람)"
+ },
+ "silence": {
+  "g": "조용함 → 침묵",
+  "p": "silent(조용한) + -ence(명사)"
+ },
+ "sleepover": {
+  "g": "친구 집에서 밤을 넘겨 잠 → 밤샘 파티",
+  "p": "sleep(자다) + over(넘어서)"
+ },
+ "society": {
+  "g": "함께 사는 사람들 → 사회",
+  "l": "social",
+  "p": "soci(함께하는 친구) + -ety(명사)"
+ },
+ "solar": {
+  "g": "태양의",
+  "p": "sol(태양) + -ar(~의)"
+ },
+ "solution": {
+  "g": "-tion 은 명사를 만드는 꼬리",
+  "p": "solve(풀다) → solution(해결책)"
+ },
+ "someday": {
+  "g": "언젠가",
+  "l": "somewhere",
+  "p": "some(어떤) + day(날)"
+ },
+ "somewhere": {
+  "g": "어딘가",
+  "l": "someday",
+  "p": "some(어떤) + where(곳)"
+ },
+ "stranger": {
+  "g": "낯선 사람",
+  "p": "strange(낯선) + -er(사람)"
+ },
+ "submarine": {
+  "g": "바다 아래 다니는 배 → 잠수함",
+  "l": "subway",
+  "p": "sub(아래) + marine(바다의)"
+ },
+ "survive": {
+  "g": "넘어서 살아남다 → 생존하다",
+  "l": "vivid",
+  "p": "sur(넘어서) + vive(살다)"
+ },
+ "suspect": {
+  "g": "몰래 올려다보다 → 의심하다",
+  "l": "inspect, respect",
+  "p": "sus(아래에서) + spect(보다)"
+ },
+ "temporary": {
+  "g": "잠깐 동안의 → 임시의",
+  "l": "tempo",
+  "p": "tempor(시간) + -ary(~의)"
+ },
+ "thicken": {
+  "g": "두껍게 하다",
+  "l": "flatten",
+  "p": "thick(두꺼운) + -en(~하게 만들다)"
+ },
+ "toward": {
+  "g": "~쪽으로",
+  "l": "forward, backward",
+  "p": "to(~로) + ward(쪽으로)"
+ },
+ "transform": {
+  "g": "모양을 바꾸다 → 변형시키다",
+  "p": "trans(바꿔) + form(모양)"
+ },
+ "treatment": {
+  "g": "치료",
+  "p": "treat(치료하다) + -ment(명사)"
+ },
+ "trial": {
+  "g": "재판",
+  "p": "try(재판하다) + -al(명사)"
+ },
+ "truth": {
+  "g": "참된 것 → 진실",
+  "l": "warmth",
+  "p": "true(참된) + -th(명사)"
+ },
+ "underneath": {
+  "g": "바로 아래에",
+  "p": "under(아래) + neath(아래)"
+ },
+ "unexpected": {
+  "g": "예상하지 못한",
+  "p": "un(아닌) + expected(예상된)"
+ },
+ "unify": {
+  "g": "하나로 만들다 → 통합하다",
+  "l": "union, uniform",
+  "p": "uni(하나) + -fy(~로 만들다)"
+ },
+ "union": {
+  "g": "하나로 합친 것 → 연합",
+  "l": "unite, uniform",
+  "p": "uni(하나) + -on"
+ },
+ "upset": {
+  "g": "뒤집어 놓다 → 속상하게 하다",
+  "p": "up(위로) + set(놓다)"
+ },
+ "various": {
+  "g": "다양한",
+  "l": "vary",
+  "p": "vari(여러 가지) + -ous(~한)"
+ },
+ "violate": {
+  "g": "힘으로 어기다 → 위반하다",
+  "l": "violent",
+  "p": "viol(힘, 폭력) + -ate(~하다)"
+ },
+ "violent": {
+  "g": "힘을 마구 쓰는 → 폭력적인",
+  "l": "violate",
+  "p": "viol(힘) + -ent(~한)"
+ },
+ "visible": {
+  "g": "볼 수 있는 → 눈에 보이는",
+  "l": "vision, invisible",
+  "p": "vis(보다) + -ible(~할 수 있는)"
+ },
+ "volunteer": {
+  "g": "스스로 원해서 하는 사람 → 자원봉사자",
+  "p": "vol(원하다) + -unteer(사람)"
+ },
+ "warmth": {
+  "g": "따뜻함",
+  "l": "growth, truth",
+  "p": "warm(따뜻한) + -th(명사)"
+ },
+ "western": {
+  "g": "서쪽의",
+  "l": "eastern",
+  "p": "west(서쪽) + -ern(~쪽의)"
+ },
+ "wisdom": {
+  "g": "현명함 → 지혜",
+  "l": "freedom, kingdom",
+  "p": "wise(현명한) + -dom(상태)"
+ },
+ "witness": {
+  "g": "직접 보고 아는 사람 → 목격자",
+  "p": "wit(알다) + -ness(명사)"
+ },
+ "worship": {
+  "g": "가치를 높이 두다 → 숭배하다",
+  "l": "worth",
+  "p": "worth(가치) + -ship(상태)"
+ }
+}
