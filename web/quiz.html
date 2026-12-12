@@ -1080,7 +1080,22 @@
     startRound(DATA.words, DATA.practice ? "연습 문제" : "1차 시험");
   });
 
+  // 제출 전에 한 번 더 묻는다 (실수로 눌러 0점 제출되는 것 막기). 안 푼 문제 수도 알려 준다.
+  function blankCount() {
+    return [...document.querySelectorAll("#questionList .q")].filter((q) => {
+      if (q.dataset.qtype === "choice") return !q.querySelector(".q-choice.selected");
+      const input = q.querySelector("input.answer");
+      return !!input && !input.value.trim();
+    }).length;
+  }
+
   $("btnSubmit").addEventListener("click", () => {
+    const blanks = blankCount();
+    const total = document.querySelectorAll("#questionList .q").length;
+    const msg = blanks === total ? "아직 하나도 안 풀었어요! 그래도 제출할까요?"
+      : blanks ? "아직 안 푼 문제가 " + blanks + "개 있어요. 정말 제출할까요?"
+      : "정말 제출할까요? 제출하면 고칠 수 없어요.";
+    if (!window.confirm(msg)) return;
     const result = gradeCurrent();
     showResults(result);
   });
