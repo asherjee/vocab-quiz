@@ -35,6 +35,14 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
 
 이미 있는 회차만 다시 만들 때는 `python3 build.py`.
 
+발음 파일: 새 회차를 넣은 뒤 배포 전에 맥의 Qwen3-TTS(Aiden 목소리)로 새 단어의 발음을 만듭니다(이미 있는 단어는 건너뜀, 한 단어 1초쯤). 파일이 없는 단어는 기기 목소리로 읽습니다.
+
+```bash
+~/.local/share/telegram-qwen3-tts/venv/bin/python tools/make_audio.py
+```
+
+`--only word1,word2` 로 특정 단어만 다시 만들 수 있어요.
+
 ## 크레딧 규칙
 
 - 처음 보는 시험: 1차 점수 80%(내림) 이상이면 5 크레딧, 만점 +3, 하나만 틀리면 +2.
