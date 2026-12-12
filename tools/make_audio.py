@@ -1,7 +1,8 @@
-"""단어 발음 파일 만들기 (Qwen3-TTS, Aiden 목소리) → content/audio/<key>.m4a
+"""단어 발음 파일 만들기 (Kokoro-82M, af_heart 목소리) → content/audio/<key>.m4a
 
-맥의 Qwen3-TTS 전용 환경으로 실행한다 (모델·mlx_audio 가 거기 있음):
-  ~/.local/share/telegram-qwen3-tts/venv/bin/python tools/make_audio.py
+맥의 Kokoro 전용 환경으로 실행한다 (mlx-audio + misaki, 뉴스용 Qwen 환경과 따로):
+  ~/.local/share/vocab-kokoro-tts/venv/bin/python tools/make_audio.py
+(2026-12-12 사용자 결정: Qwen Aiden → Kokoro Heart. 영어 발음 기호를 거쳐 읽어서 발음이 더 정확함)
 이미 있는 파일은 건너뛴다. 다시 만들려면 --force 또는 --only 단어,단어.
 파일 이름(key)은 web/quiz.html, web/study.html 의 audioKey() 와 같은 규칙.
 """
@@ -20,10 +21,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 WORDS = ROOT / "content" / "words"
 AUDIO = ROOT / "content" / "audio"
-MODEL = Path.home() / ".local/share/telegram-qwen3-tts/model"
-SPEAKER = "Aiden"
-INSTRUCT = ("A clear, friendly American English teacher pronouncing a single vocabulary word "
-            "slowly and clearly for a child.")
+MODEL = "mlx-community/Kokoro-82M-bf16"
+VOICE = "af_heart"
+SPEED = 0.9
 
 
 def audio_key(text):
@@ -42,17 +42,17 @@ def all_words():
 
 
 def trim(a, rate):
-    """앞뒤 무음을 잘라 내고 0.08초씩 여유를 둔다."""
-    loud = np.flatnonzero(np.abs(a) > 0.02)
+    """앞뒤 무음을 잘라 내고 0.15초씩 여유를 둔다. h·f·s 같은 약한 첫소리가 잘리지 않게 기준을 낮게."""
+    loud = np.flatnonzero(np.abs(a) > 0.006)
     if not loud.size:
         return a[:0]
-    pad = int(rate * 0.08)
+    pad = int(rate * 0.15)
     return a[max(0, loud[0] - pad): loud[-1] + pad]
 
 
 def ok_length(seconds, text):
     # 한 단어는 대략 글자 수에 비례. 너무 짧거나(잘림) 너무 길면(잡음·반복) 다시 만든다.
-    longest = 1.0 + 0.11 * len(text)
+    longest = 1.5 + 0.12 * len(text)
     return 0.25 <= seconds <= longest
 
 
@@ -72,8 +72,8 @@ def main():
         return 0
 
     from mlx_audio.tts.utils import load_model
-    model = load_model(str(MODEL))
-    rate = int(model.sample_rate)
+    model = load_model(MODEL)
+    rate = int(getattr(model, "sample_rate", 24000))
     AUDIO.mkdir(parents=True, exist_ok=True)
     failed = []
     started = time.monotonic()
@@ -81,8 +81,7 @@ def main():
         for i, (key, text) in enumerate(sorted(todo.items()), 1):
             best = None
             for attempt in range(4):
-                res = model.generate_custom_voice(text=text, speaker=SPEAKER, language="English",
-                                                  instruct=INSTRUCT, max_tokens=512)
+                res = model.generate(text=text, voice=VOICE, speed=SPEED, lang_code="a")
                 a = np.concatenate([np.asarray(r.audio, dtype=np.float32).reshape(-1) for r in res])
                 a = trim(a, rate) if np.isfinite(a).all() else a[:0]
                 secs = a.size / rate

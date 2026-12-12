@@ -645,7 +645,7 @@
     window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
   }
 
-  // 발음: 미리 만든 Aiden 목소리 파일(content/audio/<key>.m4a, tools/make_audio.py)을 먼저 틀고,
+  // 발음: 미리 만든 Kokoro Heart 목소리 파일(content/audio/<key>.m4a, tools/make_audio.py)을 먼저 틀고,
   // 파일이 없거나 못 틀면 기기 목소리로 읽는다. key 규칙은 make_audio.py 의 audio_key 와 같다.
   const audioKey = (t) => String(t || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   let player = null;
