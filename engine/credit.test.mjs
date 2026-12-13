@@ -312,7 +312,7 @@ test("생활 크레딧: 잘못된 값·미래 날짜 거절", () => {
   assert.equal(C.lifeItems(config, "Joy").some((i) => i.id === "math"), false);
 });
 
-test("주간 복습 보너스: 한 주에 복습 통과 5일째에 +10 한 번", () => {
+test("주간 복습 보너스: 한 주에 복습 통과 5일째에 +5 한 번", () => {
   assert.equal(C.weekStart("2026-12-09"), "2026-12-07"); // 수 → 월
   assert.equal(C.weekStart("2026-12-13"), "2026-12-07"); // 일 → 월
   let entries = [];
@@ -323,7 +323,7 @@ test("주간 복습 보너스: 한 주에 복습 통과 5일째에 +10 한 번",
     entries = r.entries;
     got.push(r.result.weeklyBonus);
   }
-  assert.deepEqual(got, [0, 0, 0, 0, 10, 0]);
+  assert.deepEqual(got, [0, 0, 0, 0, 5, 0]);
   // 다음 주는 새로 셈
   const r = rec(entries, { name: "Ian", round: "오늘의 복습", firstScore: 25, total: 25, day: "2026-12-14" });
   assert.equal(r.result.weeklyBonus, 0);

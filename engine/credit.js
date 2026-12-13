@@ -14,7 +14,7 @@ export const RULES = Object.freeze({
   dailyGameMinCap: 30,
   boxStep: 300,
   weeklyReviewDays: 5,     // 한 주(월~일)에 복습을 통과한 날이 5일이 되면
-  weeklyReviewBonus: 10,   // 주간 보너스
+  weeklyReviewBonus: 5,    // 주간 보너스 (2026-12-13: 10 → 5)
   familyBonus: 5,          // 가족 목표: 아이 모두 이번 주 복습 5일 → 각자
   lifePenaltyCap: 8,       // 생활 크레딧 하루 차감 한도
   saveRate: 0.3,           // 용돈(현금)으로 바꿀 때 30% 는 저금 (현금 7 : 저금 3)
