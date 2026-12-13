@@ -237,13 +237,13 @@ function applyLife(entries, r) {
 const DAY = "2026-12-10";
 const rich = (n) => Array.from({ length: n }, (_, i) => ({ id: 1000 + i, name: "Joy", type: "earn", credits: 5, date: "2026-12-01", round: "R" + i }));
 
-test("생활 크레딧: 항목별 계산과 수학 하루 최대 6", () => {
+test("생활 크레딧: 항목별 계산과 수학 쪽당 2, 하루 최대 12", () => {
   const r = C.setLife(rich(4), config, { name: "Ian", day: DAY, today: DAY, values: {
     christina: "done", homework: "done", math: 9, water: true, water_parents: true, laundry: "done", lens: true, brace_good: true } });
   assert.equal(r.ok, true);
-  // 3 + 3 + 6(9쪽이지만 최대 6) + 1 + 1 + 1 + 1 + 1
-  assert.equal(r.total, 17);
-  assert.equal(r.add.filter((e) => e.type === "life").find((e) => e.item === "math").credits, 6);
+  // 3 + 3 + 12(9쪽×2=18이지만 최대 12) + 1 + 1 + 1 + 1 + 1
+  assert.equal(r.total, 23);
+  assert.equal(r.add.filter((e) => e.type === "life").find((e) => e.item === "math").credits, 12);
 });
 
 test("생활 크레딧: 하루 차감 한도 8, 잔액 0 바닥", () => {
@@ -296,7 +296,7 @@ test("생활 크레딧: 아이가 보낸 체크는 크레딧 없이 확인 대�
   entries = applyLife(entries, r);
   d = C.lifeDay(entries, "Ian", DAY);
   assert.equal(d.claim.pending, false);
-  assert.equal(C.balance(entries, "Ian"), 4);
+  assert.equal(C.balance(entries, "Ian"), 7); // 수학 3쪽×2 + 렌즈 1
   // 다시 보내면 다시 대기
   entries = applyLife(entries, C.claimLife(entries, config, { name: "Ian", day: DAY, time: "21:30", values: { math: 4 } }));
   assert.equal(C.lifeDay(entries, "Ian", DAY).claim.pending, true);
