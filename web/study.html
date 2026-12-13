@@ -118,6 +118,19 @@
     .parts .pg { font-weight: 700; margin-top: 4px; }
     .parts .pl { font-size: .88rem; margin-top: 4px; color: rgba(255,255,255,.75); }
     .list-parts { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .typebox { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 0 0 12px; }
+    .typebox .row { display: flex; gap: 8px; }
+    .typebox input {
+      flex: 1; min-width: 0; font: inherit; font-size: 1.25rem; font-weight: 700;
+      padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; color: var(--navy-deep);
+    }
+    .typebox input:focus { outline: none; border-color: var(--navy); }
+    .typebox input.ok { border-color: #14643C; background: #EAF7EF; }
+    .typebox input.bad { border-color: var(--warn); background: var(--warn-bg); }
+    .typebox button { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 0 16px; background: var(--navy); color: #fff; cursor: pointer; }
+    .typebox .msg { margin-top: 8px; font-weight: 700; min-height: 1.3em; word-break: keep-all; }
+    .typebox .msg.ok { color: #14643C; }
+    .typebox .msg.bad { color: var(--warn); }
     .rate {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
       position: sticky; bottom: 0;
@@ -390,6 +403,10 @@
       '<div class="hint">' + escapeAttr(w.korean) + "</div>" +
       partsHtml(w) +
       speakBtn(w.english) + "</div></div></div>" +
+      '<div class="typebox"><div class="row">' +
+      '<input type="text" id="typeIn" placeholder="영어로 써 보세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false" lang="en" enterkeyhint="done">' +
+      '<button type="button" id="typeBtn">확인</button></div>' +
+      '<div class="msg" id="typeMsg"></div></div>' +
       '<div class="rate">' +
       '<button type="button" class="yes" id="btnYes">알아요</button>' +
       '<button type="button" class="no" id="btnNo">아직 몰라요</button>' +
@@ -416,6 +433,60 @@
     });
     document.getElementById("btnYes").addEventListener("click", () => rate(true));
     document.getElementById("btnNo").addEventListener("click", () => rate(false));
+    setupTyping(w, setFlip);
+  }
+
+  // ---------- 써 보기: 한글 뜻을 보고 영어를 입력해 확인 ----------
+  function normalizeTyped(s) {
+    return String(s || "").trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "").trim().toLowerCase()
+      .replace(/[’‘]/g, "'");
+  }
+
+  function typedAnswers(w) {
+    const base = bareWord(w.english);
+    const out = [normalizeTyped(base)];
+    base.split(/\s*[\/,;]\s*/).forEach((p) => { const n = normalizeTyped(p); if (n && out.indexOf(n) === -1) out.push(n); });
+    // 괄호 속 부분은 빼고 써도 정답
+    const noParen = normalizeTyped(base.replace(/\([^)]*\)/g, " "));
+    if (noParen && out.indexOf(noParen) === -1) out.push(noParen);
+    return out;
+  }
+
+  function setupTyping(w, setFlip) {
+    const input = document.getElementById("typeIn");
+    const btn = document.getElementById("typeBtn");
+    const msg = document.getElementById("typeMsg");
+    const answer = bareWord(w.english);
+    let tries = 0;
+    const show = (cls, text) => {
+      input.classList.remove("ok", "bad");
+      msg.classList.remove("ok", "bad");
+      if (cls) { input.classList.add(cls); msg.classList.add(cls); }
+      msg.textContent = text;
+    };
+    const check = () => {
+      const given = normalizeTyped(input.value);
+      if (!given) { show("", "먼저 영어를 써 보세요."); input.focus(); return; }
+      if (typedAnswers(w).indexOf(given) !== -1) {
+        show("ok", "정답이에요! 🎉");
+        setFlip(true);
+        speak(answer);
+        return;
+      }
+      tries += 1;
+      if (tries === 1) {
+        show("bad", "아쉬워요. 다시 해 볼까요? 첫 글자는 '" + answer.charAt(0) + "', " + answer.length + "글자예요.");
+      } else {
+        show("bad", "정답은 '" + answer + "' 예요. 카드를 보고 한 번 더 써 보세요.");
+        setFlip(true);
+      }
+      input.select();
+    };
+    btn.addEventListener("click", check);
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") { ev.preventDefault(); check(); }
+    });
+    input.addEventListener("input", () => { if (input.classList.contains("ok") || input.classList.contains("bad")) show("", ""); });
   }
 
   function rate(knows) {
