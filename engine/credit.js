@@ -144,8 +144,9 @@ export function balance(entries, name) {
   return live(entries).reduce((s, e) => (e.name === name ? s + (Number(e.credits) || 0) : s), 0);
 }
 
-// 누적 획득: earn+bonus 의 양수만 (사용·조정은 빼지 않는다) → 보석 상자 기준
-// 보석 상자용 누적: 시험 크레딧 + 생활 항목 중 box 표시된 것(학원 시험)
+// 보석 상자용 누적: 시험 크레딧(earn·bonus 양수) + 생활 항목 중 box 표시된 것(학원 시험).
+// 관리 페이지의 보호자 보너스·차감은 type "adjust" 라 넣지 않는다(2026-12-13 결정).
+// 이관 때 bonus 로 들어온 12/8 보호자 보너스(Ian +10)는 그대로 둔다.
 export function lifetimeEarned(entries, name) {
   return live(entries).reduce((s, e) => {
     if (e.name !== name) return s;

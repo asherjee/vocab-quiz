@@ -277,6 +277,10 @@ test("생활 크레딧: 같은 날 다시 저장하면 이전 기록을 바꾼�
   // 생활 크레딧은 보석 상자 누적·오늘 시험 획득에 안 들어감
   assert.equal(C.lifetimeEarned(entries, "Ian"), 5);
   assert.equal(C.todayEarned(entries, "Ian", DAY), 5);
+  // 관리 페이지 보호자 보너스(adjust)도 상자 누적에 안 들어감
+  const b = C.adjust(entries, { name: "Ian", credits: 10, note: "보너스", day: DAY, time: "20:00" });
+  assert.ok(b.ok);
+  assert.equal(C.lifetimeEarned([...entries, ...b.add], "Ian"), 5);
 });
 
 test("생활 크레딧: 아이가 보낸 체크는 크레딧 없이 확인 대기, 부모가 저장하면 해제", () => {
