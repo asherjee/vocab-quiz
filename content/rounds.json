@@ -137,12 +137,21 @@
       "release_time": "00:00"
     },
     {
+      "slug": "wonders1",
+      "kid": "Ian",
+      "heading": "Wonders 1",
+      "shortLabel": "Wonders 1",
+      "topic": "Wonders Unit 1-3",
+      "released": "2026-12-14"
+    },
+    {
       "slug": "unit17",
       "kid": "Ian",
       "heading": "Unit 17",
       "shortLabel": "Unit 17",
       "topic": "Unit 17",
-      "released": "2026-12-14"
+      "released": "2026-12-17",
+      "release_time": "07:00"
     },
     {
       "slug": "unit18",

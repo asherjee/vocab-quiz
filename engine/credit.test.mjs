@@ -169,8 +169,10 @@ test("복습 회차: 요일별 계획 (Joy 월수 예전 회차 순환 / Ian 매
   // Ian: 매일 시험 본 최신 Unit (새 Unit 은 매주 월 17:00, 공개 다음 날부터)
   assert.equal(rr("Ian", "2026-12-10"), "unit16");
   assert.equal(rr("Ian", "2026-12-14"), "unit16");
-  assert.equal(rr("Ian", "2026-12-15"), "unit17");
-  assert.equal(rr("Ian", "2026-12-17"), "unit17");
+  // 12/14 Wonders 1 공개, Unit 17 은 12/17(목) 07:00 으로 미룸
+  assert.equal(rr("Ian", "2026-12-15"), "wonders1");
+  assert.equal(rr("Ian", "2026-12-17"), "wonders1"); // Unit 17 은 그날 공개 → 다음 날부터 복습
+  assert.equal(rr("Ian", "2026-12-18"), "unit17");
   // 같은 날은 언제 불러도 같다
   assert.equal(rr("Ian", "2026-12-21"), rr("Ian", "2026-12-21"));
 });

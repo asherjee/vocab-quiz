@@ -1,0 +1,556 @@
+{
+  "unit": "Wonders 1",
+  "title": "Wonders 1",
+  "source": "Wonders New Edition G2 Unit 1-3 Unit Assessment (원더스1.pdf, 12/14)",
+  "shuffle_seed": 101,
+  "test_order": [
+    {
+      "number": 1,
+      "english": "twist",
+      "korean": "비틀기, 비틀다",
+      "test_korean": "비틀기, 비틀다",
+      "pos": "n./v.",
+      "no": 9
+    },
+    {
+      "number": 2,
+      "english": "single",
+      "korean": "단 하나의",
+      "test_korean": "단 하나의",
+      "pos": "adj.",
+      "no": 26
+    },
+    {
+      "number": 3,
+      "english": "stream",
+      "korean": "시내, 개울",
+      "test_korean": "시내, 개울",
+      "pos": "n.",
+      "no": 22
+    },
+    {
+      "number": 4,
+      "english": "wonder",
+      "korean": "궁금해하다",
+      "test_korean": "궁금해하다",
+      "pos": "v.",
+      "no": 3
+    },
+    {
+      "number": 5,
+      "english": "cause",
+      "korean": "원인",
+      "test_korean": "원인",
+      "pos": "n.",
+      "no": 11
+    },
+    {
+      "number": 6,
+      "english": "holiday",
+      "korean": "휴일, 명절",
+      "test_korean": "휴일, 명절",
+      "pos": "n.",
+      "no": 1
+    },
+    {
+      "number": 7,
+      "english": "region",
+      "korean": "지역",
+      "test_korean": "지역",
+      "pos": "n.",
+      "no": 20
+    },
+    {
+      "number": 8,
+      "english": "local",
+      "korean": "지역의, 동네의",
+      "test_korean": "지역의, 동네의",
+      "pos": "adj.",
+      "no": 14
+    },
+    {
+      "number": 9,
+      "english": "band",
+      "korean": "밴드, 악단",
+      "test_korean": "밴드, 악단",
+      "pos": "n.",
+      "no": 5
+    },
+    {
+      "number": 10,
+      "english": "layer",
+      "korean": "층, 겹",
+      "test_korean": "층, 겹",
+      "pos": "n.",
+      "no": 21
+    },
+    {
+      "number": 11,
+      "english": "growth",
+      "korean": "성장, 자람",
+      "test_korean": "성장, 자람",
+      "pos": "n.",
+      "no": 24
+    },
+    {
+      "number": 12,
+      "english": "custom",
+      "korean": "관습, 풍습",
+      "test_korean": "관습, 풍습",
+      "pos": "n.",
+      "no": 6
+    },
+    {
+      "number": 13,
+      "english": "surround",
+      "korean": "둘러싸다",
+      "test_korean": "둘러싸다",
+      "pos": "v.",
+      "no": 4
+    },
+    {
+      "number": 14,
+      "english": "erosion",
+      "korean": "침식",
+      "test_korean": "침식",
+      "pos": "n.",
+      "no": 13
+    },
+    {
+      "number": 15,
+      "english": "lively",
+      "korean": "활기찬, 생기 넘치는",
+      "test_korean": "활기찬, 생기 넘치는",
+      "pos": "adj.",
+      "no": 23
+    },
+    {
+      "number": 16,
+      "english": "injured",
+      "korean": "다친, 부상당한",
+      "test_korean": "다친, 부상당한",
+      "pos": "adj.",
+      "no": 16
+    },
+    {
+      "number": 17,
+      "english": "active",
+      "korean": "활동적인, 활발한",
+      "test_korean": "활동적인, 활발한",
+      "pos": "adj.",
+      "no": 10
+    },
+    {
+      "number": 18,
+      "english": "crawl",
+      "korean": "기어가다",
+      "test_korean": "기어가다",
+      "pos": "v.",
+      "no": 8
+    },
+    {
+      "number": 19,
+      "english": "imaginary",
+      "korean": "상상의, 가상의",
+      "test_korean": "상상의, 가상의",
+      "pos": "adj.",
+      "no": 25
+    },
+    {
+      "number": 20,
+      "english": "wildfire",
+      "korean": "산불",
+      "test_korean": "산불",
+      "pos": "n.",
+      "no": 17
+    },
+    {
+      "number": 21,
+      "english": "last",
+      "korean": "계속되다, 지속되다",
+      "test_korean": "계속되다, 지속되다",
+      "pos": "v.",
+      "no": 2
+    },
+    {
+      "number": 22,
+      "english": "crash",
+      "korean": "부딪치다, 충돌하다",
+      "test_korean": "부딪치다, 충돌하다",
+      "pos": "v.",
+      "no": 15
+    },
+    {
+      "number": 23,
+      "english": "explode",
+      "korean": "터지다, 폭발하다",
+      "test_korean": "터지다, 폭발하다",
+      "pos": "v.",
+      "no": 12
+    },
+    {
+      "number": 24,
+      "english": "burn",
+      "korean": "타다, 태우다",
+      "test_korean": "타다, 태우다",
+      "pos": "v.",
+      "no": 18
+    },
+    {
+      "number": 25,
+      "english": "stuck",
+      "korean": "꼼짝 못하는, 갇힌",
+      "test_korean": "꼼짝 못하는, 갇힌",
+      "pos": "adj.",
+      "no": 7
+    },
+    {
+      "number": 26,
+      "english": "eerie",
+      "korean": "으스스한, 무시무시한",
+      "test_korean": "으스스한, 무시무시한",
+      "pos": "adj.",
+      "no": 19
+    }
+  ],
+  "words": [
+    {
+      "no": 1,
+      "english": "holiday",
+      "korean": "휴일, 명절",
+      "card_korean": "휴일, 명절",
+      "part-of-speech": "n.",
+      "emoji": "🎉",
+      "example": {
+        "en": "My family gathered to celebrate the holiday.",
+        "ko": "우리 가족은 명절을 축하하려고 모였다.",
+        "answer": "holiday"
+      }
+    },
+    {
+      "no": 2,
+      "english": "last",
+      "korean": "계속되다, 지속되다",
+      "card_korean": "계속되다, 지속되다",
+      "part-of-speech": "v.",
+      "emoji": "⏳",
+      "example": {
+        "en": "The shooting star only lasts for a few seconds.",
+        "ko": "별똥별은 몇 초 동안만 계속된다.",
+        "answer": "lasts"
+      }
+    },
+    {
+      "no": 3,
+      "english": "wonder",
+      "korean": "궁금해하다",
+      "card_korean": "궁금해하다",
+      "part-of-speech": "v.",
+      "emoji": "🤔",
+      "example": {
+        "en": "I wonder when it will stop raining.",
+        "ko": "비가 언제 그칠지 궁금하다.",
+        "answer": "wonder"
+      }
+    },
+    {
+      "no": 4,
+      "english": "surround",
+      "korean": "둘러싸다",
+      "card_korean": "둘러싸다",
+      "part-of-speech": "v.",
+      "emoji": "🌸",
+      "example": {
+        "en": "We were surrounded by flowers.",
+        "ko": "우리는 꽃들에 둘러싸여 있었다.",
+        "answer": "surrounded"
+      }
+    },
+    {
+      "no": 5,
+      "english": "band",
+      "korean": "밴드, 악단",
+      "card_korean": "밴드, 악단",
+      "part-of-speech": "n.",
+      "emoji": "🎺",
+      "example": {
+        "en": "The band started to play cheerful music.",
+        "ko": "밴드가 신나는 음악을 연주하기 시작했다.",
+        "answer": "band"
+      }
+    },
+    {
+      "no": 6,
+      "english": "custom",
+      "korean": "관습, 풍습",
+      "card_korean": "관습, 풍습",
+      "part-of-speech": "n.",
+      "emoji": "🦃",
+      "example": {
+        "en": "A turkey dinner and a family gathering are Thanksgiving customs.",
+        "ko": "칠면조 저녁과 가족 모임은 추수감사절 풍습이다.",
+        "answer": "customs"
+      }
+    },
+    {
+      "no": 7,
+      "english": "stuck",
+      "korean": "꼼짝 못하는, 갇힌",
+      "card_korean": "꼼짝 못하는, 갇힌",
+      "part-of-speech": "adj.",
+      "emoji": "🚗",
+      "example": {
+        "en": "The car was stuck in the mud.",
+        "ko": "차가 진흙에 빠져 꼼짝 못했다.",
+        "answer": "stuck"
+      }
+    },
+    {
+      "no": 8,
+      "english": "crawl",
+      "korean": "기어가다",
+      "card_korean": "기어가다",
+      "part-of-speech": "v.",
+      "emoji": "👶",
+      "example": {
+        "en": "The baby likes to crawl.",
+        "ko": "아기는 기어 다니는 것을 좋아한다.",
+        "answer": "crawl"
+      }
+    },
+    {
+      "no": 9,
+      "english": "twist",
+      "korean": "비틀기, 비틀다",
+      "card_korean": "비틀기, 비틀다",
+      "part-of-speech": "n./v.",
+      "emoji": "🧘",
+      "example": {
+        "en": "We do a lot of twists in the yoga class.",
+        "ko": "우리는 요가 수업에서 몸 비틀기를 많이 한다.",
+        "answer": "twists"
+      }
+    },
+    {
+      "no": 10,
+      "english": "active",
+      "korean": "활동적인, 활발한",
+      "card_korean": "활동적인, 활발한",
+      "part-of-speech": "adj.",
+      "emoji": "🦉",
+      "example": {
+        "en": "Most owls sleep during the day and are active at night.",
+        "ko": "대부분의 올빼미는 낮에 자고 밤에 활동한다.",
+        "answer": "active"
+      }
+    },
+    {
+      "no": 11,
+      "english": "cause",
+      "korean": "원인",
+      "card_korean": "원인",
+      "part-of-speech": "n.",
+      "emoji": "❄️",
+      "example": {
+        "en": "The heavy snow is the cause of this traffic jam.",
+        "ko": "폭설이 이 교통 체증의 원인이다.",
+        "answer": "cause"
+      }
+    },
+    {
+      "no": 12,
+      "english": "explode",
+      "korean": "터지다, 폭발하다",
+      "card_korean": "터지다, 폭발하다",
+      "part-of-speech": "v.",
+      "emoji": "🎆",
+      "example": {
+        "en": "Fireworks explode with bright colors and loud noises.",
+        "ko": "불꽃놀이는 밝은 색과 큰 소리를 내며 터진다.",
+        "answer": "explode"
+      }
+    },
+    {
+      "no": 13,
+      "english": "erosion",
+      "korean": "침식",
+      "card_korean": "침식",
+      "part-of-speech": "n.",
+      "emoji": "🪨",
+      "example": {
+        "en": "Erosion caused the tree to fall.",
+        "ko": "침식 때문에 나무가 쓰러졌다.",
+        "answer": "Erosion"
+      }
+    },
+    {
+      "no": 14,
+      "english": "local",
+      "korean": "지역의, 동네의",
+      "card_korean": "지역의, 동네의",
+      "part-of-speech": "adj.",
+      "emoji": "🥕",
+      "example": {
+        "en": "My mom usually buys vegetables at the local market.",
+        "ko": "엄마는 보통 동네 시장에서 채소를 사신다.",
+        "answer": "local"
+      }
+    },
+    {
+      "no": 15,
+      "english": "crash",
+      "korean": "부딪치다, 충돌하다",
+      "card_korean": "부딪치다, 충돌하다",
+      "part-of-speech": "v.",
+      "emoji": "🌊",
+      "example": {
+        "en": "I watched the waves crash onto the rocks.",
+        "ko": "나는 파도가 바위에 부딪치는 것을 보았다.",
+        "answer": "crash"
+      }
+    },
+    {
+      "no": 16,
+      "english": "injured",
+      "korean": "다친, 부상당한",
+      "card_korean": "다친, 부상당한",
+      "part-of-speech": "adj.",
+      "emoji": "🩹",
+      "example": {
+        "en": "He couldn't walk well because he was injured.",
+        "ko": "그는 다쳐서 잘 걷지 못했다.",
+        "answer": "injured"
+      }
+    },
+    {
+      "no": 17,
+      "english": "wildfire",
+      "korean": "산불",
+      "card_korean": "산불",
+      "part-of-speech": "n.",
+      "emoji": "🔥",
+      "example": {
+        "en": "Wildfires can destroy animals' food and shelter.",
+        "ko": "산불은 동물들의 먹이와 집을 망가뜨릴 수 있다.",
+        "answer": "Wildfires"
+      }
+    },
+    {
+      "no": 18,
+      "english": "burn",
+      "korean": "타다, 태우다",
+      "card_korean": "타다, 태우다",
+      "part-of-speech": "v.",
+      "emoji": "🏚️",
+      "example": {
+        "en": "Her house was completely burned.",
+        "ko": "그녀의 집은 완전히 타 버렸다.",
+        "answer": "burned"
+      }
+    },
+    {
+      "no": 19,
+      "english": "eerie",
+      "korean": "으스스한, 무시무시한",
+      "card_korean": "으스스한, 무시무시한",
+      "part-of-speech": "adj.",
+      "emoji": "👻",
+      "example": {
+        "en": "The old and empty barn looked so eerie.",
+        "ko": "오래되고 텅 빈 헛간은 정말 으스스해 보였다.",
+        "answer": "eerie"
+      }
+    },
+    {
+      "no": 20,
+      "english": "region",
+      "korean": "지역",
+      "card_korean": "지역",
+      "part-of-speech": "n.",
+      "emoji": "🗺️",
+      "example": {
+        "en": "We colored different regions of the map in different colors.",
+        "ko": "우리는 지도의 여러 지역을 다른 색으로 칠했다.",
+        "answer": "regions"
+      }
+    },
+    {
+      "no": 21,
+      "english": "layer",
+      "korean": "층, 겹",
+      "card_korean": "층, 겹",
+      "part-of-speech": "n.",
+      "emoji": "🧥",
+      "example": {
+        "en": "It was cold, so I wore an extra layer of clothing.",
+        "ko": "추워서 옷을 한 겹 더 입었다.",
+        "answer": "layer"
+      }
+    },
+    {
+      "no": 22,
+      "english": "stream",
+      "korean": "시내, 개울",
+      "card_korean": "시내, 개울",
+      "part-of-speech": "n.",
+      "emoji": "🏞️",
+      "example": {
+        "en": "A stream ran down the mountain.",
+        "ko": "개울이 산 아래로 흘러내렸다.",
+        "answer": "stream"
+      }
+    },
+    {
+      "no": 23,
+      "english": "lively",
+      "korean": "활기찬, 생기 넘치는",
+      "card_korean": "활기찬, 생기 넘치는",
+      "part-of-speech": "adj.",
+      "emoji": "🐕",
+      "example": {
+        "en": "The lively girl likes to play with her dog.",
+        "ko": "활기찬 소녀는 강아지와 노는 것을 좋아한다.",
+        "answer": "lively"
+      }
+    },
+    {
+      "no": 24,
+      "english": "growth",
+      "korean": "성장, 자람",
+      "card_korean": "성장, 자람",
+      "part-of-speech": "n.",
+      "emoji": "🌱",
+      "example": {
+        "en": "We measured the growth of the plant every day.",
+        "ko": "우리는 매일 식물이 자란 정도를 쟀다.",
+        "answer": "growth"
+      }
+    },
+    {
+      "no": 25,
+      "english": "imaginary",
+      "korean": "상상의, 가상의",
+      "card_korean": "상상의, 가상의",
+      "part-of-speech": "adj.",
+      "emoji": "🦄",
+      "example": {
+        "en": "A unicorn is an imaginary animal.",
+        "ko": "유니콘은 상상 속의 동물이다.",
+        "answer": "imaginary"
+      }
+    },
+    {
+      "no": 26,
+      "english": "single",
+      "korean": "단 하나의",
+      "card_korean": "단 하나의",
+      "part-of-speech": "adj.",
+      "emoji": "🌳",
+      "example": {
+        "en": "There is a single tree on the hill.",
+        "ko": "언덕 위에 나무가 단 한 그루 있다.",
+        "answer": "single"
+      }
+    }
+  ]
+}
