@@ -142,7 +142,8 @@
       "heading": "Wonders 1",
       "shortLabel": "Wonders 1",
       "topic": "Wonders Unit 1-3",
-      "released": "2026-12-14"
+      "released": "2026-12-14",
+      "format": "cloze_choice"
     },
     {
       "slug": "unit17",

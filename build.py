@@ -128,12 +128,14 @@ def kid_of(cfg: dict, name: str) -> dict:
 
 
 def render_quiz(cfg: dict, kid: dict, *, heading: str, label: str, topic: str, words: list[dict],
-                practice: bool, review: bool, practice_href: str) -> str:
+                practice: bool, review: bool, practice_href: str, fmt: str = "") -> str:
     data = {
         "heading": heading, "shortLabel": label, "subjectLabel": label, "topic": topic,
         "kid": kid["name"], "kidSlug": kid["slug"], "nameMode": "select", "names": [kid["name"]],
         "words": words, "practice": practice, "review": review, "practiceHref": practice_href,
     }
+    if fmt:
+        data["format"] = fmt
     html = fill(template("quiz.html"), {
         "HEADING": heading + (" · 연습하기" if practice else ""),
         "ROOT": "../",
@@ -269,11 +271,21 @@ def build_all() -> list[Path]:
             data = load_words(slug)
             items = quiz_items(data, label)
             counts[slug] = len(items)
+            fmt = r.get("format") or ""
+            if fmt == "cloze_choice":
+                # 예문 빈칸 단어 고르기: 예문과 품사를 같이 넣는다 (시험에 아이콘은 여전히 없음)
+                rows = {(w.get("english") or "").strip(): w for w in data.get("words") or []}
+                for it in items:
+                    w = rows.get(it["english"]) or {}
+                    if not (w.get("example") or {}).get("en"):
+                        raise SystemExit(f"{label}: {it['english']} 예문이 없어요 (빈칸 고르기)")
+                    it["example"] = w["example"]
+                    it["pos"] = w.get("part-of-speech") or ""
             topic = r.get("topic") or r["heading"]
             for practice in (False, True):
                 name = f"quizzes/{slug}{'-practice' if practice else ''}.html"
                 out(name, render_quiz(cfg, kid, heading=r["heading"], label=label, topic=topic, words=items,
-                                      practice=practice, review=False, practice_href=f"{slug}-practice.html"))
+                                      practice=practice, review=False, practice_href=f"{slug}-practice.html", fmt=fmt))
             out(f"{kid['slug']}/{slug}/study.html", render_study(
                 kid, title=label, slug=slug, words=study_items(data, slug, "../../content/icons/"), root="../../",
                 home="../", practice=f"../../quizzes/{slug}-practice.html", quiz=f"../../quizzes/{slug}.html", review=False))

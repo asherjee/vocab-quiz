@@ -679,13 +679,26 @@
     } catch (err) { /* 소리를 못 내는 기기 */ }
   }
 
+  // 예문 빈칸 고르기: 정답(문장 속 형태) + 같은 회차 다른 단어 3개. 같은 품사를 먼저 고른다.
+  function assignPickFormat(words) {
+    return words.map((w) => {
+      // 문장 첫 단어(Erosion 등)가 대문자라 티 나지 않게 보기는 모두 소문자로
+      const right = w.example.answer.toLowerCase();
+      const others = shuffle(words.filter((o) => o.example.answer.toLowerCase() !== right));
+      const same = others.filter((o) => o.pos && o.pos === w.pos);
+      const rest = others.filter((o) => !(o.pos && o.pos === w.pos));
+      const wrongs = [...same, ...rest].slice(0, 3).map((o) => o.example.answer.toLowerCase());
+      return { ...w, qtype: "pick", choices: [right, ...wrongs] };
+    });
+  }
+
   function renderQuestions(items) {
     const list = $("questionList");
     list.replaceChildren();
     items.forEach((w, i) => {
       const q = document.createElement("div");
       q.className = "q";
-      q.dataset.qtype = w.qtype === "choice" ? "choice" : "type";
+      q.dataset.qtype = w.qtype === "choice" || w.qtype === "pick" ? "choice" : "type";
       const top = document.createElement("div");
       top.className = "q-top";
       const num = document.createElement("div");
@@ -697,6 +710,16 @@
         en.className = "q-en";
         en.textContent = w.english;
         top.appendChild(en);
+      } else if (w.qtype === "pick") {
+        // 📝 예문 빈칸 고르기: 문장 속 빈칸에 알맞은 단어를 보기에서 고른다 (Wonders 1)
+        const [pre, post] = clozeParts(w.example.en, w.example.answer) || [w.example.en + " ", ""];
+        const box = document.createElement("div");
+        box.className = "q-cloze";
+        const sent = document.createElement("div");
+        sent.className = "q-sent";
+        sent.append(pre, Object.assign(document.createElement("span"), { className: "blank", textContent: "______" }), post);
+        box.append(sent);
+        top.appendChild(box);
       } else if (w.qtype === "cloze" && clozeParts(w.example.en, w.example.answer || w.english)) {
         // 📝 예문 빈칸: 문장 속 빈칸에 알맞은 영어 단어를 쓴다 (뜻은 힌트로)
         const [pre, post] = clozeParts(w.example.en, w.example.answer || w.english);
@@ -736,15 +759,15 @@
       const verdict = document.createElement("div");
       verdict.className = "verdict";
       q.appendChild(top);
-      if (w.qtype === "choice") {
+      if (w.qtype === "choice" || w.qtype === "pick") {
         const tag = document.createElement("div");
         tag.className = "q-tag";
-        tag.textContent = "영→한 고르기";
+        tag.textContent = w.qtype === "pick" ? "빈칸에 알맞은 단어 고르기" : "영→한 고르기";
         q.appendChild(tag);
         const box = document.createElement("div");
         box.className = "q-choices";
         box.setAttribute("role", "group");
-        box.setAttribute("aria-label", (i + 1) + "번 뜻 고르기");
+        box.setAttribute("aria-label", (i + 1) + (w.qtype === "pick" ? "번 단어 고르기" : "번 뜻 고르기"));
         shuffle(w.choices || []).forEach((opt) => {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -791,14 +814,15 @@
       q.classList.remove("ok", "bad");
       let ok = false;
       let given = "";
-      if (word.qtype === "choice") {
+      if (word.qtype === "choice" || word.qtype === "pick") {
+        const right = word.qtype === "pick" ? word.example.answer.toLowerCase() : word.korean;
         const buttons = [...q.querySelectorAll(".q-choice")];
         const selected = buttons.find((b) => b.classList.contains("selected"));
         given = selected ? (selected.dataset.value || "") : "";
-        ok = given === word.korean;
+        ok = given === right;
         buttons.forEach((b) => {
           b.disabled = true;
-          if (b.dataset.value === word.korean) b.classList.add("correct");
+          if (b.dataset.value === right) b.classList.add("correct");
         });
       } else {
         const input = q.querySelector("input.answer");
@@ -811,20 +835,23 @@
       q.classList.add(ok ? "ok" : "bad");
       if (ok) {
         correct += 1;
-        verdict.textContent = word.qtype === "choice"
+        verdict.textContent = word.qtype === "pick"
+          ? ("정답이에요!  " + word.example.answer + " (" + word.korean + ")")
+          : word.qtype === "choice"
           ? ("정답이에요!  " + word.korean)
           : ("정답이에요!  " + word.english);
       } else {
         verdict.replaceChildren();
         const prefix = document.createTextNode(
-          word.qtype === "choice"
+          word.qtype === "choice" || word.qtype === "pick"
             ? ((given ? ("고른 답: " + given + "  ·  ") : "고르지 않았어요.  ") + "정답: ")
             : ((given.trim() ? ("적은 답: " + given.trim() + "  ·  ") : "답을 적지 않았어요.  ") + "정답: ")
         );
         const ans = document.createElement("span");
         ans.className = "ans";
         const form = word.qtype === "cloze" && word.example && word.example.answer;
-        ans.textContent = word.qtype === "choice" ? word.korean
+        ans.textContent = word.qtype === "pick" ? word.example.answer + " (" + word.korean + ")"
+          : word.qtype === "choice" ? word.korean
           : form && form.toLowerCase() !== word.english.toLowerCase() ? form + " (" + word.english + ")" : word.english;
         verdict.appendChild(prefix);
         verdict.appendChild(ans);
@@ -1221,6 +1248,14 @@
       DATA.words = assignMixedFormat(pool, pool, name, status.day, part.label);
     }
 
+    const pick = DATA.format === "cloze_choice" && !DATA.review;
+    if (pick) {
+      DATA.words = assignPickFormat(DATA.words);
+      const hero = document.querySelector(".hero");
+      if (hero && !DATA.practice) hero.innerHTML = "문장을 읽고 빈칸에 알맞은 단어를 고르세요.<br>순서는 매번 섞여요.";
+      $("quizHelp").textContent = "문장을 읽고 빈칸에 들어갈 단어를 보기 4개 중에서 고르세요.";
+    }
+
     if (DATA.practice) {
       const hero = document.querySelector(".hero");
       if (hero) hero.textContent = "연습 결과는 전송되지 않아요. 크레딧도 없어요.";
@@ -1261,6 +1296,11 @@
 
     // 이미 본 회차를 다시 볼 때는 복습처럼 쓰기+고르기 혼합
     const mixed = !!DATA.review || !!(info && info.practiceOnly);
+    if (pick) {
+      $("startCount").textContent = "모두 " + DATA.words.length + "문제예요. 빈칸에 알맞은 단어 고르기예요. " + line;
+      $("btnStart").disabled = false;
+      return;
+    }
     if (mixed && !DATA.review) DATA.words = assignMixedFormat(DATA.words, DATA.words, name, day, DATA.shortLabel);
     setStartCopy(mixed, DATA.words.length, DATA.words.filter((w) => w.qtype === "choice").length, line);
     $("btnStart").disabled = false;
