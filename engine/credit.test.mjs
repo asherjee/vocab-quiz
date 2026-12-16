@@ -417,7 +417,7 @@ test("복습: 아직 안 푼 새 회차는 다음 날 복습에 안 나온다", 
   assert.equal(C.reviewRounds(config, "Joy", "2026-12-10", done).map((r) => r.slug).join(), "day36");
 });
 
-test("학원 시험: 생활에서 통과 5 / 만점 10, 보석 상자에 쌓임", () => {
+test("학원 시험: 생활에서 통과 5 / 1개 틀림 8 / 만점 10, 보석 상자에 쌓임", () => {
   const before = C.boxProgress([], "Joy").earned;
   const r = C.setLife([], config, { name: "Joy", day: DAY, today: DAY, values: { academy_test: "perfect", water: true } });
   assert.equal(r.ok, true);
@@ -426,6 +426,9 @@ test("학원 시험: 생활에서 통과 5 / 만점 10, 보석 상자에 쌓임"
   assert.equal(C.boxProgress(entries, "Joy").earned, before + 10); // 물은 상자에 안 쌓임
   const p = applyLife([], C.setLife([], config, { name: "Ian", day: DAY, today: DAY, values: { academy_test: "pass" } }));
   assert.equal(C.boxProgress(p, "Ian").earned, 5);
+  const n = applyLife([], C.setLife([], config, { name: "Ian", day: DAY, today: DAY, values: { academy_test: "near" } }));
+  assert.equal(C.balance(n, "Ian"), 8);
+  assert.equal(C.boxProgress(n, "Ian").earned, 8);
 });
 
 test("용돈 저금: 30% 저금 (현금 7:저금 3) + 아빠 50%, 3만원 목표, 통장 입금 리셋, 누적", () => {

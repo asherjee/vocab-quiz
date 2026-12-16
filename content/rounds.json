@@ -245,6 +245,11 @@
           "credits": 5
         },
         {
+          "value": "near",
+          "label": "1개 틀림",
+          "credits": 8
+        },
+        {
           "value": "perfect",
           "label": "만점",
           "credits": 10
