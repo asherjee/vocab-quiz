@@ -43,6 +43,14 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
 
 `--only word1,word2` 로 특정 단어만 다시 만들 수 있어요.
 
+## 원더스 단어 (사용자 결정 2026-12-16)
+
+이안이 원더스 단어는 어디에 나오든(새 시험·연습·오늘의 복습·도전 복습) **예문 빈칸에 단어 고르기(보기 4개) 70% + 한글 뜻 고르기(보기 4개) 30%** 로 낸다. 쓰기·듣고 쓰기는 없음.
+
+- 새 원더스 회차의 slug 는 `wonders` 로 시작한다(`wonders2` …). `build.py add` 가 `"format": "wonders"` 를 자동으로 넣고, 빠져 있으면 빌드가 멈춘다.
+- 모든 단어에 예문(`example: {en, ko, answer}`)과 품사(`part-of-speech`)가 필요하다.
+- 출제 코드: `web/app.js` 의 `wondersFormat`·`assignByRound`. 다른 회차 단어와 섞이면 원더스 단어에만 적용된다.
+
 ## 크레딧 규칙
 
 - 처음 보는 시험: 1차 점수 80%(내림) 이상이면 5 크레딧, 만점 +3, 하나만 틀리면 +2.

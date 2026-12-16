@@ -272,13 +272,15 @@ def build_all() -> list[Path]:
             items = quiz_items(data, label)
             counts[slug] = len(items)
             fmt = r.get("format") or ""
-            if fmt == "cloze_choice":
-                # 예문 빈칸 단어 고르기: 예문과 품사를 같이 넣는다 (시험에 아이콘은 여전히 없음)
+            if is_wonders(r) and fmt != "wonders":
+                raise SystemExit(f'{label}: 원더스 회차는 rounds.json 에 "format": "wonders" 가 있어야 해요')
+            if fmt == "wonders":
+                # 원더스(빈칸 고르기 70% + 뜻 고르기 30%, assets/app.js wondersFormat): 예문과 품사를 같이 넣는다 (시험에 아이콘은 여전히 없음)
                 rows = {(w.get("english") or "").strip(): w for w in data.get("words") or []}
                 for it in items:
                     w = rows.get(it["english"]) or {}
                     if not (w.get("example") or {}).get("en"):
-                        raise SystemExit(f"{label}: {it['english']} 예문이 없어요 (빈칸 고르기)")
+                        raise SystemExit(f"{label}: {it['english']} 예문이 없어요 (원더스 빈칸 고르기)")
                     it["example"] = w["example"]
                     it["pos"] = w.get("part-of-speech") or ""
             topic = r.get("topic") or r["heading"]
@@ -309,6 +311,11 @@ def build_all() -> list[Path]:
 
 # ---------- 새 회차 ----------
 
+def is_wonders(r: dict) -> bool:
+    """원더스 회차인지 (slug 가 wonders 로 시작). 원더스는 항상 format "wonders" 로 낸다 (사용자 결정 2026-12-16)."""
+    return r["slug"].lower().startswith("wonders")
+
+
 def seoul_today() -> str:
     return (datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d")
 
@@ -332,6 +339,8 @@ def add_round(args: argparse.Namespace) -> None:
         "slug": args.slug, "kid": args.kid, "heading": args.heading, "shortLabel": args.short_label,
         "topic": args.topic or args.heading, "released": args.released or seoul_today(),
     })
+    if is_wonders(cfg["rounds"][-1]):
+        cfg["rounds"][-1]["format"] = "wonders"
     save_config(cfg)
     print(f"추가: {args.kid} {args.short_label}")
 

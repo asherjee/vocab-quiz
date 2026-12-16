@@ -82,6 +82,36 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(set(cfg) - set(build.PUBLIC_FIELDS), set())
         self.assertNotIn("email", cfg)
 
+    def test_wonders_format_is_70_30(self):
+        # 원더스 단어는 신규·복습 모두 빈칸 고르기 70% + 뜻 고르기 30%, 다른 단어는 넘겨받은 형식 그대로
+        import json
+        html = (build.SITE / "quizzes" / "wonders1.html").read_text(encoding="utf-8")
+        self.assertIn('"format":"wonders"', html)
+        words = build.load_words("wonders1")["words"]
+        items = [{"english": w["english"], "korean": w["korean"], "round": "Wonders 1", "format": "wonders",
+                  "example": w["example"], "pos": w["part-of-speech"]} for w in words]
+        items.insert(3, {"english": "slope", "korean": "비탈", "round": "Unit 16"})
+        js = """
+        globalThis.window = { addEventListener() {} };
+        const { assignByRound } = await import(process.argv[1]);
+        const items = JSON.parse(process.argv[2]);
+        const go = () => assignByRound(items, items, "Ian", "2026-12-16", "오늘의 복습", (r) => r.map((w) => ({ ...w, qtype: "type" })));
+        console.log(JSON.stringify([go(), go()]));
+        """
+        r = subprocess.run(["node", "--input-type=module", "-e", js, (build.SITE / "assets" / "app.js").as_uri(),
+                            json.dumps(items)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        first, second = json.loads(r.stdout)
+        self.assertEqual(first, second)  # 하루 동안 같은 형식
+        kinds = [w["qtype"] for w in first]
+        self.assertEqual((kinds.count("pick"), kinds.count("choice"), kinds[3]), (18, 8, "type"))
+        for w in first:
+            if w["qtype"] == "type":
+                continue
+            right = w["example"]["answer"].lower() if w["qtype"] == "pick" else w["korean"]
+            self.assertEqual(len(set(w["choices"])), 4, w)
+            self.assertIn(right, w["choices"])
+
     def test_engine_tests_pass(self):
         r = subprocess.run(["node", "--test", *map(str, (ROOT / "engine").glob("*.test.mjs"))],
                            capture_output=True, text=True, cwd=ROOT)

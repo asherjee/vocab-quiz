@@ -429,7 +429,7 @@
 
   <script src="__ROOT__assets/gem.js"></script>
   <script type="module">
-  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today, challengeItems, assignListenFormat, clozeParts } from "__ROOT__assets/app.js";
+  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today, challengeItems, assignListenFormat, clozeParts, loadWords, assignByRound } from "__ROOT__assets/app.js";
   const DATA = __DATA__;
 
   const $ = (id) => document.getElementById(id);
@@ -679,19 +679,6 @@
     } catch (err) { /* 소리를 못 내는 기기 */ }
   }
 
-  // 예문 빈칸 고르기: 정답(문장 속 형태) + 같은 회차 다른 단어 3개. 같은 품사를 먼저 고른다.
-  function assignPickFormat(words) {
-    return words.map((w) => {
-      // 문장 첫 단어(Erosion 등)가 대문자라 티 나지 않게 보기는 모두 소문자로
-      const right = w.example.answer.toLowerCase();
-      const others = shuffle(words.filter((o) => o.example.answer.toLowerCase() !== right));
-      const same = others.filter((o) => o.pos && o.pos === w.pos);
-      const rest = others.filter((o) => !(o.pos && o.pos === w.pos));
-      const wrongs = [...same, ...rest].slice(0, 3).map((o) => o.example.answer.toLowerCase());
-      return { ...w, qtype: "pick", choices: [right, ...wrongs] };
-    });
-  }
-
   function renderQuestions(items) {
     const list = $("questionList");
     list.replaceChildren();
@@ -711,7 +698,7 @@
         en.textContent = w.english;
         top.appendChild(en);
       } else if (w.qtype === "pick") {
-        // 📝 예문 빈칸 고르기: 문장 속 빈칸에 알맞은 단어를 보기에서 고른다 (Wonders 1)
+        // 📝 예문 빈칸 고르기: 문장 속 빈칸에 알맞은 단어를 보기에서 고른다 (원더스)
         const [pre, post] = clozeParts(w.example.en, w.example.answer) || [w.example.en + " ", ""];
         const box = document.createElement("div");
         box.className = "q-cloze";
@@ -1208,6 +1195,15 @@
     $("btnStart").replaceWith(btn);
   }
 
+  // 원더스 문항 안내 (빈칸 고르기 + 뜻 고르기)
+  function setPickCopy() {
+    const hero = document.querySelector(".hero");
+    if (hero) hero.innerHTML = "문장의 빈칸에 알맞은 단어나 단어의 한글 뜻을 고르세요.<br>순서는 매번 섞여요.";
+    $("quizHelp").textContent = "문장이 나오면 빈칸에 들어갈 단어를, 영어 단어가 나오면 한글 뜻을 보기 4개 중에서 고르세요.";
+  }
+  const countType = (t) => DATA.words.filter((w) => w.qtype === t).length;
+  const pickCounts = () => "빈칸 고르기 " + countType("pick") + "개, 뜻 고르기 " + countType("choice") + "개";
+
   async function prepareQuiz() {
     $("btnStart").disabled = true;
     flushQueue();
@@ -1234,7 +1230,10 @@
       $("kicker").textContent = "💪 " + part.label;
       $("heading").textContent = part.label;
       document.title = part.label + " (" + name + ")";
-      DATA.words = assignListenFormat(await challengeItems(part), name, status.day, part.label);
+      const items = await challengeItems(part);
+      const full = Object.values(await loadWords([...new Set(part.words.map((w) => w.slug))])).flat();
+      DATA.words = assignByRound(items, full, name, status.day, part.label,
+        (rest) => assignListenFormat(rest, name, status.day, part.label));
     } else if (DATA.review) {
       part = status && status.review.find((p) => p.label === want);
       if (!part) {
@@ -1245,16 +1244,19 @@
       DATA.subjectLabel = part.label;
       $("kicker").textContent = part.label;
       const pool = await reviewItems(name, part, status.day);
-      DATA.words = assignMixedFormat(pool, pool, name, status.day, part.label);
+      const full = Object.values(await loadWords(part.rounds)).flat();
+      DATA.words = assignByRound(pool, full, name, status.day, part.label,
+        (rest) => assignMixedFormat(rest, pool, name, status.day, part.label));
     }
 
-    const pick = DATA.format === "cloze_choice" && !DATA.review;
-    if (pick) {
-      DATA.words = assignPickFormat(DATA.words);
-      const hero = document.querySelector(".hero");
-      if (hero && !DATA.practice) hero.innerHTML = "문장을 읽고 빈칸에 알맞은 단어를 고르세요.<br>순서는 매번 섞여요.";
-      $("quizHelp").textContent = "문장을 읽고 빈칸에 들어갈 단어를 보기 4개 중에서 고르세요.";
+    // 원더스 회차: 시험은 하루 동안 같은 형식, 연습은 열 때마다 새로 섞는다
+    if (DATA.format === "wonders" && !DATA.review) {
+      const words = DATA.words.map((w) => ({ ...w, format: "wonders" }));
+      DATA.words = assignByRound(words, words, name, DATA.practice ? String(Math.random()) : day, DATA.shortLabel, (rest) => rest);
     }
+    // 모든 단어가 원더스면(복습 포함) 쓰기 문제가 없으니 안내도 고르기로
+    const pick = DATA.words.length > 0 && countType("pick") > 0 && countType("pick") + countType("choice") === DATA.words.length;
+    if (pick) setPickCopy();
 
     if (DATA.practice) {
       const hero = document.querySelector(".hero");
@@ -1268,7 +1270,9 @@
 
     if (!status) {
       // 서버를 못 불러와도 시험은 볼 수 있다(결과는 대기열로 나중에 전송)
-      setStartCopy(false, DATA.words.length, 0, "크레딧 정보는 결과를 낸 뒤에 알려 줄게요.");
+      const later = "크레딧 정보는 결과를 낸 뒤에 알려 줄게요.";
+      if (pick) $("startCount").textContent = "모두 " + DATA.words.length + "문제예요. " + pickCounts() + "예요. " + later;
+      else setStartCopy(false, DATA.words.length, 0, later);
       $("btnStart").disabled = false;
       return;
     }
@@ -1281,13 +1285,15 @@
     else if (info && info.practiceOnly) line = "이미 본 시험이라 연습이에요. 크레딧은 없어요.";
     else line = "오늘은 크레딧 받는 시험을 이미 두 개 해서, 크레딧은 없어요.";
     if (DATA.review) line += " 하루 동안 같은 단어로 나와요.";
-    if (challenge) {
-      const nListen = DATA.words.filter((w) => w.qtype === "listen").length;
+    if (challenge && !pick) {
+      const nListen = countType("listen"), nPick = countType("pick"), nChoice = countType("choice");
       const hero = document.querySelector(".hero");
       if (hero) hero.innerHTML = "최근에 틀린 단어와 예전 회차 단어로 만든 도전 복습이에요.<br>📝 예문 빈칸과 🔊 듣고 쓰기 문제도 있어요.";
-      const nCloze = DATA.words.filter((w) => w.qtype === "cloze").length;
-      $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 📝 문제는 문장의 빈칸에 들어갈 단어를, 🔊 문제는 듣기 버튼을 눌러 들리는 단어를 쓰세요.";
-      $("startCount").textContent = "도전 복습은 " + DATA.words.length + "문제예요. 쓰기 " + (DATA.words.length - nListen - nCloze) + "개, " +
+      const nCloze = countType("cloze");
+      $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 📝 문제는 문장의 빈칸에 들어갈 단어를, 🔊 문제는 듣기 버튼을 눌러 들리는 단어를 쓰세요." +
+        (nPick + nChoice ? " 보기가 있는 문제는 알맞은 단어나 뜻을 고르세요." : "");
+      $("startCount").textContent = "도전 복습은 " + DATA.words.length + "문제예요. 쓰기 " + (DATA.words.length - nListen - nCloze - nPick - nChoice) + "개, " +
+        (nPick + nChoice ? pickCounts() + ", " : "") +
         (nCloze ? "예문 빈칸 " + nCloze + "개, " : "") + "듣고 쓰기 " + nListen + "개" +
         (part.fromWrong ? " (내가 틀렸던 단어 " + part.fromWrong + "개 포함)" : "") + ". " + line;
       $("btnStart").disabled = false;
@@ -1297,12 +1303,13 @@
     // 이미 본 회차를 다시 볼 때는 복습처럼 쓰기+고르기 혼합
     const mixed = !!DATA.review || !!(info && info.practiceOnly);
     if (pick) {
-      $("startCount").textContent = "모두 " + DATA.words.length + "문제예요. 빈칸에 알맞은 단어 고르기예요. " + line;
+      $("startCount").textContent = (DATA.review ? part.label + "은 " : "모두 ") + DATA.words.length + "문제예요. " + pickCounts() + "예요. " + line;
       $("btnStart").disabled = false;
       return;
     }
     if (mixed && !DATA.review) DATA.words = assignMixedFormat(DATA.words, DATA.words, name, day, DATA.shortLabel);
-    setStartCopy(mixed, DATA.words.length, DATA.words.filter((w) => w.qtype === "choice").length, line);
+    setStartCopy(mixed, DATA.words.length, countType("choice") + countType("pick"), line);
+    if (countType("pick")) $("quizHelp").textContent += " 빈칸이 있는 문장은 들어갈 단어를 고르세요.";
     $("btnStart").disabled = false;
   }
 

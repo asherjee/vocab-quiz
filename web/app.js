@@ -189,7 +189,12 @@ export async function loadWords(slugs) {
   await Promise.all(slugs.map(async (slug) => {
     const r = cfg.rounds.find((x) => x.slug === slug);
     const res = await fetch(new URL(`content/words/${slug}.json`, BASE), { cache: "no-cache" });
-    out[slug] = quizItems(await res.json(), r ? r.shortLabel : slug);
+    const data = await res.json();
+    out[slug] = quizItems(data, r ? r.shortLabel : slug);
+    if (r && r.format === "wonders") {
+      const pos = new Map((data.words || []).map((w) => [String(w.english || "").trim(), w["part-of-speech"] || ""]));
+      out[slug] = out[slug].map((w) => ({ ...w, format: "wonders", pos: pos.get(w.english) || "" }));
+    }
   }));
   return out;
 }
@@ -252,6 +257,34 @@ export function assignMixedFormat(items, pool, name, day, label) {
     if (choiceAt.has(i)) { item.qtype = "choice"; item.choices = makeChoices(item, pool, rnd); } else item.qtype = "type";
     return item;
   });
+}
+
+// 원더스 단어 형식 (2026-12-16 사용자 결정, 신규·연습·복습 공통): 예문 빈칸 4지선다 70% + 한글 뜻 고르기 30%.
+// 원더스가 아닌 단어는 null 로 두고, 부르는 쪽에서 다른 형식을 정한다. 보기는 같은 회차 전체(pool)에서 뽑는다.
+export const isWonders = (w) => !!w && w.format === "wonders" && !!(w.example && w.example.answer);
+function wondersFormat(items, pool, seed) {
+  const rnd = mulberry32(fnv1a32(`${seed}|wonders`));
+  const idx = shuffleInPlace(items.map((_, i) => i).filter((i) => isWonders(items[i])), rnd);
+  const meaningAt = new Set(idx.slice(0, Math.round(idx.length * 0.3)));
+  return items.map((w, i) => {
+    if (!isWonders(w)) return null;
+    if (meaningAt.has(i)) return { ...w, qtype: "choice", choices: makeChoices(w, pool, rnd) };
+    // 문장 첫 단어(Erosion 등)가 대문자라 티 나지 않게 보기는 모두 소문자로. 오답은 같은 품사를 먼저.
+    const right = w.example.answer.toLowerCase();
+    const others = shuffleInPlace(pool.filter((o) => isWonders(o) && o.round === w.round), rnd);
+    const ranked = [...others.filter((o) => o.pos === w.pos), ...others.filter((o) => o.pos !== w.pos)];
+    const words = [...new Set([right, ...ranked.map((o) => o.example.answer.toLowerCase())])];
+    return { ...w, qtype: "pick", choices: shuffleInPlace(words.slice(0, 4), rnd) };
+  });
+}
+
+// 단어마다 맞는 형식을 준다: 원더스는 wondersFormat, 나머지는 assignRest(나머지 단어). 순서는 그대로.
+export function assignByRound(items, pool, name, day, label, assignRest) {
+  const done = wondersFormat(items, pool, `${name}|${day}|${label}`);
+  const rest = items.filter((_, i) => !done[i]);
+  const filled = rest.length ? assignRest(rest) : [];
+  let k = 0;
+  return done.map((w) => w || filled[k++]);
 }
 
 // 도전 복습 단어: 서버가 정한 [{slug, english}] 순서대로 시험 항목을 만든다
