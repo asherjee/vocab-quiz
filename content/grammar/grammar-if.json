@@ -1,0 +1,439 @@
+{
+ "title": "가정법",
+ "source": "중학영문법 클리어 LEVEL 2 Chapter 12 (가정법.pdf)",
+ "steps": [
+  {
+   "tag": "1단계 · 큰 그림",
+   "title": "진짜 일어날 일 vs 상상",
+   "html": "\n  <p class=\"big\">if 문장은 두 종류예요.</p>\n  <div class=\"ex\"><div class=\"en\">If it <b class=\"v\">rains</b> tomorrow, we <b class=\"r\">will stay</b> home.</div>\n  <div class=\"ko\">내일 비가 오면 집에 있을 거야. → 진짜 일어날 수 있는 일 (조건문)</div></div>\n  <div class=\"ex\"><div class=\"en\">If I <b class=\"v\">were</b> a bird, I <b class=\"r\">could fly</b> to you.</div>\n  <div class=\"ko\">내가 새라면 너에게 날아갈 수 있을 텐데. → 일어날 수 없는 상상 (가정법)</div></div>\n  <div class=\"tip\">⭐ <b>가정법의 비밀:</b> 상상하는 문장은 <b>시제를 한 칸 과거로 밀어요.</b><br>\n  \"현실이 아니야\"라는 표시예요. 그래서 지금 이야기인데도 <b>과거형</b>(were, had, knew)을 써요.</div>",
+   "qs": [
+    {
+     "s": "If it ____ sunny tomorrow, we will go on a picnic.",
+     "o": [
+      "is",
+      "were"
+     ],
+     "a": 0,
+     "w": "내일 맑은 건 <b>진짜 일어날 수 있는 일</b>이에요. 그래서 그냥 현재형 is, 뒤에는 will. (조건문)"
+    },
+    {
+     "s": "If I ____ a fish, I could swim all day.",
+     "o": [
+      "am",
+      "were"
+     ],
+     "a": 1,
+     "w": "내가 물고기가 되는 건 <b>불가능한 상상</b>이에요. 상상은 한 칸 과거로 → were."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 가정법 과거",
+   "title": "지금 사실의 반대를 상상할 때",
+   "html": "\n  <p class=\"big\">'<b>지금</b> 그렇지 않은데, 그렇다면…' 하고 상상할 때 써요.</p>\n  <table><tr><th>if 부분</th><th>결과 부분</th></tr>\n  <tr><td>If + 주어 + <b class=\"v\">과거형</b> (be동사는 <b class=\"v\">were</b>)</td><td>주어 + <b class=\"r\">would / could / might + 동사원형</b></td></tr></table>\n  <div class=\"ex\"><div class=\"en\">If I <b class=\"v\">had</b> a dog, I <b class=\"r\">would walk</b> it every day.</div>\n  <div class=\"ko\">내가 개가 있다면 매일 산책시킬 텐데. → 사실: 지금 개가 <b>없다</b>.</div></div>\n  <div class=\"ex\"><div class=\"en\">If she <b class=\"v\">were</b> here, she <b class=\"r\">could help</b> us.</div>\n  <div class=\"ko\">그녀가 여기 있다면 우리를 도울 수 있을 텐데. → 사실: 지금 여기 <b>없다</b>.</div></div>\n  <div class=\"tip\">⚠️ 이름은 '과거'지만 뜻은 <b>지금(현재)</b>이에요.<br>\n  ⚠️ be동사는 I, he, she 상관없이 <b>were</b>. (If she was ✗ → If she were ✓)</div>",
+   "qs": [
+    {
+     "s": "If he ____ (know) the answer, he would tell you.",
+     "o": [
+      "knows",
+      "knew",
+      "had known"
+     ],
+     "a": 1,
+     "w": "뒤가 <b>would tell</b>(동사원형) → 지금 이야기 → 가정법 과거 → know의 과거형 <b>knew</b>."
+    },
+    {
+     "s": "If my mom ____ not busy, she would play with me.",
+     "o": [
+      "is",
+      "was",
+      "were"
+     ],
+     "a": 2,
+     "w": "가정법에서 be동사는 주어가 누구든 <b>were</b>."
+    },
+    {
+     "s": "\"If he were tall, he would be a basketball player.\" 진짜 사실은?",
+     "o": [
+      "그는 지금 키가 크다.",
+      "그는 지금 키가 크지 않다."
+     ],
+     "a": 1,
+     "w": "가정법은 <b>사실의 반대</b>를 상상해요. 'were tall'이라고 상상했으니 사실은 <b>키가 크지 않다</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · would / could / might",
+   "title": "결과 부분은 한국어 끝말로 고른다",
+   "html": "\n  <p class=\"big\">셋 다 '~텐데'지만 뜻이 조금씩 달라요. <b>한국어 끝말</b>을 보면 바로 골라져요.</p>\n  <table>\n  <tr><th>단어</th><th>원래 단어</th><th>한국어 끝말</th></tr>\n  <tr><td><b class=\"r\">would</b></td><td>will (~할 것이다)</td><td>~<b>할</b> 텐데</td></tr>\n  <tr><td><b class=\"r\">could</b></td><td>can (~할 수 있다)</td><td>~<b>할 수 있을</b> 텐데</td></tr>\n  <tr><td><b class=\"r\">might</b></td><td>may (~할지도 모른다)</td><td>~<b>할지도 모를</b> 텐데</td></tr></table>\n  <div class=\"ex\"><div class=\"en\">If I were rich, I <b class=\"r\">would buy</b> a house. <span class=\"ko\">살 텐데</span></div>\n  <div class=\"en\">If I were rich, I <b class=\"r\">could buy</b> a house. <span class=\"ko\">살 수 있을 텐데</span></div>\n  <div class=\"en\">If I were rich, I <b class=\"r\">might buy</b> a house. <span class=\"ko\">살지도 모를 텐데</span></div></div>\n  <div class=\"tip\">⭐ 외우기: <b>will→would, can→could, may→might</b>. 원래 뜻 그대로에 '텐데'만 붙어요.<br>\n  문제에 (will), (can), (may)가 주어지면 각각 would, could, might로 바꿔 쓰면 돼요.</div>",
+   "qs": [
+    {
+     "s": "우리에게 열쇠가 있다면, 그 문을 <u>열 수 있을 텐데</u>.<br>If we had the key, we ____ open the door.",
+     "o": [
+      "would",
+      "could",
+      "might"
+     ],
+     "a": 1,
+     "w": "'열 <b>수 있을</b> 텐데' → 할 수 있다 = can → <b>could</b>."
+    },
+    {
+     "s": "네가 부탁하면, 그가 도와<u>줄지도 모를 텐데</u>.<br>If you asked him, he ____ help you.",
+     "o": [
+      "would",
+      "could",
+      "might"
+     ],
+     "a": 2,
+     "w": "'~<b>할지도 모를</b> 텐데' → may → <b>might</b>."
+    },
+    {
+     "s": "내가 너라면, 일찍 <u>잘 텐데</u>.<br>If I were you, I ____ go to bed early.",
+     "o": [
+      "would",
+      "could",
+      "might"
+     ],
+     "a": 0,
+     "w": "그냥 '~할 텐데' → will → <b>would</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 가정법 과거완료",
+   "title": "이미 지나간 일을 반대로 상상할 때",
+   "html": "\n  <p class=\"big\">'<b>그때</b> 그랬다면…' — 이미 끝나서 바꿀 수 없는 <b>과거</b>를 상상해요.<br>시제를 한 칸 더 밀어서 <b>과거완료(had + p.p.)</b>를 써요.</p>\n  <table><tr><th>if 부분</th><th>결과 부분</th></tr>\n  <tr><td>If + 주어 + <b class=\"v\">had + p.p.</b></td><td>주어 + <b class=\"r\">would / could / might + have + p.p.</b></td></tr></table>\n  <div class=\"ex\"><div class=\"en\">If I <b class=\"v\">had studied</b> harder, I <b class=\"r\">would have passed</b> the test.</div>\n  <div class=\"ko\">(그때) 더 열심히 공부했다면 시험에 통과했을 텐데. → 사실: 공부 안 했고, 떨어졌다.</div></div>\n  <div class=\"ex\"><div class=\"en\">If you <b class=\"v\">had come</b> to the party, you <b class=\"r\">could have met</b> Mina.</div>\n  <div class=\"ko\">네가 파티에 왔다면 미나를 만날 수 있었을 텐데. → 사실: 안 왔고, 못 만났다.</div></div>\n  <div class=\"tip\">⭐ 한국어로 '~<b>했</b>다면, ~<b>했을</b> 텐데'처럼 <b>'했'</b>이 들어가면 과거완료예요.<br>\n  would/could/might 뒤에 <b>have + p.p.</b> 꼭 세 덩어리! (would have saw ✗ → would have <b>seen</b> ✓)</div>",
+   "qs": [
+    {
+     "s": "If you had been there, you ____ her.",
+     "o": [
+      "might see",
+      "might have seen",
+      "might saw"
+     ],
+     "a": 1,
+     "w": "앞이 <b>had been</b>(과거완료) → 뒤도 과거 이야기 → <b>might have + p.p.(seen)</b>."
+    },
+    {
+     "s": "If I ____ an umbrella yesterday, I wouldn't have gotten wet.",
+     "o": [
+      "had",
+      "had had",
+      "have had"
+     ],
+     "a": 1,
+     "w": "yesterday(과거) + 뒤가 wouldn't have gotten → if 부분은 <b>had + p.p.</b> have의 p.p.는 had라서 <b>had had</b>가 돼요. 이상해 보여도 맞아요!"
+    }
+   ]
+  },
+  {
+   "tag": "5단계 · 가장 중요한 구분",
+   "title": "지금 이야기? 지난 이야기?",
+   "html": "\n  <p class=\"big\">문제를 풀 때 <b>딱 한 가지</b>만 물어보세요: <b>\"이건 지금 상황이야, 이미 지난 일이야?\"</b></p>\n  <table>\n  <tr><th></th><th>가정법 과거</th><th>가정법 과거완료</th></tr>\n  <tr><td>언제 일?</td><td><b>지금</b> 사실의 반대</td><td><b>과거</b> 사실의 반대</td></tr>\n  <tr><td>if 부분</td><td>과거형 / were</td><td>had + p.p.</td></tr>\n  <tr><td>결과 부분</td><td>would + 동사원형</td><td>would + have + p.p.</td></tr>\n  <tr><td>한국어</td><td>~한다면, ~할 텐데</td><td>~<b>했</b>다면, ~<b>했을</b> 텐데</td></tr>\n  <tr><td>단서 단어</td><td>now, today, 지금</td><td>yesterday, last ~, ago, then</td></tr></table>\n  <div class=\"ex\"><div class=\"en\">If I <b class=\"v\">had</b> a camera, I <b class=\"r\">could take</b> pictures.</div><div class=\"ko\">(지금) 카메라가 있다면 사진을 찍을 수 있을 텐데.</div>\n  <div class=\"en\" style=\"margin-top:6px\">If I <b class=\"v\">had had</b> a camera, I <b class=\"r\">could have taken</b> pictures.</div><div class=\"ko\">(그때) 카메라가 있었다면 사진을 찍을 수 있었을 텐데.</div></div>\n  <div class=\"tip\">🚩 <b>함정:</b> \"할머니가 <b>살아 계신다면</b>, 기뻐하실 텐데.\" → 지금 이야기!<br>\n  If my grandmother <b>were</b> alive, she <b>would be</b> happy. (had alive ✗)</div>",
+   "qs": [
+    {
+     "s": "할머니가 살아 계신다면, 그 소식을 듣고 기뻐하실 텐데.<br>If my grandmother ____ alive, she would be happy to hear the news.",
+     "o": [
+      "had",
+      "were",
+      "had been"
+     ],
+     "a": 1,
+     "w": "'계신<b>다면</b>, 기뻐하실 텐데' → <b>지금</b> 이야기 → be동사 가정법 과거 <b>were</b>. 'had'는 be동사 대신 쓸 수 없어요."
+    },
+    {
+     "s": "If I ____ a doctor, I would help children in poor countries.",
+     "o": [
+      "were",
+      "had been"
+     ],
+     "a": 0,
+     "w": "뒤가 <b>would help</b>(동사원형) → 지금 이야기 → <b>were</b>."
+    },
+    {
+     "s": "If he had seen her, he ____ hello to her.",
+     "o": [
+      "would say",
+      "would have said"
+     ],
+     "a": 1,
+     "w": "앞이 <b>had seen</b> → 지난 일 → 뒤도 <b>would have + p.p.(said)</b>."
+    },
+    {
+     "s": "If I ____ time last weekend, I could have gone to the movies.",
+     "o": [
+      "had",
+      "had had"
+     ],
+     "a": 1,
+     "w": "last weekend + could have gone → 지난 일 → <b>had + p.p.</b> → had <b>had</b>."
+    }
+   ]
+  },
+  {
+   "tag": "6단계 · p.p. 점검",
+   "title": "과거완료는 p.p.를 알아야 쓴다",
+   "html": "\n  <p class=\"big\">had ___ / would have ___ 자리에는 꼭 <b>p.p.(과거분사)</b>가 들어가요. 불규칙 동사를 조심!</p>\n  <table>\n  <tr><th>원형</th><th>과거</th><th>p.p.</th></tr>\n  <tr><td>lose</td><td>lost</td><td><b>lost</b> (losed ✗)</td></tr>\n  <tr><td>get</td><td>got</td><td><b>got / gotten</b></td></tr>\n  <tr><td>see</td><td>saw</td><td><b>seen</b></td></tr>\n  <tr><td>go</td><td>went</td><td><b>gone</b></td></tr>\n  <tr><td>take</td><td>took</td><td><b>taken</b></td></tr>\n  <tr><td>tell</td><td>told</td><td><b>told</b></td></tr>\n  <tr><td>know</td><td>knew</td><td><b>known</b></td></tr>\n  <tr><td>be</td><td>was/were</td><td><b>been</b></td></tr></table>\n  <div class=\"tip\">⭐ 부정은 had 바로 뒤에 not: <b>hadn't lost</b> (잃어버리지 않았다면)</div>",
+   "qs": [
+    {
+     "s": "내가 지갑을 잃어버리지 않았다면, 햄버거를 샀을 텐데. 빈칸에 쓰세요.<br>If I <u>&nbsp;hadn't&nbsp;</u> ____ my wallet, I would have gotten a hamburger.",
+     "type": [
+      "lost"
+     ],
+     "w": "lose의 p.p.는 <b>lost</b>. losed라는 단어는 없어요."
+    },
+    {
+     "s": "If we had left earlier, we would have ____ the bus.",
+     "o": [
+      "took",
+      "taken",
+      "take"
+     ],
+     "a": 1,
+     "w": "would have 뒤는 p.p. → take-took-<b>taken</b>."
+    }
+   ]
+  },
+  {
+   "tag": "7단계 · 직설법으로 바꾸기",
+   "title": "가정법 ↔ 진짜 사실",
+   "html": "\n  <p class=\"big\">가정법은 '사실의 반대'니까, 진짜 사실로 바꾸려면 <b>두 가지를 뒤집어요.</b></p>\n  <p>① <b>긍정 ↔ 부정</b> 뒤집기 &nbsp; ② <b>시제 한 칸 앞으로</b> (과거→현재, 과거완료→과거)</p>\n  <div class=\"ex\"><div class=\"en\">If I <b>weren't</b> sick, I <b>could go</b> to school.</div>\n  <div class=\"en\">→ As I <b>am</b> sick, I <b>can't go</b> to school.</div><div class=\"ko\">가정법 과거 → 현재 사실</div></div>\n  <div class=\"ex\"><div class=\"en\">If you <b>had helped</b> me, I <b>wouldn't have failed</b>.</div>\n  <div class=\"en\">→ As you <b>didn't help</b> me, I <b>failed</b>.</div><div class=\"ko\">가정법 과거완료 → 과거 사실</div></div>\n  <div class=\"tip\">거꾸로(사실 → 가정법)도 똑같이: 부정↔긍정 뒤집고, 시제는 한 칸 뒤로.</div>",
+   "qs": [
+    {
+     "s": "If I had time, I could help you.<br>→ As I ____ time, I can't help you.",
+     "o": [
+      "have",
+      "don't have",
+      "didn't have"
+     ],
+     "a": 1,
+     "w": "had(긍정) → <b>부정</b>으로, 과거 → <b>현재</b>로 → <b>don't have</b>."
+    },
+    {
+     "s": "As it is cold, we can't go swimming.<br>→ If it ____ cold, we could go swimming.",
+     "o": [
+      "were",
+      "weren't",
+      "hadn't been"
+     ],
+     "a": 1,
+     "w": "is(긍정, 현재) → 부정 + 한 칸 과거 → <b>weren't</b>."
+    },
+    {
+     "s": "As the bus didn't arrive on time, he was late.<br>→ If the bus ____ on time, he wouldn't have been late.",
+     "o": [
+      "arrived",
+      "had arrived",
+      "hadn't arrived"
+     ],
+     "a": 1,
+     "w": "didn't arrive(부정, 과거) → <b>긍정</b> + 한 칸 과거(과거완료) → <b>had arrived</b>."
+    }
+   ]
+  },
+  {
+   "tag": "8단계 · I wish / as if",
+   "title": "같은 규칙, 다른 모양",
+   "html": "\n  <p class=\"big\">I wish(~라면 좋을 텐데), as if(마치 ~인 것처럼)도 <b>똑같은 시제 규칙</b>이에요.</p>\n  <table>\n  <tr><th></th><th>지금 일 → 과거형</th><th>지난 일 → had + p.p.</th></tr>\n  <tr><td>I wish</td><td>I wish I <b>were</b> taller.<br><span class=\"ko\">(지금) 키가 크면 좋을 텐데</span></td><td>I wish I <b>had slept</b> well.<br><span class=\"ko\">(어젯밤) 잘 잤다면 좋을 텐데</span></td></tr>\n  <tr><td>as if</td><td>He talks as if he <b>knew</b> it.<br><span class=\"ko\">마치 (지금) 아는 것처럼</span></td><td>He talks as if he <b>had read</b> it.<br><span class=\"ko\">마치 (전에) 읽었던 것처럼</span></td></tr></table>\n  <div class=\"tip\">⭐ 힌트 문장을 꼭 보세요: <b>now</b>가 있으면 과거형, <b>yesterday / before</b>가 있으면 had + p.p.</div>",
+   "qs": [
+    {
+     "s": "I wish I ____ a cell phone. I can't send text messages now.",
+     "o": [
+      "had",
+      "had had"
+     ],
+     "a": 0,
+     "w": "<b>now</b> 문자를 못 보냄 → 지금 일 → 과거형 <b>had</b>."
+    },
+    {
+     "s": "I wish it ____ sunny yesterday.",
+     "o": [
+      "were",
+      "had been"
+     ],
+     "a": 1,
+     "w": "<b>yesterday</b> → 지난 일 → <b>had been</b>."
+    },
+    {
+     "s": "Lucy acts as if she ____ me before.",
+     "o": [
+      "didn't meet",
+      "hadn't met"
+     ],
+     "a": 1,
+     "w": "<b>before</b>(전에) 만난 적 없는 것처럼 → 지난 일 → <b>hadn't met</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "If I ____ you, I would stop playing games.",
+   "o": [
+    "am",
+    "were",
+    "had been"
+   ],
+   "a": 1,
+   "w": "would stop(동사원형) → 지금 → <b>were</b>.",
+   "id": "Q1 were"
+  },
+  {
+   "s": "If it ____ tomorrow, we'll have lunch inside.",
+   "o": [
+    "rains",
+    "rained",
+    "had rained"
+   ],
+   "a": 0,
+   "w": "내일 비 오는 건 진짜 가능한 일 + we'll → 조건문 → 현재형 <b>rains</b>.",
+   "id": "Q2 rains"
+  },
+  {
+   "s": "If I lived in Korea, I ____ visit Gyeongju.",
+   "o": [
+    "can",
+    "could",
+    "could have"
+   ],
+   "a": 1,
+   "w": "lived(과거형) → 가정법 과거 → can의 과거 <b>could</b> + 동사원형.",
+   "id": "Q3 could"
+  },
+  {
+   "s": "그가 바쁘지 않다면, 우리와 함께 갈 수 있을 텐데.<br>If he weren't busy, he ____ with us.",
+   "o": [
+    "would go",
+    "could go",
+    "could have gone"
+   ],
+   "a": 1,
+   "w": "'갈 <b>수 있을</b> 텐데' + 지금 → <b>could go</b>.",
+   "id": "Q4 could go"
+  },
+  {
+   "s": "그 소식이 사실이라면, 사람들이 화낼지도 모를 텐데.<br>If the news were true, people ____ upset.",
+   "o": [
+    "would get",
+    "might get",
+    "might have gotten"
+   ],
+   "a": 1,
+   "w": "'화낼<b>지도 모를</b> 텐데' → may → <b>might get</b>.",
+   "id": "Q5 might get"
+  },
+  {
+   "s": "If you had gotten up earlier, you ____ the sunrise.",
+   "o": [
+    "could see",
+    "could have seen",
+    "can see"
+   ],
+   "a": 1,
+   "w": "had gotten up(과거완료) → <b>could have seen</b>.",
+   "id": "Q6 could have seen"
+  },
+  {
+   "s": "눈이 많이 왔다면, 우리는 눈사람을 만들 수 있었을 텐데.<br>If it ____ a lot, we could have made a snowman.",
+   "o": [
+    "snowed",
+    "had snowed",
+    "has snowed"
+   ],
+   "a": 1,
+   "w": "'왔<b>다면</b>'(지난 일) → <b>had snowed</b>.",
+   "id": "Q7 had snowed"
+  },
+  {
+   "s": "내가 용감하다면, 그에게 도전할 텐데.<br>If I were brave, I ____ him.",
+   "type": [
+    "would challenge"
+   ],
+   "w": "지금 + '할 텐데' → <b>would + 동사원형</b> → would challenge.",
+   "id": "Q8 would challenge"
+  },
+  {
+   "s": "네가 나를 도와주지 않았다면, 나는 시험에 떨어졌을 텐데.<br>If you hadn't helped me, I ____ the test.",
+   "type": [
+    "would have failed"
+   ],
+   "w": "지난 일 + '했을 텐데' → <b>would have + p.p.</b> → would have failed.",
+   "id": "Q9 would have failed"
+  },
+  {
+   "s": "If I had taken a taxi, I would have arrived on time.<br>진짜 사실은?",
+   "o": [
+    "나는 택시를 탔고, 제시간에 도착했다.",
+    "나는 택시를 안 탔고, 제시간에 도착하지 못했다."
+   ],
+   "a": 1,
+   "w": "가정법 과거완료 = <b>과거 사실의 반대</b>. 그래서 사실은 안 탔고, 늦었다.",
+   "id": "Q10 사실 고르기"
+  },
+  {
+   "s": "If he visited us, we would be happy.<br>→ As he ____ us, we aren't happy.",
+   "o": [
+    "doesn't visit",
+    "didn't visit",
+    "visits"
+   ],
+   "a": 0,
+   "w": "visited(긍정, 가정법 과거) → 부정 + 현재 → <b>doesn't visit</b>.",
+   "id": "Q11 doesn't visit"
+  },
+  {
+   "s": "As you told a lie, I couldn't trust you.<br>→ If you ____ a lie, I could have trusted you.",
+   "o": [
+    "didn't tell",
+    "hadn't told",
+    "weren't told"
+   ],
+   "a": 1,
+   "w": "told(긍정, 과거) → 부정 + 과거완료 → <b>hadn't told</b>.",
+   "id": "Q12 hadn't told"
+  },
+  {
+   "s": "My aunt treats me as if I ____ her son.",
+   "o": [
+    "am",
+    "were",
+    "had been"
+   ],
+   "a": 1,
+   "w": "지금 아들처럼 대해 준다 → 지금 일 → <b>were</b>.",
+   "id": "Q13 were"
+  },
+  {
+   "s": "그녀가 내 비밀을 친구들에게 말하지 않았다면 좋을 텐데.<br>I wish she ____ my secret to my friends.",
+   "o": [
+    "didn't tell",
+    "hadn't told",
+    "wouldn't tell"
+   ],
+   "a": 1,
+   "w": "'말하지 않<b>았</b>다면'(이미 말함) → <b>hadn't told</b>.",
+   "id": "Q14 hadn't told"
+  },
+  {
+   "s": "그는 마치 모든 답을 아는 것처럼 말한다.<br>He talks as if he ____ all the answers.",
+   "type": [
+    "knew"
+   ],
+   "w": "지금 아는 것처럼 → 과거형 <b>knew</b>.",
+   "id": "Q15 knew"
+  },
+  {
+   "s": "If I had had a camera, I ____ pictures.",
+   "o": [
+    "could take",
+    "could have taken",
+    "could took"
+   ],
+   "a": 1,
+   "w": "had had(과거완료) → <b>could have taken</b>.",
+   "id": "Q16 could have taken"
+  }
+ ],
+ "summary": "📌 한 줄 정리<br>지금 반대 → <b>If + 과거형(were), would/could/might + 동사원형</b><br>과거 반대 → <b>If + had p.p., would/could/might + have p.p.</b><br>~할 텐데 would · ~할 수 있을 텐데 could · ~할지도 모를 텐데 might"
+}

@@ -233,7 +233,9 @@ function retakeFirst(config, entries, name, label, day) {
   const [s, t] = String(first.first_score || "").split("/").map(Number);
   if (!(t > 0) || s >= t) return null;
   if (config) {
-    const all = kidRounds(config, name);
+    // 다음 회차가 나와 있으면 기회 없음 (단어는 단어 회차끼리, 문법은 문법끼리 본다)
+    const me = kidRounds(config, name).find((r) => r.shortLabel === label);
+    const all = kidRounds(config, name).filter((r) => isGrammar(r) === isGrammar(me));
     const i = all.findIndex((r) => r.shortLabel === label);
     if (i >= 0 && all.slice(i + 1).some((r) => r.released != null && r.released <= day)) return null;
   }
@@ -260,6 +262,12 @@ export function retakeInfo(entries, name, label, day, config) {
 // 회차의 released(YYYY-MM-DD 또는 null=예전부터) 기준. 오늘 새로 나온 회차는 복습에서 빼고 그 앞 회차를 쓴다.
 export function kidRounds(config, name) {
   return (config.rounds || []).filter((r) => r.kid === name);
+}
+
+// 문법 회차(kind "grammar")는 신규 시험으로만 보고, 오늘의 복습·도전 복습에는 넣지 않는다 (2026-12-17).
+export const isGrammar = (r) => !!r && r.kind === "grammar";
+export function vocabRounds(config, name) {
+  return kidRounds(config, name).filter((r) => !isGrammar(r));
 }
 
 // 회차 공개 시각 (YYYY-MM-DD HH:MM). 공개일 + 회차 release_time, 없으면 아이 release_time, 없으면 00:00.
@@ -290,7 +298,7 @@ export function reviewRounds(config, name, day, entries) {
   const kid = (config.kids || []).find((k) => k.name === name) || {};
   const rv = kid.review || {};
   if (Array.isArray(rv.plan) && rv.plan.length === 7) {
-    const pool = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(config, entries, name, r, day));
+    const pool = vocabRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(config, entries, name, r, day));
     if (!pool.length) return [];
     const t = Date.parse(`${day}T00:00:00Z`);
     const kind = rv.plan[new Date(t).getUTCDay()];
@@ -303,7 +311,7 @@ export function reviewRounds(config, name, day, entries) {
     return [pool[pool.length - 1]];
   }
   const count = rv.count || 2;
-  const recent = kidRounds(config, name).filter((r) => r.released == null || r.released <= day);
+  const recent = vocabRounds(config, name).filter((r) => r.released == null || r.released <= day);
   const latest = recent[recent.length - 1];
   const releasedToday = !!latest && latest.released === day;
   const pool = releasedToday ? recent.slice(0, -1) : recent;
@@ -314,7 +322,7 @@ export function reviewRounds(config, name, day, entries) {
 // "old" 요일에 고를 회차: 예전 회차(최근 keep 개 제외, 최근 oldWindow 개 안) 중
 // 계획상 가장 오래전에 복습한 것 (같으면 더 예전 회차). 28일 전부터 계획을 되짚어 계산한다.
 function oldPick(config, name, rv, day, entries) {
-  const all = kidRounds(config, name);
+  const all = vocabRounds(config, name);
   const last = {};
   const t0 = Date.parse(`${day}T00:00:00Z`);
   for (let k = 28; k >= 0; k--) {
@@ -354,7 +362,7 @@ function seededShuffle(arr, key) {
 
 export function challengePart(config, entries, name, day, wordsBySlug) {
   const size = RULES.challengeSize;
-  let rounds = kidRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(config, entries, name, r, day));
+  let rounds = vocabRounds(config, name).filter((r) => (r.released == null || r.released < day) && reviewable(config, entries, name, r, day));
   if (!rounds.length) return null;
   // kid.challenge.rounds === "previous": 오늘의 복습(A) 바로 앞 회차 하나만 쓴다 (Ian: 복습 15 → 도전 14).
   const kid = (config.kids || []).find((k) => k.name === name) || {};

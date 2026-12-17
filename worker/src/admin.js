@@ -59,7 +59,7 @@ async function state(env) {
   const { day } = C.seoulParts();
   return {
     day,
-    rounds: CONFIG.rounds.map((r) => ({ slug: r.slug, kid: r.kid, label: r.shortLabel, released: r.released })),
+    rounds: CONFIG.rounds.map((r) => ({ slug: r.slug, kid: r.kid, label: r.shortLabel, released: r.released, grammar: C.isGrammar(r) })),
     kids: CONFIG.kids.map((k) => ({
       ...C.kidStatus(entries, CONFIG, k.name, day),
       reward: (CONFIG.boxes && CONFIG.boxes.rewards && CONFIG.boxes.rewards[k.name]) || null,
@@ -111,7 +111,7 @@ async function action(body, email, env) {
           add: [C.marker("reopen", { ...stamp, round: C.normalizeRound(body.round) })] };
       case "review_override": {
         const parts = Array.isArray(body.parts) ? body.parts.filter((p) => Array.isArray(p) && p.length) : [];
-        const slugs = new Set(C.kidRounds(CONFIG, name).map((r) => r.slug));
+        const slugs = new Set(C.vocabRounds(CONFIG, name).map((r) => r.slug));
         if (!parts.length || parts.some((p) => p.some((s) => !slugs.has(s)))) return { ok: false, reason: "복습 회차를 확인해 주세요.", add: [] };
         return { ok: true, reason: "오늘의 복습을 지정했어요.", add: [C.marker("review_override", { ...stamp, parts })] };
       }

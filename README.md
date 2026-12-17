@@ -51,6 +51,14 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
 - 모든 단어에 예문(`example: {en, ko, answer}`)과 품사(`part-of-speech`)가 필요하다.
 - 출제 코드: `web/app.js` 의 `wondersFormat`·`assignByRound`. 다른 회차 단어와 섞이면 원더스 단어에만 적용된다.
 
+## 문법 회차 (2026-12-17)
+
+`content/rounds.json` 에 `"kind": "grammar"` 로 넣고 내용은 `content/grammar/<slug>.json`(steps: 설명+확인 문제, final: 실전 문제, 각 실전 문제 `id`)에 둔다. 페이지는 `web/grammar.html` → `quizzes/<slug>.html`.
+
+- 설명 단계 확인 문제는 점수에 안 들어가고, 실전 문제를 처음 다 풀면 신규 시험으로 제출(80%, 5/7/8, 하루 한도·다음 날 두 번째 기회 같음). 틀린 문제는 실전 문제 `id` 로 기록된다.
+- 오늘의 복습·도전 복습·관리 페이지 복습 지정에는 나오지 않는다(`vocabRounds`).
+- 첫 회차: Joy 가정법(grammar-if, 중학영문법 클리어 LEVEL 2 Ch.12, 12/18 공개).
+
 ## 크레딧 규칙
 
 - 처음 보는 시험: 1차 점수 80%(내림) 이상이면 5 크레딧, 만점 +3, 하나만 틀리면 +2.

@@ -239,7 +239,7 @@ function useBox(k, kind = "game", amt = 0) {
 function kidCard(k) {
   const rounds = S.rounds.filter((r) => r.kid === k.name);
   const opts = rounds.map((r) => `<option value="${esc(r.label)}">${esc(r.label)}</option>`).join("");
-  const slugOpts = rounds.map((r) => `<label><input type="checkbox" value="${esc(r.slug)}"> ${esc(r.label)}</label>`).join(" ");
+  const slugOpts = rounds.filter((r) => !r.grammar).map((r) => `<label><input type="checkbox" value="${esc(r.slug)}"> ${esc(r.label)}</label>`).join(" ");
   const tags = Object.entries(k.rounds).map(([label, r]) =>
     `<span class="${r.canEarn ? "yes" : r.submittedToday ? "" : "no"}">${esc(label)} · ${r.submittedToday ? "오늘 제출" : r.canEarn ? "크레딧 가능" : r.practiceOnly ? "연습" : "한도"}</span>`).join("");
   const review = k.review.map((p) => `<span class="${p.canEarn ? "yes" : ""}">${esc(p.label)}: ${esc(p.rounds.join(", "))}${p.submittedToday ? " · 제출" : ""}</span>`).join("") || '<span class="no">복습 없음</span>';

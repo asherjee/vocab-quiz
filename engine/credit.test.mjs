@@ -571,3 +571,21 @@ test("Ian: 오늘의 복습은 시험 본 최신 Unit, 도전 복습은 그 앞 
   ch = C.challengePart(config, entries, "Ian", next, bySlug);
   assert.ok(ch.words.every((w) => w.slug === "unit15"));
 });
+
+test("문법 회차(가정법): 신규 시험 보상, 오늘의 복습·도전 복습에는 안 나옴", () => {
+  // 12/18 가정법 13/16(80%=12 이상) → 신규 5. 하루 한도 슬롯 하나 사용
+  let r = rec([], { round: "가정법", firstScore: 13, total: 16, day: "2026-12-18", time: "20:00" });
+  assert.equal(r.result.kind, "new");
+  assert.equal(r.result.totalAwarded, 5);
+  assert.deepEqual(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-18"), ["가정법"]);
+  // 다음 날: 두 번째 기회는 있고, 복습·도전 복습 회차에는 가정법이 없다
+  const day = "2026-12-19";
+  assert.equal(C.retakeInfo(r.entries, "Joy", "가정법", day, config).firstScore, 13);
+  for (let d = 19; d <= 31; d++) {
+    const dd = `2026-12-${d}`;
+    assert.ok(C.reviewRounds(config, "Joy", dd, r.entries).every((x) => x.kind !== "grammar"), dd);
+  }
+  const words = Object.fromEntries(config.rounds.map((x) => [x.slug, [{ english: "w-" + x.slug }]]));
+  const ch = C.challengePart(config, r.entries, "Joy", day, words);
+  assert.ok(!ch.rounds.includes("grammar-if"));
+});

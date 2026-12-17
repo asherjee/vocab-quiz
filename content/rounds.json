@@ -112,6 +112,16 @@
       "released": "2026-12-16"
     },
     {
+      "slug": "grammar-if",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 가정법",
+      "shortLabel": "가정법",
+      "topic": "가정법 (과거·과거완료·I wish·as if)",
+      "released": "2026-12-18",
+      "release_time": "00:00"
+    },
+    {
       "slug": "day39",
       "kid": "Joy",
       "heading": "DAY 39 Knowledge & Study",

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>__TITLE__</title>
+<style>
+  :root { --navy:#1E3A5F; --gold:#C99438; --gold-soft:#E8C882; --paper:#FFFEFB; --ink:#1A2332; --muted:#5B6775;
+          --line:#D0D7E2; --card:#F3F6FA; --ok:#14643C; --ok-bg:#E7F6EE; --bad:#B42318; --bad-bg:#FDECEC; --blue-bg:#EAF1FB; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+         background:#E8EEF4; color:var(--ink); line-height:1.55; }
+  header { background:var(--navy); color:#fff; padding:16px 20px 14px; border-bottom:5px solid var(--gold); }
+  header .k { color:var(--gold-soft); font-size:.85rem; font-weight:700; }
+  header h1 { margin:2px 0 0; font-size:1.5rem; }
+  .bar { height:8px; background:#cfd8e3; border-radius:4px; margin:10px 0 0; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--gold); transition:width .3s; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 14px 60px; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px 18px;
+          margin-top:18px; box-shadow:0 8px 28px rgba(20,40,68,.08); }
+  .step { display:none; } .step.on { display:block; }
+  h2 { margin:0 0 6px; font-size:1.3rem; color:var(--navy); }
+  .tag { display:inline-block; font-size:.78rem; font-weight:700; color:var(--navy); background:var(--blue-bg);
+         border-radius:999px; padding:2px 10px; margin-bottom:8px; }
+  p { margin:8px 0; }
+  .big { font-size:1.08rem; }
+  .ex { background:var(--card); border-left:4px solid var(--gold); border-radius:8px; padding:10px 12px; margin:10px 0; }
+  .ex .en { font-weight:600; } .ex .ko { color:var(--muted); font-size:.93rem; }
+  b.v { color:#9A3412; } b.r { color:#1D4ED8; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--card); }
+  .tip { background:#FFF7E6; border:1px solid var(--gold-soft); border-radius:10px; padding:10px 12px; margin:12px 0; }
+  .q { border-top:1px dashed var(--line); margin-top:16px; padding-top:14px; }
+  .q .qt { font-weight:700; }
+  .q .qs { font-size:1.06rem; margin:6px 0 8px; }
+  .opts { display:grid; gap:8px; }
+  .opt { text-align:left; font:inherit; font-size:1rem; padding:11px 13px; border:2px solid var(--line); border-radius:12px;
+         background:#fff; cursor:pointer; color:var(--ink); }
+  .opt:hover:not(:disabled) { border-color:var(--navy); }
+  .opt.right { border-color:var(--ok); background:var(--ok-bg); font-weight:700; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-bg); }
+  .opt:disabled { cursor:default; }
+  .typ { display:flex; gap:8px; } .typ input { flex:1; font:inherit; font-size:1.05rem; padding:10px 12px; border:2px solid var(--line); border-radius:12px; }
+  .typ button { font:inherit; padding:0 16px; border:0; border-radius:12px; background:var(--navy); color:#fff; font-weight:700; }
+  .why { display:none; margin-top:10px; border-radius:10px; padding:10px 12px; font-size:.97rem; }
+  .why.ok { display:block; background:var(--ok-bg); } .why.no { display:block; background:var(--bad-bg); }
+  .why .h { font-weight:800; }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .btn { font:inherit; font-weight:800; font-size:1.02rem; padding:12px 18px; border-radius:12px; border:0; cursor:pointer; }
+  .btn.next { background:var(--navy); color:#fff; flex:1; } .btn.prev { background:var(--card); color:var(--navy); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .need { color:var(--muted); font-size:.88rem; text-align:center; margin-top:8px; }
+  .score { font-size:2.2rem; font-weight:900; color:var(--navy); text-align:center; margin:10px 0; }
+  ul.miss { padding-left:18px; } ul.miss li { margin:6px 0; }
+  .mode { margin-top:14px; border-radius:12px; padding:10px 12px; font-size:.95rem; background:var(--blue-bg); }
+  .credit { margin:12px 0; border-radius:12px; padding:12px; background:var(--card); text-align:center; }
+  .credit.ok { background:var(--ok-bg); } .credit.bad { background:var(--bad-bg); }
+  .credit .big { font-size:1.5rem; font-weight:900; color:var(--ok); }
+  .home { display:block; text-align:center; margin-top:14px; color:var(--navy); font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="k" id="kicker"></div>
+  <h1 id="heading"></h1>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<main class="wrap"><div class="mode" id="mode">불러오는 중…</div><div id="app"></div>
+<a class="home" href="../__KIDSLUG__/">← 처음 화면으로</a></main>
+
+<script type="module">
+// 문법 배우며 풀기: 단계별 설명 + 확인 문제(점수 없음) → 실전 문제(처음 한 번만 신규 시험으로 제출, 크레딧).
+// 내용은 content/grammar/<slug>.json (build.py 가 DATA 로 넣음). 실전 문제 id 가 서버 검증용 "단어" 목록이다.
+import { getStatus, submitResult, sendMail, flushQueue, flushMail, passLine, nowStamp } from "../assets/app.js";
+
+const DATA = __DATA__;
+const STEPS = DATA.steps, FINAL = DATA.final;
+const $ = (id) => document.getElementById(id);
+document.getElementById("kicker").textContent = DATA.kid + " · 문법";
+document.getElementById("heading").textContent = DATA.heading;
+
+const app = $("app"), bar = $("bar");
+const total = STEPS.length + 2;
+const wrongLog = [];
+let at = 0;
+// official: 실전 결과를 제출하는 시험 / 아니면 연습(제출 없음)
+const st = { official: false, sent: false, credit: "" };
+
+const norm = (s) => String(s || "").trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").replace(/[.!?]$/, "");
+const newSessionId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+  : "s-" + Date.now().toString(16) + "-" + Math.random().toString(16).slice(2);
+
+function question(q, i, onDone, log) {
+  const box = document.createElement("div");
+  box.className = "q";
+  box.innerHTML = `<div class="qt">문제 ${i + 1}</div><div class="qs">${q.s}</div>`;
+  const why = document.createElement("div");
+  why.className = "why";
+  const finish = (ok, given) => {
+    why.className = "why " + (ok ? "ok" : "no");
+    const right = q.type ? q.type[0] : q.o[q.a];
+    why.innerHTML = `<span class="h">${ok ? "⭕ 맞았어요!" : "❌ 아쉬워요. 정답: " + right}</span><br>${q.w}`;
+    if (!ok && log) log.push({ id: q.id, s: q.s, given, right, w: q.w });
+    onDone(ok);
+  };
+  if (q.type) {
+    const row = document.createElement("div");
+    row.className = "typ";
+    row.innerHTML = `<input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" lang="en" placeholder="영어로 쓰기"><button type="button">확인</button>`;
+    const [inp, btn] = row.children;
+    const go = () => {
+      if (!inp.value.trim() || inp.readOnly) return;
+      inp.readOnly = true; btn.disabled = true;
+      finish(q.type.some((t) => norm(t) === norm(inp.value)), inp.value.trim());
+    };
+    btn.onclick = go;
+    inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
+    box.append(row);
+  } else {
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    q.o.forEach((t, k) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = t;
+      b.onclick = () => {
+        [...opts.children].forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add("right"); });
+        if (k !== q.a) b.classList.add("wrong");
+        finish(k === q.a, t);
+      };
+      opts.append(b);
+    });
+    box.append(opts);
+  }
+  box.append(why);
+  return box;
+}
+
+function nav(card, canNext, label, onNext) {
+  const n = document.createElement("div");
+  n.className = "nav";
+  const prev = Object.assign(document.createElement("button"), { className: "btn prev", textContent: "← 이전" });
+  prev.disabled = at === 0;
+  prev.onclick = () => show(at - 1);
+  const next = Object.assign(document.createElement("button"), { className: "btn next", textContent: label });
+  next.disabled = !canNext;
+  next.onclick = onNext;
+  n.append(prev, next);
+  card.append(n);
+  return next;
+}
+
+// 실전 1회차 결과 제출 (서버 크레딧 + 보호자 메일)
+async function submit(score) {
+  if (!st.official || st.sent) return;
+  st.sent = true;
+  st.credit = '<div class="credit">크레딧 확인 중…</div>';
+  const wrong = wrongLog.map((m) => m.id);
+  const when = nowStamp();
+  const payload = {
+    event: "first", round: DATA.label, name: DATA.kid, date: when,
+    first_score: String(score), total: String(FINAL.length),
+    wrong_words_first: wrong.length ? wrong.join(", ") : "없음", attempts: "1", finished_at: when,
+    session_id: newSessionId(),
+  };
+  sendMail({
+    subject: `[단어시험] ${DATA.label} ${DATA.kid} 1차 ${score}/${FINAL.length}`,
+    round: DATA.label, name: DATA.kid, date: when, first_score: `${score}/${FINAL.length}`, total: String(FINAL.length),
+    wrong_words_first: payload.wrong_words_first, attempts: "1", finished_at: when, session_id: payload.session_id,
+    result_line: `${DATA.label} | ${when} | ${DATA.kid} | 1차 ${score}/${FINAL.length} | 틀린 문제: ${payload.wrong_words_first}`,
+  });
+  const body = await submitResult(payload);
+  let html;
+  if (body.queued) html = '<div class="credit">크레딧 반영 대기 중 ⏳ 인터넷이 연결되면 자동으로 다시 보내요.</div>';
+  else if (!body.ok) html = `<div class="credit bad">크레딧 기록이 안 됐어요. 아빠께 결과를 알려 주세요. (${String(body.error || "")})</div>`;
+  else {
+    const r = body.result || {}, s = body.status || {};
+    const bal = `지금 잔액 <b>${Number(s.balance ?? r.balance ?? 0).toLocaleString("ko-KR")}</b> 크레딧 · 오늘 +${Number(s.today ?? r.today ?? 0)}`;
+    html = r.totalAwarded > 0
+      ? `<div class="credit ok"><span class="big">+${r.totalAwarded} 크레딧!</span><br>${r.reason || ""}<br>${bal}</div>`
+      : `<div class="credit">${r.reason || "이번에는 크레딧이 없어요."}<br>${bal}</div>`;
+    if (r.totalAwarded > 0 && Array.isArray(r.milestonesReached) && r.milestonesReached.length && typeof window.gemCelebrate === "function") {
+      try { window.gemCelebrate(DATA.kid, r.milestonesReached[r.milestonesReached.length - 1]); } catch (err) {}
+    }
+  }
+  st.credit = html;
+  const box = $("creditBox");
+  if (box) box.innerHTML = html;
+  st.official = false;
+  setMode("제출했어요. 이제부터는 연습이에요(기록·크레딧 없음).");
+}
+
+function setMode(text) { $("mode").textContent = text; }
+
+function show(k) {
+  at = k;
+  bar.style.width = Math.round((k / (total - 1)) * 100) + "%";
+  app.replaceChildren();
+  const card = document.createElement("section");
+  card.className = "card";
+  app.append(card);
+  window.scrollTo(0, 0);
+
+  if (k < STEPS.length) {
+    const s = STEPS[k];
+    card.innerHTML = `<span class="tag">${s.tag}</span><h2>${s.title}</h2>${s.html}
+      <h3 style="margin:22px 0 0;color:var(--navy)">✏️ 바로 풀어 보기 <small style="color:var(--muted);font-weight:500">(점수에 안 들어가요)</small></h3>`;
+    let done = 0;
+    s.qs.forEach((q, i) => card.append(question(q, i, () => {
+      done += 1;
+      if (done === s.qs.length) { btn.disabled = false; need.remove(); }
+    })));
+    const btn = nav(card, false, k === STEPS.length - 1 ? "실전 문제로 →" : "다음 →", () => show(k + 1));
+    const need = Object.assign(document.createElement("div"), { className: "need", textContent: "문제를 모두 풀면 다음으로 갈 수 있어요." });
+    card.append(need);
+    return;
+  }
+
+  if (k === STEPS.length) {
+    wrongLog.length = 0;
+    const official = st.official;
+    card.innerHTML = `<span class="tag">실전 문제${official ? " · 시험" : " · 연습"}</span><h2>섞어서 ${FINAL.length}문제</h2>
+      <p>이제 다 섞여 나와요. 풀 때마다 <b>"지금 이야기? 지난 이야기?"</b>부터 생각하세요. 답을 고르면 바로 해설이 나와요.</p>
+      ${official ? `<div class="tip">📮 <b>이번이 시험이에요.</b> 처음 고른 답으로 채점되고, 다 풀면 결과가 자동으로 제출돼요. ${passLine(FINAL.length, "new")}</div>` : ""}`;
+    let done = 0, right = 0;
+    FINAL.forEach((q, i) => card.append(question(q, i, (ok) => {
+      done += 1; if (ok) right += 1;
+      if (done === FINAL.length) { btn.disabled = false; if (official) submit(right); }
+    }, wrongLog)));
+    const btn = nav(card, false, "결과 보기 →", () => show(k + 1));
+    return;
+  }
+
+  const right = FINAL.length - wrongLog.length;
+  card.innerHTML = `<span class="tag">결과</span><h2>실전 결과</h2>
+    <div class="score">${right} / ${FINAL.length}</div>
+    <div id="creditBox">${st.credit}</div>
+    <p style="text-align:center">${wrongLog.length === 0 ? "🎉 전부 맞혔어요! 가정법 완성!" : "틀린 문제를 해설과 함께 다시 보세요."}</p>
+    ${wrongLog.length ? `<ul class="miss">${wrongLog.map((m) => `<li>${m.s}<br>고른 답: ${m.given} → <b>정답: ${m.right}</b><br><span style="color:var(--muted)">${m.w}</span></li>`).join("")}</ul>` : ""}
+    ${DATA.summary ? `<div class="tip">${DATA.summary}</div>` : ""}`;
+  nav(card, true, "실전 다시 풀기 (연습)", () => show(STEPS.length));
+}
+
+// 시작: 서버 상태로 시험/연습을 정한다 (연습 링크 ?practice=1 이면 항상 연습)
+async function start() {
+  flushQueue(); flushMail();
+  show(0);
+  if (new URLSearchParams(location.search).get("practice")) { setMode("연습이에요. 결과는 기록되지 않고 크레딧도 없어요."); return; }
+  let status = null;
+  try { status = await getStatus(DATA.kidSlug); } catch (err) { status = null; }
+  const info = status && status.rounds[DATA.label];
+  if (!status) { st.official = true; setMode("설명을 읽고 문제를 풀어 보세요. 마지막 실전 문제가 시험이에요. (크레딧은 제출 뒤에 알려 줘요)"); return; }
+  if (!info) { setMode("아직 공개 전이라 연습만 할 수 있어요."); return; }
+  if (info.submittedToday) { setMode("오늘은 이미 제출했어요. 연습으로 다시 풀 수 있어요(크레딧 없음)."); return; }
+  if (info.retake) { st.official = true; setMode(`🔁 두 번째 기회예요! 1차 ${info.firstScore}보다 잘 보면 더 높은 점수로 크레딧을 줘요. 마지막 실전 문제가 시험이에요.`); return; }
+  if (info.practiceOnly) { setMode("이미 본 시험이라 연습이에요. 크레딧은 없어요."); return; }
+  st.official = true;
+  setMode(info.canEarn
+    ? "설명을 읽고 바로 풀어 보세요. 마지막 실전 문제가 시험이에요(신규 시험 크레딧)."
+    : "오늘은 크레딧 받는 시험을 이미 두 개 해서, 실전 결과는 기록만 되고 크레딧은 없어요.");
+}
+start();
+</script>
+<script src="../assets/gem.js"></script>
+</body>
+</html>

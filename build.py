@@ -165,6 +165,18 @@ def release_at(kid: dict, r: dict) -> str:
 def render_kid(kid: dict, rounds: list[dict], counts: dict[str, int]) -> str:
     cards = []
     for r in reversed(rounds):  # 최근 회차가 위로
+        if r.get("kind") == "grammar":
+            cards.append(
+                f'''      <div class="card" data-round="{r["shortLabel"]}" data-released="{release_at(kid, r)}" hidden>
+        <div class="label">{r["shortLabel"]}</div>
+        <h2>📘 {r.get("topic") or r["heading"]}</h2>
+        <div class="meta">문법 · 설명 보며 풀기 + 실전 {counts[r["slug"]]}문제</div>
+        <div class="actions">
+          <a class="go practice" href="../quizzes/{r["slug"]}.html?practice=1">연습하기</a>
+          <a class="go test" href="../quizzes/{r["slug"]}.html">배우며 풀기</a>
+        </div>
+      </div>''')
+            continue
         cards.append(
             f'''      <div class="card" data-round="{r["shortLabel"]}" data-released="{release_at(kid, r)}" hidden>
         <div class="label">{r["shortLabel"]}</div>
@@ -268,6 +280,15 @@ def build_all() -> list[Path]:
         all_study: list[dict] = []
         for r in rounds:
             slug, label = r["slug"], r["shortLabel"]
+            if r.get("kind") == "grammar":
+                # 문법 배우며 풀기: 설명 + 확인 문제 + 실전(신규 시험으로 제출). 복습·외우기 없음.
+                g = json.loads((CONTENT / "grammar" / f"{slug}.json").read_text(encoding="utf-8"))
+                counts[slug] = len(g["final"])
+                data = {"kid": kid["name"], "kidSlug": kid["slug"], "label": label, "heading": r["heading"],
+                        "steps": g["steps"], "final": g["final"], "summary": g.get("summary", "")}
+                out(f"quizzes/{slug}.html", fill(template("grammar.html"), {
+                    "TITLE": f'{r["heading"]} ({kid["name"]})', "KIDSLUG": kid["slug"], "DATA": dumps(data)}))
+                continue
             data = load_words(slug)
             items = quiz_items(data, label)
             counts[slug] = len(items)

@@ -6,6 +6,12 @@ const root = new URL("../../content/", import.meta.url);
 const config = JSON.parse(readFileSync(new URL("rounds.json", root), "utf8"));
 const words = {};
 for (const r of config.rounds) {
+  if (r.kind === "grammar") {
+    // 문법 회차: 실전 문제 id 가 "단어" (제출 검증·틀린 문제 기록용)
+    const g = JSON.parse(readFileSync(new URL(`grammar/${r.slug}.json`, root), "utf8"));
+    words[r.slug] = g.final.map((q) => ({ english: q.id }));
+    continue;
+  }
   const data = JSON.parse(readFileSync(new URL(`words/${r.slug}.json`, root), "utf8"));
   // 검증·복습 계산에 필요한 필드만
   words[r.slug] = (data.words || []).map((w) => ({ english: w.english }));
