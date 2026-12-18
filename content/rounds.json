@@ -347,6 +347,16 @@
       "credits": 1
     },
     {
+      "id": "errand_mom",
+      "label": "엄마 심부름",
+      "kind": "choice",
+      "options": [
+        {"value": "1", "label": "1번", "credits": 1},
+        {"value": "2", "label": "2번", "credits": 2},
+        {"value": "3", "label": "3번", "credits": 3}
+      ]
+    },
+    {
       "id": "laundry",
       "label": "10시까지 빨래 정리",
       "kind": "choice",
