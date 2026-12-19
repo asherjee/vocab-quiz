@@ -94,31 +94,8 @@ export async function handleSubmit(request, env) {
     invalid ? "invalid" : out.error ? "error" : out.result.duplicate ? "duplicate" : "ok").catch(() => {});
   if (invalid) return json({ ok: false, error: "invalid" }, 422);
   if (out.error) return json({ ok: false, error: out.error }, 503);
-  // 복습을 통과했으면 가족 목표(모두 이번 주 복습 5일) 확인
-  if (out.result.kind === "review" && out.result.awarded > 0) {
-    const got = await giveFamilyBonus(env).catch(() => []);
-    const kid = out.status.name;
-    if (got.includes(kid)) {
-      out.result.familyBonus = C.RULES.familyBonus;
-      out.result.reason += ` 🎉 가족 목표 달성! +${C.RULES.familyBonus}`;
-      const now = C.seoulParts();
-      out.status = C.kidStatus((await loadKid(env.DB, kid)).entries, CONFIG, kid, now.day, now.time);
-    }
-  }
+  // 가족 목표 보너스(모두 이번 주 복습 5일 → 각자 +5)는 2026-12-19 부모 결정으로 중단. 이미 받은 기록은 그대로.
   return json({ ok: true, result: out.result, status: out.status });
-}
-
-// 가족 목표 보너스: 조건이 되면 아직 못 받은 아이마다 한 번씩 (아이별 장부에서 다시 확인해 중복 방지)
-async function giveFamilyBonus(env) {
-  const { day, time } = C.seoulParts();
-  const due = C.familyBonusDue(await loadAll(env.DB), CONFIG, day);
-  const given = [];
-  for (const name of due) {
-    await withKid(env.DB, name, async (entries) =>
-      C.hasFamilyBonus(entries, name, C.weekStart(day)) ? { add: [] } : { add: [C.familyBonusEntry(name, day, time)] });
-    given.push(name);
-  }
-  return given;
 }
 
 export async function handleDashboard(env) {

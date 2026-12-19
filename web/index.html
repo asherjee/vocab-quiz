@@ -141,13 +141,12 @@ __CARDS__
     // 가족 목표
     const fam = $("family");
     fam.hidden = false;
-    fam.innerHTML = '<h2>🏠 가족 목표</h2><div class="sub">이번 주 모두 오늘의 복습 ' + d.need + '일 → 모두 +' + d.family.bonus + ' 크레딧</div>' +
+    fam.innerHTML = '<h2>🏠 이번 주 오늘의 복습</h2><div class="sub">각자 ' + d.need + '일 통과하면 +5 크레딧</div>' +
       '<div class="bars">' + d.kids.map((k) => {
         const n = Math.min(k.reviewDays.length, d.need);
         return '<div class="bar"><span>' + esc(k.name) + '</span><div class="track"><i style="width:' + (n / d.need * 100) + '%"></i></div><span>' + n + '/' + d.need + '</span></div>';
       }).join("") + '</div>' +
-      (d.family.done ? '<div class="done">🎉 이번 주 가족 목표 달성! 모두 +' + d.family.bonus + '</div>'
-        : '<div class="sub" style="margin-top:8px">서로 "오늘 복습했어?" 하고 챙겨 주세요 💪</div>');
+      '<div class="sub" style="margin-top:8px">서로 "오늘 복습했어?" 하고 챙겨 주세요 💪</div>';
     // 아이 카드
     for (const k of d.kids) {
       const card = document.querySelector('[data-kid="' + k.slug + '"] .dash');
