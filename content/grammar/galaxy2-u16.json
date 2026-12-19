@@ -1,0 +1,868 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 16",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 16: How many/How much, Whose/What/Which",
+ "concepts": {
+  "howmany": "How many + 여러 개(셀 수 있는 것)",
+  "howmuch": "How much + 셀 수 없는 것(양)",
+  "price": "How much = 얼마예요? (가격)",
+  "verb": "How many/much 질문의 is·are·do·does",
+  "whose": "Whose = 누구의 것? (Who's 와 구별)",
+  "what": "What + 명사 (고를 게 많을 때)",
+  "which": "Which + 명사 (몇 개 중에서 고를 때)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"몇 개? 얼마나? 얼마예요? 누구 거? 무엇? 어느 것?\"</b> 중 무엇을 묻는지 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 피자 만들기",
+   "title": "몇 개? 얼마나?",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍕 핍과 모모가 피자를 만들어요</div><div class=\"panel\"><div class=\"pic\">🍅🍅🍅</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">How <b class=\"v\">many</b> tomatoes do we need?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Three tomatoes!</span></div></div><div class=\"panel\"><div class=\"pic\">🧀</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">How <b class=\"v\">much</b> cheese do we need?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">A lot!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 토마토는 many, 치즈는 much. 왜 다를까?</span></summary><div>토마토는 <b>하나, 둘, 셋</b> 셀 수 있어요. 치즈는 덩어리라 <b>몇 개라고 세기 어려워요</b>.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>셀 수 있는 것(tomatoes, pets, people) → <b>How many</b><br>셀 수 없는 것(cheese, water, milk, money) → <b>How much</b></div>",
+   "qs": [
+    {
+     "s": "How ____ pets do you have?",
+     "o": [
+      "many",
+      "much"
+     ],
+     "a": 0,
+     "w": "pets(반려동물들)는 하나, 둘 셀 수 있어요 → <b>How many</b>."
+    },
+    {
+     "s": "How ____ water is there?",
+     "o": [
+      "many",
+      "much"
+     ],
+     "a": 1,
+     "w": "water(물)는 셀 수 없어요 → <b>How much</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 가게 놀이",
+   "title": "얼마예요?",
+   "html": "<div class=\"comic\"><div class=\"scene\">🛍️ 곰 아저씨 가게에 갔어요</div><div class=\"panel\"><div class=\"pic\">🧢</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">How much <b class=\"r\">is</b> this hat?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">It's $5.</span></div></div><div class=\"panel\"><div class=\"pic\">👕👕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">How much <b class=\"r\">are</b> these T-shirts?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">They're $10.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 모자는 is, 티셔츠는 are. 왜 다를까?</span></summary><div>모자는 <b>하나</b>, 티셔츠는 <b>여러 개</b>예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>값을 물을 때도 <b>How much</b>!<br>하나면 How much <b>is</b> ~? · 여러 개면 How much <b>are</b> ~?<br>그냥 몇 개인지 물을 때도 같아요: How many chairs <b>are</b> there? · How many pets <b>do</b> you have?</div>",
+   "qs": [
+    {
+     "s": "How much ____ these T-shirts?",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 1,
+     "w": "T-shirts는 여러 개 → <b>are</b>."
+    },
+    {
+     "s": "How much ____ this hat?",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 0,
+     "w": "hat은 하나 → <b>is</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 분실물 찾기",
+   "title": "누구 거야?",
+   "html": "<div class=\"comic\"><div class=\"scene\">👓 모모가 안경을 주웠어요</div><div class=\"panel\"><div class=\"pic\">👓</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Whose</b> glasses are these?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">They're mine! Thanks!</span></div></div><div class=\"panel\"><div class=\"pic\">🧒</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"r\">Who's</b> that boy?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">That's Ryan. He's my friend.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Whose 와 Who's, 소리는 같은데 뭐가 다를까?</span></summary><div>Whose 질문에는 \"<b>내 거야</b>(mine)\"라고 대답했어요. Who's 질문에는 \"<b>라이언이야</b>\"라고 대답했어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>Whose</b> = 누구의 거야? (주인 찾기) → It's mine. / It's Jenny's.<br><b>Who's</b> = Who is = 누구야?</div>",
+   "qs": [
+    {
+     "s": "____ glasses are these?",
+     "o": [
+      "Who's",
+      "Whose"
+     ],
+     "a": 1,
+     "w": "안경의 <b>주인</b>을 묻는 말 → <b>Whose</b>."
+    },
+    {
+     "s": "A: Whose is that? B: ____",
+     "o": [
+      "It's Jenny's.",
+      "It's Jenny."
+     ],
+     "a": 0,
+     "w": "누구 <b>거</b>냐고 물었으니 Jenny<b>'s</b> (제니 거)."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 아이스크림 가게",
+   "title": "무엇? 어느 것?",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍦 곰 아저씨 아이스크림 가게</div><div class=\"panel\"><div class=\"pic\">🍓🍫🍋🍦🍪</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">What</b> flavor do you want?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Strawberry, please!</span></div></div><div class=\"panel\"><div class=\"pic\">🍦 / 🍦🍦</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"r\">Which</b> size do you want, small or big?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Big, please!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! What 과 Which, 언제 다를까?</span></summary><div>맛은 <b>아주 많아서</b> What. 크기는 <b>small or big 둘 중에서</b> 골라서 Which.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>고를 게 많거나 정해져 있지 않으면 → <b>What</b> (What time? What color? What kind?)<br>\"A or B\"처럼 몇 개 중에서 고르면 → <b>Which</b></div>",
+   "qs": [
+    {
+     "s": "____ time is it?",
+     "o": [
+      "What",
+      "Which"
+     ],
+     "a": 0,
+     "w": "몇 시인지 그냥 묻는 말 → <b>What</b> time."
+    },
+    {
+     "s": "____ color do you want, blue or yellow?",
+     "o": [
+      "What",
+      "Which"
+     ],
+     "a": 1,
+     "w": "blue or yellow 둘 중에서 → <b>Which</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "How many bedrooms ____",
+   "o": [
+    "are there?",
+    "do you eat?",
+    "coffee did he drink?"
+   ],
+   "a": 0,
+   "w": "bedrooms(방들) 몇 개 → How many bedrooms <b>are there?</b>",
+   "id": "16-C1 bedrooms",
+   "c": "howmany"
+  },
+  {
+   "s": "How much ____",
+   "o": [
+    "pages do I have to read?",
+    "coffee did he drink?",
+    "bedrooms are there?"
+   ],
+   "a": 1,
+   "w": "coffee는 셀 수 없어요 → How much <b>coffee did he drink?</b>",
+   "id": "16-C2 coffee",
+   "c": "howmuch"
+  },
+  {
+   "s": "How many ____",
+   "o": [
+    "pages do I have to read?",
+    "coffee did he drink?",
+    "meat do you eat?"
+   ],
+   "a": 0,
+   "w": "pages(쪽들)는 셀 수 있어요 → How many <b>pages do I have to read?</b>",
+   "id": "16-C3 pages",
+   "c": "howmany"
+  },
+  {
+   "s": "How much meat ____",
+   "o": [
+    "do you eat?",
+    "are there?",
+    "pages do I have to read?"
+   ],
+   "a": 0,
+   "w": "meat(고기)는 셀 수 없어요 → How much meat <b>do you eat?</b>",
+   "id": "16-C4 meat",
+   "c": "howmuch"
+  },
+  {
+   "s": "How ____ people will you invite?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "people(사람들)은 셀 수 있어요 → How <b>many</b> people.",
+   "id": "16-C5 people",
+   "c": "howmany"
+  },
+  {
+   "s": "How many ____ did they catch?",
+   "o": [
+    "fish",
+    "fishes"
+   ],
+   "a": 0,
+   "w": "fish는 여러 마리여도 <b>fish</b> 그대로예요.",
+   "id": "16-D1 fish",
+   "c": "howmany"
+  },
+  {
+   "s": "How much ____ a box of pencils?",
+   "o": [
+    "does",
+    "is"
+   ],
+   "a": 1,
+   "w": "값을 물을 때: How much <b>is</b> + 물건 하나?",
+   "id": "16-D2 is",
+   "c": "price"
+  },
+  {
+   "s": "How ____ legs does a spider have?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 1,
+   "w": "legs(다리들)는 셀 수 있어요 → How <b>many</b>.",
+   "id": "16-D3 legs",
+   "c": "howmany"
+  },
+  {
+   "s": "How ____ are these bags?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "가방 <b>값</b>을 묻는 말 → How <b>much</b> are these bags?",
+   "id": "16-D4 bags",
+   "c": "price"
+  },
+  {
+   "s": "How ____ is a candy bar?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "사탕 <b>값</b>을 묻는 말 → How <b>much</b> is a candy bar?",
+   "id": "16-D5 candy",
+   "c": "price"
+  },
+  {
+   "s": "How many chairs ____ there?",
+   "o": [
+    "do",
+    "are"
+   ],
+   "a": 1,
+   "w": "There are chairs → How many chairs <b>are</b> there?",
+   "id": "16-D6 are",
+   "c": "verb"
+  },
+  {
+   "s": "What color is their car? → ____",
+   "o": [
+    "It's gray.",
+    "They're Angela's.",
+    "At 7:15."
+   ],
+   "a": 0,
+   "w": "무슨 <b>색</b>이냐고 물었어요 → It's gray.",
+   "id": "16-A1 color",
+   "c": "what"
+  },
+  {
+   "s": "Whose are these? → ____",
+   "o": [
+    "Strawberry.",
+    "They're Angela's.",
+    "The right one."
+   ],
+   "a": 1,
+   "w": "누구 <b>거</b>냐고 물었어요 → They're Angela's.",
+   "id": "16-A2 whose",
+   "c": "whose"
+  },
+  {
+   "s": "What time will she get home? → ____",
+   "o": [
+    "At 7:15.",
+    "It's yours.",
+    "It's gray."
+   ],
+   "a": 0,
+   "w": "<b>몇 시</b>냐고 물었어요 → At 7:15.",
+   "id": "16-A3 time",
+   "c": "what"
+  },
+  {
+   "s": "What kind of ice cream do you want? → ____",
+   "o": [
+    "The right one.",
+    "Strawberry.",
+    "They're Angela's."
+   ],
+   "a": 1,
+   "w": "무슨 <b>종류</b>냐고 물었어요 → Strawberry.",
+   "id": "16-A4 kind",
+   "c": "what"
+  },
+  {
+   "s": "Whose lunch is this? → ____",
+   "o": [
+    "It's yours.",
+    "At 7:15.",
+    "Strawberry."
+   ],
+   "a": 0,
+   "w": "누구 <b>거</b>냐고 물었어요 → It's yours.",
+   "id": "16-A5 lunch",
+   "c": "whose"
+  },
+  {
+   "s": "Which hand did you hurt? → ____",
+   "o": [
+    "It's gray.",
+    "It's yours.",
+    "The right one."
+   ],
+   "a": 2,
+   "w": "두 손 중 <b>어느 쪽</b>? → The right one.",
+   "id": "16-A6 hand",
+   "c": "which"
+  },
+  {
+   "s": "____ computer is this?",
+   "o": [
+    "Who's",
+    "Whose"
+   ],
+   "a": 1,
+   "w": "컴퓨터의 <b>주인</b>을 묻는 말 → <b>Whose</b>.",
+   "id": "16-B1 whose",
+   "c": "whose"
+  },
+  {
+   "s": "____ time do you get up?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 0,
+   "w": "몇 시인지 그냥 묻는 말 → <b>What</b> time.",
+   "id": "16-B2 what time",
+   "c": "what"
+  },
+  {
+   "s": "____ kinds of movies do you like?",
+   "o": [
+    "Whose",
+    "What"
+   ],
+   "a": 1,
+   "w": "무슨 <b>종류</b>의 영화? → <b>What</b> kinds.",
+   "id": "16-B3 what kinds",
+   "c": "what"
+  },
+  {
+   "s": "____ parents are the oldest?",
+   "o": [
+    "Whose",
+    "What"
+   ],
+   "a": 0,
+   "w": "<b>누구의</b> 부모님이 가장 나이가 많아? → <b>Whose</b>.",
+   "id": "16-B4 whose parents",
+   "c": "whose"
+  },
+  {
+   "s": "____ job should I have in the future?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 0,
+   "w": "고를 직업이 정해져 있지 않아요(아주 많음) → <b>What</b>.",
+   "id": "16-B5 what job",
+   "c": "what"
+  },
+  {
+   "s": "____ team will win, the Lions or the Bears?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 1,
+   "w": "Lions or Bears 둘 중에서 → <b>Which</b>.",
+   "id": "16-B6 which team",
+   "c": "which"
+  }
+ ],
+ "bank": [
+  {
+   "s": "How ____ apples are in the box?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "apples(사과들)는 셀 수 있어요 → How <b>many</b>.",
+   "id": "16-r01",
+   "c": "howmany"
+  },
+  {
+   "s": "How ____ brothers do you have?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 1,
+   "w": "brothers(형제들)는 셀 수 있어요 → How <b>many</b>.",
+   "id": "16-r02",
+   "c": "howmany"
+  },
+  {
+   "s": "How many ____ are in your class?",
+   "o": [
+    "student",
+    "students"
+   ],
+   "a": 1,
+   "w": "How many 뒤에는 여러 개 → <b>students</b>.",
+   "id": "16-r03",
+   "c": "howmany"
+  },
+  {
+   "s": "How ____ books did you read?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "books(책들)는 셀 수 있어요 → How <b>many</b>.",
+   "id": "16-r04",
+   "c": "howmany"
+  },
+  {
+   "s": "How ____ eggs do we need?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 1,
+   "w": "eggs(달걀들)는 셀 수 있어요 → How <b>many</b>.",
+   "id": "16-r05",
+   "c": "howmany"
+  },
+  {
+   "s": "How ____ cats does she have?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "cats(고양이들)는 셀 수 있어요 → How <b>many</b>.",
+   "id": "16-r06",
+   "c": "howmany"
+  },
+  {
+   "s": "How many ____ are on the table?",
+   "o": [
+    "cup",
+    "cups"
+   ],
+   "a": 1,
+   "w": "How many 뒤에는 여러 개 → <b>cups</b>.",
+   "id": "16-r07",
+   "c": "howmany"
+  },
+  {
+   "s": "How ____ milk is in the glass?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "milk(우유)는 셀 수 없어요 → How <b>much</b>.",
+   "id": "16-r08",
+   "c": "howmuch"
+  },
+  {
+   "s": "How ____ juice do you want?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "juice(주스)는 셀 수 없어요 → How <b>much</b>.",
+   "id": "16-r09",
+   "c": "howmuch"
+  },
+  {
+   "s": "How ____ homework do you have?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "homework(숙제)는 셀 수 없어요 → How <b>much</b>.",
+   "id": "16-r10",
+   "c": "howmuch"
+  },
+  {
+   "s": "How ____ rice do you eat?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "rice(밥)는 셀 수 없어요 → How <b>much</b>.",
+   "id": "16-r11",
+   "c": "howmuch"
+  },
+  {
+   "s": "How ____ money do you have?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "money(돈)는 셀 수 없어요 → How <b>much</b>.",
+   "id": "16-r12",
+   "c": "howmuch"
+  },
+  {
+   "s": "How ____ sugar is there?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "sugar(설탕)는 셀 수 없어요 → How <b>much</b>.",
+   "id": "16-r13",
+   "c": "howmuch"
+  },
+  {
+   "s": "How much ____ is in the bottle?",
+   "o": [
+    "water",
+    "waters"
+   ],
+   "a": 0,
+   "w": "water는 셀 수 없어서 -s를 붙이지 않아요 → <b>water</b>.",
+   "id": "16-r14",
+   "c": "howmuch"
+  },
+  {
+   "s": "How much ____ this pen?",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "pen 하나 → How much <b>is</b>.",
+   "id": "16-r15",
+   "c": "price"
+  },
+  {
+   "s": "How much ____ these shoes?",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "shoes(신발)는 여러 개 → How much <b>are</b>.",
+   "id": "16-r16",
+   "c": "price"
+  },
+  {
+   "s": "How ____ is this cake?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "케이크 <b>값</b>을 묻는 말 → How <b>much</b>.",
+   "id": "16-r17",
+   "c": "price"
+  },
+  {
+   "s": "A: How much is the ball? B: ____",
+   "o": [
+    "It's $5.",
+    "Five balls."
+   ],
+   "a": 0,
+   "w": "<b>값</b>을 물었어요 → It's $5.",
+   "id": "16-r18",
+   "c": "price"
+  },
+  {
+   "s": "How much ____ the socks?",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "socks(양말)는 여러 개 → How much <b>are</b>.",
+   "id": "16-r19",
+   "c": "price"
+  },
+  {
+   "s": "How ____ are these toys?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "장난감 <b>값</b>을 묻는 말 → How <b>much</b> are these toys?",
+   "id": "16-r20",
+   "c": "price"
+  },
+  {
+   "s": "How many dogs ____ there?",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "There are dogs → How many dogs <b>are</b> there?",
+   "id": "16-r21",
+   "c": "verb"
+  },
+  {
+   "s": "How much water ____ there?",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "There is water → How much water <b>is</b> there?",
+   "id": "16-r22",
+   "c": "verb"
+  },
+  {
+   "s": "How many pets ____ you have?",
+   "o": [
+    "do",
+    "are"
+   ],
+   "a": 0,
+   "w": "You have pets → How many pets <b>do</b> you have?",
+   "id": "16-r23",
+   "c": "verb"
+  },
+  {
+   "s": "How many brothers ____ he have?",
+   "o": [
+    "do",
+    "does"
+   ],
+   "a": 1,
+   "w": "he 뒤에는 <b>does</b> → How many brothers does he have?",
+   "id": "16-r24",
+   "c": "verb"
+  },
+  {
+   "s": "How much milk ____ you drink?",
+   "o": [
+    "do",
+    "are"
+   ],
+   "a": 0,
+   "w": "You drink milk → How much milk <b>do</b> you drink?",
+   "id": "16-r25",
+   "c": "verb"
+  },
+  {
+   "s": "____ bag is this?",
+   "o": [
+    "Who's",
+    "Whose"
+   ],
+   "a": 1,
+   "w": "가방의 <b>주인</b>을 묻는 말 → <b>Whose</b>.",
+   "id": "16-r26",
+   "c": "whose"
+  },
+  {
+   "s": "____ that boy? He's my cousin.",
+   "o": [
+    "Who's",
+    "Whose"
+   ],
+   "a": 0,
+   "w": "\"저 남자애 <b>누구야</b>?\" → Who is = <b>Who's</b>.",
+   "id": "16-r27",
+   "c": "whose"
+  },
+  {
+   "s": "Whose pencils are these? — They're ____.",
+   "o": [
+    "Tom",
+    "Tom's"
+   ],
+   "a": 1,
+   "w": "누구 <b>거</b>냐고 물었으니 <b>Tom's</b> (톰 거).",
+   "id": "16-r28",
+   "c": "whose"
+  },
+  {
+   "s": "____ shoes are those?",
+   "o": [
+    "Whose",
+    "What"
+   ],
+   "a": 0,
+   "w": "신발의 <b>주인</b>을 묻는 말 → <b>Whose</b>.",
+   "id": "16-r29",
+   "c": "whose"
+  },
+  {
+   "s": "A: Whose cap is this? B: ____",
+   "o": [
+    "It's mine.",
+    "It's red."
+   ],
+   "a": 0,
+   "w": "누구 <b>거</b>냐고 물었어요 → It's mine. (내 거야)",
+   "id": "16-r30",
+   "c": "whose"
+  },
+  {
+   "s": "____ dog is that? — It's Mina's.",
+   "o": [
+    "Who's",
+    "Whose"
+   ],
+   "a": 1,
+   "w": "대답이 Mina's(미나 거) → 주인을 물은 <b>Whose</b>.",
+   "id": "16-r31",
+   "c": "whose"
+  },
+  {
+   "s": "A: Whose is this book? B: ____",
+   "o": [
+    "It's hers.",
+    "At 3:00."
+   ],
+   "a": 0,
+   "w": "누구 <b>거</b>냐고 물었어요 → It's hers. (그녀 거야)",
+   "id": "16-r32",
+   "c": "whose"
+  },
+  {
+   "s": "____ time is it now?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 0,
+   "w": "몇 시인지 그냥 묻는 말 → <b>What</b> time.",
+   "id": "16-r33",
+   "c": "what"
+  },
+  {
+   "s": "____ color do you like?",
+   "o": [
+    "What",
+    "Whose"
+   ],
+   "a": 0,
+   "w": "무슨 <b>색</b>을 좋아하는지 → <b>What</b> color.",
+   "id": "16-r34",
+   "c": "what"
+  },
+  {
+   "s": "____ kind of music do you like?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 0,
+   "w": "고를 것이 정해져 있지 않아요 → <b>What</b> kind.",
+   "id": "16-r35",
+   "c": "what"
+  },
+  {
+   "s": "A: What time do you go to bed? B: ____",
+   "o": [
+    "At 9:30.",
+    "It's mine."
+   ],
+   "a": 0,
+   "w": "<b>몇 시</b>냐고 물었어요 → At 9:30.",
+   "id": "16-r36",
+   "c": "what"
+  },
+  {
+   "s": "____ sports do you play?",
+   "o": [
+    "What",
+    "Whose"
+   ],
+   "a": 0,
+   "w": "무슨 <b>운동</b>? → <b>What</b> sports.",
+   "id": "16-r37",
+   "c": "what"
+  },
+  {
+   "s": "A: What color is your bike? B: ____",
+   "o": [
+    "It's blue.",
+    "It's Ben's."
+   ],
+   "a": 0,
+   "w": "무슨 <b>색</b>이냐고 물었어요 → It's blue.",
+   "id": "16-r38",
+   "c": "what"
+  },
+  {
+   "s": "____ do you want, milk or juice?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 1,
+   "w": "milk or juice 둘 중에서 → <b>Which</b>.",
+   "id": "16-r39",
+   "c": "which"
+  },
+  {
+   "s": "____ cap is yours, the red one or the blue one?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 1,
+   "w": "빨간 것, 파란 것 둘 중에서 → <b>Which</b>.",
+   "id": "16-r40",
+   "c": "which"
+  },
+  {
+   "s": "____ hand do you write with, left or right?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 1,
+   "w": "left or right 둘 중에서 → <b>Which</b>.",
+   "id": "16-r41",
+   "c": "which"
+  },
+  {
+   "s": "A: Which bus goes to the zoo, number 5 or 7? B: ____",
+   "o": [
+    "Number 5.",
+    "At 8:00."
+   ],
+   "a": 0,
+   "w": "5번, 7번 중 <b>어느 버스</b>? → Number 5.",
+   "id": "16-r42",
+   "c": "which"
+  },
+  {
+   "s": "____ room is yours, this one or that one?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 1,
+   "w": "이것, 저것 둘 중에서 → <b>Which</b>.",
+   "id": "16-r43",
+   "c": "which"
+  },
+  {
+   "s": "____ season do you like, summer or winter?",
+   "o": [
+    "What",
+    "Which"
+   ],
+   "a": 1,
+   "w": "summer or winter 둘 중에서 → <b>Which</b>.",
+   "id": "16-r44",
+   "c": "which"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 셀 수 있으면 How many, 셀 수 없거나 값이면 How much · 주인은 Whose (Who's = Who is) · 고를 게 많으면 What, \"A or B\"처럼 정해져 있으면 Which"
+}

@@ -573,11 +573,13 @@ test("Ian: 오늘의 복습은 시험 본 최신 Unit, 도전 복습은 그 앞 
 });
 
 test("문법 회차(가정법): 신규 시험 보상, 오늘의 복습·도전 복습에는 안 나옴", () => {
-  // 12/18 가정법 13/16(80%=12 이상) → 신규 5. 하루 한도 슬롯 하나 사용
+  // 12/18 가정법 13/16(80%=12 이상) → 신규 5. 문법 구역 한도를 쓰고 단어 한도(2개)는 그대로 (2026-12-20)
   let r = rec([], { round: "가정법", firstScore: 13, total: 16, day: "2026-12-18", time: "20:00" });
   assert.equal(r.result.kind, "new");
   assert.equal(r.result.totalAwarded, 5);
-  assert.deepEqual(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-18"), ["가정법"]);
+  assert.deepEqual(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-18"), []);
+  assert.deepEqual(C.rewardedRoundsToday(r.entries, "Joy", "2026-12-18", "grammar"), ["가정법"]);
+  assert.equal(r.entries[0].track, "grammar");
   // 다음 날: 두 번째 기회는 있고, 복습·도전 복습 회차에는 가정법이 없다
   const day = "2026-12-19";
   assert.equal(C.retakeInfo(r.entries, "Joy", "가정법", day, config).firstScore, 13);
@@ -588,4 +590,71 @@ test("문법 회차(가정법): 신규 시험 보상, 오늘의 복습·도전 �
   const words = Object.fromEntries(config.rounds.map((x) => [x.slug, [{ english: "w-" + x.slug }]]));
   const ch = C.challengePart(config, r.entries, "Joy", day, words);
   assert.ok(!ch.rounds.includes("grammar-if"));
+});
+
+// ---------- 문법 구역: 단어와 따로 하루 2개, 오늘의 문법 복습 ----------
+const gcfg = {
+  kids: [{ name: "Ian", slug: "ian", release_time: "17:00" }],
+  rounds: [
+    { slug: "unit17", kid: "Ian", shortLabel: "Unit 17", released: "2026-12-17" },
+    { slug: "g16", kid: "Ian", kind: "grammar", shortLabel: "문법 16", released: "2026-12-20", release_time: "00:00" },
+    { slug: "g15", kid: "Ian", kind: "grammar", shortLabel: "문법 15", released: "2026-12-24", release_time: "00:00" },
+  ],
+};
+const gbank = {
+  g16: [{ id: "16-Q1", c: "many" }, ...Array.from({ length: 20 }, (_, i) => ({ id: `16-b${i}`, c: i < 5 ? "many" : i < 10 ? "much" : "whose", b: 1 }))],
+  g15: [{ id: "15-Q1", c: "on" }, ...Array.from({ length: 20 }, (_, i) => ({ id: `15-b${i}`, c: i < 10 ? "on" : "at", b: 1 }))],
+};
+const grec = (entries, o) => {
+  const { result, add } = C.recordResult(entries, gcfg, { name: "Ian", attempts: 1, sessionId: "s" + Math.random(), time: "18:00", ...o });
+  return { result, entries: entries.concat(add) };
+};
+
+test("문법 구역: 새 문법·문법 복습은 단어 하루 2개와 따로 2개", () => {
+  const day = "2026-12-20";
+  let r = grec([], { round: "Unit 17", firstScore: 25, total: 25, day });
+  r = grec(r.entries, { round: "오늘의 복습", firstScore: 25, total: 25, day });
+  r = grec(r.entries, { round: "문법 16", firstScore: 20, total: 23, day });
+  assert.equal(r.result.kind, "new");
+  assert.equal(r.result.totalAwarded, 5);
+  const st = C.kidStatus(r.entries, gcfg, "Ian", day);
+  assert.equal(st.slotsLeft, 0);
+  assert.equal(st.grammarSlotsLeft, 1);
+  // 주간 복습 일수에는 문법 복습이 안 들어간다
+  r = grec(r.entries, { round: "오늘의 문법 복습", firstScore: 14, total: 15, day: "2026-12-21" });
+  assert.equal(r.result.kind, "grammar_review");
+  assert.equal(r.result.totalAwarded, 5); // 4 + 하나 틀림 1
+  assert.deepEqual(C.reviewDays(r.entries, "Ian", "2026-12-21"), []);
+  // 90% 기준: 15문제면 13개
+  const low = grec([], { round: "오늘의 문법 복습", firstScore: 12, total: 15, day: "2026-12-21" });
+  assert.equal(low.result.totalAwarded, 0);
+});
+
+test("오늘의 문법 복습: 어제까지 본 단원, 틀린 개념 먼저, 하루 동안 같은 문제", () => {
+  // 공개 당일·아직 안 본 단원은 복습 없음
+  assert.equal(C.grammarReviewPart(gcfg, [], "Ian", "2026-12-20", gbank), null);
+  let r = grec([], { round: "문법 16", firstScore: 21, total: 23, day: "2026-12-20" });
+  assert.equal(C.grammarReviewPart(gcfg, r.entries, "Ian", "2026-12-20", gbank), null);
+  // 다음 날(두 번째 기회 날)도 아직 복습에 안 넣고, 그다음 날부터
+  assert.equal(C.grammarReviewPart(gcfg, r.entries, "Ian", "2026-12-21", gbank), null);
+  // 1차에 whose 개념 문제를 틀렸다고 하자 (책 문제 id 의 개념은 bank 에서 찾는다)
+  gbank.g16[0].c = "whose";
+  r.entries[0].wrong_words = ["16-Q1"];
+  const p = C.grammarReviewPart(gcfg, r.entries, "Ian", "2026-12-22", gbank);
+  assert.equal(p.items.length, 15);
+  assert.equal(p.fromWrong, 2);
+  assert.ok(p.items.every((x) => x.slug === "g16" && x.id.startsWith("16-b")));
+  assert.equal(new Set(p.items.map((x) => x.id)).size, 15);
+  const whose = p.items.filter((x) => Number(x.id.slice(4)) >= 10).length;
+  assert.ok(whose >= 2);
+  assert.deepEqual(C.grammarReviewPart(gcfg, r.entries, "Ian", "2026-12-22", gbank), p);
+  // 단원이 둘이 되면 최근 단원 + 예전 단원 5문제
+  r = grec(r.entries, { round: "문법 15", firstScore: 23, total: 23, day: "2026-12-24" });
+  const q = C.grammarReviewPart(gcfg, r.entries, "Ian", "2026-12-26", gbank);
+  assert.equal(q.items.length, 15);
+  assert.equal(q.items.filter((x) => x.slug === "g16").length, 7); // 틀린 개념 2 + 예전 단원 5
+  assert.deepEqual(q.rounds, ["g15", "g16"]);
+  const st = C.grammarReviewStatus(gcfg, r.entries, "Ian", "2026-12-26", gbank);
+  assert.deepEqual(st.roundLabels, ["문법 15", "문법 16"]);
+  assert.equal(st.canEarn, true);
 });

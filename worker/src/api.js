@@ -1,6 +1,6 @@
 // 아이 화면용 공개 API: 결과 제출(즉시 크레딧 응답)과 상태 조회(집계만).
 import * as C from "../../engine/credit.js";
-import { CONFIG, WORDS } from "./generated/content.js";
+import { CONFIG, WORDS, GBANK } from "./generated/content.js";
 import { withKid, loadKid, loadAll, logSubmission } from "./db.js";
 
 const DATE_WINDOW_MS = 36 * 3600 * 1000; // 첫 시도 시각은 최근 36시간 안
@@ -46,7 +46,12 @@ export function validate(body, entries, nowMs = Date.now()) {
   // 회차별 문제 수 / 알고 있는 단어
   const kidRounds = C.kidRounds(CONFIG, kid.name).filter((r) => C.isReleased(CONFIG, r, when.day, when.time));
   let known;
-  if (C.isChallengeLabel(round)) {
+  if (C.isGrammarReviewLabel(round)) {
+    // 오늘의 문법 복습: 그날 정해진 문제 목록과 문제 수가 같아야 한다
+    const part = C.grammarReviewPart(CONFIG, entries, kid.name, when.day, GBANK);
+    if (!part || part.items.length !== total) return null;
+    known = part.items.map((x) => x.id);
+  } else if (C.isChallengeLabel(round)) {
     // 도전 복습: 그날 정해진 단어 목록과 문제 수가 같아야 한다
     const part = C.challengePart(CONFIG, entries, kid.name, when.day, WORDS);
     if (!part || part.words.length !== total) return null;
@@ -110,7 +115,8 @@ export async function handleStatus(url, env) {
   const { entries } = await loadKid(env.DB, kid.name);
   const { day } = C.seoulParts();
   const status = { ...C.kidStatus(entries, CONFIG, kid.name, day, C.seoulParts().time), life: C.lifeStatus(entries, CONFIG, kid.name, day),
-    challenge: C.challengeStatus(CONFIG, entries, kid.name, day, WORDS) };
+    challenge: C.challengeStatus(CONFIG, entries, kid.name, day, WORDS),
+    grammarReview: C.grammarReviewStatus(CONFIG, entries, kid.name, day, GBANK) };
   return json({ ok: true, status }, 200, { "cache-control": "no-store" });
 }
 

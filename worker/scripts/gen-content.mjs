@@ -5,11 +5,14 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const root = new URL("../../content/", import.meta.url);
 const config = JSON.parse(readFileSync(new URL("rounds.json", root), "utf8"));
 const words = {};
+const gbank = {};
 for (const r of config.rounds) {
   if (r.kind === "grammar") {
     // 문법 회차: 실전 문제 id 가 "단어" (제출 검증·틀린 문제 기록용)
     const g = JSON.parse(readFileSync(new URL(`grammar/${r.slug}.json`, root), "utf8"));
     words[r.slug] = g.final.map((q) => ({ english: q.id }));
+    // 오늘의 문법 복습용: 실전(책) 문제와 복습 새 예문(bank, b:1)의 id·개념
+    gbank[r.slug] = [...g.final.map((q) => ({ id: q.id, c: q.c || "" })), ...(g.bank || []).map((q) => ({ id: q.id, c: q.c || "", b: 1 }))];
     continue;
   }
   const data = JSON.parse(readFileSync(new URL(`words/${r.slug}.json`, root), "utf8"));
@@ -21,6 +24,7 @@ writeFileSync(
   new URL("../src/generated/content.js", import.meta.url),
   "// 자동 생성: scripts/gen-content.mjs (직접 수정하지 말 것)\n" +
     `export const CONFIG = ${JSON.stringify(config)};\n` +
-    `export const WORDS = ${JSON.stringify(words)};\n`,
+    `export const WORDS = ${JSON.stringify(words)};\n` +
+    `export const GBANK = ${JSON.stringify(gbank)};\n`,
 );
 console.log(`content.js: ${config.rounds.length} rounds`);

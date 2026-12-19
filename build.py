@@ -27,6 +27,7 @@ CONTENT = ROOT / "content"
 WEB = ROOT / "web"
 SITE = ROOT / "dist"
 REVIEW_LABEL = "오늘의 복습"
+GRAMMAR_REVIEW_LABEL = "오늘의 문법 복습"
 # 공개 config.json 에 넣는 필드 (그 밖의 설정은 사이트에 올리지 않는다)
 PUBLIC_FIELDS = ("api_url", "web3forms", "access_key", "kids", "rounds", "boxes")
 
@@ -163,14 +164,14 @@ def release_at(kid: dict, r: dict) -> str:
 
 
 def render_kid(kid: dict, rounds: list[dict], counts: dict[str, int]) -> str:
-    cards = []
+    cards, gcards = [], []
     for r in reversed(rounds):  # 최근 회차가 위로
         if r.get("kind") == "grammar":
-            cards.append(
-                f'''      <div class="card" data-round="{r["shortLabel"]}" data-released="{release_at(kid, r)}" hidden>
+            gcards.append(
+                f'''      <div class="card" data-round="{r["shortLabel"]}" data-kind="grammar" data-released="{release_at(kid, r)}" hidden>
         <div class="label">{r["shortLabel"]}</div>
         <h2>📘 {r.get("topic") or r["heading"]}</h2>
-        <div class="meta">문법 · 설명 보며 풀기 + 실전 {counts[r["slug"]]}문제</div>
+        <div class="meta">만화로 배우기 + 책 문제 {counts[r["slug"]]}문제</div>
         <div class="actions">
           <a class="go practice" href="../quizzes/{r["slug"]}.html?practice=1">연습하기</a>
           <a class="go test" href="../quizzes/{r["slug"]}.html">배우며 풀기</a>
@@ -192,6 +193,8 @@ def render_kid(kid: dict, rounds: list[dict], counts: dict[str, int]) -> str:
     return fill(template("kid.html"), {
         "NAME": kid["name"], "SLUG": kid["slug"],
         "CARDS": "\n".join(cards) or "      <p>아직 시험이 없어요.</p>",
+        "GCARDS": "\n".join(gcards),
+        "HASGRAMMAR": "1" if gcards else "",
         "LABELS": dumps(labels),
     })
 
@@ -259,7 +262,7 @@ def build_all() -> list[Path]:
         written.append(SITE / rel)
 
     # 단어·아이콘 원본을 그대로 복사 (복습 화면이 content/words 를 읽고, 외우기 화면이 아이콘을 씀)
-    for sub in ("words", "icons", "audio"):
+    for sub in ("words", "icons", "audio", "grammar"):
         sync_tree(CONTENT / sub, SITE / "content" / sub)
     out("robots.txt", "User-agent: *\nDisallow: /\n")
 
@@ -278,6 +281,7 @@ def build_all() -> list[Path]:
     for kid in cfg["kids"]:
         rounds = [r for r in cfg["rounds"] if r.get("kid") == kid["name"]]
         all_study: list[dict] = []
+        has_grammar = False
         for r in rounds:
             slug, label = r["slug"], r["shortLabel"]
             if r.get("kind") == "grammar":
@@ -285,7 +289,9 @@ def build_all() -> list[Path]:
                 g = json.loads((CONTENT / "grammar" / f"{slug}.json").read_text(encoding="utf-8"))
                 counts[slug] = len(g["final"])
                 data = {"kid": kid["name"], "kidSlug": kid["slug"], "label": label, "heading": r["heading"],
-                        "steps": g["steps"], "final": g["final"], "summary": g.get("summary", "")}
+                        "steps": g["steps"], "final": g["final"], "summary": g.get("summary", ""),
+                        "finalIntro": g.get("finalIntro", "")}
+                has_grammar = True  # 복습 문제(bank)가 없는 단원만 있으면 문법 복습 화면은 "오늘은 없어요"
                 out(f"quizzes/{slug}.html", fill(template("grammar.html"), {
                     "TITLE": f'{r["heading"]} ({kid["name"]})', "KIDSLUG": kid["slug"], "DATA": dumps(data)}))
                 continue
@@ -323,6 +329,13 @@ def build_all() -> list[Path]:
         out(f"{kid['slug']}/review-study.html", render_study(
             kid, title=REVIEW_LABEL, slug="review", words=all_study, root="../", home="./",
             practice="review-practice.html", quiz="review.html", review=True))
+        if has_grammar:
+            # 오늘의 문법 복습: 문제는 그날 서버 상태(status.grammarReview)로 브라우저에서 정한다 (?practice=1 이면 연습)
+            data = {"kid": kid["name"], "kidSlug": kid["slug"], "label": GRAMMAR_REVIEW_LABEL, "heading": GRAMMAR_REVIEW_LABEL,
+                    "review": True, "steps": [], "final": [], "summary": "",
+                    "finalIntro": "새 예문으로 배운 문법을 다시 풀어요. 틀렸던 개념이 먼저 나와요. 답을 고르면 바로 해설이 나와요."}
+            out(f"{kid['slug']}/grammar-review.html", fill(template("grammar.html"), {
+                "TITLE": f"{GRAMMAR_REVIEW_LABEL} ({kid['name']})", "KIDSLUG": kid["slug"], "DATA": dumps(data)}))
         out(f"{kid['slug']}/index.html", render_kid(kid, rounds, counts))
     if cfg.get("site_url"):
         pages = sorted(str(p.relative_to(SITE)) for p in written if p.suffix == ".html")

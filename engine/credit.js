@@ -23,6 +23,10 @@ export const RULES = Object.freeze({
   challengeSize: 20,       // 도전 복습 문제 수
   challengeWrongDays: 14,  // 최근 며칠 동안 틀린 단어를 먼저
   retakeFrom: "2026-12-10", // 이 날부터 처음 본 새 시험은 다음 날 한 번 더 볼 수 있다 (둘 중 높은 점수로)
+  // 문법 구역 (2026-12-20): 단어와 따로 하루 2번(새 문법 + 오늘의 문법 복습) 크레딧
+  grammarCap: 2,
+  grammarReviewSize: 15,   // 오늘의 문법 복습 문제 수
+  grammarWrongDays: 14,    // 최근 며칠 동안 틀린 개념을 먼저
 });
 
 // 종류별 보상 {통과, 하나 틀림 추가, 만점 추가, 기준(%)}
@@ -31,7 +35,11 @@ export const REWARDS = Object.freeze({
   new: { base: 5, near: 2, perfect: 3, pct: 80 },
   review: { base: 4, near: 1, perfect: 2, pct: 90 },
   challenge: { base: 4, near: 1, perfect: 2, pct: 80 },
+  grammar_review: { base: 4, near: 1, perfect: 2, pct: 90 }, // 오늘의 문법 복습 = 단어 오늘의 복습과 같은 점수
 });
+// 오늘의 문법 복습: 단어의 오늘의 복습 + 도전 복습을 하나로 합친 문법 복습 (틀린 개념 먼저 + 최근 단원 + 예전 단원)
+export const GRAMMAR_REVIEW_LABEL = "오늘의 문법 복습";
+export const isGrammarReviewLabel = (label) => String(label || "").replace(/\s+/g, "") === "오늘의문법복습";
 export const CHALLENGE_LABEL = "도전 복습";
 export const isChallengeLabel = (label) => String(label || "").replace(/\s+/g, "") === "도전복습";
 
@@ -198,10 +206,12 @@ function firstRoundEntryToday(entries, name, label, day) {
     (e.type === "earn" || e.type === "bonus")) || null;
 }
 
-export function rewardedRoundsToday(entries, name, day) {
+// track: "vocab"(단어, 하루 2개) | "grammar"(문법, 따로 하루 2개). 문법 기록에는 track:"grammar" 가 붙는다.
+export function rewardedRoundsToday(entries, name, day, track = "vocab") {
   const seen = [];
   for (const e of live(entries)) {
     if (e.name === name && e.date === day && e.type === "earn" && Number(e.credits) > 0 && e.kind !== "challenge"
+      && (e.track || "vocab") === track
       && (e.kind !== "retake" || e.slot) && !seen.includes(e.round)) {
       seen.push(e.round);
     }
@@ -415,6 +425,79 @@ export function challengeStatus(config, entries, name, day, wordsBySlug) {
   return { ...part, roundLabels: part.rounds.map(label), submittedToday: submitted, canEarn: !submitted };
 }
 
+// ---------- 오늘의 문법 복습 ----------
+// 단어의 "오늘의 복습 + 도전 복습"을 하나로: 어제까지 본 문법 단원의 새 예문 문제(bank)에서 하루 15문제.
+//   1) 최근 14일(오늘 제외) 동안 틀린 개념의 문제를 먼저 (많이 틀린 개념 순, 개념당 2문제, 절반까지)
+//   2) 가장 최근 단원으로 채우고, 3) 예전 단원이 있으면 날마다 돌아가며 5문제 섞는다.
+// bank: {slug: [{id, c(개념), b(1=복습용 새 예문)}]} — 실전(책 문제) id 도 개념을 찾으려고 같이 들어 있다.
+// 오늘 결과는 빼고 계산하므로 하루 동안 같은 문제다. 반환 {label, items:[{slug,id}], fromWrong, rounds} 또는 null
+export function grammarReviewPart(config, entries, name, day, bank) {
+  const units = kidRounds(config, name).filter((r) => isGrammar(r) && (r.released == null || r.released < day) &&
+    reviewable(config, entries, name, r, day) && (bank[r.slug] || []).some((q) => q.b));
+  if (!units.length) return null;
+  const size = RULES.grammarReviewSize;
+  const owner = new Map(); // id → {slug, c}
+  for (const r of kidRounds(config, name).filter(isGrammar)) for (const q of bank[r.slug] || []) owner.set(q.id, { slug: r.slug, c: q.c });
+  const useSlugs = new Set(units.map((r) => r.slug));
+  const from = new Date(Date.parse(`${day}T00:00:00Z`) - RULES.grammarWrongDays * 86400000).toISOString().slice(0, 10);
+  const count = new Map(), last = new Map();
+  for (const e of live(entries)) {
+    if (e.name !== name || e.type !== "earn" || e.date < from || e.date >= day || !Array.isArray(e.wrong_words)) continue;
+    for (const id of e.wrong_words) {
+      const o = owner.get(id);
+      if (!o || !o.c || !useSlugs.has(o.slug)) continue;
+      const key = `${o.slug}|${o.c}`;
+      count.set(key, (count.get(key) || 0) + 1);
+      if ((last.get(key) || "") < e.date) last.set(key, e.date);
+    }
+  }
+  const weak = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || (last.get(b) < last.get(a) ? -1 : last.get(b) > last.get(a) ? 1 : 0) || (a < b ? -1 : 1));
+  const out = [], have = new Set();
+  const take = (slug, qs, n) => {
+    for (const q of qs) {
+      if (n <= 0 || out.length >= size) break;
+      if (have.has(q.id)) continue;
+      have.add(q.id); out.push({ slug, id: q.id }); n--;
+    }
+  };
+  const pool = (slug) => seededShuffle((bank[slug] || []).filter((q) => q.b), `${name}|${day}|${slug}`);
+  for (const key of weak) {
+    if (out.length >= Math.ceil(size / 2)) break;
+    const [slug, c] = key.split("|");
+    take(slug, pool(slug).filter((q) => q.c === c), Math.min(2, Math.ceil(size / 2) - out.length));
+  }
+  const fromWrong = out.length;
+  const latest = units[units.length - 1];
+  const older = units.slice(0, -1);
+  const olderQuota = older.length ? Math.min(5, size - out.length) : 0;
+  take(latest.slug, pool(latest.slug), size - out.length - olderQuota);
+  const used = new Set(out.map((x) => x.slug));
+  used.add(latest.slug);
+  if (older.length) {
+    const start = Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400000) % older.length;
+    for (let k = 0; k < older.length && out.length < size; k++) {
+      const r = older[(start - k + older.length * 2) % older.length];
+      const before = out.length;
+      take(r.slug, pool(r.slug), size - out.length);
+      if (out.length > before) used.add(r.slug);
+    }
+  }
+  for (const r of [...units].reverse()) take(r.slug, pool(r.slug), size - out.length); // 그래도 모자라면
+  if (!out.length) return null;
+  const order = units.map((r) => r.slug).filter((s) => used.has(s)).reverse();
+  return { label: GRAMMAR_REVIEW_LABEL, items: seededShuffle(out, `${name}|${day}|grammar-order`), fromWrong, rounds: order };
+}
+
+// 아이 화면용: 오늘의 문법 복습 상태
+export function grammarReviewStatus(config, entries, name, day, bank) {
+  const part = grammarReviewPart(config, entries, name, day, bank);
+  if (!part) return null;
+  const submitted = !!firstRoundEntryToday(entries, name, GRAMMAR_REVIEW_LABEL, day);
+  const left = Math.max(0, dailyCap(entries, name, day, "grammar") - rewardedRoundsToday(entries, name, day, "grammar").length);
+  const label = (slug) => (kidRounds(config, name).find((r) => r.slug === slug) || {}).shortLabel || slug;
+  return { ...part, roundLabels: part.rounds.map(label), submittedToday: submitted, canEarn: !submitted && left > 0 };
+}
+
 // 관리자가 그날 복습을 직접 지정(review_override)했으면 그것을 쓴다.
 // 반환: [{label, rounds:[slug...]}]  (보통 하나, 분할하면 "오늘의 복습 A", "오늘의 복습 B")
 export function reviewParts(config, entries, name, day) {
@@ -429,8 +512,15 @@ export function extraReviews(entries, name, day) {
 }
 
 // 그날 크레딧 받는 시험 한도 (기본 2 + 관리자가 연 추가 복습 수)
-export function dailyCap(entries, name, day) {
+export function dailyCap(entries, name, day, track = "vocab") {
+  if (track === "grammar") return RULES.grammarCap;
   return RULES.maxRewardedPerDay + extraReviews(entries, name, day);
+}
+
+// 이 시험 라벨이 문법 구역인가 (오늘의 문법 복습 또는 문법 회차)
+export function trackOf(config, name, label) {
+  if (isGrammarReviewLabel(label)) return "grammar";
+  return isGrammar(kidRounds(config || {}, name).find((r) => r.shortLabel === label)) ? "grammar" : "vocab";
 }
 
 function baseReviewParts(config, entries, name, day) {
@@ -470,10 +560,12 @@ export function recordResult(entries, config, input) {
   const total = Number(input.total);
   const { day, time } = input;
   const scoreLabel = `${score}/${total}`;
+  const track = trackOf(config, name, round);
   const base = {
     name, round, date: day, datetime: `${day} ${time}`, first_score: scoreLabel, total,
     attempts: input.attempts == null ? null : Number(input.attempts),
     session_id: input.sessionId || null,
+    ...(track === "grammar" ? { track } : {}),
   };
   const result = {
     ignored: false, duplicate: false, kind: "", awarded: 0, bonus: 0, totalAwarded: 0,
@@ -509,16 +601,16 @@ export function recordResult(entries, config, input) {
   const earn = (credits, kind, note) => ({ ...base, type: "earn", kind, credits, wrong_words: wrongs, note });
 
   // 새 시험 두 번째 기회: 둘 중 높은 점수로
-  if (!isChallengeLabel(round) && !isReviewLabel(round)) {
+  if (!isChallengeLabel(round) && !isReviewLabel(round) && !isGrammarReviewLabel(round)) {
     const rt = retakeInfo(entries, name, round, day, config);
     if (rt) {
       const best = Math.max(score, rt.firstScore);
       const delta = Math.max(0, scoreReward("new", best, rt.total) - rt.got);
       const firstLabel = `${rt.firstScore}/${rt.total}`;
       // 1차에 크레딧을 못 받았으면 이번이 그 회차의 첫 보상이라 하루 한도를 센다
-      if (delta > 0 && rt.got === 0 && rewardedRoundsToday(entries, name, day).length >= dailyCap(entries, name, day)) {
+      if (delta > 0 && rt.got === 0 && rewardedRoundsToday(entries, name, day, track).length >= dailyCap(entries, name, day, track)) {
         result.kind = "practice";
-        result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day)}번 받았어요.`;
+        result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day, track)}번 받았어요.`;
         return finish([earn(0, "practice", `${round} 두 번째 ${scoreLabel} (하루 보상 한도)`)]);
       }
       result.kind = "retake";
@@ -544,6 +636,8 @@ export function recordResult(entries, config, input) {
   let kind;
   if (isChallengeLabel(round)) {
     kind = "challenge";
+  } else if (isGrammarReviewLabel(round)) {
+    kind = "grammar_review"; // 문제 목록은 서버가 제출 검증 때 확인한다 (grammarReviewPart)
   } else if (isReviewLabel(round)) {
     const parts = reviewParts(config, entries, name, day);
     const part = parts.find((p) => p.label === round);
@@ -573,9 +667,9 @@ export function recordResult(entries, config, input) {
     return finish([earn(0, kind, `${round} 1차 ${scoreLabel} (${pct} 미만)`)]);
   }
 
-  const rewarded = rewardedRoundsToday(entries, name, day);
-  if (kind !== "challenge" && rewarded.length >= dailyCap(entries, name, day)) {
-    result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day)}번 받았어요.` + again;
+  const rewarded = rewardedRoundsToday(entries, name, day, track);
+  if (kind !== "challenge" && rewarded.length >= dailyCap(entries, name, day, track)) {
+    result.reason = `기준은 넘었지만 오늘 ${track === "grammar" ? "문법 " : ""}크레딧은 이미 ${dailyCap(entries, name, day, track)}번 받았어요.` + again;
     return finish([earn(0, kind, `${round} 1차 ${scoreLabel} (하루 보상 한도)`)]);
   }
 
@@ -725,6 +819,7 @@ export function marker(type, fields) {
 export function kidStatus(entries, config, name, day, time = "23:59") {
   const rewarded = rewardedRoundsToday(entries, name, day);
   const slotsLeft = Math.max(0, dailyCap(entries, name, day) - rewarded.length);
+  const grammarSlotsLeft = Math.max(0, dailyCap(entries, name, day, "grammar") - rewardedRoundsToday(entries, name, day, "grammar").length);
   const reopened = new Set(live(entries).filter((e) => e.type === "reopen" && e.name === name && e.date === day).map((e) => e.round));
   const rounds = {};
   for (const r of kidRounds(config, name)) {
@@ -733,11 +828,13 @@ export function kidStatus(entries, config, name, day, time = "23:59") {
     const submitted = !!firstRoundEntryToday(entries, name, label, day);
     const taken = roundTakenBefore(entries, name, label, day);
     const rt = retakeInfo(entries, name, label, day, config);
+    const left = isGrammar(r) ? grammarSlotsLeft : slotsLeft;
     rounds[label] = rt
       // 두 번째 기회가 남은 새 시험: 다시 볼 수 있음 (1차에 받았으면 하루 한도와 상관없음)
-      ? { submittedToday: false, canEarn: rt.got > 0 || slotsLeft > 0, practiceOnly: false,
+      ? { submittedToday: false, canEarn: rt.got > 0 || left > 0, practiceOnly: false,
           retake: true, firstScore: `${rt.firstScore}/${rt.total}` }
-      : { submittedToday: submitted && !reopened.has(label), canEarn: !submitted && !taken && slotsLeft > 0, practiceOnly: taken };
+      : { submittedToday: submitted && !reopened.has(label), canEarn: !submitted && !taken && left > 0, practiceOnly: taken };
+    if (isGrammar(r)) rounds[label].grammar = true;
   }
   const review = reviewParts(config, entries, name, day).map((p) => {
     const submitted = !!firstRoundEntryToday(entries, name, p.label, day);
@@ -750,7 +847,7 @@ export function kidStatus(entries, config, name, day, time = "23:59") {
     // 아이 화면 "오늘 +N": 시험·생활·보너스(차감 포함)를 합친 값 (사용은 뺌)
     // 사용(게임·용돈)은 따로 보여 준다
     todayParts: { test: d.test, life: d.life, adjust: d.adjust, spend: d.spend || 0, total: d.test + d.life + d.adjust + (d.spend || 0) },
-    slotsLeft, rounds, review, box: boxProgress(entries, name, step), savings: savings(entries, name),
+    slotsLeft, grammarSlotsLeft, rounds, review, box: boxProgress(entries, name, step), savings: savings(entries, name),
     used: usedToday(entries, name, day),
   };
 }

@@ -31,8 +31,11 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(p.read_bytes(), data, p)
 
     def test_quizzes_have_no_images(self):
-        # 시험(공식·연습·복습)에는 아이콘·이미지를 넣지 않는다
-        quiz_pages = [p for p in self.pages if p.parent.name == "quizzes" or p.name.startswith("review") and "study" not in p.name]
+        # 단어 시험(공식·연습·복습)에는 아이콘·이미지를 넣지 않는다 (그림이 답 힌트가 되므로).
+        # 문법 배우며 풀기(만화 캐릭터 그림)는 예외: 그림이 답과 상관없다.
+        grammar = {f"{r['slug']}.html" for r in build.load_config()["rounds"] if r.get("kind") == "grammar"}
+        quiz_pages = [p for p in self.pages if (p.parent.name == "quizzes" and p.name not in grammar)
+                      or p.name.startswith("review") and "study" not in p.name]
         self.assertTrue(quiz_pages)
         for p in quiz_pages:
             text = p.read_text(encoding="utf-8")

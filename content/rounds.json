@@ -227,6 +227,16 @@
       "shortLabel": "Unit 25",
       "topic": "Unit 25",
       "released": "2027-02-08"
+    },
+    {
+      "slug": "galaxy2-u16",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 16",
+      "shortLabel": "문법 16",
+      "topic": "How many·How much / Whose·What·Which",
+      "released": "2026-12-20",
+      "release_time": "00:00"
     }
   ],
   "boxes": {

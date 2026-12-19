@@ -213,6 +213,8 @@
       background: var(--paper); color: var(--navy); border: 1px solid var(--line);
     }
     nav.tabs a.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    nav.tabs.three { grid-template-columns: 1fr 1fr 1fr; }
+    nav.tabs a[hidden] { display: none; }
     .pane[hidden] { display: none; }
     /* 생활 관리 */
     .life-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -265,10 +267,30 @@
       <div class="how" id="pgLife"></div>
       <div class="how">크레딧을 용돈으로 바꾸면 <strong>70%는 현금</strong>, <strong>30%는 저금통</strong>에 들어가요. 저금한 만큼 아빠가 <strong>50%를 더</strong> 얹어 줘요! 3만 원이 차면 진짜 통장에 넣어 줘요.</div>
     </div>
-    <nav class="tabs">
-      <a href="#vocab" data-tab="vocab">📚 단어 시험</a>
+    <nav class="tabs" id="tabs">
+      <a href="#vocab" data-tab="vocab">📚 단어</a>
+      <a href="#grammar" data-tab="grammar" hidden>✏️ 문법</a>
       <a href="#life" data-tab="life">🏠 생활 관리</a>
     </nav>
+
+    <div class="pane" id="pane-grammar" hidden>
+      <div id="gTodayNote"></div>
+      <h3 class="section" id="gReviewHead" hidden>오늘의 문법 복습</h3>
+      <div class="list" id="gReviewList"></div>
+      <h3 class="section">새 문법 <small>· 처음 풀면 크레딧을 받아요 · 기회 2번</small></h3>
+      <div class="list" id="gRoundList">
+__GCARDS__
+      </div>
+      <div class="card disabled" id="gNoNew" hidden><div class="meta">다음 새 문법을 기다리는 중이에요. 그동안 오늘의 문법 복습을 해 보세요!</div></div>
+      <h3 class="section" id="gPastHead" hidden>지난 단원 <small>· 연습만 (크레딧 없음)</small></h3>
+      <div class="list" id="gPastList"></div>
+      <div class="rules guide">
+        <h2>✏️ 문법 크레딧은 이렇게 받아요</h2>
+        <div class="row"><div class="ic">🎨</div><div class="tx"><strong>새 문법:</strong> 만화로 배우고, 마지막에 책 문제로 시험! <strong>80%</strong> 맞히면 <strong>+5</strong>, 하나만 틀리면 <strong>+7</strong>, 다 맞히면 <strong>+8</strong>. 단어처럼 다음 날 한 번 더 기회가 있어요.</div></div>
+        <div class="row"><div class="ic">📝</div><div class="tx"><strong>오늘의 문법 복습:</strong> 배운 문법을 <strong>새 예문 15문제</strong>로 다시 풀어요. 내가 틀렸던 개념이 먼저 나와요. <strong>13개</strong> 맞히면 <strong>+4</strong>, 하나만 틀리면 <strong>+5</strong>, 다 맞히면 <strong>+6</strong>.</div></div>
+        <div class="row"><div class="ic">✌️</div><div class="tx">문법은 단어 시험과 <strong>따로</strong> 하루 <strong>2번</strong>(새 문법 + 문법 복습)까지 크레딧을 받아요.</div></div>
+      </div>
+    </div>
 
     <div class="pane" id="pane-life" hidden>
       <div class="card">
@@ -424,13 +446,32 @@ __CARDS__
         + soloButton(ch.submittedToday, q) + '</div>');
     }
 
+    // 오늘의 문법 복습 (문법 구역, 단어 한도와 따로)
+    const gr = st.grammarReview;
+    $("gReviewHead").hidden = !gr;
+    $("gReviewList").innerHTML = gr ? (() => {
+      const state = gr.submittedToday ? '<span class="badge done">오늘 제출함</span>'
+        : gr.canEarn ? '<span class="badge reward">크레딧 받아요</span>' : '<span class="badge none">오늘 한도 도달</span>';
+      const from = [gr.fromWrong ? "내가 틀렸던 개념 " + gr.fromWrong + "문제" : "", (gr.roundLabels || []).join(" + ")].filter(Boolean).join(" + ");
+      const btn = gr.submittedToday
+        ? '<div class="actions solo"><a class="go practice" href="grammar-review.html?practice=1">연습하기</a></div>'
+        : '<div class="actions solo"><a class="go test" href="grammar-review.html">시험보기</a></div>';
+      return '<div class="card featured"><div class="label">📝 ' + esc(gr.label) + state + '</div>'
+        + '<h2>' + esc(gr.label) + ' <small style="font-size:.9rem;color:var(--muted)">' + gr.items.length + '문제 · 새 예문</small></h2>'
+        + '<div class="sub-round">' + esc(from) + '</div>' + btn + '</div>';
+    })() : "";
+    $("gTodayNote").innerHTML = st.grammarSlotsLeft === 0
+      ? '<div class="today-note">오늘 문법 크레딧을 두 번 다 받았어요! 더 풀어도 연습이에요.</div>' : "";
+
     // 회차: 아직 안 본 회차(또는 오늘 처음 본 회차)는 "새 시험", 전에 본 회차는 "지난 회차"(최근 3개, 외우기·연습만)
-    let fresh = 0, past = 0;
+    // 문법 회차(data-kind="grammar")는 문법 탭의 목록으로 간다
+    let fresh = 0, past = 0, gFresh = 0, gPast = 0;
     ROUND_CARDS.forEach((card) => {
       const info = st.rounds[card.dataset.round];
       const old = !!(info && info.practiceOnly && !info.submittedToday);
+      const g = card.dataset.kind === "grammar";
       // 카드는 최근 회차부터 순서대로 있으므로 옮겨도 순서가 유지된다
-      (old ? $("pastList") : $("roundList")).appendChild(card);
+      (g ? (old ? $("gPastList") : $("gRoundList")) : (old ? $("pastList") : $("roundList"))).appendChild(card);
       // 오늘 이미 낸 새 시험은 시험보기를 숨기고 연습하기만 (시험보기 → 연습하기)
       const doneToday = !!(info && info.submittedToday);
       card.querySelector(".go.test").hidden = old || doneToday;
@@ -438,17 +479,31 @@ __CARDS__
       card.classList.toggle("past", old);
       card.classList.toggle("featured", !old);
       // 아직 공개 전(released 가 미래)인 회차는 상태에 없으므로 숨긴다
-      card.hidden = !info || (old && ++past > 3);
-      if (info && !old) fresh++;
-      card.querySelector(".label").innerHTML = esc(card.dataset.round) + (old ? "" : badge(info, st.slotsLeft));
+      if (g) {
+        card.hidden = !info || (old && ++gPast > 3);
+        if (info && !old) gFresh++;
+      } else {
+        card.hidden = !info || (old && ++past > 3);
+        if (info && !old) fresh++;
+      }
+      card.querySelector(".label").innerHTML = esc(card.dataset.round) + (old ? "" : badge(info, g ? st.grammarSlotsLeft : st.slotsLeft));
     });
     $("noNew").hidden = fresh > 0;
     $("pastHead").hidden = past === 0;
+    $("gNoNew").hidden = gFresh > 0;
+    $("gPastHead").hidden = gPast === 0;
   }
 
   // ---------- 탭 ----------
+  // 문법 회차가 있는 아이만 문법 탭을 보인다
+  const HAS_GRAMMAR = "__HASGRAMMAR__" === "1";
+  if (HAS_GRAMMAR) {
+    document.querySelector('nav.tabs a[data-tab="grammar"]').hidden = false;
+    $("tabs").classList.add("three");
+  }
   function showTab() {
-    const tab = location.hash === "#life" ? "life" : "vocab";
+    const want = location.hash.slice(1);
+    const tab = want === "life" ? "life" : want === "grammar" && HAS_GRAMMAR ? "grammar" : "vocab";
     document.querySelectorAll("nav.tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
     document.querySelectorAll(".pane").forEach((el) => { el.hidden = el.id !== "pane-" + tab; });
   }

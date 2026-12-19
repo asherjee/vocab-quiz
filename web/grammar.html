@@ -59,6 +59,27 @@
   .credit.ok { background:var(--ok-bg); } .credit.bad { background:var(--bad-bg); }
   .credit .big { font-size:1.5rem; font-weight:900; color:var(--ok); }
   .home { display:block; text-align:center; margin-top:14px; color:var(--navy); font-weight:700; }
+  /* 만화식 설명: 장면 → 말풍선 → 찾아봐 → 비밀 규칙 */
+  .comic { background:#FFF8E8; border:3px solid var(--navy); border-radius:16px; padding:10px; margin:6px 0 12px; }
+  .comic .scene { font-weight:800; color:var(--navy); margin:2px 4px 8px; }
+  .panel { background:#fff; border:2px solid var(--navy); border-radius:12px; padding:10px; margin-top:8px; }
+  .panel .pic { font-size:2rem; text-align:center; letter-spacing:4px; margin-bottom:4px; }
+  .line { display:flex; align-items:flex-end; gap:8px; margin:8px 0; }
+  .line.r { flex-direction:row-reverse; }
+  .line .who { font-size:2rem; line-height:1; }
+  img.who { width:68px; height:68px; object-fit:contain; flex:none; }
+  .line.r img.who { transform:scaleX(-1); } /* 오른쪽에서 말하는 캐릭터는 왼쪽을 보게 */
+  details.look summary { display:flex; align-items:center; gap:8px; list-style:none; }
+  details.look summary::-webkit-details-marker { display:none; }
+  details.look summary img.who { width:52px; height:52px; }
+  .bubble { position:relative; background:var(--blue-bg); border:2px solid var(--navy); border-radius:16px; padding:8px 12px;
+            font-size:1.08rem; font-weight:600; max-width:78%; }
+  .line.r .bubble { background:#E9F7EF; }
+  details.look { background:#fff; border:2px dashed var(--gold); border-radius:12px; padding:10px 12px; margin:10px 0; }
+  details.look summary { font-weight:800; cursor:pointer; color:var(--navy); }
+  details.look div { margin-top:8px; }
+  .rule { background:var(--navy); color:#fff; border-radius:12px; padding:12px 14px; margin:12px 0; font-size:1.02rem; }
+  .rule b { color:var(--gold-soft); }
 </style>
 </head>
 <body>
@@ -220,9 +241,9 @@ function show(k) {
   if (k === STEPS.length) {
     wrongLog.length = 0;
     const official = st.official;
-    card.innerHTML = `<span class="tag">실전 문제${official ? " · 시험" : " · 연습"}</span><h2>섞어서 ${FINAL.length}문제</h2>
-      <p>이제 다 섞여 나와요. 풀 때마다 <b>"지금 이야기? 지난 이야기?"</b>부터 생각하세요. 답을 고르면 바로 해설이 나와요.</p>
-      ${official ? `<div class="tip">📮 <b>이번이 시험이에요.</b> 처음 고른 답으로 채점되고, 다 풀면 결과가 자동으로 제출돼요. ${passLine(FINAL.length, "new")}</div>` : ""}`;
+    card.innerHTML = `<span class="tag">${DATA.review ? "오늘의 문법 복습" : "실전 문제"}${official ? " · 시험" : " · 연습"}</span><h2>${DATA.review ? "새 예문으로" : "섞어서"} ${FINAL.length}문제</h2>
+      <p>${DATA.finalIntro || "이제 다 섞여 나와요. 답을 고르면 바로 해설이 나와요."}</p>
+      ${official ? `<div class="tip">📮 <b>이번이 시험이에요.</b> 처음 고른 답으로 채점되고, 다 풀면 결과가 자동으로 제출돼요. ${passLine(FINAL.length, DATA.review ? "grammar_review" : "new")}</div>` : ""}`;
     let done = 0, right = 0;
     FINAL.forEach((q, i) => card.append(question(q, i, (ok) => {
       done += 1; if (ok) right += 1;
@@ -236,10 +257,56 @@ function show(k) {
   card.innerHTML = `<span class="tag">결과</span><h2>실전 결과</h2>
     <div class="score">${right} / ${FINAL.length}</div>
     <div id="creditBox">${st.credit}</div>
-    <p style="text-align:center">${wrongLog.length === 0 ? "🎉 전부 맞혔어요! 가정법 완성!" : "틀린 문제를 해설과 함께 다시 보세요."}</p>
+    <p style="text-align:center">${wrongLog.length === 0 ? "🎉 전부 맞혔어요!" : "틀린 문제를 해설과 함께 다시 보세요."}</p>
     ${wrongLog.length ? `<ul class="miss">${wrongLog.map((m) => `<li>${m.s}<br>고른 답: ${m.given} → <b>정답: ${m.right}</b><br><span style="color:var(--muted)">${m.w}</span></li>`).join("")}</ul>` : ""}
     ${DATA.summary ? `<div class="tip">${DATA.summary}</div>` : ""}`;
-  nav(card, true, "실전 다시 풀기 (연습)", () => show(STEPS.length));
+  nav(card, true, DATA.review ? "다시 풀기 (연습)" : "실전 다시 풀기 (연습)", () => show(STEPS.length));
+}
+
+// ---------- 오늘의 문법 복습 ----------
+// 서버 상태(status.grammarReview.items = [{slug, id}])대로 단원 JSON 의 새 예문(bank)에서 문제를 가져온다.
+// 보기 순서는 하루 동안 고정으로 섞는다(정답이 늘 첫 번째에 있지 않게).
+function seeded(key) {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return () => { h = (Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) >>> 0; return h / 4294967296; };
+}
+function shuffleOpts(q, key) {
+  const rnd = seeded(key);
+  const idx = q.o.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return { ...q, o: idx.map((i) => q.o[i]), a: idx.indexOf(q.a) };
+}
+async function reviewItems(part, day) {
+  const slugs = [...new Set(part.items.map((x) => x.slug))];
+  const units = {};
+  await Promise.all(slugs.map(async (slug) => {
+    const res = await fetch(`../content/grammar/${slug}.json`, { cache: "no-cache" });
+    units[slug] = await res.json();
+  }));
+  return part.items.map((x) => {
+    const q = ((units[x.slug] || {}).bank || []).find((b) => b.id === x.id);
+    return q ? shuffleOpts(q, `${DATA.kid}|${day}|${q.id}`) : null;
+  }).filter(Boolean);
+}
+
+async function startReview() {
+  flushQueue(); flushMail();
+  const practice = !!new URLSearchParams(location.search).get("practice");
+  let status = null;
+  try { status = await getStatus(DATA.kidSlug); } catch (err) { status = null; }
+  const part = status && status.grammarReview;
+  if (!part) { setMode(status ? "오늘은 문법 복습이 없어요. 새 문법을 먼저 풀어 보세요." : "인터넷 연결을 확인해 주세요."); return; }
+  try { FINAL.splice(0, FINAL.length, ...(await reviewItems(part, status.day))); } catch (err) { setMode("문제를 불러오지 못했어요. 다시 열어 주세요."); return; }
+  if (FINAL.length !== part.items.length) { setMode("문제를 불러오지 못했어요. 다시 열어 주세요."); return; }
+  const from = [part.fromWrong ? `내가 틀렸던 개념 ${part.fromWrong}문제` : "", (part.roundLabels || []).join(" + ")].filter(Boolean).join(" + ");
+  if (practice || part.submittedToday) {
+    setMode((part.submittedToday ? "오늘은 이미 제출했어요. " : "") + "연습이에요. 결과는 기록되지 않고 크레딧도 없어요.");
+  } else {
+    st.official = true;
+    setMode((part.canEarn ? "오늘의 문법 복습이에요! 다 풀면 자동으로 제출돼요." : "오늘 문법 크레딧은 이미 두 번 받아서, 결과는 기록만 되고 크레딧은 없어요.") + (from ? ` (${from})` : ""));
+  }
+  show(0);
 }
 
 // 시작: 서버 상태로 시험/연습을 정한다 (연습 링크 ?practice=1 이면 항상 연습)
@@ -260,7 +327,7 @@ async function start() {
     ? "설명을 읽고 바로 풀어 보세요. 마지막 실전 문제가 시험이에요(신규 시험 크레딧)."
     : "오늘은 크레딧 받는 시험을 이미 두 개 해서, 실전 결과는 기록만 되고 크레딧은 없어요.");
 }
-start();
+if (DATA.review) startReview(); else start();
 </script>
 <script src="../assets/gem.js"></script>
 </body>
