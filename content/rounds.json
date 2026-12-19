@@ -392,7 +392,7 @@
     },
     {
       "id": "brace_good",
-      "label": "교정기 하루 종일 잘 낌",
+      "label": "교정기 스스로 씻음",
       "kind": "check",
       "credits": 1
     },
@@ -404,7 +404,7 @@
     },
     {
       "id": "brace_night",
-      "label": "22시 이전에 교정기 안 끼움",
+      "label": "23시까지 교정기 안 끼움",
       "kind": "check",
       "credits": -3
     }
