@@ -335,6 +335,17 @@
       ]
     },
     {
+      "id": "science",
+      "label": "과학문제집 풀기",
+      "kind": "count",
+      "unit": "페이지",
+      "per": 1,
+      "max": 8,
+      "kids": [
+        "Joy"
+      ]
+    },
+    {
       "id": "water",
       "label": "물을 스스로 떠먹음",
       "kind": "check",
