@@ -1,0 +1,868 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 1 Unit 3",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 1 Unit 3: 현재완료의 개념",
+ "concepts": {
+  "meaning": "현재완료의 의미: 과거 일이 현재까지 이어짐 (for/since 등과 함께)",
+  "havehas": "주어에 따른 have / has (3인칭 단수 주어 → has)",
+  "pp": "과거분사(p.p.): have/has 뒤에 과거형이 아니라 p.p.",
+  "neg": "현재완료 부정문: have/has + not(never) + p.p. (haven't / hasn't)",
+  "ques": "현재완료 의문문과 대답: Have/Has + 주어 + p.p. ~? / Yes, ~ have(has).",
+  "pasttime": "특정 과거 시점(yesterday, last ~, ~ ago, in 연도) → 과거시제만 가능",
+  "when": "의문사 When은 특정 과거 시점을 물어 과거시제만 가능 (현재완료 불가)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 문장에 <b>특정 과거 시점(yesterday, last ~, ~ ago, in 연도, When)</b>이 있는지 확인한 뒤, 현재완료라면 <b>have/has 일치·과거분사(p.p.)·not/never 위치</b>를 점검하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 밴드부 연습실",
+   "title": "현재완료의 의미와 have/has + p.p.",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎸 학교 밴드부 연습실에서 핍과 모모가 대화해요</div><div class=\"panel\"><div class=\"pic\">🚲</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Oh no! I <b class=\"v\">have lost</b> my bicycle.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Really? So you still don't have it?</span></div></div><div class=\"panel\"><div class=\"pic\">🎸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Cheer up, Pip. Momo <b class=\"v\">has played</b> the guitar for three years, right?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes! I <b class=\"v\">have known</b> Pip since elementary school, too.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! \"I lost my bicycle.\"과 \"I have lost my bicycle.\"은 현재 상황에 어떤 차이가 있을까?</span></summary><div><b>과거시제(lost)</b>는 과거에 잃어버렸다는 사실만 말해 지금 찾았는지 알 수 없어요. 반면 <b>현재완료(have lost)</b>는 과거에 일어난 일이 <b>현재까지 이어져</b> 지금도 없는 상태임을 나타내요. 주어가 3인칭 단수(Momo)면 <b>has</b>를 쓰고, 뒤에는 과거형이 아니라 <b>과거분사(p.p.)</b>인 known을 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>현재완료 형태</b>: <b>have / has + 과거분사(p.p.)</b> (주어가 3인칭 단수면 <b>has</b>)<br><b>현재완료 의미</b>: 과거에 일어난 일이 현재까지 계속되거나 영향을 미칠 때 사용 (for + 기간, since + 시점 등)<br><b>불규칙 과거분사 주의</b>: know–knew–<b>known</b>, write–wrote–<b>written</b>, see–saw–<b>seen</b>, eat–ate–<b>eaten</b></div>",
+   "qs": [
+    {
+     "s": "She ____ played the violin for five years.",
+     "o": [
+      "have",
+      "has"
+     ],
+     "a": 1,
+     "w": "주어가 3인칭 단수(She)이므로 <b>has</b> + p.p. 형태를 써요."
+    },
+    {
+     "s": "We have ____ each other since middle school.",
+     "o": [
+      "knew",
+      "known"
+     ],
+     "a": 1,
+     "w": "have 뒤에는 과거형(knew)이 아니라 과거분사(p.p.) <b>known</b>이 와야 해요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 시험 끝난 날",
+   "title": "과거시제 vs. 현재완료",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎬 시험이 끝나고 핍과 모모가 주말 이야기를 나눠요</div><div class=\"panel\"><div class=\"pic\">🍿</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">watched</b> a great movie <b class=\"r\">yesterday</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice! I <b class=\"v\">went</b> to Busan with my family <b class=\"r\">last weekend</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">⚠️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Wait... can I say \"I have watched it <b class=\"r\">yesterday</b>\"?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No! <b class=\"r\">yesterday</b>, <b class=\"r\">last ~</b>, <b class=\"r\">~ ago</b>는 과거시제랑만 써야 해요.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 왜 yesterday, last weekend, two years ago, in 2017 같은 표현은 현재완료와 함께 쓸 수 없을까?</span></summary><div>이런 표현들은 이미 끝난 <b>특정 과거 시점</b>만 딱 짚어 말해요. 현재완료는 과거와 <b>현재를 연결</b>하는 시제이기 때문에, 특정 과거 시점 표현이 있으면 반드시 <b>과거시제</b>를 써야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>특정 과거 시점 표현 → 과거시제만 가능 (현재완료 ❌)</b><br>yesterday, last night/week/month/year, ~ ago, in + 과거 연도(in 2017 등)<br>I <b>made</b> dinner yesterday. (○) / I have made dinner yesterday. (×)<br>He <b>lived</b> in London last year. (과거) vs. He <b>has lived</b> in London for a year. (현재까지 계속)</div>",
+   "qs": [
+    {
+     "s": "Minho ____ to Seoul three days ago.",
+     "o": [
+      "moved",
+      "has moved"
+     ],
+     "a": 0,
+     "w": "three days ago는 특정 과거 시점이므로 과거시제 <b>moved</b>를 써요."
+    },
+    {
+     "s": "It ____ for two hours, and it is still raining.",
+     "o": [
+      "rained",
+      "has rained"
+     ],
+     "a": 1,
+     "w": "2시간 전부터 지금까지 계속 비가 오고 있으므로 현재완료 <b>has rained</b>를 써요."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 기말고사 전날",
+   "title": "현재완료 부정문과 never 위치",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 시험 전날 도서관에서 공부해요</div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">haven't finished</b> my science report yet!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Don't worry. It <b class=\"v\">hasn't rained</b> since morning, so we can study longer.</span></div></div><div class=\"panel\"><div class=\"pic\">🍜</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Take a break and try this spicy noodle!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Thanks! I <b class=\"v\">have</b> <b class=\"r\">never</b> <b class=\"v\">eaten</b> it before.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 현재완료 부정문에서 not과 never는 어느 위치에 들어갈까?</span></summary><div>일반동사처럼 don't/didn't를 쓰지 않고, <b>have / has 바로 뒤</b>에 not 또는 never를 넣어요. 즉 <b>have/has + not(never) + p.p.</b> 어순이며, \"never has eaten\"처럼 have/has 앞에 쓰면 틀려요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>현재완료 부정문</b>: <b>have / has + not(never) + p.p.</b><br><b>줄임말</b>: have not → <b>haven't</b> · has not → <b>hasn't</b><br><b>어순 주의</b>: She <b>has never eaten</b> Thai food. (○) / She never has eaten Thai food. (×)</div>",
+   "qs": [
+    {
+     "s": "Jiho ____ finished his math homework yet.",
+     "o": [
+      "doesn't",
+      "hasn't"
+     ],
+     "a": 1,
+     "w": "현재완료 부정문은 have/has + not + p.p. 형태이므로 3인칭 단수 <b>hasn't</b>를 써요."
+    },
+    {
+     "s": "다음 중 어법상 옳은 문장은?",
+     "o": [
+      "He never has visited Jeju-do.",
+      "He has never visited Jeju-do."
+     ],
+     "a": 1,
+     "w": "never는 have/has와 p.p. 사이에 와요 → <b>He has never visited Jeju-do.</b>"
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 개학날 여행 토크",
+   "title": "현재완료 의문문 vs. When 의문문",
+   "html": "<div class=\"comic\"><div class=\"scene\">✈️ 방학이 끝나고 교실에서 여행 이야기를 나눠요</div><div class=\"panel\"><div class=\"pic\">🗺️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Have</b> you ever <b class=\"v\">been</b> to Busan?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I <b class=\"v\">have</b>! I went there with my club.</span></div></div><div class=\"panel\"><div class=\"pic\">📅</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"r\">When did</b> you <b class=\"r\">go</b> there?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Good! <b class=\"r\">When</b>은 특정 과거 시점을 물으니 \"When have you gone\"은 안 돼요.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 현재완료 의문문은 어떻게 만들고 대답하며, 왜 When과는 함께 쓸 수 없을까?</span></summary><div>현재완료 의문문은 <b>Have/Has + 주어 + p.p. ~?</b>로 만들고, 대답도 <b>Yes, 주어 have/has. / No, 주어 haven't/hasn't.</b>로 해요. 하지만 의문사 <b>When</b>은 '정확히 언제(특정 과거 시점)'인지 묻기 때문에 현재완료가 아니라 <b>When did + 주어 + 동사원형 ~?</b>을 써야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>현재완료 의문문</b>: <b>Have / Has + 주어 + (ever) + p.p. ~?</b><br><b>대답</b>: <b>Yes, 주어 have/has.</b> / <b>No, 주어 haven't/hasn't.</b><br><b>When 의문문</b>: 특정 과거 시점을 묻기 때문에 <b>과거시제만 가능</b><br>When <b>did</b> you make dinner? (○) / When have you made dinner? (×)</div>",
+   "qs": [
+    {
+     "s": "A: Have you seen Minji lately?  B: No, I ____.",
+     "o": [
+      "didn't",
+      "haven't"
+     ],
+     "a": 1,
+     "w": "Have you ~?로 물었으므로 부정 대답도 <b>No, I haven't.</b>로 해요."
+    },
+    {
+     "s": "____ you buy that new backpack?",
+     "o": [
+      "When did",
+      "When have"
+     ],
+     "a": 0,
+     "w": "의문사 When은 특정 과거 시점을 묻기 때문에 과거시제 <b>When did</b>를 써요."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(나는 작년에 그 영화를 봤다.) 다음 중 옳은 문장은?",
+   "o": [
+    "I watched the movie last year.",
+    "I have watched the movie last year."
+   ],
+   "a": 0,
+   "w": "last year는 특정 과거 시점 표현이므로 현재완료가 아니라 과거시제 <b>watched</b>를 써요.",
+   "id": "1-3-K1 last year",
+   "c": "pasttime"
+  },
+  {
+   "s": "(3일 동안 비가 오고 있다.) 다음 중 옳은 문장은?",
+   "o": [
+    "It rained for three days.",
+    "It has rained for three days."
+   ],
+   "a": 1,
+   "w": "3일 전부터 지금까지 계속 비가 오고 있으므로 현재완료 <b>has rained</b>가 맞아요.",
+   "id": "1-3-K2 for three days",
+   "c": "meaning"
+  },
+  {
+   "s": "They ____ the house two years ago.",
+   "o": [
+    "built",
+    "have built"
+   ],
+   "a": 0,
+   "w": "two years ago(2년 전)는 특정 과거 시점이므로 과거시제 <b>built</b>를 써요.",
+   "id": "1-3-A1 two years ago",
+   "c": "pasttime"
+  },
+  {
+   "s": "We have ____ each other for a long time.",
+   "o": [
+    "knew",
+    "known"
+   ],
+   "a": 1,
+   "w": "현재완료는 have + 과거분사(p.p.)이므로 know의 과거분사 <b>known</b>이 와야 해요.",
+   "id": "1-3-A2 known",
+   "c": "pp"
+  },
+  {
+   "s": "She ____ played the piano since 2020.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 1,
+   "w": "주어가 3인칭 단수(She)이므로 <b>has</b>를 써요.",
+   "id": "1-3-A3 has",
+   "c": "havehas"
+  },
+  {
+   "s": "I ____ Daniel at the soccer stadium in 2017.",
+   "o": [
+    "met",
+    "have met"
+   ],
+   "a": 0,
+   "w": "in 2017은 특정 과거 시점이므로 과거시제 <b>met</b>를 써요.",
+   "id": "1-3-A4 in 2017",
+   "c": "pasttime"
+  },
+  {
+   "s": "When ____ to Jeju-do?",
+   "o": [
+    "did you go",
+    "have you gone"
+   ],
+   "a": 0,
+   "w": "의문사 When은 특정 과거 시점을 묻기 때문에 현재완료가 아니라 과거시제 <b>did you go</b>를 써요.",
+   "id": "1-3-A5 When",
+   "c": "when"
+  },
+  {
+   "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「Jake has won the lottery last month.」",
+   "o": [
+    "Jake have won the lottery last month.",
+    "Jake won the lottery last month.",
+    "Jake has win the lottery last month.",
+    "고칠 필요 없음 (옳은 문장)"
+   ],
+   "a": 1,
+   "w": "last month는 특정 과거 시점이므로 현재완료 has won을 과거시제 <b>won</b>으로 고쳐야 해요.",
+   "id": "1-3-B1 last month",
+   "c": "pasttime"
+  },
+  {
+   "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「Alex used this iPad for three years. He is still using it.」",
+   "o": [
+    "Alex have used this iPad for three years. He is still using it.",
+    "Alex has use this iPad for three years. He is still using it.",
+    "Alex has used this iPad for three years. He is still using it.",
+    "고칠 필요 없음 (옳은 문장)"
+   ],
+   "a": 2,
+   "w": "3년 전부터 지금까지 계속(still) 쓰고 있으므로 3인칭 단수 현재완료 <b>has used</b>로 고쳐야 해요.",
+   "id": "1-3-B2 still using",
+   "c": "meaning"
+  },
+  {
+   "s": "다음 문장을 어법상 바르게 판단한 것은? 「I ate hamburgers with my friends yesterday.」",
+   "o": [
+    "I have eaten hamburgers with my friends yesterday.",
+    "I has eaten hamburgers with my friends yesterday.",
+    "I have ate hamburgers with my friends yesterday.",
+    "고칠 필요 없음 (옳은 문장)"
+   ],
+   "a": 3,
+   "w": "yesterday는 특정 과거 시점이고 과거시제 <b>ate</b>를 썼으므로 어법상 <b>옳은 문장</b>이에요.",
+   "id": "1-3-B3 yesterday",
+   "c": "pasttime"
+  },
+  {
+   "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「Did you ever played chess?」",
+   "o": [
+    "Have you ever played chess?",
+    "Has you ever played chess?",
+    "Did you have played chess?",
+    "고칠 필요 없음 (옳은 문장)"
+   ],
+   "a": 0,
+   "w": "경험을 묻는 현재완료 의문문은 Have/Has + 주어 + p.p. 형태이므로 <b>Have you ever played chess?</b>가 맞아요.",
+   "id": "1-3-B4 Have you ever",
+   "c": "ques"
+  },
+  {
+   "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「She has eaten never Thai food before.」",
+   "o": [
+    "She have never eaten Thai food before.",
+    "She has never eaten Thai food before.",
+    "She has never ate Thai food before.",
+    "고칠 필요 없음 (옳은 문장)"
+   ],
+   "a": 1,
+   "w": "현재완료 부정문에서 never는 have/has와 p.p. 사이에 오므로 <b>She has never eaten</b>이 맞아요.",
+   "id": "1-3-B5 has never eaten",
+   "c": "neg"
+  },
+  {
+   "s": "(나는 지난 주말에 그 박물관을 방문했다.) I ____ the museum last weekend.",
+   "o": [
+    "have visited",
+    "visited",
+    "has visited",
+    "have visit"
+   ],
+   "a": 1,
+   "w": "last weekend는 특정 과거 시점이므로 과거시제 <b>visited</b>를 써요.",
+   "id": "1-3-C1 visited",
+   "c": "pasttime"
+  },
+  {
+   "s": "(그 작가는 3년 동안 그 소설을 써 왔다.) The author ____ the novel for three years.",
+   "o": [
+    "wrote",
+    "have written",
+    "has written",
+    "has wrote"
+   ],
+   "a": 2,
+   "w": "3년 전부터 지금까지 써 왔으므로 현재완료이고, 주어가 3인칭 단수(The author)라 <b>has written</b>을 써요.",
+   "id": "1-3-C2 has written",
+   "c": "pp"
+  },
+  {
+   "s": "(그녀는 어제 이후로 나에게 전화하지 않고 있다.) She ____ me since yesterday.",
+   "o": [
+    "didn't call",
+    "have not called",
+    "not has called",
+    "has not called"
+   ],
+   "a": 3,
+   "w": "since yesterday(어제 이후로 쭉)이므로 3인칭 단수 현재완료 부정문 <b>has not called</b>를 써요.",
+   "id": "1-3-C3 has not called",
+   "c": "neg"
+  },
+  {
+   "s": "I ____ tennis last Friday.",
+   "o": [
+    "played",
+    "have played"
+   ],
+   "a": 0,
+   "w": "last Friday는 특정 과거 시점이므로 과거시제 <b>played</b>를 써요.",
+   "id": "1-3-M1 last Friday",
+   "c": "pasttime"
+  },
+  {
+   "s": "I ____ tennis for three years. I still play every weekend.",
+   "o": [
+    "played",
+    "have played"
+   ],
+   "a": 1,
+   "w": "3년 전부터 지금까지 계속(still) 치고 있으므로 현재완료 <b>have played</b>를 써요.",
+   "id": "1-3-M2 for an hour",
+   "c": "meaning"
+  },
+  {
+   "s": "A: Have you seen her lately?  B: Yes, I ____.",
+   "o": [
+    "did",
+    "have",
+    "am",
+    "has"
+   ],
+   "a": 1,
+   "w": "현재완료 의문문(Have you ~?)에는 <b>Yes, I have.</b>로 대답해요.",
+   "id": "1-3-E1 seen lately",
+   "c": "ques"
+  },
+  {
+   "s": "(두 달 동안 비가 오지 않고 있다.) It ____ rained for two months.",
+   "o": [
+    "haven't",
+    "didn't",
+    "hasn't",
+    "isn't"
+   ],
+   "a": 2,
+   "w": "주어가 It(3인칭 단수)이고 현재완료 부정문이므로 has not의 줄임말 <b>hasn't</b>를 써요.",
+   "id": "1-3-E2 hasn't rained",
+   "c": "neg"
+  },
+  {
+   "s": "다음 중 어법상 옳은 문장은?",
+   "o": [
+    "When have you made dinner?",
+    "When have you make dinner?",
+    "When did you made dinner?",
+    "When did you make dinner?"
+   ],
+   "a": 3,
+   "w": "의문사 When은 특정 과거 시점을 묻기 때문에 과거시제 <b>When did you make dinner?</b>가 맞아요.",
+   "id": "1-3-E3 When did",
+   "c": "when"
+  }
+ ],
+ "bank": [
+  {
+   "s": "(그녀는 5년째 대구에 살고 있다.) She ____ in Daegu for five years.",
+   "o": [
+    "lived",
+    "has lived"
+   ],
+   "a": 1,
+   "w": "5년 전부터 지금까지 계속 살고 있으므로 현재완료 <b>has lived</b>를 써요.",
+   "id": "1-3-r01",
+   "c": "meaning"
+  },
+  {
+   "s": "(지민이는 지갑을 잃어버려 지금도 못 찾았다.) Jimin ____ his wallet.",
+   "o": [
+    "lost",
+    "has lost"
+   ],
+   "a": 1,
+   "w": "과거에 잃어버린 상태가 지금까지 이어지므로 현재완료 <b>has lost</b>를 써요.",
+   "id": "1-3-r02",
+   "c": "meaning"
+  },
+  {
+   "s": "We ____ best friends since 2021.",
+   "o": [
+    "were",
+    "have been"
+   ],
+   "a": 1,
+   "w": "since 2021(2021년 이래로 지금까지)이므로 현재완료 <b>have been</b>을 써요.",
+   "id": "1-3-r03",
+   "c": "meaning"
+  },
+  {
+   "s": "Minseo ____ at this restaurant for two years. She still works there.",
+   "o": [
+    "worked",
+    "has worked"
+   ],
+   "a": 1,
+   "w": "2년 전부터 지금도 계속(still) 일하고 있으므로 현재완료 <b>has worked</b>를 써요.",
+   "id": "1-3-r04",
+   "c": "meaning"
+  },
+  {
+   "s": "My brother ____ this bike for four years. He still rides it every day.",
+   "o": [
+    "has had",
+    "had"
+   ],
+   "a": 0,
+   "w": "4년 전부터 지금까지 계속(still) 가지고 있으므로 현재완료 <b>has had</b>를 써요.",
+   "id": "1-3-r05",
+   "c": "meaning"
+  },
+  {
+   "s": "They ____ English since elementary school.",
+   "o": [
+    "studied",
+    "have studied"
+   ],
+   "a": 1,
+   "w": "since(초등학생 때부터 지금까지)와 함께 쓰므로 현재완료 <b>have studied</b>를 써요.",
+   "id": "1-3-r06",
+   "c": "meaning"
+  },
+  {
+   "s": "(그는 10년 동안 이 학교에서 영어를 가르쳐 왔다.) He ____ English at this school for ten years.",
+   "o": [
+    "has taught",
+    "taught"
+   ],
+   "a": 0,
+   "w": "10년 전부터 지금까지 계속 가르쳐 왔으므로 현재완료 <b>has taught</b>를 써요.",
+   "id": "1-3-r07",
+   "c": "meaning"
+  },
+  {
+   "s": "My sister ____ lived in Jeju for three years.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 1,
+   "w": "주어 My sister는 3인칭 단수이므로 <b>has</b>를 써요.",
+   "id": "1-3-r08",
+   "c": "havehas"
+  },
+  {
+   "s": "Tom and I ____ known each other since 2022.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 0,
+   "w": "주어 Tom and I는 복수이므로 <b>have</b>를 써요.",
+   "id": "1-3-r09",
+   "c": "havehas"
+  },
+  {
+   "s": "The train ____ just arrived at the station.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 1,
+   "w": "주어 The train은 3인칭 단수이므로 <b>has</b>를 써요.",
+   "id": "1-3-r10",
+   "c": "havehas"
+  },
+  {
+   "s": "You ____ grown a lot since last summer.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 0,
+   "w": "주어가 You일 때는 <b>have</b>를 써요.",
+   "id": "1-3-r11",
+   "c": "havehas"
+  },
+  {
+   "s": "My parents ____ worked at that hospital for ten years.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 0,
+   "w": "주어 My parents는 복수이므로 <b>have</b>를 써요.",
+   "id": "1-3-r12",
+   "c": "havehas"
+  },
+  {
+   "s": "This cafe ____ been open since 2018.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 1,
+   "w": "주어 This cafe는 3인칭 단수이므로 <b>has</b>를 써요.",
+   "id": "1-3-r13",
+   "c": "havehas"
+  },
+  {
+   "s": "She has ____ three letters to her friend.",
+   "o": [
+    "wrote",
+    "written",
+    "write"
+   ],
+   "a": 1,
+   "w": "has 뒤에는 과거분사(p.p.)가 와야 해요. write의 과거분사는 <b>written</b>이에요.",
+   "id": "1-3-r14",
+   "c": "pp"
+  },
+  {
+   "s": "I have ____ that comedy movie twice.",
+   "o": [
+    "saw",
+    "see",
+    "seen"
+   ],
+   "a": 2,
+   "w": "have 뒤에는 과거분사(p.p.)가 와야 해요. see의 과거분사는 <b>seen</b>이에요.",
+   "id": "1-3-r15",
+   "c": "pp"
+  },
+  {
+   "s": "Sujin has ____ lunch already.",
+   "o": [
+    "ate",
+    "eaten",
+    "eat"
+   ],
+   "a": 1,
+   "w": "has 뒤에는 과거분사(p.p.)가 와야 해요. eat의 과거분사는 <b>eaten</b>이에요.",
+   "id": "1-3-r16",
+   "c": "pp"
+  },
+  {
+   "s": "Oh no, I have ____ my phone screen.",
+   "o": [
+    "broke",
+    "broken",
+    "break"
+   ],
+   "a": 1,
+   "w": "have 뒤에는 과거분사(p.p.)가 와야 해요. break의 과거분사는 <b>broken</b>이에요.",
+   "id": "1-3-r17",
+   "c": "pp"
+  },
+  {
+   "s": "They have ____ many photos at the park.",
+   "o": [
+    "took",
+    "take",
+    "taken"
+   ],
+   "a": 2,
+   "w": "have 뒤에는 과거분사(p.p.)가 와야 해요. take의 과거분사는 <b>taken</b>이에요.",
+   "id": "1-3-r18",
+   "c": "pp"
+  },
+  {
+   "s": "He has ____ to his cousin in Canada.",
+   "o": [
+    "spoke",
+    "spoken",
+    "speak"
+   ],
+   "a": 1,
+   "w": "has 뒤에는 과거분사(p.p.)가 와야 해요. speak의 과거분사는 <b>spoken</b>이에요.",
+   "id": "1-3-r19",
+   "c": "pp"
+  },
+  {
+   "s": "We have ____ this song many times before.",
+   "o": [
+    "sang",
+    "sung",
+    "sing"
+   ],
+   "a": 1,
+   "w": "have 뒤에는 과거분사(p.p.)가 와야 해요. sing의 과거분사는 <b>sung</b>이에요.",
+   "id": "1-3-r20",
+   "c": "pp"
+  },
+  {
+   "s": "I ____ met his younger brother before.",
+   "o": [
+    "haven't",
+    "hasn't",
+    "didn't"
+   ],
+   "a": 0,
+   "w": "주어가 I이고 뒤에 과거분사 met이 있으므로 현재완료 부정문 <b>haven't</b>를 써요.",
+   "id": "1-3-r21",
+   "c": "neg"
+  },
+  {
+   "s": "It ____ snowed here since December.",
+   "o": [
+    "haven't",
+    "hasn't",
+    "doesn't"
+   ],
+   "a": 1,
+   "w": "주어가 It(3인칭 단수)이고 뒤에 과거분사 snowed가 있으므로 <b>hasn't</b>를 써요.",
+   "id": "1-3-r22",
+   "c": "neg"
+  },
+  {
+   "s": "Mina ____ finished her book report yet.",
+   "o": [
+    "hasn't",
+    "didn't",
+    "haven't"
+   ],
+   "a": 0,
+   "w": "주어가 3인칭 단수(Mina)이고 현재완료 부정문이므로 <b>hasn't</b>를 써요.",
+   "id": "1-3-r23",
+   "c": "neg"
+  },
+  {
+   "s": "다음 중 어법상 옳은 문장은?",
+   "o": [
+    "I have not never tried sushi.",
+    "I have never tried sushi.",
+    "I have tried never sushi."
+   ],
+   "a": 1,
+   "w": "never는 have/has와 p.p. 사이에 와요 → <b>I have never tried sushi.</b>",
+   "id": "1-3-r24",
+   "c": "neg"
+  },
+  {
+   "s": "다음 중 어법상 옳은 문장은?",
+   "o": [
+    "He has not read this comic book.",
+    "He not has read this comic book.",
+    "He have not read this comic book."
+   ],
+   "a": 0,
+   "w": "3인칭 단수 현재완료 부정문은 has + not + p.p. → <b>He has not read this comic book.</b>",
+   "id": "1-3-r25",
+   "c": "neg"
+  },
+  {
+   "s": "They ____ heard any news from Kevin since Monday.",
+   "o": [
+    "haven't",
+    "hasn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "주어가 They(복수)이고 since Monday가 있으므로 현재완료 부정문 <b>haven't</b>를 써요.",
+   "id": "1-3-r26",
+   "c": "neg"
+  },
+  {
+   "s": "____ you ever visited Gyeongju?",
+   "o": [
+    "Have",
+    "Did",
+    "Do"
+   ],
+   "a": 0,
+   "w": "뒤에 과거분사 visited가 있으므로 현재완료 의문문 <b>Have</b>로 시작해요.",
+   "id": "1-3-r27",
+   "c": "ques"
+  },
+  {
+   "s": "____ Jiwon finished her piano practice?",
+   "o": [
+    "Have",
+    "Has",
+    "Did"
+   ],
+   "a": 1,
+   "w": "주어가 3인칭 단수(Jiwon)이고 과거분사 finished가 있으므로 <b>Has</b>로 시작해요.",
+   "id": "1-3-r28",
+   "c": "ques"
+  },
+  {
+   "s": "A: Have you read this webtoon?  B: Yes, I ____.",
+   "o": [
+    "have",
+    "did",
+    "am"
+   ],
+   "a": 0,
+   "w": "Have you ~?로 물었으므로 대답은 <b>Yes, I have.</b>예요.",
+   "id": "1-3-r29",
+   "c": "ques"
+  },
+  {
+   "s": "A: Has your dad arrived home yet?  B: No, he ____.",
+   "o": [
+    "didn't",
+    "haven't",
+    "hasn't"
+   ],
+   "a": 2,
+   "w": "Has he ~?로 물었으므로 부정 대답은 <b>No, he hasn't.</b>예요.",
+   "id": "1-3-r30",
+   "c": "ques"
+  },
+  {
+   "s": "A: Have they won the basketball game?  B: Yes, they ____.",
+   "o": [
+    "has",
+    "have",
+    "did"
+   ],
+   "a": 1,
+   "w": "Have they ~?로 물었으므로 <b>Yes, they have.</b>로 대답해요.",
+   "id": "1-3-r31",
+   "c": "ques"
+  },
+  {
+   "s": "다음 중 어법상 옳은 의문문은?",
+   "o": [
+    "Has she ever rode a horse?",
+    "Did she ever ridden a horse?",
+    "Has she ever ridden a horse?"
+   ],
+   "a": 2,
+   "w": "현재완료 의문문은 Has + 주어 + p.p. → ride의 과거분사는 ridden이므로 <b>Has she ever ridden a horse?</b>가 맞아요.",
+   "id": "1-3-r32",
+   "c": "ques"
+  },
+  {
+   "s": "I ____ a new notebook yesterday.",
+   "o": [
+    "bought",
+    "have bought"
+   ],
+   "a": 0,
+   "w": "yesterday는 특정 과거 시점이므로 과거시제 <b>bought</b>를 써요.",
+   "id": "1-3-r33",
+   "c": "pasttime"
+  },
+  {
+   "s": "We ____ a science museum last Saturday.",
+   "o": [
+    "visited",
+    "have visited"
+   ],
+   "a": 0,
+   "w": "last Saturday는 특정 과거 시점이므로 과거시제 <b>visited</b>를 써요.",
+   "id": "1-3-r34",
+   "c": "pasttime"
+  },
+  {
+   "s": "My uncle ____ to Canada five years ago.",
+   "o": [
+    "has moved",
+    "moved"
+   ],
+   "a": 1,
+   "w": "five years ago는 특정 과거 시점이므로 과거시제 <b>moved</b>를 써요.",
+   "id": "1-3-r35",
+   "c": "pasttime"
+  },
+  {
+   "s": "She ____ first prize in the speech contest in 2022.",
+   "o": [
+    "has won",
+    "won"
+   ],
+   "a": 1,
+   "w": "in 2022는 특정 과거 시점이므로 과거시제 <b>won</b>을 써요.",
+   "id": "1-3-r36",
+   "c": "pasttime"
+  },
+  {
+   "s": "He ____ his glasses at school yesterday afternoon.",
+   "o": [
+    "left",
+    "has left"
+   ],
+   "a": 0,
+   "w": "yesterday afternoon은 특정 과거 시점이므로 과거시제 <b>left</b>를 써요.",
+   "id": "1-3-r37",
+   "c": "pasttime"
+  },
+  {
+   "s": "They ____ dinner together last night.",
+   "o": [
+    "have had",
+    "had"
+   ],
+   "a": 1,
+   "w": "last night은 특정 과거 시점이므로 과거시제 <b>had</b>를 써요.",
+   "id": "1-3-r38",
+   "c": "pasttime"
+  },
+  {
+   "s": "다음 중 어법상 옳은 문장은?",
+   "o": [
+    "I have met Sora two days ago.",
+    "I met Sora two days ago.",
+    "I has met Sora two days ago."
+   ],
+   "a": 1,
+   "w": "two days ago는 특정 과거 시점이라 현재완료와 쓸 수 없어요 → 과거시제 <b>I met Sora two days ago.</b>",
+   "id": "1-3-r39",
+   "c": "pasttime"
+  },
+  {
+   "s": "When ____ learning the guitar?",
+   "o": [
+    "did you start",
+    "have you started"
+   ],
+   "a": 0,
+   "w": "의문사 When은 특정 과거 시점을 묻기 때문에 과거시제 <b>did you start</b>를 써요.",
+   "id": "1-3-r40",
+   "c": "when"
+  },
+  {
+   "s": "When ____ to this town?",
+   "o": [
+    "has she moved",
+    "did she move"
+   ],
+   "a": 1,
+   "w": "의문사 When은 현재완료와 함께 쓸 수 없으므로 과거시제 <b>did she move</b>를 써요.",
+   "id": "1-3-r41",
+   "c": "when"
+  },
+  {
+   "s": "When ____ that picture?",
+   "o": [
+    "did he take",
+    "has he taken"
+   ],
+   "a": 0,
+   "w": "의문사 When은 특정 과거 시점을 묻므로 과거시제 <b>did he take</b>를 써요.",
+   "id": "1-3-r42",
+   "c": "when"
+  },
+  {
+   "s": "When ____ that bridge?",
+   "o": [
+    "have they built",
+    "did they build"
+   ],
+   "a": 1,
+   "w": "의문사 When은 현재완료와 쓸 수 없으므로 과거시제 <b>did they build</b>를 써요.",
+   "id": "1-3-r43",
+   "c": "when"
+  },
+  {
+   "s": "다음 중 어법상 옳은 문장은?",
+   "o": [
+    "When have you bought that cap?",
+    "When did you buy that cap?",
+    "When did you bought that cap?"
+   ],
+   "a": 1,
+   "w": "의문사 When은 과거시제와 함께 쓰고 did 뒤에는 동사원형이 와요 → <b>When did you buy that cap?</b>",
+   "id": "1-3-r44",
+   "c": "when"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 현재완료 = have/has + p.p. (과거 → 현재 연결) · 3인칭 단수 has · 부정문 have/has + not(never) + p.p. (haven't/hasn't) · 의문문 Have/Has + 주어 + p.p. ~? (Yes, ~ have/has.) · yesterday / last ~ / ~ ago / in 연도 / When → 과거시제만 가능"
+}

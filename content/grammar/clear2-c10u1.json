@@ -1,0 +1,882 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 10 Unit 1",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 10 Unit 1: 시간·이유·조건의 접속사",
+ "concepts": {
+  "time": "시간 접속사 when·while·until·before·after·as",
+  "reason": "이유·결과 접속사 because·since·as (~때문에) / so (그래서)",
+  "becauseof": "접속사 because(+주어·동사) vs 전치사구 because of(+명사구)",
+  "sothat": "so + 형용사/부사 + that + 절 (매우 ~해서 …하다)",
+  "if": "조건 접속사 if (만약 ~하면)",
+  "unless": "조건 접속사 unless = if ~ not (not 중복 금지)",
+  "though": "양보 접속사 though·although·even though (비록 ~이지만)",
+  "tense": "시간·조건 부사절의 시제 (미래 대신 현재시제)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 두 절의 관계가 <b>시간·이유·결과·조건·양보</b> 중 무엇인지 파악하고, <b>because of(+명사구)</b>·<b>unless(not 금지)</b>·<b>시간·조건 부사절 현재시제</b> 함정을 꼭 확인하세요.",
+ "steps": [
+  {
+   "tag": "1단계 · 시험 기간 하루",
+   "title": "시간을 나타내는 접속사",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 핍과 모모가 시험 공부를 해요</div><div class=\"panel\"><div class=\"pic\">🕛</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">When</b> I checked my phone, it was already midnight.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I listened to music <b class=\"v\">while</b> I was studying.</span></div></div><div class=\"panel\"><div class=\"pic\">☕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Review your notes <b class=\"v\">before</b> you take the test, and rest <b class=\"v\">after</b> it ends.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Let's stay here <b class=\"r\">until</b> we finish this chapter.</span></div></div><div class=\"panel\"><div class=\"pic\">📈</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"r\">As</b> the exam got closer, we became more focused!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! when, while, until, before, after, as 뒤에는 모두 어떤 형태가 왔을까?</span></summary><div>모두 <b>접속사</b>라서 뒤에 <b>주어 + 동사</b>(절)가 와요. 문맥에 맞게 때(when), 동안(while), ~할 때까지(until), 전/후(before/after), ~하면서(as)를 골라요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>when</b> ~할 때 · <b>while</b> ~하는 동안 · <b>until</b> ~할 때까지<br><b>before</b> ~하기 전에 · <b>after</b> ~한 후에 · <b>as</b> ~할 때, ~하면서<br>접속사절이 문장 앞에 오면 콤마(,)로 주절과 구분해요: <b>When</b> I looked outside, it was snowing.</div>",
+   "qs": [
+    {
+     "s": "She listened to podcasts ____ she was walking to school.",
+     "o": [
+      "while",
+      "before"
+     ],
+     "a": 0,
+     "w": "등교하는 <b>동안</b> 팟캐스트를 들었다는 뜻이므로 <b>while</b>."
+    },
+    {
+     "s": "Check your answers carefully ____ you hand in the test.",
+     "o": [
+      "before",
+      "after"
+     ],
+     "a": 0,
+     "w": "시험지를 내기 <b>전에</b> 답을 확인하라는 뜻이므로 <b>before</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 비 오는 날 동아리실",
+   "title": "이유·결과의 접속사 & because of",
+   "html": "<div class=\"comic\"><div class=\"scene\">☔ 비가 쏟아져 동아리실에 모였어요</div><div class=\"panel\"><div class=\"pic\">🌧️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">I missed the bus <b class=\"v\">because</b> I left school late.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Since</b> it's raining hard, let's wait inside.</span></div></div><div class=\"panel\"><div class=\"pic\">🏀</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The match was canceled <b class=\"r\">because of</b> the heavy rain, <b class=\"v\">so</b> we'll practice indoors.</span></div></div><div class=\"panel\"><div class=\"pic\">💨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">The wind was <b class=\"r\">so</b> strong <b class=\"r\">that</b> I couldn't open my umbrella!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Good thing you made it here safely!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! because 뒤와 because of 뒤는 어떻게 다르고, so 와 so ~ that 은 무슨 차이일까?</span></summary><div><b>because</b> 뒤에는 <b>주어 + 동사</b>(I left ...), <b>because of</b> 뒤에는 <b>명사(구)</b>(the heavy rain)가 와요. <b>so</b>는 '그래서', <b>so + 형용사/부사 + that</b>은 '매우 ~해서 …하다'예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>이유: <b>because / since / as</b> + 주어 + 동사 (~이기 때문에, ~이므로)<br>주의: <b>because of</b> + 명사(구) (전치사구이므로 뒤에 주어·동사 ❌)<br>결과: <b>so</b> (그래서) · <b>so + 형용사/부사 + that + 주어 + 동사</b> (너무 ~해서 …하다)</div>",
+   "qs": [
+    {
+     "s": "The picnic was canceled ____ the bad weather.",
+     "o": [
+      "because",
+      "because of"
+     ],
+     "a": 1,
+     "w": "뒤에 the bad weather(명사구)가 오므로 전치사구 <b>because of</b>."
+    },
+    {
+     "s": "The math problem was ____ difficult that nobody solved it.",
+     "o": [
+      "so",
+      "because"
+     ],
+     "a": 0,
+     "w": "<b>so + 형용사 + that</b>(너무 ~해서 …하다) 구문이므로 <b>so</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 수학여행 준비",
+   "title": "조건·양보의 접속사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎒 수학여행 짐을 싸며 이야기해요</div><div class=\"panel\"><div class=\"pic\">🚌</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">If</b> you pack light, walking around will be much easier.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"r\">Unless</b> we leave by 8:00, we'll miss the school bus!</span></div></div><div class=\"panel\"><div class=\"pic\">🌦️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">Although</b> the forecast says it might rain, the trip will still go on.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I'm excited <b class=\"v\">even though</b> I have to wake up early!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Unless you don't leave 처럼 쓰면 왜 틀릴까? 또 if 와 although 는 어떻게 다를까?</span></summary><div><b>unless</b> 자체가 <b>if ~ not</b>(~하지 않으면)이라는 부정 뜻이라서 <b>not을 함께 쓰면 이중 부정</b>이 돼요. <b>if</b>는 조건(~하면), <b>though/although/even though</b>는 반대되는 사실(비록 ~이지만)을 연결해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>if</b> (만약) ~하면 · <b>unless</b> (만약) ~하지 않으면 (= if ~ not)<br>⚠️ <b>unless</b> 절에는 <b>not 금지</b>! (Unless you don't have a ticket ❌ → Unless you have a ticket ⭕)<br><b>though / although / even though</b> = 비록 ~이지만, ~에도 불구하고</div>",
+   "qs": [
+    {
+     "s": "____ you finish your report today, you can't join the club tomorrow.",
+     "o": [
+      "If",
+      "Unless"
+     ],
+     "a": 1,
+     "w": "'오늘 보고서를 끝내지 않으면'이라는 부정 조건이므로 <b>Unless</b>."
+    },
+    {
+     "s": "____ he practiced only for a week, he played the song well.",
+     "o": [
+      "Although",
+      "Because"
+     ],
+     "a": 0,
+     "w": "'일주일밖에 연습하지 않았지만 잘 연주했다'는 양보 관계이므로 <b>Although</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 내일 발표 약속",
+   "title": "시험 point: 시간·조건 부사절의 시제",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎤 내일 발표 자료를 준비해요</div><div class=\"panel\"><div class=\"pic\">💻</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">When</b> I <b class=\"r\">finish</b> my slides tonight, I will send them to you.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Tonight is the future! Why didn't you say \"will finish\"?</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Good question! <b class=\"v\">If</b> it <b class=\"r\">rains</b> tomorrow, we will stay inside. No \"will\" after <b class=\"v\">when</b> or <b class=\"v\">if</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Aha! So we wait <b class=\"v\">until</b> he <b class=\"r\">gets</b> here, not \"will get\"!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 미래의 일인데도 when 절과 if 절에 will을 쓰지 않는 규칙은 무엇일까?</span></summary><div><b>시간·조건 부사절</b>(when, while, before, after, until, if, unless)에서는 <b>미래시제(will) 대신 현재시제</b>를 써요. 주절에는 그대로 미래시제(will)를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>시간·조건 부사절</b>에서는 미래시제 대신 <b>현재시제</b> 사용!<br>When I <b>come</b> back, I will call you. (will come ❌)<br>If it <b>rains</b> tomorrow, the event will be canceled. (will rain ❌)<br>※ 주어가 3인칭 단수(he, she, it)이면 현재시제 동사에 <b>-s/-es</b>를 꼭 붙여요!</div>",
+   "qs": [
+    {
+     "s": "I will text you when the train ____.",
+     "o": [
+      "arrives",
+      "will arrive"
+     ],
+     "a": 0,
+     "w": "when이 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>arrives</b>."
+    },
+    {
+     "s": "If it ____ sunny tomorrow, we will ride our bikes.",
+     "o": [
+      "is",
+      "will be"
+     ],
+     "a": 0,
+     "w": "if가 이끄는 조건 부사절에서는 미래 대신 현재시제 → <b>is</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "Please wait here <u>until I come back</u>. (밑줄 친 부분의 알맞은 해석은?)",
+   "o": [
+    "내가 돌아오기 때문에",
+    "내가 돌아올 때까지"
+   ],
+   "a": 1,
+   "w": "시간 접속사 <b>until</b>은 '~할 때까지'라는 뜻이므로 <b>내가 돌아올 때까지</b>.",
+   "id": "10-1-K1 until",
+   "c": "time"
+  },
+  {
+   "s": "<u>If it stops raining</u>, let's go on a picnic. (밑줄 친 부분의 알맞은 해석은?)",
+   "o": [
+    "비오는 것이 멈추면",
+    "비오는 것이 멈추지 않으면"
+   ],
+   "a": 0,
+   "w": "조건 접속사 <b>if</b>는 '(만약) ~하면'이라는 뜻이므로 <b>비오는 것이 멈추면</b>.",
+   "id": "10-1-K2 if",
+   "c": "if"
+  },
+  {
+   "s": "I set the table ____ Dad was cooking pasta.",
+   "o": [
+    "while",
+    "unless"
+   ],
+   "a": 0,
+   "w": "'아빠가 파스타를 요리하는 동안'이라는 동시 상황의 시간이므로 <b>while</b>.",
+   "id": "10-1-A1 while",
+   "c": "time"
+  },
+  {
+   "s": "Emily couldn't call you ____ she was very busy.",
+   "o": [
+    "until",
+    "because"
+   ],
+   "a": 1,
+   "w": "전화하지 못한 이유('매우 바빴기 때문에')를 나타내므로 <b>because</b>.",
+   "id": "10-1-A2 because",
+   "c": "reason"
+  },
+  {
+   "s": "It was so hot ____ I couldn't do anything.",
+   "o": [
+    "as",
+    "that"
+   ],
+   "a": 1,
+   "w": "<b>so + 형용사 + that</b>(매우 ~해서 …하다) 구문이므로 <b>that</b>.",
+   "id": "10-1-A3 so that",
+   "c": "sothat"
+  },
+  {
+   "s": "Steve got good grades ____ he didn't study hard.",
+   "o": [
+    "if",
+    "even though"
+   ],
+   "a": 1,
+   "w": "'열심히 공부하지 않았음에도 불구하고' 좋은 성적을 받았다는 양보 관계이므로 <b>even though</b>.",
+   "id": "10-1-A4 even though",
+   "c": "though"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) If you <u>will call</u> her, she will be pleased.",
+   "o": [
+    "If you call her, she will be pleased.",
+    "If you will call her, she is pleased.",
+    "If you called her, she will be pleased.",
+    "If you calls her, she will be pleased."
+   ],
+   "a": 0,
+   "w": "조건 부사절(if절)에서는 미래 대신 현재시제를 쓰므로 <b>If you call her, she will be pleased.</b>",
+   "id": "10-1-B1 if present",
+   "c": "tense"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) Jack didn't come <u>because of</u> he was sick.",
+   "o": [
+    "Jack didn't come because of his sick.",
+    "Jack didn't come because he was sick.",
+    "Jack didn't come because of was sick."
+   ],
+   "a": 1,
+   "w": "뒤에 주어+동사(he was sick)가 오므로 전치사구 because of 대신 접속사 <b>because</b>를 써요.",
+   "id": "10-1-B2 because",
+   "c": "becauseof"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) Unless you <u>don't leave</u> now, you'll be late for the meeting.",
+   "o": [
+    "Unless you didn't leave now, you'll be late for the meeting.",
+    "Unless you not leave now, you'll be late for the meeting.",
+    "Unless you leave now, you'll be late for the meeting.",
+    "Unless you will leave now, you'll be late for the meeting."
+   ],
+   "a": 2,
+   "w": "unless에는 이미 부정(not)이 포함되어 있으므로 not을 빼고 <b>Unless you leave now, you'll be late for the meeting.</b>",
+   "id": "10-1-B3 unless",
+   "c": "unless"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) She'll study abroad after she <u>will graduate</u> from high school.",
+   "o": [
+    "She'll study abroad after she graduate from high school.",
+    "She'll study abroad after she graduates from high school.",
+    "She studies abroad after she will graduate from high school.",
+    "She'll study abroad after she graduating from high school."
+   ],
+   "a": 1,
+   "w": "시간 부사절(after절)에서는 미래 대신 현재시제를 쓰고 주어가 3인칭 단수(she)이므로 <b>graduates</b>.",
+   "id": "10-1-B4 after present",
+   "c": "tense"
+  },
+  {
+   "s": "(두통이 있을 때 이 약을 먹어.) Take this medicine ____ a headache.",
+   "o": [
+    "Take this medicine when you have a headache.",
+    "Take this medicine when you will have a headache.",
+    "Take this medicine when have a headache.",
+    "Take this medicine unless you have a headache."
+   ],
+   "a": 0,
+   "w": "'~할 때'는 접속사 <b>when</b> + 주어·현재동사(you have) → <b>Take this medicine when you have a headache.</b>",
+   "id": "10-1-C1 when",
+   "c": "time"
+  },
+  {
+   "s": "(비밀번호를 잊어버려서 나는 그 파일을 열 수 없었다.) I couldn't open the file ____ the password.",
+   "o": [
+    "I couldn't open the file since I forget the password.",
+    "I couldn't open the file since I forgot the password.",
+    "I couldn't open the file although I forgot the password.",
+    "I couldn't open the file since forgot the password."
+   ],
+   "a": 1,
+   "w": "이유 접속사 <b>since</b>(~때문에)와 과거시제(I forgot)를 써서 <b>I couldn't open the file since I forgot the password.</b>",
+   "id": "10-1-C2 since",
+   "c": "reason"
+  },
+  {
+   "s": "(비록 나는 피곤했지만 잠을 잘 수 없었다.) ____, I couldn't sleep.",
+   "o": [
+    "Although I tired, I couldn't sleep.",
+    "Although I am tired, I couldn't sleep.",
+    "Although I was tired, I couldn't sleep.",
+    "Since I was tired, I couldn't sleep."
+   ],
+   "a": 2,
+   "w": "양보 접속사 <b>Although</b> 뒤에 주어+be동사 과거형(I was tired)을 써서 <b>Although I was tired, I couldn't sleep.</b>",
+   "id": "10-1-C3 although",
+   "c": "though"
+  },
+  {
+   "s": "(네가 바쁘지 않으면 쇼핑하러 가자.) ____, let's go shopping.",
+   "o": [
+    "Unless you aren't busy, let's go shopping.",
+    "Unless you busy, let's go shopping.",
+    "Unless you are busy, let's go shopping.",
+    "When you are busy, let's go shopping."
+   ],
+   "a": 2,
+   "w": "'~하지 않으면'은 <b>Unless</b>(not 중복 금지) + 주어·be동사(you are busy) → <b>Unless you are busy, let's go shopping.</b>",
+   "id": "10-1-C4 unless",
+   "c": "unless"
+  },
+  {
+   "s": "I'll call you when I ____ there.",
+   "o": [
+    "get",
+    "will get"
+   ],
+   "a": 0,
+   "w": "when이 이끄는 시간 부사절에서는 미래 대신 현재시제를 쓰므로 <b>get</b>.",
+   "id": "10-1-M1 when present",
+   "c": "tense"
+  },
+  {
+   "s": "I wore a coat ____ it was cold outside.",
+   "o": [
+    "so",
+    "because"
+   ],
+   "a": 1,
+   "w": "코트를 입은 이유('밖이 추웠기 때문에')가 뒤에 오므로 <b>because</b>.",
+   "id": "10-1-M2 because",
+   "c": "reason"
+  },
+  {
+   "s": "He is ____ short that he can't ride the roller coaster.",
+   "o": [
+    "so",
+    "as"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b>(너무 ~해서 …하다) 구문이므로 <b>so</b>.",
+   "id": "10-1-M3 so that",
+   "c": "sothat"
+  },
+  {
+   "s": "If you don't hurry, you'll be late. = ____ you hurry, you'll be late.",
+   "o": [
+    "If",
+    "Unless",
+    "Although"
+   ],
+   "a": 1,
+   "w": "<b>if ~ not</b>(~하지 않으면)은 한 단어 접속사 <b>Unless</b>로 바꿀 수 있어요.",
+   "id": "10-1-M4 unless",
+   "c": "unless"
+  },
+  {
+   "s": "____ she is a millionaire, she lives in a small house.",
+   "o": [
+    "If",
+    "Although"
+   ],
+   "a": 1,
+   "w": "'백만장자이지만 작은 집에 산다'는 양보 관계이므로 <b>Although</b>.",
+   "id": "10-1-M5 although",
+   "c": "though"
+  },
+  {
+   "s": "All flights were canceled ____ the hurricane.",
+   "o": [
+    "because",
+    "because of",
+    "so"
+   ],
+   "a": 1,
+   "w": "뒤에 the hurricane(명사구)이 오므로 접속사 because가 아니라 전치사구 <b>because of</b>.",
+   "id": "10-1-E1 because of",
+   "c": "becauseof"
+  }
+ ],
+ "bank": [
+  {
+   "s": "Turn off the lights ____ you leave the classroom.",
+   "o": [
+    "before",
+    "until",
+    "while"
+   ],
+   "a": 0,
+   "w": "교실을 나가기 <b>전에</b> 불을 끄라는 뜻이므로 <b>before</b>.",
+   "id": "10-1-r01",
+   "c": "time"
+  },
+  {
+   "s": "Someone knocked on the door ____ I was taking a shower.",
+   "o": [
+    "while",
+    "until",
+    "unless"
+   ],
+   "a": 0,
+   "w": "샤워를 하는 <b>동안</b> 누가 문을 두드렸다는 뜻이므로 <b>while</b>.",
+   "id": "10-1-r02",
+   "c": "time"
+  },
+  {
+   "s": "____ I opened the window, fresh air came into the room.",
+   "o": [
+    "When",
+    "Until",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "창문을 열었을 <b>때</b> 신선한 공기가 들어왔으므로 <b>When</b>.",
+   "id": "10-1-r03",
+   "c": "time"
+  },
+  {
+   "s": "We stayed at the library ____ it closed at 9:00.",
+   "o": [
+    "until",
+    "because",
+    "unless"
+   ],
+   "a": 0,
+   "w": "9시에 문을 닫을 <b>때까지</b> 도서관에 있었으므로 <b>until</b>.",
+   "id": "10-1-r04",
+   "c": "time"
+  },
+  {
+   "s": "(축제가 끝난 후에 우리는 공원을 청소했다.) We cleaned up the park ____ the festival ended.",
+   "o": [
+    "after",
+    "before",
+    "while"
+   ],
+   "a": 0,
+   "w": "축제가 끝난 <b>후에</b> 공원을 청소했으므로 <b>after</b>.",
+   "id": "10-1-r05",
+   "c": "time"
+  },
+  {
+   "s": "____ time went by, the puppy grew much bigger.",
+   "o": [
+    "As",
+    "Until",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'시간이 흐르면서'라는 변화를 나타내므로 <b>As</b>.",
+   "id": "10-1-r06",
+   "c": "time"
+  },
+  {
+   "s": "Don't send text messages ____ you are riding a bike.",
+   "o": [
+    "while",
+    "until",
+    "after"
+   ],
+   "a": 0,
+   "w": "자전거를 타는 <b>동안</b> 문자를 보내지 말라는 뜻이므로 <b>while</b>.",
+   "id": "10-1-r07",
+   "c": "time"
+  },
+  {
+   "s": "I stayed home ____ I had a high fever.",
+   "o": [
+    "because",
+    "so",
+    "although"
+   ],
+   "a": 0,
+   "w": "집에 머문 이유('열이 높았기 때문에')를 나타내므로 <b>because</b>.",
+   "id": "10-1-r08",
+   "c": "reason"
+  },
+  {
+   "s": "____ it was very late, we decided to take a taxi.",
+   "o": [
+    "Since",
+    "Until",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'매우 늦었기 때문에' 택시를 타기로 했다는 이유이므로 <b>Since</b>.",
+   "id": "10-1-r09",
+   "c": "reason"
+  },
+  {
+   "s": "My bike broke down, ____ I had to walk to school.",
+   "o": [
+    "so",
+    "because",
+    "although"
+   ],
+   "a": 0,
+   "w": "자전거가 고장 나서 <b>그래서</b> 걸어가야 했다는 결과이므로 <b>so</b>.",
+   "id": "10-1-r10",
+   "c": "reason"
+  },
+  {
+   "s": "She missed the morning class ____ she overslept.",
+   "o": [
+    "as",
+    "so",
+    "until"
+   ],
+   "a": 0,
+   "w": "수업에 빠진 이유('늦잠을 잤기 때문에')를 나타내므로 <b>as</b>.",
+   "id": "10-1-r11",
+   "c": "reason"
+  },
+  {
+   "s": "The tickets were sold out, ____ we watched a movie at home.",
+   "o": [
+    "so",
+    "because",
+    "since"
+   ],
+   "a": 0,
+   "w": "표가 매진되어 <b>그래서</b> 집에서 영화를 봤다는 결과이므로 <b>so</b>.",
+   "id": "10-1-r12",
+   "c": "reason"
+  },
+  {
+   "s": "____ he forgot his wallet, he couldn't buy lunch.",
+   "o": [
+    "Since",
+    "So",
+    "Although"
+   ],
+   "a": 0,
+   "w": "'지갑을 잊어버렸기 때문에' 점심을 살 수 없었다는 이유이므로 <b>Since</b>.",
+   "id": "10-1-r13",
+   "c": "reason"
+  },
+  {
+   "s": "The soccer game was delayed ____ the heavy snow.",
+   "o": [
+    "because of",
+    "because",
+    "since"
+   ],
+   "a": 0,
+   "w": "뒤에 the heavy snow(명사구)가 오므로 전치사구 <b>because of</b>.",
+   "id": "10-1-r14",
+   "c": "becauseof"
+  },
+  {
+   "s": "We couldn't go hiking ____ it was too foggy.",
+   "o": [
+    "because",
+    "because of"
+   ],
+   "a": 0,
+   "w": "뒤에 주어+동사(it was too foggy)가 오므로 접속사 <b>because</b>.",
+   "id": "10-1-r15",
+   "c": "becauseof"
+  },
+  {
+   "s": "She was late for school ____ the traffic jam.",
+   "o": [
+    "because of",
+    "because",
+    "as"
+   ],
+   "a": 0,
+   "w": "뒤에 the traffic jam(명사구)이 오므로 전치사구 <b>because of</b>.",
+   "id": "10-1-r16",
+   "c": "becauseof"
+  },
+  {
+   "s": "I woke up early ____ the loud noise outside.",
+   "o": [
+    "because of",
+    "because"
+   ],
+   "a": 0,
+   "w": "뒤에 the loud noise outside(명사구)가 오므로 전치사구 <b>because of</b>.",
+   "id": "10-1-r17",
+   "c": "becauseof"
+  },
+  {
+   "s": "He didn't join the trip ____ he had a math exam.",
+   "o": [
+    "because",
+    "because of"
+   ],
+   "a": 0,
+   "w": "뒤에 주어+동사(he had a math exam)가 오므로 접속사 <b>because</b>.",
+   "id": "10-1-r18",
+   "c": "becauseof"
+  },
+  {
+   "s": "The box was ____ heavy that I couldn't lift it.",
+   "o": [
+    "so",
+    "as",
+    "because"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b>(너무 ~해서 …하다) 구문이므로 <b>so</b>.",
+   "id": "10-1-r19",
+   "c": "sothat"
+  },
+  {
+   "s": "She ran so fast ____ nobody could catch her.",
+   "o": [
+    "that",
+    "as",
+    "until"
+   ],
+   "a": 0,
+   "w": "<b>so + 부사 + that</b>(매우 ~해서 …하다) 구문이므로 <b>that</b>.",
+   "id": "10-1-r20",
+   "c": "sothat"
+  },
+  {
+   "s": "The soup was ____ hot that I burned my tongue.",
+   "o": [
+    "so",
+    "as",
+    "when"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b> 구문이므로 <b>so</b>.",
+   "id": "10-1-r21",
+   "c": "sothat"
+  },
+  {
+   "s": "The movie was so boring ____ I fell asleep in the theater.",
+   "o": [
+    "that",
+    "as",
+    "while"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b> 구문이므로 <b>that</b>.",
+   "id": "10-1-r22",
+   "c": "sothat"
+  },
+  {
+   "s": "He spoke ____ quietly that we couldn't hear him.",
+   "o": [
+    "so",
+    "as",
+    "if"
+   ],
+   "a": 0,
+   "w": "<b>so + 부사 + that</b> 구문이므로 <b>so</b>.",
+   "id": "10-1-r23",
+   "c": "sothat"
+  },
+  {
+   "s": "____ you have any questions, please raise your hand.",
+   "o": [
+    "If",
+    "Unless",
+    "Although"
+   ],
+   "a": 0,
+   "w": "'만약 질문이 있으면' 손을 들라는 조건이므로 <b>If</b>.",
+   "id": "10-1-r24",
+   "c": "if"
+  },
+  {
+   "s": "We can play basketball outside ____ the weather is nice.",
+   "o": [
+    "if",
+    "unless",
+    "although"
+   ],
+   "a": 0,
+   "w": "'날씨가 좋으면' 밖에서 농구를 할 수 있다는 조건이므로 <b>if</b>.",
+   "id": "10-1-r25",
+   "c": "if"
+  },
+  {
+   "s": "____ you press this button, the machine will start.",
+   "o": [
+    "If",
+    "Unless",
+    "Though"
+   ],
+   "a": 0,
+   "w": "'이 버튼을 누르면' 기계가 작동한다는 조건이므로 <b>If</b>.",
+   "id": "10-1-r26",
+   "c": "if"
+  },
+  {
+   "s": "You can borrow my umbrella ____ you need one.",
+   "o": [
+    "if",
+    "unless",
+    "although"
+   ],
+   "a": 0,
+   "w": "'우산이 필요하면' 빌려 가도 된다는 조건이므로 <b>if</b>.",
+   "id": "10-1-r27",
+   "c": "if"
+  },
+  {
+   "s": "____ you study harder, you won't pass the test.",
+   "o": [
+    "Unless",
+    "If",
+    "Because"
+   ],
+   "a": 0,
+   "w": "'더 열심히 공부하지 않으면' 통과하지 못한다는 부정 조건이므로 <b>Unless</b>.",
+   "id": "10-1-r28",
+   "c": "unless"
+  },
+  {
+   "s": "You'll catch a cold ____ you wear a warm jacket.",
+   "o": [
+    "unless",
+    "if",
+    "because"
+   ],
+   "a": 0,
+   "w": "'따뜻한 재킷을 입지 않으면' 감기에 걸린다는 뜻이므로 <b>unless</b>.",
+   "id": "10-1-r29",
+   "c": "unless"
+  },
+  {
+   "s": "If you don't water the plants, they will die. = ____ you water the plants, they will die.",
+   "o": [
+    "Unless",
+    "If",
+    "Although"
+   ],
+   "a": 0,
+   "w": "<b>if ~ not</b>(~하지 않으면)은 접속사 <b>Unless</b>로 바꿀 수 있어요.",
+   "id": "10-1-r30",
+   "c": "unless"
+  },
+  {
+   "s": "We will miss the train ____ we leave right now.",
+   "o": [
+    "unless",
+    "if",
+    "since"
+   ],
+   "a": 0,
+   "w": "'지금 바로 출발하지 않으면' 기차를 놓친다는 뜻이므로 <b>unless</b>.",
+   "id": "10-1-r31",
+   "c": "unless"
+  },
+  {
+   "s": "(어법에 맞는 문장은?) ____, you can't borrow books from the library.",
+   "o": [
+    "Unless you have a student ID",
+    "Unless you don't have a student ID",
+    "Unless you will have a student ID"
+   ],
+   "a": 0,
+   "w": "unless절에는 not과 will을 쓰지 않으므로 <b>Unless you have a student ID</b>.",
+   "id": "10-1-r32",
+   "c": "unless"
+  },
+  {
+   "s": "(어법에 맞는 문장은?) ____, we can't start the game.",
+   "o": [
+    "Unless everyone arrives",
+    "Unless everyone doesn't arrive",
+    "Unless everyone will arrive"
+   ],
+   "a": 0,
+   "w": "unless절에는 not과 will을 쓰지 않고 현재시제로 쓰므로 <b>Unless everyone arrives</b>.",
+   "id": "10-1-r33",
+   "c": "unless"
+  },
+  {
+   "s": "____ it was very cold, they went swimming in the sea.",
+   "o": [
+    "Although",
+    "Because",
+    "If"
+   ],
+   "a": 0,
+   "w": "'매우 추웠지만 바다에서 수영했다'는 양보 관계이므로 <b>Although</b>.",
+   "id": "10-1-r34",
+   "c": "though"
+  },
+  {
+   "s": "He kept running ____ his leg hurt a lot.",
+   "o": [
+    "even though",
+    "because",
+    "if"
+   ],
+   "a": 0,
+   "w": "'다리가 많이 아팠음에도 불구하고' 계속 달렸으므로 <b>even though</b>.",
+   "id": "10-1-r35",
+   "c": "though"
+  },
+  {
+   "s": "____ she is young, she speaks three languages well.",
+   "o": [
+    "Though",
+    "Because",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'어리지만 3개 국어를 잘한다'는 양보 관계이므로 <b>Though</b>.",
+   "id": "10-1-r36",
+   "c": "though"
+  },
+  {
+   "s": "They lost the game ____ they tried their best.",
+   "o": [
+    "although",
+    "so",
+    "if"
+   ],
+   "a": 0,
+   "w": "'최선을 다했지만 경기에 졌다'는 양보 관계이므로 <b>although</b>.",
+   "id": "10-1-r37",
+   "c": "though"
+  },
+  {
+   "s": "____ the restaurant was small, the food was amazing.",
+   "o": [
+    "Even though",
+    "Because",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'식당은 작았지만 음식은 훌륭했다'는 양보 관계이므로 <b>Even though</b>.",
+   "id": "10-1-r38",
+   "c": "though"
+  },
+  {
+   "s": "I'll lend you the book when I ____ reading it.",
+   "o": [
+    "finish",
+    "will finish"
+   ],
+   "a": 0,
+   "w": "when이 이끄는 시간 부사절에서는 미래 대신 현재시제를 쓰므로 <b>finish</b>.",
+   "id": "10-1-r39",
+   "c": "tense"
+  },
+  {
+   "s": "If she ____ the contest, she will be very happy.",
+   "o": [
+    "wins",
+    "will win",
+    "win"
+   ],
+   "a": 0,
+   "w": "if가 이끄는 조건 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>wins</b>.",
+   "id": "10-1-r40",
+   "c": "tense"
+  },
+  {
+   "s": "Let's stay in the classroom until the teacher ____.",
+   "o": [
+    "comes",
+    "will come",
+    "come"
+   ],
+   "a": 0,
+   "w": "until이 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>comes</b>.",
+   "id": "10-1-r41",
+   "c": "tense"
+  },
+  {
+   "s": "Before he ____ for Busan, we will have a goodbye party.",
+   "o": [
+    "leaves",
+    "will leave",
+    "leave"
+   ],
+   "a": 0,
+   "w": "before가 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>leaves</b>.",
+   "id": "10-1-r42",
+   "c": "tense"
+  },
+  {
+   "s": "We will go camping if it ____ too cold this weekend.",
+   "o": [
+    "isn't",
+    "won't be"
+   ],
+   "a": 0,
+   "w": "if가 이끄는 조건 부사절에서는 미래 대신 현재시제(부정형) → <b>isn't</b>.",
+   "id": "10-1-r43",
+   "c": "tense"
+  },
+  {
+   "s": "After she ____ dinner, she will do her homework.",
+   "o": [
+    "eats",
+    "will eat",
+    "eat"
+   ],
+   "a": 0,
+   "w": "after가 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>eats</b>.",
+   "id": "10-1-r44",
+   "c": "tense"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 시간 when/while/until/before/after/as · 이유 because/since/as (+절) vs because of (+명사구) · 결과 so / so ~ that · 조건 if / unless(=if ~ not, not 금지) · 양보 though/although/even though · 시간·조건 부사절은 미래 대신 현재시제!"
+}

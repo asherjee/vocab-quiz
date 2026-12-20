@@ -1,0 +1,872 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 11 Unit 2",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 11 Unit 2: 관계대명사의 역할",
+ "concepts": {
+  "subj": "주격 관계대명사: 절에서 주어 역할 (사람 who / 사물·동물 which / 공통 that)",
+  "sva": "주격 관계대명사 뒤 동사의 수 일치: 선행사가 단수면 단수동사, 복수면 복수동사",
+  "obj": "목적격 관계대명사: 절에서 목적어 역할 (사람 who(m) / 사물·동물 which / 공통 that)",
+  "noobj": "목적격 관계대명사절 목적어 중복 금지 (that I like it ❌ → that I like ⭕)",
+  "whose": "소유격 관계대명사 whose: 선행사 종류에 상관없이 소유(~의) 역할",
+  "whosenoun": "whose + 명사: whose 뒤에 his·her·its·관사 없이 바로 명사"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 빈칸 뒤가 <b>동사</b>면 주격(선행사에 수 일치!), <b>주어+동사</b>면 목적격(목적어 중복 ❌), <b>명사</b>면 소유격 <b>whose</b>(his·its 중복 ❌)를 떠올리세요.",
+ "steps": [
+  {
+   "tag": "1단계 · 영화 동아리",
+   "title": "주격 관계대명사 (who · which · that)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎬 동아리에서 좋아하는 배우와 영화 이야기를 해요</div><div class=\"panel\"><div class=\"pic\">🎥</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">He is an actor <b class=\"v\">who</b> appears in a lot of popular movies.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I know him! I like movies <b class=\"v\">which</b> tell exciting stories.</span></div></div><div class=\"panel\"><div class=\"pic\">❓</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Why did you use <b class=\"v\">which</b> instead of <b class=\"r\">who</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Because <b class=\"v\">movies</b> aren't people! You can also use <b class=\"v\">that</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! who 와 which 바로 뒤에 어떤 품사가 왔고, 절 안에서 무슨 역할을 할까?</span></summary><div><b>appears</b>, <b>tell</b> 처럼 바로 뒤에 <b>동사</b>가 왔어요. 즉 who 와 which 가 관계대명사절에서 <b>주어</b> 역할을 하는 <b>주격 관계대명사</b>예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>주격 관계대명사</b> = 관계대명사절에서 <b>주어</b> 역할 (바로 뒤에 동사가 옴)<br>선행사가 <b>사람</b> → <b>who / that</b>: I saw a man <b>who</b> was sleeping on a bench.<br>선행사가 <b>사물·동물</b> → <b>which / that</b>: This is a bus <b>which</b> goes to school.<br>※ 주격 자리에는 목적격 <b>whom</b> 을 쓸 수 없어요.</div>",
+   "qs": [
+    {
+     "s": "I have a friend ____ plays the drums in our school band.",
+     "o": [
+      "who",
+      "whom",
+      "which"
+     ],
+     "a": 0,
+     "w": "선행사가 사람(a friend)이고 뒤에 동사 plays 가 오므로 주격 <b>who</b>. (whom 은 목적격)"
+    },
+    {
+     "s": "This is the app ____ helps me study English.",
+     "o": [
+      "who",
+      "which",
+      "whom"
+     ],
+     "a": 1,
+     "w": "선행사가 사물(the app)이고 뒤에 동사 helps 가 오므로 주격 <b>which</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 시험 전날 공부",
+   "title": "주격 관계대명사 뒤 동사의 수 일치",
+   "html": "<div class=\"comic\"><div class=\"scene\">📝 곰 아저씨와 중간고사 포인트를 정리해요</div><div class=\"panel\"><div class=\"pic\">📚</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I have a sister who <b class=\"r\">are</b> studying in Germany.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-surprised.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Wait! Look before who. <b class=\"v\">A sister</b> is singular!</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Oh! A sister who <b class=\"v\">is</b> studying, and movies which <b class=\"v\">have</b> happy endings!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Exactly! Always match the verb to the noun before who or which.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 주격 관계대명사 뒤 동사의 단수·복수는 무엇을 보고 정할까?</span></summary><div>관계대명사 자체에는 단·복수가 없어요. 바로 앞의 <b>선행사</b>가 단수면 <b>단수동사</b>(is, lives, has), 복수면 <b>복수동사</b>(are, live, have)를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>시험 Point · 주격 관계대명사 뒤 동사의 수 일치</b><br>선행사가 <b>단수</b> → 단수동사: I have <b>a sister</b> who <b>is</b> studying in Germany.<br>선행사가 <b>복수</b> → 복수동사: I like <b>movies</b> which <b>have</b> happy endings.<br>※ 선행사의 인칭과 수에 동사를 일치시키는 건 내신 단골 출제 포인트!</div>",
+   "qs": [
+    {
+     "s": "I know a student who ____ three languages.",
+     "o": [
+      "speak",
+      "speaks"
+     ],
+     "a": 1,
+     "w": "선행사 <b>a student</b> 가 3인칭 단수 → 단수동사 <b>speaks</b>."
+    },
+    {
+     "s": "Look at the students who ____ cleaning the classroom.",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 1,
+     "w": "선행사 <b>the students</b> 가 복수 → 복수동사 <b>are</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 분실물 센터",
+   "title": "목적격 관계대명사 (목적어 중복 주의!)",
+   "html": "<div class=\"comic\"><div class=\"scene\">📱 모모가 잃어버린 물건을 찾았어요</div><div class=\"panel\"><div class=\"pic\">🔍</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">This is the cell phone <b class=\"v\">that</b> I bought <b class=\"r\">it</b> yesterday!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Drop <b class=\"r\">it</b>! <b class=\"v\">that</b> already works as the object of bought.</span></div></div><div class=\"panel\"><div class=\"pic\">💍</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Like 'She lost the ring <b class=\"v\">which</b> Dave gave to her' — no extra 'it'!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And for a person, we use <b class=\"v\">who</b>, <b class=\"v\">whom</b>, or <b class=\"v\">that</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! This is the cell phone that I bought it yesterday. 에서 it 을 왜 빼야 할까?</span></summary><div>목적격 관계대명사 <b>that</b> 이 이미 <b>bought 의 목적어</b> 역할을 해요. 뒤에 <b>it</b> 을 또 쓰면 목적어가 중복돼서 틀린 문장이 돼요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>목적격 관계대명사</b> = 관계대명사절에서 <b>목적어</b> 역할 (뒤에 <b>주어 + 동사</b>가 옴)<br>선행사가 <b>사람</b> → <b>who / whom / that</b>: The man <b>whom</b> I met was my uncle.<br>선행사가 <b>사물·동물</b> → <b>which / that</b>: She lost the ring <b>which</b> Dave gave to her.<br>⚠️ 관계대명사절에 <b>목적어(it, them, him 등) 중복 금지</b>: the book that I like it (❌) → <b>the book that I like</b> (⭕)</div>",
+   "qs": [
+    {
+     "s": "Here is the jacket ____ I wore on the school trip.",
+     "o": [
+      "who",
+      "which",
+      "whose"
+     ],
+     "a": 1,
+     "w": "선행사가 사물(the jacket)이고 wore 의 목적어 역할(뒤에 주어+동사 I wore) → 목적격 <b>which</b>."
+    },
+    {
+     "s": "(내가 가장 좋아하는 노래) the song ____",
+     "o": [
+      "that I like most",
+      "that I like it most"
+     ],
+     "a": 0,
+     "w": "목적격 관계대명사 that 이 이미 목적어 역할 → it 중복 금지! <b>that I like most</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 사진 전시회",
+   "title": "소유격 관계대명사 whose",
+   "html": "<div class=\"comic\"><div class=\"scene\">📸 학교 게시판에 사진과 소개 글을 붙였어요</div><div class=\"panel\"><div class=\"pic\">🐶</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I have a dog <b class=\"v\">whose legs</b> are short.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Cute! And I met a boy <b class=\"v\">whose dream</b> is to be an astronaut.</span></div></div><div class=\"panel\"><div class=\"pic\">📖</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Wait, is it '<b class=\"r\">whose his dream</b>' or '<b class=\"v\">whose dream</b>'?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Just <b class=\"v\">whose dream</b>! <b class=\"v\">whose</b> works for people, animals, and things.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! whose 뒤에는 항상 무엇이 오고, 선행사가 사람·동물·사물일 때 모양이 다를까?</span></summary><div>whose 뒤에는 항상 <b>명사</b>(legs, dream, cover 등)가 바로 와요. 선행사 종류와 상관없이 모두 <b>whose</b> 를 쓰고, 뒤에 <b>his·her·its</b> 를 겹쳐 쓰지 않아요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>소유격 관계대명사 whose</b> = 선행사에 관계없이 <b>사람·동물·사물 모두 whose</b> (~의)<br><b>whose + 명사</b> 어순: a boy <b>whose dream</b> is... / a dog <b>whose legs</b> are... / a book <b>whose cover</b> is...<br>⚠️ whose 뒤에 <b>his, her, its, the, a</b> 중복 금지: whose his father (❌) → <b>whose father</b> (⭕)</div>",
+   "qs": [
+    {
+     "s": "I met a girl ____ brother goes to our school.",
+     "o": [
+      "who",
+      "whom",
+      "whose"
+     ],
+     "a": 2,
+     "w": "소녀의 남동생(소유격) + 명사 brother → <b>whose</b>."
+    },
+    {
+     "s": "(지붕이 파란색인 집) a house ____",
+     "o": [
+      "whose roof is blue",
+      "whose its roof is blue",
+      "which roof is blue"
+     ],
+     "a": 0,
+     "w": "사물 선행사도 소유격은 <b>whose</b> + 명사이며 its 중복 금지 → <b>whose roof is blue</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(내가 좋아하는 책) ____",
+   "o": [
+    "the book that I like",
+    "the book that I like it"
+   ],
+   "a": 0,
+   "w": "목적격 관계대명사 that 이 이미 목적어 역할을 하므로 it 을 또 쓰지 않아요 → <b>the book that I like</b>.",
+   "id": "11-2-K1 like",
+   "c": "noobj"
+  },
+  {
+   "s": "(아버지가 의사인 어떤 남자) ____",
+   "o": [
+    "a man whose his father is a doctor",
+    "a man whose father is a doctor"
+   ],
+   "a": 1,
+   "w": "whose 가 이미 소유격이므로 뒤에 his 를 겹쳐 쓰지 않아요 → <b>a man whose father is a doctor</b>.",
+   "id": "11-2-K2 whose father",
+   "c": "whosenoun"
+  },
+  {
+   "s": "(도움이 필요한 사람들) ____",
+   "o": [
+    "people who need help",
+    "people who needs help"
+   ],
+   "a": 0,
+   "w": "선행사 people 이 복수이므로 주격 관계대명사 뒤 동사도 복수형 → <b>people who need help</b>.",
+   "id": "11-2-K3 people need",
+   "c": "sva"
+  },
+  {
+   "s": "I have a brother ____ is 10 years old.",
+   "o": [
+    "who",
+    "whom"
+   ],
+   "a": 0,
+   "w": "뒤에 동사 is 가 바로 오므로 주어 역할인 주격 관계대명사 <b>who</b>. (whom 은 목적격)",
+   "id": "11-2-A1 who",
+   "c": "subj"
+  },
+  {
+   "s": "My dad helped a woman ____ car broke down.",
+   "o": [
+    "who",
+    "whose"
+   ],
+   "a": 1,
+   "w": "그 여자의 차(her car)를 나타내는 소유격 + 명사 car → <b>whose</b>.",
+   "id": "11-2-A2 whose car",
+   "c": "whose"
+  },
+  {
+   "s": "I have an aunt who ____ in London.",
+   "o": [
+    "live",
+    "lives"
+   ],
+   "a": 1,
+   "w": "선행사 an aunt 가 3인칭 단수이므로 단수동사 <b>lives</b>.",
+   "id": "11-2-A3 lives",
+   "c": "sva"
+  },
+  {
+   "s": "Look at the children who ____ playing football.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "선행사 the children 이 복수이므로 복수동사 <b>are</b>.",
+   "id": "11-2-A4 are",
+   "c": "sva"
+  },
+  {
+   "s": "The girl ____ called me yesterday was Sophia.",
+   "o": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "a": 0,
+   "w": "선행사가 사람(The girl)이고 동사 called 의 주어 역할이므로 주격 <b>who</b>.",
+   "id": "11-2-B1 who called",
+   "c": "subj"
+  },
+  {
+   "s": "I have a cat ____ eyes are blue.",
+   "o": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "a": 2,
+   "w": "고양이의 눈(its eyes)처럼 소유를 나타내고 뒤에 명사 eyes 가 오므로 <b>whose</b>.",
+   "id": "11-2-B2 whose eyes",
+   "c": "whose"
+  },
+  {
+   "s": "He made a salad with the tomatoes ____ he grew.",
+   "o": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "a": 3,
+   "w": "선행사가 사물(the tomatoes)이고 grew 의 목적어 역할이므로 목적격 <b>which</b>.",
+   "id": "11-2-B3 which grew",
+   "c": "obj"
+  },
+  {
+   "s": "The man ____ I met this morning was my uncle.",
+   "o": [
+    "whom",
+    "whose",
+    "which"
+   ],
+   "a": 0,
+   "w": "선행사가 사람(The man)이고 met 의 목적어 역할(뒤에 주어+동사 I met)이므로 목적격 <b>whom</b>.",
+   "id": "11-2-B4 whom met",
+   "c": "obj"
+  },
+  {
+   "s": "(너는 이 기계를 발명한 사람을 아니?) Do you know the person ____ this machine?",
+   "o": [
+    "whom invented",
+    "who invented",
+    "which invented",
+    "whose invented"
+   ],
+   "a": 1,
+   "w": "선행사가 사람(the person)이고 동사 invented 의 주어 역할 → <b>who invented</b>.",
+   "id": "11-2-C1 who invented",
+   "c": "subj"
+  },
+  {
+   "s": "(나는 꿈이 우주비행사가 되는 것인 한 소년을 만났다.) I met ____ is to be an astronaut.",
+   "o": [
+    "a boy who dream",
+    "a boy whose his dream",
+    "a boy whose dream",
+    "a boy whom dream"
+   ],
+   "a": 2,
+   "w": "그 소년의 꿈(his dream)은 소유격 <b>whose</b> + 명사 dream (his 중복 ❌) → <b>a boy whose dream</b>.",
+   "id": "11-2-C2 whose dream",
+   "c": "whose"
+  },
+  {
+   "s": "(나는 우리가 어젯밤에 봤던 영화가 정말 좋았어.) I really liked the movie ____ last night.",
+   "o": [
+    "which we saw it",
+    "who we saw",
+    "which we saw",
+    "whose we saw"
+   ],
+   "a": 2,
+   "w": "선행사가 사물(the movie)이고 saw 의 목적어 역할이며 it 중복 금지 → <b>which we saw</b>.",
+   "id": "11-2-C3 which we saw",
+   "c": "obj"
+  },
+  {
+   "s": "(표지가 빨간색인 책이 있다.) There is ____ is red.",
+   "o": [
+    "a book whose cover",
+    "a book whose its cover",
+    "a book which cover",
+    "a book who cover"
+   ],
+   "a": 0,
+   "w": "사물 선행사(a book)도 소유격은 <b>whose</b> + 명사 cover (its 중복 ❌) → <b>a book whose cover</b>.",
+   "id": "11-2-C4 whose cover",
+   "c": "whosenoun"
+  },
+  {
+   "s": "(나는 프랑스어를 할 수 있는 한 남자를 안다.) I know a man ____ can speak French.",
+   "o": [
+    "who",
+    "which"
+   ],
+   "a": 0,
+   "w": "선행사가 사람(a man)이고 주어 역할이므로 주격 관계대명사 <b>who</b>.",
+   "id": "11-2-M1 who French",
+   "c": "subj"
+  },
+  {
+   "s": "(나는 어제 잃어버린 펜을 찾았다.) I found the pen ____ I lost yesterday.",
+   "o": [
+    "whom",
+    "that"
+   ],
+   "a": 1,
+   "w": "선행사가 사물(the pen)이므로 사람을 받는 whom 은 불가, 목적격 <b>that</b> 이 정답.",
+   "id": "11-2-M2 that pen",
+   "c": "obj"
+  },
+  {
+   "s": "(나는 어머니가 유명한 여배우인 한 소년을 안다.) I know a boy ____ mother is a famous actress.",
+   "o": [
+    "who",
+    "whose"
+   ],
+   "a": 1,
+   "w": "그 소년의 어머니(his mother)를 나타내는 소유격 + 명사 mother → <b>whose</b>.",
+   "id": "11-2-M3 whose mother",
+   "c": "whose"
+  },
+  {
+   "s": "I like movies which ____ happy endings.",
+   "o": [
+    "has",
+    "have"
+   ],
+   "a": 1,
+   "w": "선행사 movies 가 복수이므로 주격 관계대명사 뒤 동사도 복수형 <b>have</b>.",
+   "id": "11-2-E1 movies have",
+   "c": "sva"
+  },
+  {
+   "s": "(이것이 내가 어제 산 휴대전화이다.) This is the cell phone ____.",
+   "o": [
+    "that I bought it yesterday",
+    "that I bought yesterday",
+    "who I bought yesterday"
+   ],
+   "a": 1,
+   "w": "목적격 관계대명사 that 이 bought 의 목적어를 대신하므로 it 중복 금지 → <b>that I bought yesterday</b>.",
+   "id": "11-2-E2 bought",
+   "c": "noobj"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I have a classmate ____ writes comic books.",
+   "o": [
+    "who",
+    "whom",
+    "which"
+   ],
+   "a": 0,
+   "w": "선행사가 사람(a classmate)이고 동사 writes 의 주어 역할 → 주격 <b>who</b>.",
+   "id": "11-2-r01",
+   "c": "subj"
+  },
+  {
+   "s": "She bought a bike ____ was on sale.",
+   "o": [
+    "who",
+    "which",
+    "whose"
+   ],
+   "a": 1,
+   "w": "선행사가 사물(a bike)이고 동사 was 의 주어 역할 → 주격 <b>which</b>.",
+   "id": "11-2-r02",
+   "c": "subj"
+  },
+  {
+   "s": "Do you know the singer ____ won first prize?",
+   "o": [
+    "which",
+    "who",
+    "whom"
+   ],
+   "a": 1,
+   "w": "선행사가 사람(the singer)이고 동사 won 의 주어 역할 → 주격 <b>who</b>.",
+   "id": "11-2-r03",
+   "c": "subj"
+  },
+  {
+   "s": "There is a cafe ____ sells fresh bread near my house.",
+   "o": [
+    "who",
+    "whom",
+    "that"
+   ],
+   "a": 2,
+   "w": "선행사가 사물(a cafe)이고 동사 sells 의 주어 역할 → 주격 <b>that</b>.",
+   "id": "11-2-r04",
+   "c": "subj"
+  },
+  {
+   "s": "He is the coach ____ trains our basketball team.",
+   "o": [
+    "whom",
+    "who",
+    "which"
+   ],
+   "a": 1,
+   "w": "선행사가 사람(the coach)이고 동사 trains 의 주어 역할 → 주격 <b>who</b>.",
+   "id": "11-2-r05",
+   "c": "subj"
+  },
+  {
+   "s": "We saw a puppy ____ was running across the park.",
+   "o": [
+    "which",
+    "who",
+    "whom"
+   ],
+   "a": 0,
+   "w": "선행사가 동물(a puppy)이고 동사 was running 의 주어 역할 → 주격 <b>which</b>.",
+   "id": "11-2-r06",
+   "c": "subj"
+  },
+  {
+   "s": "I met a tour guide ____ knew a lot about Korean history.",
+   "o": [
+    "which",
+    "whose",
+    "who"
+   ],
+   "a": 2,
+   "w": "선행사가 사람(a tour guide)이고 동사 knew 의 주어 역할 → 주격 <b>who</b>.",
+   "id": "11-2-r07",
+   "c": "subj"
+  },
+  {
+   "s": "Take the subway ____ goes to Gangnam Station.",
+   "o": [
+    "who",
+    "which",
+    "whose"
+   ],
+   "a": 1,
+   "w": "선행사가 사물(the subway)이고 동사 goes 의 주어 역할 → 주격 <b>which</b>.",
+   "id": "11-2-r08",
+   "c": "subj"
+  },
+  {
+   "s": "I have a cousin who ____ in Busan.",
+   "o": [
+    "live",
+    "lives"
+   ],
+   "a": 1,
+   "w": "선행사 a cousin 이 3인칭 단수 → 단수동사 <b>lives</b>.",
+   "id": "11-2-r09",
+   "c": "sva"
+  },
+  {
+   "s": "Look at the birds which ____ sitting on the roof.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "선행사 the birds 가 복수 → 복수동사 <b>are</b>.",
+   "id": "11-2-r10",
+   "c": "sva"
+  },
+  {
+   "s": "She likes songs that ____ a fast beat.",
+   "o": [
+    "has",
+    "have"
+   ],
+   "a": 1,
+   "w": "선행사 songs 가 복수 → 복수동사 <b>have</b>.",
+   "id": "11-2-r11",
+   "c": "sva"
+  },
+  {
+   "s": "He is a baker who ____ delicious cookies every morning.",
+   "o": [
+    "make",
+    "makes"
+   ],
+   "a": 1,
+   "w": "선행사 a baker 가 3인칭 단수 → 단수동사 <b>makes</b>.",
+   "id": "11-2-r12",
+   "c": "sva"
+  },
+  {
+   "s": "I want to read a book which ____ easy to understand.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "선행사 a book 이 단수 → 단수동사 <b>is</b>.",
+   "id": "11-2-r13",
+   "c": "sva"
+  },
+  {
+   "s": "The students who ____ in the library should be quiet.",
+   "o": [
+    "study",
+    "studies"
+   ],
+   "a": 0,
+   "w": "선행사 The students 가 복수 → 복수동사 <b>study</b>.",
+   "id": "11-2-r14",
+   "c": "sva"
+  },
+  {
+   "s": "There is a museum that ____ free on Sundays.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "선행사 a museum 이 단수 → 단수동사 <b>is</b>.",
+   "id": "11-2-r15",
+   "c": "sva"
+  },
+  {
+   "s": "We met two girls who ____ to the same middle school.",
+   "o": [
+    "go",
+    "goes"
+   ],
+   "a": 0,
+   "w": "선행사 two girls 가 복수 → 복수동사 <b>go</b>.",
+   "id": "11-2-r16",
+   "c": "sva"
+  },
+  {
+   "s": "The soup ____ my mom cooked was really warm.",
+   "o": [
+    "who",
+    "which",
+    "whose"
+   ],
+   "a": 1,
+   "w": "선행사가 사물(The soup)이고 cooked 의 목적어 역할 → 목적격 <b>which</b>.",
+   "id": "11-2-r17",
+   "c": "obj"
+  },
+  {
+   "s": "The teacher ____ we respect most is Mr. Kim.",
+   "o": [
+    "whom",
+    "which",
+    "whose"
+   ],
+   "a": 0,
+   "w": "선행사가 사람(The teacher)이고 respect 의 목적어 역할 → 목적격 <b>whom</b>.",
+   "id": "11-2-r18",
+   "c": "obj"
+  },
+  {
+   "s": "I still have the letter ____ you sent me last winter.",
+   "o": [
+    "who",
+    "whom",
+    "that"
+   ],
+   "a": 2,
+   "w": "선행사가 사물(the letter)이고 sent 의 목적어 역할 → 목적격 <b>that</b>.",
+   "id": "11-2-r19",
+   "c": "obj"
+  },
+  {
+   "s": "She is the friend ____ I invited to my birthday party.",
+   "o": [
+    "which",
+    "whom",
+    "whose"
+   ],
+   "a": 1,
+   "w": "선행사가 사람(the friend)이고 invited 의 목적어 역할 → 목적격 <b>whom</b>.",
+   "id": "11-2-r20",
+   "c": "obj"
+  },
+  {
+   "s": "Did you enjoy the concert ____ we watched on TV?",
+   "o": [
+    "who",
+    "which",
+    "whose"
+   ],
+   "a": 1,
+   "w": "선행사가 사물(the concert)이고 watched 의 목적어 역할 → 목적격 <b>which</b>.",
+   "id": "11-2-r21",
+   "c": "obj"
+  },
+  {
+   "s": "The boy ____ I helped yesterday thanked me today.",
+   "o": [
+    "whom",
+    "which",
+    "whose"
+   ],
+   "a": 0,
+   "w": "선행사가 사람(The boy)이고 helped 의 목적어 역할 → 목적격 <b>whom</b>.",
+   "id": "11-2-r22",
+   "c": "obj"
+  },
+  {
+   "s": "This is the camera ____ my dad gave me for my birthday.",
+   "o": [
+    "who",
+    "whom",
+    "which"
+   ],
+   "a": 2,
+   "w": "선행사가 사물(the camera)이고 gave 의 목적어 역할 → 목적격 <b>which</b>.",
+   "id": "11-2-r23",
+   "c": "obj"
+  },
+  {
+   "s": "I forgot the password ____ I made last week.",
+   "o": [
+    "whom",
+    "that",
+    "whose"
+   ],
+   "a": 1,
+   "w": "선행사가 사물(the password)이고 made 의 목적어 역할 → 목적격 <b>that</b>.",
+   "id": "11-2-r24",
+   "c": "obj"
+  },
+  {
+   "s": "(내가 어제 빌린 책) the book ____",
+   "o": [
+    "that I borrowed it yesterday",
+    "that I borrowed yesterday"
+   ],
+   "a": 1,
+   "w": "목적격 관계대명사 that 이 목적어 역할이므로 it 중복 금지 → <b>that I borrowed yesterday</b>.",
+   "id": "11-2-r25",
+   "c": "noobj"
+  },
+  {
+   "s": "(그녀가 찍은 사진들) the photos ____",
+   "o": [
+    "which she took",
+    "which she took them"
+   ],
+   "a": 0,
+   "w": "목적격 관계대명사 which 가 took 의 목적어 역할이므로 them 중복 금지 → <b>which she took</b>.",
+   "id": "11-2-r26",
+   "c": "noobj"
+  },
+  {
+   "s": "This is the cake ____.",
+   "o": [
+    "that my sister baked",
+    "that my sister baked it"
+   ],
+   "a": 0,
+   "w": "that 이 baked 의 목적어를 대신하므로 it 을 쓰지 않아요 → <b>that my sister baked</b>.",
+   "id": "11-2-r27",
+   "c": "noobj"
+  },
+  {
+   "s": "He is the player ____.",
+   "o": [
+    "whom everyone admires him",
+    "whom everyone admires"
+   ],
+   "a": 1,
+   "w": "whom 이 admires 의 목적어 역할이므로 him 중복 금지 → <b>whom everyone admires</b>.",
+   "id": "11-2-r28",
+   "c": "noobj"
+  },
+  {
+   "s": "I found the gloves ____.",
+   "o": [
+    "which I lost them on the bus",
+    "which I lost on the bus"
+   ],
+   "a": 1,
+   "w": "which 가 lost 의 목적어를 대신하므로 them 을 빼야 해요 → <b>which I lost on the bus</b>.",
+   "id": "11-2-r29",
+   "c": "noobj"
+  },
+  {
+   "s": "(우리가 점심에 먹은 피자) the pizza ____",
+   "o": [
+    "that we ate for lunch",
+    "that we ate it for lunch"
+   ],
+   "a": 0,
+   "w": "that 이 ate 의 목적어 역할이므로 it 중복 금지 → <b>that we ate for lunch</b>.",
+   "id": "11-2-r30",
+   "c": "noobj"
+  },
+  {
+   "s": "I have a friend ____ sister is a famous swimmer.",
+   "o": [
+    "who",
+    "whom",
+    "whose"
+   ],
+   "a": 2,
+   "w": "친구의 여동생(소유격) + 명사 sister → <b>whose</b>.",
+   "id": "11-2-r31",
+   "c": "whose"
+  },
+  {
+   "s": "We saw a bird ____ wings were bright blue.",
+   "o": [
+    "which",
+    "whose",
+    "who"
+   ],
+   "a": 1,
+   "w": "새의 날개(소유격) + 명사 wings → 동물 선행사도 <b>whose</b>.",
+   "id": "11-2-r32",
+   "c": "whose"
+  },
+  {
+   "s": "She lives in an apartment ____ windows face the river.",
+   "o": [
+    "whose",
+    "which",
+    "who"
+   ],
+   "a": 0,
+   "w": "아파트의 창문(소유격) + 명사 windows → 사물 선행사도 <b>whose</b>.",
+   "id": "11-2-r33",
+   "c": "whose"
+  },
+  {
+   "s": "Do you know the student ____ painting won the contest?",
+   "o": [
+    "who",
+    "whose",
+    "whom"
+   ],
+   "a": 1,
+   "w": "학생의 그림(소유격) + 명사 painting → <b>whose</b>.",
+   "id": "11-2-r34",
+   "c": "whose"
+  },
+  {
+   "s": "They adopted a rabbit ____ ears are very long.",
+   "o": [
+    "which",
+    "who",
+    "whose"
+   ],
+   "a": 2,
+   "w": "토끼의 귀(소유격) + 명사 ears → 동물 선행사도 <b>whose</b>.",
+   "id": "11-2-r35",
+   "c": "whose"
+  },
+  {
+   "s": "I bought a desk ____ drawers are very deep.",
+   "o": [
+    "whose",
+    "which",
+    "whom"
+   ],
+   "a": 0,
+   "w": "책상의 서랍(소유격) + 명사 drawers → 사물 선행사도 <b>whose</b>.",
+   "id": "11-2-r36",
+   "c": "whose"
+  },
+  {
+   "s": "He is a writer ____ books are popular around the world.",
+   "o": [
+    "who",
+    "whose",
+    "which"
+   ],
+   "a": 1,
+   "w": "작가의 책들(소유격) + 명사 books → <b>whose</b>.",
+   "id": "11-2-r37",
+   "c": "whose"
+  },
+  {
+   "s": "We visited a town ____ streets were full of flowers.",
+   "o": [
+    "which",
+    "who",
+    "whose"
+   ],
+   "a": 2,
+   "w": "마을의 거리(소유격) + 명사 streets → 사물 선행사도 <b>whose</b>.",
+   "id": "11-2-r38",
+   "c": "whose"
+  },
+  {
+   "s": "(이름이 민수인 소년) a boy ____",
+   "o": [
+    "whose his name is Minsu",
+    "whose name is Minsu"
+   ],
+   "a": 1,
+   "w": "whose 뒤에 소유격 his 를 중복해서 쓰지 않아요 → <b>whose name is Minsu</b>.",
+   "id": "11-2-r39",
+   "c": "whosenoun"
+  },
+  {
+   "s": "(꼬리가 긴 고양이) a cat ____",
+   "o": [
+    "whose tail is long",
+    "whose its tail is long"
+   ],
+   "a": 0,
+   "w": "whose 뒤에 소유격 its 를 중복하지 않고 바로 명사 → <b>whose tail is long</b>.",
+   "id": "11-2-r40",
+   "c": "whosenoun"
+  },
+  {
+   "s": "(삼촌이 파일럿인 소녀) a girl ____",
+   "o": [
+    "whose uncle is a pilot",
+    "whose her uncle is a pilot",
+    "who uncle is a pilot"
+   ],
+   "a": 0,
+   "w": "whose 뒤에 her 없이 바로 명사 uncle → <b>whose uncle is a pilot</b>.",
+   "id": "11-2-r41",
+   "c": "whosenoun"
+  },
+  {
+   "s": "I know a girl ____.",
+   "o": [
+    "whose her hobby is baking",
+    "whose hobby is baking",
+    "who hobby is baking"
+   ],
+   "a": 1,
+   "w": "whose 뒤에 her 없이 바로 명사 hobby → <b>whose hobby is baking</b>.",
+   "id": "11-2-r42",
+   "c": "whosenoun"
+  },
+  {
+   "s": "We found a tree ____.",
+   "o": [
+    "whose its leaves are yellow",
+    "which leaves are yellow",
+    "whose leaves are yellow"
+   ],
+   "a": 2,
+   "w": "사물 선행사도 소유격은 <b>whose</b> + 명사(its 중복 금지) → <b>whose leaves are yellow</b>.",
+   "id": "11-2-r43",
+   "c": "whosenoun"
+  },
+  {
+   "s": "(부모님이 선생님인 친구들) friends ____",
+   "o": [
+    "whose their parents are teachers",
+    "whose parents are teachers"
+   ],
+   "a": 1,
+   "w": "whose 뒤에 their 를 또 쓰지 않고 바로 명사 parents → <b>whose parents are teachers</b>.",
+   "id": "11-2-r44",
+   "c": "whosenoun"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 주격(who·which·that + 동사, 선행사에 동사 수 일치) · 목적격(who(m)·which·that + 주어+동사, 목적어 중복 ❌) · 소유격(사람·사물·동물 모두 whose + 명사, his·her·its 중복 ❌)"
+}

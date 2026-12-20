@@ -1,0 +1,889 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 9 Unit 2",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 9 Unit 2: 목적격보어가 필요한 동사",
+ "concepts": {
+  "noun": "명사 목적격보어 (make·call·name·elect + 목적어 + 명사)",
+  "adj": "형용사 목적격보어 (make·keep·find + 목적어 + 형용사, 부사 불가)",
+  "toinf": "to부정사 목적격보어 (want·tell·advise·allow·expect·ask + 목적어 + to부정사)",
+  "causative": "사역동사 형태 (make·have·let + 목적어 + 동사원형)",
+  "causmean": "사역동사 의미 구별 (make 시키다 / have 하게 하다 / let 허락하다)",
+  "percbase": "지각동사 + 동사원형 (see·watch·hear·feel + 목적어 + 동사원형)",
+  "percing": "지각동사 + 현재분사 (진행 중인 동작 강조, to부정사 불가)"
+ },
+ "finalIntro": "이제 책 설명 예문과 핵심 동사로 만든 20문제를 섞어서 풀어요. 먼저 <b>동사가 무엇인지(명사·형용사 보어 / to부정사 / 사역동사 / 지각동사)</b> 확인한 뒤 목적격보어의 형태를 고르세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 동아리 선거와 청소",
+   "title": "명사 · 형용사 목적격보어",
+   "html": "<div class=\"comic\"><div class=\"scene\">🗳️ 핍이 동아리 회장으로 뽑히고 동아리방을 정리해요</div><div class=\"panel\"><div class=\"pic\">🏆</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">We elected Pip <b class=\"v\">president</b> of our club!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Thanks! Everyone calls me <b class=\"v\">Captain Pip</b> now.</span></div></div><div class=\"panel\"><div class=\"pic\">🧹</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Let's keep the club room <b class=\"r\">clean</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Good idea! A neat room makes us <b class=\"r\">happy</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 목적어(Pip, me, the club room, us) 뒤에 온 president와 clean은 각각 어떤 품사이고, 누구를 설명할까?</span></summary><div><b>president</b>는 <b>명사</b>(Pip = 회장), <b>clean</b>은 <b>형용사</b>(동아리방의 상태 = 깨끗한)예요. 둘 다 목적어의 정체나 상태를 보충 설명하는 <b>목적격보어</b>예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>「주어 + 동사 + 목적어 + 목적격보어」</b> 어순으로 목적어의 성질·상태·동작을 보충 설명해요.<br><b>명사 보어</b>: make, call, name, elect + 목적어 + 명사 (I called the cat <b>Coco</b>.)<br><b>형용사 보어</b>: make, keep, find + 목적어 + 형용사 (She keeps her room <b>tidy</b>. / tidily ❌)</div>",
+   "qs": [
+    {
+     "s": "She keeps her desk ____.",
+     "o": [
+      "clean",
+      "cleanly"
+     ],
+     "a": 0,
+     "w": "keep + 목적어 + 형용사(목적격보어) → <b>clean</b>. (부사 불가)"
+    },
+    {
+     "s": "(그들은 그를 회장으로 뽑았다.) They ____ him president.",
+     "o": [
+      "wanted",
+      "elected"
+     ],
+     "a": 1,
+     "w": "‘~을 …로 뽑다’는 <b>elected</b> + 목적어 + 명사예요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 중간고사 준비",
+   "title": "to부정사 목적격보어",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 시험을 앞두고 곰 아저씨가 조언을 해 줘요</div><div class=\"panel\"><div class=\"pic\">😟</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">I'm nervous about the math test.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I advise you <b class=\"v\">to review</b> your notes first.</span></div></div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Our teacher told us <b class=\"v\">to solve</b> ten problems.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">She also expects us <b class=\"v\">to do</b> our best!</span></div></div><div class=\"panel\"><div class=\"pic\">☕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Don't worry. I want you <b class=\"r\">to take</b> a short break, too.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! advise, tell, expect, want 뒤에 목적어가 오고, 그다음 동사 형태는 모두 어떻게 생겼을까?</span></summary><div>모두 <b>to + 동사원형(to부정사)</b> 형태예요. 목적어에게 앞으로 ~하라고 말·부탁·조언·기대할 때 쓰는 동사들은 목적격보어로 <b>to부정사</b>를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>want, tell, advise, allow, expect, ask</b> + 목적어 + <b>to부정사</b><br>예: They told me <b>to cheer up</b>. / The doctor advised me <b>to rest</b>.<br>동사원형(cheer up ❌)이나 현재분사(cheering up ❌)를 쓰지 않도록 주의해요.</div>",
+   "qs": [
+    {
+     "s": "My mom wants me ____ a doctor.",
+     "o": [
+      "to become",
+      "become"
+     ],
+     "a": 0,
+     "w": "want + 목적어 + to부정사 → <b>to become</b>."
+    },
+    {
+     "s": "The teacher told us ____ quiet in the library.",
+     "o": [
+      "stay",
+      "to stay"
+     ],
+     "a": 1,
+     "w": "tell + 목적어 + to부정사 → <b>to stay</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 학교 축제 준비",
+   "title": "사역동사 (make · have · let)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎸 축제 공연을 준비하며 연습실에 모였어요</div><div class=\"panel\"><div class=\"pic\">🎵</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Mr. Bear <b class=\"v\">let</b> us <b class=\"r\">use</b> the music room!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Awesome! He <b class=\"v\">had</b> me <b class=\"r\">check</b> the speakers.</span></div></div><div class=\"panel\"><div class=\"pic\">🎤</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">The rehearsal <b class=\"v\">made</b> me <b class=\"r\">feel</b> nervous.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Don't worry! Our song will <b class=\"v\">make</b> everyone <b class=\"r\">smile</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! let, have, make 뒤의 목적격보어(use, check, feel, smile)는 to부정사 동사들과 어떻게 다를까?</span></summary><div>앞에 <b>to가 없는 동사원형</b>이에요. 사역동사(make, have, let)는 목적격보어로 반드시 <b>동사원형</b>을 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>사역동사 (make, have, let) + 목적어 + 동사원형</b> (to부정사 ❌)<br>• <b>make</b>: ~하게 시키다·만들다 (The movie made him <b>cry</b>.)<br>• <b>have</b>: ~하게 하다 (The teacher had us <b>solve</b> the problem.)<br>• <b>let</b>: ~하게 허락하다 (Mom let me <b>play</b> games.)</div>",
+   "qs": [
+    {
+     "s": "The cold weather made us ____ warm coats.",
+     "o": [
+      "wear",
+      "to wear"
+     ],
+     "a": 0,
+     "w": "사역동사 make + 목적어 + 동사원형 → <b>wear</b>."
+    },
+    {
+     "s": "(엄마는 내가 영화를 보게 허락하셨다.) Mom ____ me watch a movie.",
+     "o": [
+      "told",
+      "let"
+     ],
+     "a": 1,
+     "w": "‘~하게 허락하다’ 뜻의 사역동사는 <b>let</b>이에요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 축제 무대 구경",
+   "title": "지각동사 (see · watch · hear · feel)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎉 드디어 학교 축제 본 무대가 시작됐어요</div><div class=\"panel\"><div class=\"pic\">🎶</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">heard</b> someone <b class=\"r\">sing</b> in the hall!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Look! I <b class=\"v\">saw</b> him <b class=\"r\">playing</b> the guitar on stage!</span></div></div><div class=\"panel\"><div class=\"pic\">🕺</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">We <b class=\"v\">watched</b> the team <b class=\"r\">dancing</b> together.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I could <b class=\"v\">feel</b> the floor <b class=\"r\">shake</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! hear, see, watch, feel 뒤에 동사원형(sing, shake)도 오고 -ing(playing, dancing)도 왔어요. 차이는 뭘까?</span></summary><div>지각동사 뒤에는 <b>동사원형</b>과 <b>현재분사(-ing)</b> 둘 다 쓸 수 있어요. <b>동작이 진행 중임</b>을 강조할 때 <b>-ing</b>를 써요. 단, <b>to부정사</b>는 절대 쓸 수 없어요!</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>지각동사 (see, watch, hear, feel) + 목적어 + 동사원형 / 현재분사(-ing)</b><br>• 기본(동사원형): I heard someone <b>sing</b>. / We saw him <b>play</b> football.<br>• 진행 중인 동작 강조: He watched her <b>dancing</b> on the stage.<br>• 시험 함정: 지각동사 + 목적어 + <b>to부정사 ❌</b> (saw someone to wave ❌)</div>",
+   "qs": [
+    {
+     "s": "I heard a bird ____ outside the window.",
+     "o": [
+      "sing",
+      "to sing"
+     ],
+     "a": 0,
+     "w": "지각동사 hear + 목적어 + 동사원형 → <b>sing</b>. (to부정사 불가)"
+    },
+    {
+     "s": "(진행 강조) We watched the kids ____ in the yard.",
+     "o": [
+      "to play",
+      "playing"
+     ],
+     "a": 1,
+     "w": "지각동사 뒤 진행 중인 동작 강조 → <b>playing</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(나는 그 고양이를 Coco라고 불렀다.) I called ____.",
+   "o": [
+    "the cat Coco",
+    "Coco the cat",
+    "the cat to Coco"
+   ],
+   "a": 0,
+   "w": "call + 목적어(the cat) + 명사 목적격보어(Coco) 어순 → <b>the cat Coco</b>.",
+   "id": "9-2-E1 call noun",
+   "c": "noun"
+  },
+  {
+   "s": "(그녀는 방을 깔끔하게 유지한다.) She keeps her room ____.",
+   "o": [
+    "tidily",
+    "tidy",
+    "to tidy"
+   ],
+   "a": 1,
+   "w": "keep + 목적어 + 형용사(목적격보어). 부사(tidily)가 아닌 형용사 <b>tidy</b>를 써요.",
+   "id": "9-2-E2 keep tidy",
+   "c": "adj"
+  },
+  {
+   "s": "(그들은 나에게 힘내라고 말했다.) They told me ____.",
+   "o": [
+    "cheer up",
+    "cheering up",
+    "to cheer up"
+   ],
+   "a": 2,
+   "w": "tell은 목적격보어로 to부정사를 써요 → <b>to cheer up</b>.",
+   "id": "9-2-E3 told to",
+   "c": "toinf"
+  },
+  {
+   "s": "(그 비는 우리를 집에 머물게 했다.) The rain made us ____ home.",
+   "o": [
+    "stay",
+    "to stay",
+    "stayed"
+   ],
+   "a": 0,
+   "w": "사역동사 make + 목적어 + 동사원형 → <b>stay</b>.",
+   "id": "9-2-E4 made stay",
+   "c": "causative"
+  },
+  {
+   "s": "(그 영화는 그를 울게 했다.) The movie ____ him cry.",
+   "o": [
+    "let",
+    "made",
+    "asked"
+   ],
+   "a": 1,
+   "w": "‘~하게 만들다’라는 원인·결과를 나타내는 사역동사는 <b>made</b>예요.",
+   "id": "9-2-E5 movie made",
+   "c": "causmean"
+  },
+  {
+   "s": "(선생님은 우리에게 그 문제를 풀게 했다.) The teacher ____ us solve the problem.",
+   "o": [
+    "told",
+    "let",
+    "had"
+   ],
+   "a": 2,
+   "w": "‘~하게 하다’ 의미의 사역동사는 <b>had</b>예요. (let은 ‘허락하다’, told는 to solve 필요)",
+   "id": "9-2-E6 had solve",
+   "c": "causmean"
+  },
+  {
+   "s": "(엄마는 내가 게임을 하게 허락했다.) Mom ____ me play games.",
+   "o": [
+    "let",
+    "made",
+    "had"
+   ],
+   "a": 0,
+   "w": "‘~하게 허락하다’라는 의미의 사역동사는 <b>let</b>이에요.",
+   "id": "9-2-E7 let play",
+   "c": "causmean"
+  },
+  {
+   "s": "Mom made me ____ English.",
+   "o": [
+    "to study",
+    "study",
+    "studying"
+   ],
+   "a": 1,
+   "w": "사역동사 make 뒤의 목적격보어는 동사원형 → <b>study</b>. (to부정사 불가)",
+   "id": "9-2-E8 made study",
+   "c": "causative"
+  },
+  {
+   "s": "(나는 누군가가 노래하는 것을 들었다.) I heard someone ____.",
+   "o": [
+    "to sing",
+    "sing",
+    "sang"
+   ],
+   "a": 1,
+   "w": "지각동사 hear + 목적어 + 동사원형(또는 -ing) → <b>sing</b>. (to부정사·과거형 불가)",
+   "id": "9-2-E9 heard sing",
+   "c": "percbase"
+  },
+  {
+   "s": "(우리는 그가 축구하는 것을 보았다.) We saw him ____ football.",
+   "o": [
+    "play",
+    "to play",
+    "played"
+   ],
+   "a": 0,
+   "w": "지각동사 see + 목적어 + 동사원형 → <b>play</b>. (to부정사 불가)",
+   "id": "9-2-E10 saw play",
+   "c": "percbase"
+  },
+  {
+   "s": "(그는 그녀가 무대에서 춤추고 있는 것을 지켜보았다.) He watched her ____ on the stage.",
+   "o": [
+    "to dance",
+    "danced",
+    "dancing"
+   ],
+   "a": 2,
+   "w": "지각동사 watch 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>dancing</b>.",
+   "id": "9-2-E11 watched dancing",
+   "c": "percing"
+  },
+  {
+   "s": "(나는 누군가가 나에게 손을 흔들고 있는 것을 보았다.) I saw someone ____ to me.",
+   "o": [
+    "to wave",
+    "waving",
+    "waved"
+   ],
+   "a": 1,
+   "w": "지각동사 see 뒤에 진행 강조 시 현재분사 <b>waving</b>을 써요. (to부정사 불가)",
+   "id": "9-2-E12 saw waving",
+   "c": "percing"
+  },
+  {
+   "s": "(우리는 민수를 반장으로 뽑았다.) ____",
+   "o": [
+    "We elected Minsu class president.",
+    "We elected class president Minsu.",
+    "We elected Minsu to class president."
+   ],
+   "a": 0,
+   "w": "elect + 목적어(Minsu) + 명사 목적격보어(class president) → <b>We elected Minsu class president.</b>",
+   "id": "9-2-E13 elect noun",
+   "c": "noun"
+  },
+  {
+   "s": "(나는 그 과학 문제가 쉽다는 것을 알았다.) I found the science problem ____.",
+   "o": [
+    "easily",
+    "easy",
+    "to easy"
+   ],
+   "a": 1,
+   "w": "find + 목적어 + 형용사(목적격보어). 부사(easily)가 아닌 형용사 <b>easy</b>를 써요.",
+   "id": "9-2-E14 find easy",
+   "c": "adj"
+  },
+  {
+   "s": "(그 소식은 나를 매우 행복하게 만들었다.) ____",
+   "o": [
+    "The news made me very happily.",
+    "The news made me very happy.",
+    "The news made very happy me."
+   ],
+   "a": 1,
+   "w": "make + 목적어(me) + 형용사(very happy) 어순이며 부사(happily)는 불가 → <b>The news made me very happy.</b>",
+   "id": "9-2-E15 make happy",
+   "c": "adj"
+  },
+  {
+   "s": "(의사는 나에게 물을 많이 마시라고 조언했다.) The doctor advised me ____ a lot of water.",
+   "o": [
+    "drink",
+    "drinking",
+    "to drink"
+   ],
+   "a": 2,
+   "w": "advise + 목적어 + to부정사 → <b>to drink</b>.",
+   "id": "9-2-E16 advise to",
+   "c": "toinf"
+  },
+  {
+   "s": "(선생님은 우리가 사전 쓰는 것을 허락하셨다.) ____",
+   "o": [
+    "The teacher allowed us use a dictionary.",
+    "The teacher allowed us to use a dictionary.",
+    "The teacher allowed us using a dictionary."
+   ],
+   "a": 1,
+   "w": "allow는 목적격보어로 to부정사를 써요 → <b>The teacher allowed us to use a dictionary.</b>",
+   "id": "9-2-E17 allow to",
+   "c": "toinf"
+  },
+  {
+   "s": "(나는 내 동생에게 바닥을 청소하게 했다.) ____",
+   "o": [
+    "I had my brother to clean the floor.",
+    "I had my brother cleans the floor.",
+    "I had my brother clean the floor."
+   ],
+   "a": 2,
+   "w": "사역동사 have + 목적어 + 동사원형 → <b>I had my brother clean the floor.</b>",
+   "id": "9-2-E18 have clean",
+   "c": "causative"
+  },
+  {
+   "s": "(나는 땅이 흔들리는 것을 느꼈다.) I felt the ground ____.",
+   "o": [
+    "to shake",
+    "shook",
+    "shake"
+   ],
+   "a": 2,
+   "w": "지각동사 feel + 목적어 + 동사원형 → <b>shake</b>. (to부정사·과거형 불가)",
+   "id": "9-2-E19 feel shake",
+   "c": "percbase"
+  },
+  {
+   "s": "(나는 밖에서 비가 내리고 있는 소리를 들었다.) ____",
+   "o": [
+    "I heard the rain falling outside.",
+    "I heard the rain to fall outside.",
+    "I heard the rain fell outside."
+   ],
+   "a": 0,
+   "w": "지각동사 hear 뒤에 진행 중인 동작 강조 시 현재분사(-ing) → <b>I heard the rain falling outside.</b>",
+   "id": "9-2-E20 hear falling",
+   "c": "percing"
+  }
+ ],
+ "bank": [
+  {
+   "s": "(우리는 그 강아지를 Lucky라고 이름 지었다.) We named ____.",
+   "o": [
+    "the puppy Lucky",
+    "Lucky the puppy",
+    "the puppy to Lucky"
+   ],
+   "a": 0,
+   "w": "name + 목적어(the puppy) + 명사 목적격보어(Lucky) 어순 → <b>the puppy Lucky</b>.",
+   "id": "9-2-r01",
+   "c": "noun"
+  },
+  {
+   "s": "(그녀의 친구들은 그녀를 천재라고 부른다.) Her friends call ____.",
+   "o": [
+    "a genius her",
+    "her a genius",
+    "her to a genius"
+   ],
+   "a": 1,
+   "w": "call + 목적어(her) + 명사 목적격보어(a genius) → <b>her a genius</b>.",
+   "id": "9-2-r02",
+   "c": "noun"
+  },
+  {
+   "s": "(우리 반은 지호를 팀 주장으로 뽑았다.) Our class elected ____.",
+   "o": [
+    "team captain Jiho",
+    "Jiho to team captain",
+    "Jiho team captain"
+   ],
+   "a": 2,
+   "w": "elect + 목적어(Jiho) + 명사 목적격보어(team captain) → <b>Jiho team captain</b>.",
+   "id": "9-2-r03",
+   "c": "noun"
+  },
+  {
+   "s": "(그 노래는 그를 유명한 가수로 만들었다.) The song made him ____.",
+   "o": [
+    "a famous singer",
+    "famously",
+    "to a famous singer"
+   ],
+   "a": 0,
+   "w": "make + 목적어 + 명사 목적격보어 → <b>a famous singer</b>.",
+   "id": "9-2-r04",
+   "c": "noun"
+  },
+  {
+   "s": "(사람들은 그 도시를 ‘빛의 도시’라고 부른다.) People ____ the city 'the City of Light'.",
+   "o": [
+    "keep",
+    "call",
+    "want"
+   ],
+   "a": 1,
+   "w": "‘~을 …라고 부르다’는 <b>call</b> + 목적어 + 명사예요.",
+   "id": "9-2-r05",
+   "c": "noun"
+  },
+  {
+   "s": "(그들은 아기의 이름을 민지라고 지었다.) They ____ their baby Minji.",
+   "o": [
+    "told",
+    "found",
+    "named"
+   ],
+   "a": 2,
+   "w": "‘~에게 …라고 이름 짓다’는 <b>named</b> + 목적어 + 명사예요.",
+   "id": "9-2-r06",
+   "c": "noun"
+  },
+  {
+   "s": "(이 코트는 겨울에 너를 따뜻하게 유지해 줄 거야.) This coat will keep you ____ in winter.",
+   "o": [
+    "warm",
+    "warmly",
+    "warmth"
+   ],
+   "a": 0,
+   "w": "keep + 목적어 + 형용사(목적격보어). 부사(warmly)가 아닌 형용사 <b>warm</b>을 써요.",
+   "id": "9-2-r07",
+   "c": "adj"
+  },
+  {
+   "s": "(나는 그 책이 흥미롭다는 것을 알게 되었다.) I found the book ____.",
+   "o": [
+    "interestingly",
+    "interesting",
+    "interest"
+   ],
+   "a": 1,
+   "w": "find + 목적어 + 형용사(목적격보어) → <b>interesting</b>.",
+   "id": "9-2-r08",
+   "c": "adj"
+  },
+  {
+   "s": "(좋은 음악은 나를 차분하게 만든다.) Good music makes me ____.",
+   "o": [
+    "calmly",
+    "to calm",
+    "calm"
+   ],
+   "a": 2,
+   "w": "make + 목적어 + 형용사(목적격보어). 부사(calmly)는 쓸 수 없어요 → <b>calm</b>.",
+   "id": "9-2-r09",
+   "c": "adj"
+  },
+  {
+   "s": "(우유를 냉장고에 넣어 차갑게 보관해라.) Keep the milk ____ in the fridge.",
+   "o": [
+    "cold",
+    "coldly",
+    "to cold"
+   ],
+   "a": 0,
+   "w": "keep + 목적어 + 형용사(목적격보어) → <b>cold</b>.",
+   "id": "9-2-r10",
+   "c": "adj"
+  },
+  {
+   "s": "(우리는 그 새로운 게임이 매우 재미있다는 것을 알았다.) We found the new game very ____.",
+   "o": [
+    "excitedly",
+    "exciting",
+    "excite"
+   ],
+   "a": 1,
+   "w": "find + 목적어 + 형용사. 게임의 성질을 설명하므로 형용사 <b>exciting</b>이 맞아요.",
+   "id": "9-2-r11",
+   "c": "adj"
+  },
+  {
+   "s": "(긴 산책은 그 강아지를 졸리게 만들었다.) The long walk made the dog ____.",
+   "o": [
+    "sleepily",
+    "to sleep",
+    "sleepy"
+   ],
+   "a": 2,
+   "w": "make + 목적어 + 형용사(상태 설명) → <b>sleepy</b>.",
+   "id": "9-2-r12",
+   "c": "adj"
+  },
+  {
+   "s": "(나는 네가 내 생일 파티에 오기를 원한다.) I want you ____ to my birthday party.",
+   "o": [
+    "to come",
+    "come",
+    "coming"
+   ],
+   "a": 0,
+   "w": "want + 목적어 + to부정사 → <b>to come</b>.",
+   "id": "9-2-r13",
+   "c": "toinf"
+  },
+  {
+   "s": "(아빠는 나에게 일찍 자라고 말씀하셨다.) Dad told me ____ to bed early.",
+   "o": [
+    "go",
+    "to go",
+    "going"
+   ],
+   "a": 1,
+   "w": "tell + 목적어 + to부정사 → <b>to go</b>.",
+   "id": "9-2-r14",
+   "c": "toinf"
+  },
+  {
+   "s": "(선생님은 우리에게 매일 영어를 연습하라고 조언하셨다.) The teacher advised us ____ English every day.",
+   "o": [
+    "practice",
+    "practicing",
+    "to practice"
+   ],
+   "a": 2,
+   "w": "advise + 목적어 + to부정사 → <b>to practice</b>.",
+   "id": "9-2-r15",
+   "c": "toinf"
+  },
+  {
+   "s": "(부모님은 내가 밤늦게 밖에 머무는 것을 허락하지 않으신다.) My parents don't allow me ____ out late.",
+   "o": [
+    "to stay",
+    "stay",
+    "staying"
+   ],
+   "a": 0,
+   "w": "allow + 목적어 + to부정사 → <b>to stay</b>.",
+   "id": "9-2-r16",
+   "c": "toinf"
+  },
+  {
+   "s": "(우리는 우리 팀이 그 경기에서 이길 것이라고 기대한다.) We expect our team ____ the game.",
+   "o": [
+    "win",
+    "to win",
+    "winning"
+   ],
+   "a": 1,
+   "w": "expect + 목적어 + to부정사 → <b>to win</b>.",
+   "id": "9-2-r17",
+   "c": "toinf"
+  },
+  {
+   "s": "(수진은 나에게 창문을 닫아 달라고 부탁했다.) Sujin asked me ____ the window.",
+   "o": [
+    "close",
+    "closing",
+    "to close"
+   ],
+   "a": 2,
+   "w": "ask + 목적어 + to부정사 → <b>to close</b>.",
+   "id": "9-2-r18",
+   "c": "toinf"
+  },
+  {
+   "s": "(코치는 선수들에게 경기 전에 몸을 풀라고 말했다.) The coach ____ the players to warm up before the match.",
+   "o": [
+    "told",
+    "made",
+    "let"
+   ],
+   "a": 0,
+   "w": "목적격보어가 to부정사(to warm up)이므로 <b>told</b>가 맞아요. (made·let은 동사원형)",
+   "id": "9-2-r19",
+   "c": "toinf"
+  },
+  {
+   "s": "(내 친구는 나에게 그 영화를 보라고 조언했다.) My friend ____ me to watch that movie.",
+   "o": [
+    "had",
+    "advised",
+    "let"
+   ],
+   "a": 1,
+   "w": "목적격보어가 to부정사(to watch)이므로 <b>advised</b>가 맞아요. (had·let은 동사원형)",
+   "id": "9-2-r20",
+   "c": "toinf"
+  },
+  {
+   "s": "(엄마는 나에게 내 방을 청소하게 하셨다.) Mom made me ____ my room.",
+   "o": [
+    "clean",
+    "to clean",
+    "cleaned"
+   ],
+   "a": 0,
+   "w": "사역동사 make + 목적어 + 동사원형 → <b>clean</b>.",
+   "id": "9-2-r21",
+   "c": "causative"
+  },
+  {
+   "s": "(선생님은 민아에게 그 시를 크게 읽게 하셨다.) The teacher had Mina ____ the poem aloud.",
+   "o": [
+    "to read",
+    "read",
+    "reads"
+   ],
+   "a": 1,
+   "w": "사역동사 have + 목적어 + 동사원형 → <b>read</b>.",
+   "id": "9-2-r22",
+   "c": "causative"
+  },
+  {
+   "s": "(형은 내가 자신의 자전거를 빌리게 허락해 주었다.) My brother let me ____ his bike.",
+   "o": [
+    "to borrow",
+    "borrowed",
+    "borrow"
+   ],
+   "a": 2,
+   "w": "사역동사 let + 목적어 + 동사원형 → <b>borrow</b>.",
+   "id": "9-2-r23",
+   "c": "causative"
+  },
+  {
+   "s": "(그 춤 동영상은 우리 모두를 웃게 만들었다.) The dance video made all of us ____.",
+   "o": [
+    "laugh",
+    "to laugh",
+    "laughed"
+   ],
+   "a": 0,
+   "w": "사역동사 make + 목적어 + 동사원형 → <b>laugh</b>.",
+   "id": "9-2-r24",
+   "c": "causative"
+  },
+  {
+   "s": "(우리 이모는 우리가 거실에서 보드게임을 하게 허락하셨다.) My aunt let us ____ board games in the living room.",
+   "o": [
+    "to play",
+    "play",
+    "playing"
+   ],
+   "a": 1,
+   "w": "사역동사 let + 목적어 + 동사원형 → <b>play</b>. (to부정사·-ing 불가)",
+   "id": "9-2-r25",
+   "c": "causative"
+  },
+  {
+   "s": "(아빠는 나에게 저녁 식사 전에 식탁을 차리게 하셨다.) Dad had me ____ the table before dinner.",
+   "o": [
+    "to set",
+    "sets",
+    "set"
+   ],
+   "a": 2,
+   "w": "사역동사 have + 목적어 + 동사원형 → <b>set</b>.",
+   "id": "9-2-r26",
+   "c": "causative"
+  },
+  {
+   "s": "(아빠는 내가 주말에 늦잠 자는 것을 허락하셨다.) Dad ____ me sleep late on weekends.",
+   "o": [
+    "let",
+    "made",
+    "had"
+   ],
+   "a": 0,
+   "w": "‘~하게 허락하다’라는 뜻의 사역동사는 <b>let</b>이에요.",
+   "id": "9-2-r27",
+   "c": "causmean"
+  },
+  {
+   "s": "(그 슬픈 이야기는 많은 사람들을 울게 했다.) The sad story ____ many people cry.",
+   "o": [
+    "let",
+    "made",
+    "asked"
+   ],
+   "a": 1,
+   "w": "‘~하게 만들다’라는 원인을 나타내는 사역동사는 <b>made</b>예요.",
+   "id": "9-2-r28",
+   "c": "causmean"
+  },
+  {
+   "s": "(선생님은 우리에게 짝과 함께 대화 연습을 하게 하셨다.) The teacher ____ us practice the dialogue in pairs.",
+   "o": [
+    "told",
+    "let",
+    "had"
+   ],
+   "a": 2,
+   "w": "‘~하게 하다’ 뜻의 사역동사 <b>had</b>가 맞아요. (let은 ‘허락하다’, told는 to practice 필요)",
+   "id": "9-2-r29",
+   "c": "causmean"
+  },
+  {
+   "s": "(도서관 사서는 내가 책을 일주일 더 빌리게 허락해 주었다.) The librarian ____ me keep the book for another week.",
+   "o": [
+    "let",
+    "made",
+    "had"
+   ],
+   "a": 0,
+   "w": "‘~하게 허락하다’를 뜻하는 사역동사는 <b>let</b>이에요.",
+   "id": "9-2-r30",
+   "c": "causmean"
+  },
+  {
+   "s": "(그 재미있는 만화는 지민이를 크게 웃게 만들었다.) The funny comic ____ Jimin laugh loudly.",
+   "o": [
+    "let",
+    "made",
+    "wanted"
+   ],
+   "a": 1,
+   "w": "‘~하게 만들다’라는 의미이고 뒤에 동사원형 laugh가 왔으므로 <b>made</b>가 맞아요.",
+   "id": "9-2-r31",
+   "c": "causmean"
+  },
+  {
+   "s": "(매니저는 직원에게 회의 자료를 준비하게 했다.) The manager ____ the worker prepare the meeting notes.",
+   "o": [
+    "asked",
+    "let",
+    "had"
+   ],
+   "a": 2,
+   "w": "뒤에 동사원형 prepare가 왔고 ‘~하게 하다’ 뜻이므로 사역동사 <b>had</b>가 맞아요.",
+   "id": "9-2-r32",
+   "c": "causmean"
+  },
+  {
+   "s": "(나는 누군가가 내 이름을 부르는 것을 들었다.) I heard someone ____ my name.",
+   "o": [
+    "call",
+    "to call",
+    "called"
+   ],
+   "a": 0,
+   "w": "지각동사 hear + 목적어 + 동사원형 → <b>call</b>. (to부정사 불가)",
+   "id": "9-2-r33",
+   "c": "percbase"
+  },
+  {
+   "s": "(우리는 해가 바다 위로 떠오르는 것을 보았다.) We watched the sun ____ over the sea.",
+   "o": [
+    "to rise",
+    "rise",
+    "rose"
+   ],
+   "a": 1,
+   "w": "지각동사 watch + 목적어 + 동사원형 → <b>rise</b>.",
+   "id": "9-2-r34",
+   "c": "percbase"
+  },
+  {
+   "s": "(그녀는 누군가가 자기 어깨를 건드리는 것을 느꼈다.) She felt someone ____ her shoulder.",
+   "o": [
+    "to touch",
+    "touched",
+    "touch"
+   ],
+   "a": 2,
+   "w": "지각동사 feel + 목적어 + 동사원형 → <b>touch</b>.",
+   "id": "9-2-r35",
+   "c": "percbase"
+  },
+  {
+   "s": "(나는 민호가 버스에 타는 것을 보았다.) I saw Minho ____ on the bus.",
+   "o": [
+    "get",
+    "to get",
+    "got"
+   ],
+   "a": 0,
+   "w": "지각동사 see + 목적어 + 동사원형 → <b>get</b>.",
+   "id": "9-2-r36",
+   "c": "percbase"
+  },
+  {
+   "s": "(우리는 바람이 나무 사이로 부는 것을 느꼈다.) We felt the wind ____ through the trees.",
+   "o": [
+    "to blow",
+    "blow",
+    "blew"
+   ],
+   "a": 1,
+   "w": "지각동사 feel + 목적어 + 동사원형 → <b>blow</b>.",
+   "id": "9-2-r37",
+   "c": "percbase"
+  },
+  {
+   "s": "(나는 옆집 개가 크게 짖는 소리를 들었다.) I heard the dog next door ____ loudly.",
+   "o": [
+    "to bark",
+    "barked",
+    "bark"
+   ],
+   "a": 2,
+   "w": "지각동사 hear + 목적어 + 동사원형 → <b>bark</b>.",
+   "id": "9-2-r38",
+   "c": "percbase"
+  },
+  {
+   "s": "(나는 아이들이 공원에서 달리고 있는 것을 보았다.) I saw the children ____ in the park.",
+   "o": [
+    "running",
+    "to run",
+    "ran"
+   ],
+   "a": 0,
+   "w": "지각동사 see 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>running</b>.",
+   "id": "9-2-r39",
+   "c": "percing"
+  },
+  {
+   "s": "(우리는 그가 부엌에서 요리하고 있는 것을 지켜보았다.) We watched him ____ in the kitchen.",
+   "o": [
+    "to cook",
+    "cooking",
+    "cooked"
+   ],
+   "a": 1,
+   "w": "지각동사 watch 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>cooking</b>.",
+   "id": "9-2-r40",
+   "c": "percing"
+  },
+  {
+   "s": "(그녀는 아기가 옆방에서 울고 있는 소리를 들었다.) She heard the baby ____ in the next room.",
+   "o": [
+    "to cry",
+    "cried",
+    "crying"
+   ],
+   "a": 2,
+   "w": "지각동사 hear 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>crying</b>.",
+   "id": "9-2-r41",
+   "c": "percing"
+  },
+  {
+   "s": "(나는 내 심장이 빠르게 뛰고 있는 것을 느꼈다.) I felt my heart ____ fast.",
+   "o": [
+    "beating",
+    "to beat",
+    "beats"
+   ],
+   "a": 0,
+   "w": "지각동사 feel 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>beating</b>.",
+   "id": "9-2-r42",
+   "c": "percing"
+  },
+  {
+   "s": "(그는 친구들이 코트에서 농구하고 있는 것을 보았다.) He saw his friends ____ basketball on the court.",
+   "o": [
+    "to play",
+    "playing",
+    "played"
+   ],
+   "a": 1,
+   "w": "지각동사 see 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>playing</b>.",
+   "id": "9-2-r43",
+   "c": "percing"
+  },
+  {
+   "s": "(우리는 그녀가 교실에서 피아노를 치고 있는 소리를 들었다.) We heard her ____ the piano in the classroom.",
+   "o": [
+    "to play",
+    "played",
+    "playing"
+   ],
+   "a": 2,
+   "w": "지각동사 hear 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>playing</b>.",
+   "id": "9-2-r44",
+   "c": "percing"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 「주어+동사+목적어+목적격보어」 · 명사(make·call·name·elect) · 형용사(make·keep·find, 부사 ❌) · to부정사(want·tell·advise·allow·expect·ask) · 사역동사(make 시키다 / have 하게 하다 / let 허락하다) + 동사원형 · 지각동사(see·watch·hear·feel) + 동사원형 / 현재분사(-ing, 진행 강조) · 사역·지각동사 뒤 to부정사 ❌"
+}

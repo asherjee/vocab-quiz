@@ -1,0 +1,857 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 9 Unit 1",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 9 Unit 1: 감각동사, 수여동사",
+ "concepts": {
+  "senseverb": "감각동사 5종 (look·sound·smell·taste·feel)의 뜻과 쓰임",
+  "senseadj": "감각동사 + 형용사 보어 (부사 불가)",
+  "senselike": "감각동사 + like + 명사 (명사 앞에는 like)",
+  "dative": "수여동사 4형식 어순 (동사 + 간접목적어 + 직접목적어, 전치사 없음)",
+  "dativeto": "수여동사 3형식 전환 + to (give·send·show·tell·teach·lend·bring)",
+  "dativefor": "수여동사 3형식 전환 + for (buy·make·cook·get)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>감각동사 뒤가 형용사인지 명사(like 필요)인지</b>, <b>수여동사의 목적어 순서와 전치사(to/for)</b>를 확인하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 학교 급식과 동아리",
+   "title": "감각동사 + 형용사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍱 점심시간, 급식실과 동아리방에서</div><div class=\"panel\"><div class=\"pic\">🍲</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">The soup <b class=\"v\">smells</b> <b class=\"r\">good</b>! And it <b class=\"v\">tastes</b> <b class=\"r\">sweet</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">You <b class=\"v\">look</b> <b class=\"r\">happy</b> today. Any good news?</span></div></div><div class=\"panel\"><div class=\"pic\">🎸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Our band club has a concert next week!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">That <b class=\"v\">sounds</b> <b class=\"r\">interesting</b>! Aren't you nervous?</span></div></div><div class=\"panel\"><div class=\"pic\">😮‍💨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">After practice, I always <b class=\"v\">feel</b> <b class=\"r\">tired</b> — never tiredly!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Aha! <b class=\"v\">feel</b> <b class=\"r\">tired</b>! 보어 자리에 부사(-ly)는 안 되는구나!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! smells good, sounds interesting, feel tired — 감각동사 뒤에 온 말들의 품사는 무엇일까?</span></summary><div>모두 주어를 설명하는 <b>형용사</b>(보어)예요. 우리말로는 '흥미롭게, 피곤하게'처럼 부사처럼 해석되지만, 영어 보어 자리에는 <b>부사(-ly)가 올 수 없어요</b>.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>감각동사 + 형용사(보어)</b> — 부사 ❌<br>• <b>look</b> (~해 보이다): You look happy.<br>• <b>sound</b> (~하게 들리다): That sounds interesting.<br>• <b>smell</b> (~한 냄새가 나다): The soup smells good.<br>• <b>taste</b> (~한 맛이 나다): It tastes sweet.<br>• <b>feel</b> (~하게 느끼다): I feel tired. (tiredly ❌)</div>",
+   "qs": [
+    {
+     "s": "The pasta smells ____.",
+     "o": [
+      "delicious",
+      "deliciously"
+     ],
+     "a": 0,
+     "w": "감각동사 smell 뒤에는 부사가 아니라 형용사 보어가 와요 → <b>delicious</b>."
+    },
+    {
+     "s": "(그 계획은 멋지게 들린다.) That plan ____ great.",
+     "o": [
+      "sounds",
+      "tastes",
+      "smells"
+     ],
+     "a": 0,
+     "w": "'~하게 들리다'는 감각동사 sound를 써요 (3인칭 단수 → <b>sounds</b>)."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 학교 축제 베이커리",
+   "title": "감각동사 + like + 명사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎂 학교 축제에서 요리 동아리 부스를 구경해요</div><div class=\"panel\"><div class=\"pic\">🎄</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Wow, that cake <b class=\"v\">looks</b> <b class=\"r\">delicious</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">And it <b class=\"v\">looks like</b> <b class=\"r\">a Christmas tree</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">🍗</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Try this snack! It <b class=\"v\">tastes like</b> <b class=\"r\">chicken</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">명사 앞에는 꼭 <b class=\"v\">like</b>를 붙여야 하는군요!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! looks delicious 에는 like가 없고, looks like a Christmas tree 에는 like가 있어요. 무슨 차이일까?</span></summary><div>delicious는 <b>형용사</b>라서 감각동사 뒤에 바로 오지만, a Christmas tree와 chicken은 <b>명사</b>라서 전치사 <b>like</b>가 꼭 필요해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>감각동사 + 형용사</b>: The cake looks delicious. (like delicious ❌)<br><b>감각동사 + like + 명사</b>: The cake looks <b>like</b> a Christmas tree. (looks a Christmas tree ❌)</div>",
+   "qs": [
+    {
+     "s": "This cloud ____ a dolphin.",
+     "o": [
+      "looks",
+      "looks like"
+     ],
+     "a": 1,
+     "w": "a dolphin은 명사이므로 감각동사 뒤에 전치사 like를 붙여야 해요 → <b>looks like</b>."
+    },
+    {
+     "s": "Your new jacket looks ____.",
+     "o": [
+      "warm",
+      "like warm"
+     ],
+     "a": 0,
+     "w": "warm은 형용사이므로 like 없이 바로 써요 → <b>warm</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 시험 전날 스터디",
+   "title": "수여동사 (4형식 어순)",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 시험을 앞두고 친구들과 노트를 나눠 봐요</div><div class=\"panel\"><div class=\"pic\">📓</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Momo, can you lend <b class=\"v\">me</b> <b class=\"r\">your science notes</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Sure! I'll also send <b class=\"v\">you</b> <b class=\"r\">the review quiz</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🧑‍🏫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Good teamwork! I'll teach <b class=\"v\">you</b> <b class=\"r\">two easy tips</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Thanks! You always tell <b class=\"v\">us</b> <b class=\"r\">helpful things</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! lend me your science notes, teach you two easy tips — 동사 뒤에 목적어가 몇 개, 어떤 순서로 왔을까?</span></summary><div>목적어가 <b>2개</b> 와요. 먼저 <b>간접목적어(~에게)</b>가 오고, 그다음에 <b>직접목적어(~을/를)</b>가 와요. 이 어순에서는 전치사(to/for)를 쓰지 않아요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>수여동사 (4형식)</b> = '~에게 …을 (해) 주다'<br><b>주어 + 수여동사 + 간접목적어(~에게) + 직접목적어(~을/를)</b><br>• Lucy sent <b>me</b> <b>flowers</b>. (to me flowers ❌)<br>• My uncle made <b>me</b> <b>a chair</b>. (a chair me ❌)</div>",
+   "qs": [
+    {
+     "s": "She sent ____ last week.",
+     "o": [
+      "me a message",
+      "a message me"
+     ],
+     "a": 0,
+     "w": "수여동사 4형식은 '간접목적어(~에게) + 직접목적어(~을)' 순서예요 → <b>me a message</b>."
+    },
+    {
+     "s": "He showed ____.",
+     "o": [
+      "us his new bike",
+      "to us his new bike"
+     ],
+     "a": 0,
+     "w": "4형식 어순(간접목적어+직접목적어)에서는 전치사를 쓰지 않아요 → <b>us his new bike</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 모모의 생일 준비",
+   "title": "수여동사 3형식 전환 (to / for)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎁 모모 생일 파티를 준비해요</div><div class=\"panel\"><div class=\"pic\">🚴</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Paul lent his bike <b class=\"v\">to</b> me, so I got here fast!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Great! I'll show the party plan <b class=\"v\">to</b> you first.</span></div></div><div class=\"panel\"><div class=\"pic\">🍪</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I made cookies <b class=\"r\">for</b> Momo, and I bought a card <b class=\"r\">for</b> her.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">잠깐—lend와 show는 <b class=\"v\">to</b>인데, make와 buy는 왜 <b class=\"r\">for</b>예요?</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">직접목적어를 앞으로 빼면 동사에 따라 전치사가 달라져요. 정성을 들여 해 주는 동사는 <b class=\"r\">for</b>를 써요!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 전치사 to를 쓰는 동사와 for를 쓰는 동사는 어떻게 구분할까?</span></summary><div>상대에게 <b>전달·건네주기</b>(give, send, show, tell, teach, lend, bring)는 <b>to</b>, 누군가를 위해 <b>사거나 만들어 주기</b>(buy, make, cook, get)는 <b>for</b>를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>4형식 → 3형식 전환</b>: 주어 + 동사 + <b>직접목적어 + 전치사(to/for) + 간접목적어</b><br>• <b>to</b>를 쓰는 동사: <b>give, send, show, tell, teach, lend, bring</b><br>  Paul lent his bike <b>to</b> me. / He showed his pictures <b>to</b> me.<br>• <b>for</b>를 쓰는 동사: <b>buy, make, cook, get</b><br>  She made cookies <b>for</b> us.</div>",
+   "qs": [
+    {
+     "s": "My friend lent his umbrella ____ me.",
+     "o": [
+      "to",
+      "for"
+     ],
+     "a": 0,
+     "w": "lend는 3형식 전환 시 전치사 <b>to</b>를 써요."
+    },
+    {
+     "s": "Dad bought a new backpack ____ me.",
+     "o": [
+      "to",
+      "for"
+     ],
+     "a": 1,
+     "w": "buy는 3형식 전환 시 전치사 <b>for</b>를 써요."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(슬퍼 보이다) ____",
+   "o": [
+    "look sad",
+    "look sadly"
+   ],
+   "a": 0,
+   "w": "감각동사 look 뒤 보어 자리에는 부사가 아니라 형용사가 와요 → <b>look sad</b>.",
+   "id": "9-1-K1 look sad",
+   "c": "senseadj"
+  },
+  {
+   "s": "(그에게 사진을 보여주다) ____",
+   "o": [
+    "show him a photo",
+    "show to him a photo"
+   ],
+   "a": 0,
+   "w": "수여동사 4형식(간접목적어+직접목적어)에서는 간접목적어 앞에 전치사를 쓰지 않아요 → <b>show him a photo</b>.",
+   "id": "9-1-K2 show him",
+   "c": "dative"
+  },
+  {
+   "s": "(나에게 피자를 만들어 주다) ____",
+   "o": [
+    "make pizza to me",
+    "make pizza for me"
+   ],
+   "a": 1,
+   "w": "make는 3형식으로 쓸 때 간접목적어 앞에 전치사 for를 써요 → <b>make pizza for me</b>.",
+   "id": "9-1-K3 make for",
+   "c": "dativefor"
+  },
+  {
+   "s": "The milk smelled ____.",
+   "o": [
+    "bad",
+    "badly"
+   ],
+   "a": 0,
+   "w": "감각동사 smell 뒤에는 주어를 설명하는 형용사 보어가 와요 → <b>bad</b>.",
+   "id": "9-1-A1 smelled bad",
+   "c": "senseadj"
+  },
+  {
+   "s": "It ____ chicken.",
+   "o": [
+    "tastes",
+    "tastes like"
+   ],
+   "a": 1,
+   "w": "chicken은 명사이므로 감각동사 뒤에 전치사 like를 붙여야 해요 → <b>tastes like</b>.",
+   "id": "9-1-A2 tastes like",
+   "c": "senselike"
+  },
+  {
+   "s": "Please give ____.",
+   "o": [
+    "me some water",
+    "some water me"
+   ],
+   "a": 0,
+   "w": "수여동사 4형식은 '간접목적어(~에게) + 직접목적어(~을)' 순서예요 → <b>me some water</b>.",
+   "id": "9-1-A3 give me",
+   "c": "dative"
+  },
+  {
+   "s": "Paul didn't tell the truth ____ me.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 0,
+   "w": "tell은 3형식 전환 시 간접목적어 앞에 전치사 <b>to</b>를 써요.",
+   "id": "9-1-A4 tell to",
+   "c": "dativeto"
+  },
+  {
+   "s": "She cooked us spaghetti yesterday. → ____",
+   "o": [
+    "She cooked spaghetti for us yesterday.",
+    "She cooked spaghetti to us yesterday.",
+    "She cooked us for spaghetti yesterday."
+   ],
+   "a": 0,
+   "w": "cook은 3형식으로 바꿀 때 직접목적어 뒤에 <b>for</b> + 간접목적어를 써요 → <b>She cooked spaghetti for us yesterday.</b>",
+   "id": "9-1-B1 cooked for",
+   "c": "dativefor"
+  },
+  {
+   "s": "Dave lent me his English textbook. → ____",
+   "o": [
+    "Dave lent his English textbook for me.",
+    "Dave lent his English textbook to me.",
+    "Dave lent me to his English textbook."
+   ],
+   "a": 1,
+   "w": "lend는 3형식으로 바꿀 때 직접목적어 뒤에 <b>to</b> + 간접목적어를 써요 → <b>Dave lent his English textbook to me.</b>",
+   "id": "9-1-B2 lent to",
+   "c": "dativeto"
+  },
+  {
+   "s": "The teacher told us an interesting story. → ____",
+   "o": [
+    "The teacher told an interesting story to us.",
+    "The teacher told an interesting story for us.",
+    "The teacher told to us an interesting story."
+   ],
+   "a": 0,
+   "w": "tell은 3형식으로 바꿀 때 직접목적어 뒤에 <b>to</b> + 간접목적어를 써요 → <b>The teacher told an interesting story to us.</b>",
+   "id": "9-1-B3 told to",
+   "c": "dativeto"
+  },
+  {
+   "s": "(나는 춥다고 느껴서 코트를 입었다.) I put on the coat as I ____.",
+   "o": [
+    "felt cold",
+    "felt coldly",
+    "looked cold",
+    "feel cold"
+   ],
+   "a": 0,
+   "w": "'춥다고 느끼다'는 감각동사 feel + 형용사 cold이고 과거 시제이므로 <b>felt cold</b>가 맞아요.",
+   "id": "9-1-C1 felt cold",
+   "c": "senseverb"
+  },
+  {
+   "s": "(박 선생님은 우리에게 음악을 가르치신다.) Mr. Park ____.",
+   "o": [
+    "teaches music us",
+    "teaches us music",
+    "teaches to us music",
+    "teach us music"
+   ],
+   "a": 1,
+   "w": "4형식은 '동사 + 간접목적어(us) + 직접목적어(music)' 순서이고 3인칭 단수 현재이므로 <b>teaches us music</b>.",
+   "id": "9-1-C2 teaches us",
+   "c": "dative"
+  },
+  {
+   "s": "(그 노래는 나에게 슬프게 들린다.) The song ____ to me.",
+   "o": [
+    "sounds sadly",
+    "looks sad",
+    "sounds sad",
+    "sound sad"
+   ],
+   "a": 2,
+   "w": "'~하게 들리다'는 감각동사 sound + 형용사 보어이고 주어가 3인칭 단수이므로 <b>sounds sad</b>.",
+   "id": "9-1-C3 sounds sad",
+   "c": "senseverb"
+  },
+  {
+   "s": "(나는 엄마에게 꽃을 좀 사 드렸다.) I ____ my mother.",
+   "o": [
+    "bought some flowers to",
+    "bought some flowers for",
+    "bought for some flowers",
+    "buy some flowers for"
+   ],
+   "a": 1,
+   "w": "buy는 3형식 전환 시 전치사 for를 쓰고 과거 시제이므로 <b>bought some flowers for</b>.",
+   "id": "9-1-C4 bought for",
+   "c": "dativefor"
+  },
+  {
+   "s": "(그녀는 화가 나 보인다.) She looks ____.",
+   "o": [
+    "angry",
+    "angrily"
+   ],
+   "a": 0,
+   "w": "감각동사 look 뒤에는 부사가 아니라 형용사 보어를 써요 → <b>angry</b>.",
+   "id": "9-1-M1 looks angry",
+   "c": "senseadj"
+  },
+  {
+   "s": "(그는 산타클로스처럼 보인다.) He ____ Santa Claus.",
+   "o": [
+    "looks",
+    "looks like",
+    "look like"
+   ],
+   "a": 1,
+   "w": "Santa Claus는 명사이므로 감각동사 뒤에 전치사 like를 붙여 <b>looks like</b>라고 써요.",
+   "id": "9-1-M2 looks like",
+   "c": "senselike"
+  },
+  {
+   "s": "(Kate는 나에게 초콜릿을 주었다.) Kate gave ____.",
+   "o": [
+    "chocolate me",
+    "me chocolate",
+    "to me chocolate"
+   ],
+   "a": 1,
+   "w": "수여동사 4형식은 '간접목적어(me) + 직접목적어(chocolate)' 순서예요 → <b>me chocolate</b>.",
+   "id": "9-1-M3 gave me",
+   "c": "dative"
+  },
+  {
+   "s": "(Kate는 나에게 초콜릿을 주었다.) Kate gave chocolate ____.",
+   "o": [
+    "for me",
+    "me",
+    "to me"
+   ],
+   "a": 2,
+   "w": "give는 3형식으로 바꿀 때 직접목적어 뒤에 <b>to</b> + 간접목적어를 써요 → <b>to me</b>.",
+   "id": "9-1-M4 gave to",
+   "c": "dativeto"
+  },
+  {
+   "s": "(그 수프는 좋은 냄새가 난다.) The soup ____ good.",
+   "o": [
+    "smells",
+    "sounds",
+    "feels"
+   ],
+   "a": 0,
+   "w": "'~한 냄새가 나다'는 감각동사 smell을 써요 (3인칭 단수 → <b>smells</b>).",
+   "id": "9-1-E1 smells good",
+   "c": "senseverb"
+  },
+  {
+   "s": "(그 케이크는 크리스마스트리처럼 보인다.) The cake ____ a Christmas tree.",
+   "o": [
+    "looks",
+    "looks like",
+    "look like"
+   ],
+   "a": 1,
+   "w": "a Christmas tree는 명사이므로 감각동사 뒤에 전치사 like를 붙여 <b>looks like</b>라고 써요.",
+   "id": "9-1-E2 looks like tree",
+   "c": "senselike"
+  }
+ ],
+ "bank": [
+  {
+   "s": "(네 아이디어는 멋지게 들린다.) Your idea ____ wonderful.",
+   "o": [
+    "sounds",
+    "tastes",
+    "smells"
+   ],
+   "a": 0,
+   "w": "'~하게 들리다'는 감각동사 <b>sounds</b>를 써요.",
+   "id": "9-1-r01",
+   "c": "senseverb"
+  },
+  {
+   "s": "(이 빵은 정말 신선한 냄새가 난다.) This bread ____ really fresh.",
+   "o": [
+    "smells",
+    "sounds",
+    "feels"
+   ],
+   "a": 0,
+   "w": "'~한 냄새가 나다'는 감각동사 <b>smells</b>를 써요.",
+   "id": "9-1-r02",
+   "c": "senseverb"
+  },
+  {
+   "s": "(이 레몬차는 아주 시큼한 맛이 난다.) This lemon tea ____ very sour.",
+   "o": [
+    "looks",
+    "tastes",
+    "sounds"
+   ],
+   "a": 1,
+   "w": "'~한 맛이 나다'는 감각동사 <b>tastes</b>를 써요.",
+   "id": "9-1-r03",
+   "c": "senseverb"
+  },
+  {
+   "s": "(이 담요는 아주 부드럽게 느껴진다.) This blanket ____ very soft.",
+   "o": [
+    "sounds",
+    "tastes",
+    "feels"
+   ],
+   "a": 2,
+   "w": "'~하게 느껴지다'는 감각동사 <b>feels</b>를 써요.",
+   "id": "9-1-r04",
+   "c": "senseverb"
+  },
+  {
+   "s": "(그녀는 오늘 아주 건강해 보인다.) She ____ very healthy today.",
+   "o": [
+    "looks",
+    "smells",
+    "tastes"
+   ],
+   "a": 0,
+   "w": "'~해 보이다'는 감각동사 <b>looks</b>를 써요.",
+   "id": "9-1-r05",
+   "c": "senseverb"
+  },
+  {
+   "s": "(오래 달린 뒤에 나는 목이 마르다고 느꼈다.) After the long run, I ____ thirsty.",
+   "o": [
+    "sounded",
+    "felt",
+    "smelled"
+   ],
+   "a": 1,
+   "w": "'~하게 느끼다'의 과거형은 <b>felt</b>예요.",
+   "id": "9-1-r06",
+   "c": "senseverb"
+  },
+  {
+   "s": "(네 목소리가 전화기 너머로 피곤하게 들린다.) Your voice ____ tired on the phone.",
+   "o": [
+    "tastes",
+    "smells",
+    "sounds"
+   ],
+   "a": 2,
+   "w": "목소리가 '~하게 들리다'이므로 <b>sounds</b>가 맞아요.",
+   "id": "9-1-r07",
+   "c": "senseverb"
+  },
+  {
+   "s": "The students looked ____ before the exam.",
+   "o": [
+    "nervous",
+    "nervously"
+   ],
+   "a": 0,
+   "w": "감각동사 look 뒤에는 부사가 아니라 형용사 보어가 와요 → <b>nervous</b>.",
+   "id": "9-1-r08",
+   "c": "senseadj"
+  },
+  {
+   "s": "That music sounds ____.",
+   "o": [
+    "beautifully",
+    "beautiful"
+   ],
+   "a": 1,
+   "w": "'아름답게 들리다'라고 해석해도 감각동사 뒤에는 형용사를 써요 → <b>beautiful</b>.",
+   "id": "9-1-r09",
+   "c": "senseadj"
+  },
+  {
+   "s": "These cookies taste ____.",
+   "o": [
+    "great",
+    "greatly"
+   ],
+   "a": 0,
+   "w": "감각동사 taste 뒤에는 형용사 보어 <b>great</b>를 써요.",
+   "id": "9-1-r10",
+   "c": "senseadj"
+  },
+  {
+   "s": "The flowers in the garden smell ____.",
+   "o": [
+    "sweetly",
+    "sweet"
+   ],
+   "a": 1,
+   "w": "감각동사 smell 뒤에는 부사 sweetly가 아니라 형용사 <b>sweet</b>가 와요.",
+   "id": "9-1-r11",
+   "c": "senseadj"
+  },
+  {
+   "s": "He felt ____ after the bad news.",
+   "o": [
+    "sadly",
+    "sad"
+   ],
+   "a": 1,
+   "w": "감각동사 feel 뒤에는 형용사 보어 <b>sad</b>를 써요.",
+   "id": "9-1-r12",
+   "c": "senseadj"
+  },
+  {
+   "s": "You look ____ in that uniform.",
+   "o": [
+    "neat",
+    "neatly"
+   ],
+   "a": 0,
+   "w": "감각동사 look 뒤 보어 자리에는 형용사 <b>neat</b>가 와요.",
+   "id": "9-1-r13",
+   "c": "senseadj"
+  },
+  {
+   "s": "Her voice sounded ____ on the stage.",
+   "o": [
+    "calm",
+    "calmly"
+   ],
+   "a": 0,
+   "w": "감각동사 sound 뒤에는 부사가 올 수 없어요 → 형용사 <b>calm</b>.",
+   "id": "9-1-r14",
+   "c": "senseadj"
+  },
+  {
+   "s": "The old fish smelled ____.",
+   "o": [
+    "terribly",
+    "terrible"
+   ],
+   "a": 1,
+   "w": "감각동사 smell 뒤에는 부사가 아니라 형용사 보어가 와요 → <b>terrible</b>.",
+   "id": "9-1-r15",
+   "c": "senseadj"
+  },
+  {
+   "s": "That building ____ a giant ship.",
+   "o": [
+    "looks",
+    "looks like"
+   ],
+   "a": 1,
+   "w": "a giant ship은 명사이므로 전치사 like를 붙여 <b>looks like</b>라고 써요.",
+   "id": "9-1-r16",
+   "c": "senselike"
+  },
+  {
+   "s": "This perfume ____ fresh roses.",
+   "o": [
+    "smells like",
+    "smells"
+   ],
+   "a": 0,
+   "w": "fresh roses는 명사이므로 감각동사 뒤에 like가 필요해요 → <b>smells like</b>.",
+   "id": "9-1-r17",
+   "c": "senselike"
+  },
+  {
+   "s": "The cold wind ____ ice on my face.",
+   "o": [
+    "feels",
+    "feels like"
+   ],
+   "a": 1,
+   "w": "ice는 명사이므로 전치사 like를 붙여 <b>feels like</b>라고 써요.",
+   "id": "9-1-r18",
+   "c": "senselike"
+  },
+  {
+   "s": "His story ____ a movie.",
+   "o": [
+    "sounds like",
+    "sounds"
+   ],
+   "a": 0,
+   "w": "a movie는 명사이므로 감각동사 뒤에 like를 붙여 <b>sounds like</b>라고 해요.",
+   "id": "9-1-r19",
+   "c": "senselike"
+  },
+  {
+   "s": "This mango candy ____ real fruit.",
+   "o": [
+    "tastes",
+    "tastes like"
+   ],
+   "a": 1,
+   "w": "real fruit은 명사이므로 <b>tastes like</b>를 써요.",
+   "id": "9-1-r20",
+   "c": "senselike"
+  },
+  {
+   "s": "Your new shoes look ____.",
+   "o": [
+    "comfortable",
+    "like comfortable"
+   ],
+   "a": 0,
+   "w": "comfortable은 형용사이므로 like 없이 바로 써요 → <b>comfortable</b>.",
+   "id": "9-1-r21",
+   "c": "senselike"
+  },
+  {
+   "s": "This soup tastes ____.",
+   "o": [
+    "like salty",
+    "salty"
+   ],
+   "a": 1,
+   "w": "salty는 형용사이므로 전치사 like를 쓰지 않아요 → <b>salty</b>.",
+   "id": "9-1-r22",
+   "c": "senselike"
+  },
+  {
+   "s": "My aunt sent ____ from Jeju.",
+   "o": [
+    "me some oranges",
+    "some oranges me",
+    "to me some oranges"
+   ],
+   "a": 0,
+   "w": "수여동사 4형식은 '간접목적어(~에게) + 직접목적어(~을)' 순서이고 전치사가 없어요 → <b>me some oranges</b>.",
+   "id": "9-1-r23",
+   "c": "dative"
+  },
+  {
+   "s": "Can you bring ____?",
+   "o": [
+    "the menu me",
+    "me the menu",
+    "to me the menu"
+   ],
+   "a": 1,
+   "w": "4형식은 '간접목적어(me) + 직접목적어(the menu)' 순서예요 → <b>me the menu</b>.",
+   "id": "9-1-r24",
+   "c": "dative"
+  },
+  {
+   "s": "Ms. Kim teaches ____ every Tuesday.",
+   "o": [
+    "English us",
+    "to us English",
+    "us English"
+   ],
+   "a": 2,
+   "w": "4형식에서는 전치사 없이 '간접목적어(us) + 직접목적어(English)' 순으로 써요 → <b>us English</b>.",
+   "id": "9-1-r25",
+   "c": "dative"
+  },
+  {
+   "s": "Grandpa made ____.",
+   "o": [
+    "me a wooden box",
+    "a wooden box me",
+    "for me a wooden box"
+   ],
+   "a": 0,
+   "w": "4형식은 전치사 없이 '간접목적어(me) + 직접목적어(a wooden box)' 순서예요 → <b>me a wooden box</b>.",
+   "id": "9-1-r26",
+   "c": "dative"
+  },
+  {
+   "s": "Jinho showed ____ after the trip.",
+   "o": [
+    "us his photos",
+    "his photos us",
+    "to us his photos"
+   ],
+   "a": 0,
+   "w": "4형식은 '간접목적어(us) + 직접목적어(his photos)' 순서예요 → <b>us his photos</b>.",
+   "id": "9-1-r27",
+   "c": "dative"
+  },
+  {
+   "s": "Mom bought ____ for the picnic.",
+   "o": [
+    "some snacks us",
+    "us some snacks",
+    "for us some snacks"
+   ],
+   "a": 1,
+   "w": "4형식은 '간접목적어(us) + 직접목적어(some snacks)' 순서예요 → <b>us some snacks</b>.",
+   "id": "9-1-r28",
+   "c": "dative"
+  },
+  {
+   "s": "Please tell ____ before we leave.",
+   "o": [
+    "to me your plan",
+    "your plan me",
+    "me your plan"
+   ],
+   "a": 2,
+   "w": "4형식은 전치사 없이 '간접목적어(me) + 직접목적어(your plan)' 순으로 써요 → <b>me your plan</b>.",
+   "id": "9-1-r29",
+   "c": "dative"
+  },
+  {
+   "s": "Sora gave a nice gift ____ her brother.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 0,
+   "w": "give는 3형식 전환 시 간접목적어 앞에 전치사 <b>to</b>를 써요.",
+   "id": "9-1-r30",
+   "c": "dativeto"
+  },
+  {
+   "s": "I sent a birthday card ____ my cousin.",
+   "o": [
+    "for",
+    "to"
+   ],
+   "a": 1,
+   "w": "send는 3형식 전환 시 전치사 <b>to</b>를 써요.",
+   "id": "9-1-r31",
+   "c": "dativeto"
+  },
+  {
+   "s": "He showed his science project ____ the class.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 0,
+   "w": "show는 3형식 전환 시 전치사 <b>to</b>를 써요.",
+   "id": "9-1-r32",
+   "c": "dativeto"
+  },
+  {
+   "s": "She told the funny joke ____ her friends.",
+   "o": [
+    "for",
+    "to"
+   ],
+   "a": 1,
+   "w": "tell은 3형식 전환 시 전치사 <b>to</b>를 써요.",
+   "id": "9-1-r33",
+   "c": "dativeto"
+  },
+  {
+   "s": "My older sister taught math ____ me.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 0,
+   "w": "teach는 3형식 전환 시 전치사 <b>to</b>를 써요.",
+   "id": "9-1-r34",
+   "c": "dativeto"
+  },
+  {
+   "s": "Minho lent his charger ____ me.",
+   "o": [
+    "for",
+    "to"
+   ],
+   "a": 1,
+   "w": "lend는 3형식 전환 시 전치사 <b>to</b>를 써요.",
+   "id": "9-1-r35",
+   "c": "dativeto"
+  },
+  {
+   "s": "The waiter gave warm tea ____ us.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 0,
+   "w": "give는 3형식 전환 시 전치사 <b>to</b>를 써요.",
+   "id": "9-1-r36",
+   "c": "dativeto"
+  },
+  {
+   "s": "She sent me an email. → ____",
+   "o": [
+    "She sent an email for me.",
+    "She sent an email to me.",
+    "She sent to me an email."
+   ],
+   "a": 1,
+   "w": "send는 3형식으로 바꿀 때 직접목적어 뒤에 <b>to</b> + 간접목적어를 써요 → <b>She sent an email to me.</b>",
+   "id": "9-1-r37",
+   "c": "dativeto"
+  },
+  {
+   "s": "Dad bought a new desk ____ my sister.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 1,
+   "w": "buy는 3형식 전환 시 간접목적어 앞에 전치사 <b>for</b>를 써요.",
+   "id": "9-1-r38",
+   "c": "dativefor"
+  },
+  {
+   "s": "Jiwoo made a paper boat ____ her little brother.",
+   "o": [
+    "for",
+    "to"
+   ],
+   "a": 0,
+   "w": "make는 3형식 전환 시 전치사 <b>for</b>를 써요.",
+   "id": "9-1-r39",
+   "c": "dativefor"
+  },
+  {
+   "s": "My uncle cooked curry ____ us.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 1,
+   "w": "cook은 3형식 전환 시 전치사 <b>for</b>를 써요.",
+   "id": "9-1-r40",
+   "c": "dativefor"
+  },
+  {
+   "s": "Could you get a glass of water ____ me?",
+   "o": [
+    "for",
+    "to"
+   ],
+   "a": 0,
+   "w": "get은 3형식 전환 시 전치사 <b>for</b>를 써요.",
+   "id": "9-1-r41",
+   "c": "dativefor"
+  },
+  {
+   "s": "He bought a warm scarf ____ his grandmother.",
+   "o": [
+    "to",
+    "for"
+   ],
+   "a": 1,
+   "w": "buy는 3형식 전환 시 전치사 <b>for</b>를 써요.",
+   "id": "9-1-r42",
+   "c": "dativefor"
+  },
+  {
+   "s": "She made a birthday cake ____ her best friend.",
+   "o": [
+    "for",
+    "to"
+   ],
+   "a": 0,
+   "w": "make는 3형식 전환 시 전치사 <b>for</b>를 써요.",
+   "id": "9-1-r43",
+   "c": "dativefor"
+  },
+  {
+   "s": "He cooked us fried rice. → ____",
+   "o": [
+    "He cooked fried rice to us.",
+    "He cooked us for fried rice.",
+    "He cooked fried rice for us."
+   ],
+   "a": 2,
+   "w": "cook은 3형식으로 바꿀 때 직접목적어 뒤에 <b>for</b> + 간접목적어를 써요 → <b>He cooked fried rice for us.</b>",
+   "id": "9-1-r44",
+   "c": "dativefor"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 감각동사(look·sound·smell·taste·feel) + 형용사(부사 ❌) · 감각동사 + like + 명사 · 수여동사 4형식: 동사 + 간접목적어(~에게) + 직접목적어(~을/를) · 3형식 전환: to(give·send·show·tell·teach·lend·bring) / for(buy·make·cook·get)"
+}

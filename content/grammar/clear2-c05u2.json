@@ -1,0 +1,908 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 5 Unit 2",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 5 Unit 2: 분사구문",
+ "concepts": {
+  "make": "분사구문 만들기 (접속사·주어 생략, 동사원형+-ing)",
+  "prog": "진행형 부사절의 분사구문 (be동사 생략, -ing만 남김)",
+  "being": "be동사 부사절의 분사구문 (Being + 형용사/명사)",
+  "time": "시간의 분사구문 (~할 때 / ~하는 동안 / ~한 후에)",
+  "reason": "이유의 분사구문 (~하기 때문에)",
+  "simul": "동시 동작의 분사구문 (~하면서)",
+  "keepconj": "접속사를 생략하지 않는 분사구문 (After/Before/While + -ing)",
+  "toadverb": "분사구문을 부사절(접속사+주어+동사)로 바꾸기"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"분사구문 만들기 / 의미(시간·이유·동시 동작) / Being·접속사 / 부사절로 바꾸기\"</b> 중 무엇을 묻는지 확인하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 분사구문 만들기",
+   "title": "부사절 → 분사구문 (기본 · 진행형)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 학교 발표회 날, 핍과 모모가 이야기를 나눠요</div><div class=\"panel\"><div class=\"pic\">🏃</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Because we arrived late, we sat in the back row.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Shorter! <b class=\"v\">Arriving</b> late, we sat in the back row.</span></div></div><div class=\"panel\"><div class=\"pic\">🌈</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">While I was taking a walk, I saw a rainbow in the sky.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Drop \"was\" too: <b class=\"r\">Taking</b> a walk, I saw a rainbow in the sky.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Because we arrived late 가 Arriving late 로, While I was taking a walk 가 Taking a walk 로 바뀌었어요. 무엇이 생략되었을까요?</span></summary><div><b>접속사</b>(Because, While)와 주절과 같은 <b>주어</b>(we, I)를 생략하고, 동사를 <b>현재분사(-ing)</b>로 바꿨어요. 진행형(was taking)에서는 <b>be동사(was)까지 생략</b>하고 현재분사만 남겨요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>분사구문 만드는 3단계</b><br>① <b>접속사</b> 생략 · ② 부사절과 주절의 주어가 같으면 부사절 <b>주어</b> 생략 · ③ 동사를 <b>현재분사(동사원형+-ing)</b>로 바꾸기<br>※ 부사절의 동사가 <b>진행형(be + -ing)</b>이면 be동사는 생략하고 현재분사로 시작해요.<br>When she entered the room, she found a present. → <b>Entering</b> the room, she found a present.</div>",
+   "qs": [
+    {
+     "s": "When she opened the door, she saw her friend. → ____ the door, she saw her friend.",
+     "o": [
+      "Opening",
+      "Opened",
+      "Open"
+     ],
+     "a": 0,
+     "w": "접속사 When과 주어 she를 생략하고, opened를 현재분사 <b>Opening</b>으로 바꿔요."
+    },
+    {
+     "s": "While I was waiting for the bus, I met Minho. → ____ for the bus, I met Minho.",
+     "o": [
+      "Waiting",
+      "Was waiting",
+      "Waited"
+     ],
+     "a": 0,
+     "w": "진행형 부사절(was waiting)은 be동사 was를 생략하고 현재분사 <b>Waiting</b>으로 시작해요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 분사구문의 의미",
+   "title": "시간 · 이유 · 동시 동작",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 시험 기간 도서관 앞, 핍과 모모가 대화해요</div><div class=\"panel\"><div class=\"pic\">😴</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Feeling</b> tired, I took a nap after class.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Seeing</b> the exam schedule, I got nervous.</span></div></div><div class=\"panel\"><div class=\"pic\">😊</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Cheer up! You two are doing great.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Thanks! <b class=\"r\">Listening</b> to music, I'll review my notes tonight.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Feeling tired, Seeing the exam schedule, Listening to music — 모양은 모두 -ing 인데 뜻이 달라요. 각각 어떻게 해석할까요?</span></summary><div>문맥에 따라 <b>이유</b>(피곤해서), <b>시간</b>(시험 일정을 봤을 때), <b>동시 동작</b>(음악을 들으면서)으로 해석해요. 주절과의 관계를 보고 뜻을 판단해야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>분사구문의 3가지 주요 의미</b><br>① <b>시간</b> (~할 때, ~하는 동안, ~한 후에): <b>Seeing</b> my brother, I waved to him. (= When I saw ...)<br>② <b>이유</b> (~하기 때문에): <b>Feeling</b> tired, he took a nap. (= Because he felt ...)<br>③ <b>동시 동작</b> (~하면서): <b>Smiling</b> at me, she walked toward me. (= As she was smiling ...)</div>",
+   "qs": [
+    {
+     "s": "(치통이 있었기 때문에 나는 치과에 갔다.) ____ a toothache, I went to the dentist.",
+     "o": [
+      "Having",
+      "Had",
+      "Have"
+     ],
+     "a": 0,
+     "w": "이유(~ 때문에)를 나타내는 분사구문이므로 현재분사 <b>Having</b>을 써요."
+    },
+    {
+     "s": "Listening to music, Mina cleaned her room. 에서 'Listening to music'의 가장 자연스러운 해석은?",
+     "o": [
+      "음악을 들으면서",
+      "음악을 듣지 않아서",
+      "음악을 듣기 전에"
+     ],
+     "a": 0,
+     "w": "방을 청소하는 행동과 동시에 일어나므로 동시 동작 <b>음악을 들으면서</b>가 알맞아요."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 시험 포인트",
+   "title": "Being 분사구문 · 접속사 남기기",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎸 동아리 연습 후, 곰 아저씨와 이야기해요</div><div class=\"panel\"><div class=\"pic\">⏰</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Since I was busy, I forgot to call you!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">With a \"be\" verb, use <b class=\"v\">Being</b>: <b class=\"v\">Being</b> busy, I forgot to call you.</span></div></div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\">What if the order of events isn't clear?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Keep the conjunction! <b class=\"r\">After</b> finishing practice, we went home.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! Since I was busy 에서는 왜 Being 을 썼고, After finishing practice 에서는 왜 After 를 지우지 않았을까요?</span></summary><div>부사절의 동사가 <b>be동사</b>이고 주절과 시제가 같을 때는 <b>Being</b>으로 바꿔요. 또 시간 순서를 분명히 하려고 <b>After / Before</b> 같은 접속사를 생략하지 않고 남기기도 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>시험 Point ① be동사 부사절</b>: 부사절과 주절의 시제가 같으면 <b>Being</b> + 형용사/명사<br>Since I was busy, I forgot to call him. → <b>Being</b> busy, I forgot to call him.<br><b>시험 Point ② 접속사 살리기</b>: 의미를 명확히 하려고 접속사를 남길 수 있음 (뒤에는 여전히 -ing)<br><b>After</b> breaking the window, he ran away. / <b>Before</b> spending money, think carefully.</div>",
+   "qs": [
+    {
+     "s": "Since he was sick, he stayed at home. → ____ sick, he stayed at home.",
+     "o": [
+      "Being",
+      "Was",
+      "Be"
+     ],
+     "a": 0,
+     "w": "부사절의 동사가 be동사(was)이고 주절과 시제가 같으므로 <b>Being</b>으로 바꿔요."
+    },
+    {
+     "s": "(숙제를 끝낸 후에 나는 게임을 했다.) ____ my homework, I played a game.",
+     "o": [
+      "After finishing",
+      "After finished",
+      "After finish"
+     ],
+     "a": 0,
+     "w": "접속사 After를 남겨도 뒤에는 현재분사(-ing)가 와야 하므로 <b>After finishing</b>이 맞아요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 부사절로 되돌리기",
+   "title": "분사구문 → 접속사 + 주어 + 동사",
+   "html": "<div class=\"comic\"><div class=\"scene\">✈️ 방학 여행 일기를 보며 문장을 풀어요</div><div class=\"panel\"><div class=\"pic\">🚗</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Being</b> rich, he can buy the expensive car.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Because <b class=\"r\">he is</b> rich, he can buy the expensive car!</span></div></div><div class=\"panel\"><div class=\"pic\">🎹</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Playing</b> the piano, he sang a song.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Main verb is \"sang\"(과거)! So \"As <b class=\"r\">he was playing</b> the piano, he sang a song.\"</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Being rich 는 he is rich 로, Playing the piano 는 he was playing the piano 로 바뀌었어요. 동사 시제는 어떻게 정했을까요?</span></summary><div>분사구문을 부사절로 바꿀 때는 <b>주절의 주어</b>를 그대로 쓰고, <b>주절의 시제</b>(can buy → 현재, sang → 과거)에 맞춰 동사 시제를 결정해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>분사구문 → 부사절 되돌리기 3단계</b><br>① 문맥에 맞는 <b>접속사</b> 쓰기 (when, while, because, as, after 등)<br>② <b>주절의 주어</b>를 부사절 주어로 쓰기 · ③ <b>주절의 시제</b>에 맞춰 분사를 동사로 바꾸기<br>Being rich, he <b>can</b> buy it. → Because <b>he is</b> rich, ... (현재)<br>After washing her hands, she <b>started</b> cooking. → After <b>she washed</b> her hands, ... (과거)</div>",
+   "qs": [
+    {
+     "s": "Feeling cold, she closed the window. → Because ____, she closed the window.",
+     "o": [
+      "she felt cold",
+      "she feels cold",
+      "she feeling cold"
+     ],
+     "a": 0,
+     "w": "주절 주어 she, 주절 시제 과거(closed)에 맞춰 <b>she felt cold</b>로 바꿔요."
+    },
+    {
+     "s": "Being tired, I want to go home early. → Since ____, I want to go home early.",
+     "o": [
+      "I am tired",
+      "I was tired",
+      "I being tired"
+     ],
+     "a": 0,
+     "w": "주절 주어 I, 주절 시제 현재(want)에 맞춰 <b>I am tired</b>로 바꿔요."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "Having no time, I couldn't help you. 에서 'Having no time'의 알맞은 해석은?",
+   "o": [
+    "시간이 없어도",
+    "시간이 없었기 때문에"
+   ],
+   "a": 1,
+   "w": "도와줄 수 없었던 이유를 나타내므로 <b>시간이 없었기 때문에</b>가 알맞아요.",
+   "id": "5-2-K1 having no time",
+   "c": "reason"
+  },
+  {
+   "s": "Finishing my homework, I started to watch TV. 에서 'Finishing my homework'의 알맞은 해석은?",
+   "o": [
+    "숙제를 끝낸 후에",
+    "숙제를 끝내지 않아도"
+   ],
+   "a": 0,
+   "w": "TV를 보기 시작한 때를 나타내므로 시간의 의미 <b>숙제를 끝낸 후에</b>가 알맞아요.",
+   "id": "5-2-K2 finishing hw",
+   "c": "time"
+  },
+  {
+   "s": "While he walked his dog, he met Sumin. → ____ his dog, he met Sumin.",
+   "o": [
+    "Walking",
+    "Walked",
+    "Walk"
+   ],
+   "a": 0,
+   "w": "접속사 While과 주어 he를 생략하고, walked를 현재분사 <b>Walking</b>으로 바꿔요.",
+   "id": "5-2-A1 walking dog",
+   "c": "make"
+  },
+  {
+   "s": "Because she had a headache, she took some medicine. → ____ a headache, she took some medicine.",
+   "o": [
+    "Had",
+    "Having",
+    "Have"
+   ],
+   "a": 1,
+   "w": "접속사 Because와 주어 she를 생략하고, had를 현재분사 <b>Having</b>으로 바꿔요.",
+   "id": "5-2-A2 having headache",
+   "c": "make"
+  },
+  {
+   "s": "As they were hungry, they went to a fast-food restaurant. → ____ hungry, they went to a fast-food restaurant.",
+   "o": [
+    "Were",
+    "Be",
+    "Being"
+   ],
+   "a": 2,
+   "w": "부사절의 동사가 be동사(were)이고 주절과 시제가 같으므로 <b>Being</b>을 써요.",
+   "id": "5-2-A3 being hungry",
+   "c": "being"
+  },
+  {
+   "s": "(뉴욕에 머무는 동안 우리는 많은 곳을 방문했다.) ____, we visited a lot of places.",
+   "o": [
+    "Before spending money",
+    "After having dinner",
+    "Staying in New York",
+    "Studying hard for the test"
+   ],
+   "a": 2,
+   "w": "많은 곳을 방문했다는 내용과 자연스럽게 이어지는 것은 <b>Staying in New York</b>(뉴욕에 머무는 동안)이에요.",
+   "id": "5-2-B1 New York",
+   "c": "time"
+  },
+  {
+   "s": "____, she got a good grade.",
+   "o": [
+    "Before spending money",
+    "After having dinner",
+    "Staying in New York",
+    "Studying hard for the test"
+   ],
+   "a": 3,
+   "w": "좋은 성적을 받은 이유를 나타내는 <b>Studying hard for the test</b>(시험공부를 열심히 해서)가 알맞아요.",
+   "id": "5-2-B2 studying hard",
+   "c": "reason"
+  },
+  {
+   "s": "____, I washed the dishes.",
+   "o": [
+    "Before spending money",
+    "After having dinner",
+    "Staying in New York",
+    "Studying hard for the test"
+   ],
+   "a": 1,
+   "w": "설거지를 한 시점을 나타내는 <b>After having dinner</b>(저녁을 먹은 후에)가 알맞아요.",
+   "id": "5-2-B3 after dinner",
+   "c": "keepconj"
+  },
+  {
+   "s": "____, you should think carefully.",
+   "o": [
+    "Before spending money",
+    "After having dinner",
+    "Staying in New York",
+    "Studying hard for the test"
+   ],
+   "a": 0,
+   "w": "신중하게 생각해야 하는 때를 나타내는 <b>Before spending money</b>(돈을 쓰기 전에)가 알맞아요.",
+   "id": "5-2-B4 before spending",
+   "c": "keepconj"
+  },
+  {
+   "s": "After washing her hands, she started cooking. → After ____, she started cooking.",
+   "o": [
+    "she washed her hands",
+    "she washes her hands",
+    "she washing her hands",
+    "washed her hands"
+   ],
+   "a": 0,
+   "w": "주절 주어 she와 과거 시제(started)에 맞춰 <b>she washed her hands</b>로 바꿔요.",
+   "id": "5-2-C1 after clause",
+   "c": "toadverb"
+  },
+  {
+   "s": "Being rich, he can buy the expensive car. → Because ____, he can buy the expensive car.",
+   "o": [
+    "he was rich",
+    "he is rich",
+    "he being rich",
+    "is rich"
+   ],
+   "a": 1,
+   "w": "주절 주어 he와 현재 시제(can buy)에 맞춰 Being을 <b>he is rich</b>로 바꿔요.",
+   "id": "5-2-C2 because clause",
+   "c": "toadverb"
+  },
+  {
+   "s": "Playing the piano, he sang a song. → As ____, he sang a song.",
+   "o": [
+    "he is playing the piano",
+    "he plays the piano",
+    "he was playing the piano",
+    "he playing the piano"
+   ],
+   "a": 2,
+   "w": "주절 주어 he와 과거 시제(sang), 동시 진행 동작에 맞춰 <b>he was playing the piano</b>로 바꿔요.",
+   "id": "5-2-C3 as clause",
+   "c": "toadverb"
+  },
+  {
+   "s": "(쥐를 보았을 때 그녀는 비명을 질렀다.) When she saw a rat, she screamed. → ____, she screamed.",
+   "o": [
+    "Seeing a rat",
+    "Saw a rat",
+    "Seen a rat",
+    "To see a rat"
+   ],
+   "a": 0,
+   "w": "접속사 When과 주어 she를 생략하고, saw를 현재분사 <b>Seeing a rat</b>으로 바꿔요.",
+   "id": "5-2-M1 seeing rat",
+   "c": "make"
+  },
+  {
+   "s": "(그 소식을 ____ 그녀는 울기 시작했다.) Hearing the news, she began to cry.",
+   "o": [
+    "듣고",
+    "들었지만",
+    "듣기 전에"
+   ],
+   "a": 0,
+   "w": "소식을 들은 때(시간)를 나타내므로 <b>듣고</b>(들었을 때)가 알맞아요.",
+   "id": "5-2-M2 hearing news",
+   "c": "time"
+  },
+  {
+   "s": "(늦게 ____ 나는 버스를 놓쳤다.) Waking up late, I missed the bus.",
+   "o": [
+    "일어나도",
+    "일어났기 때문에",
+    "일어나기 전에"
+   ],
+   "a": 1,
+   "w": "버스를 놓친 이유를 나타내므로 <b>일어났기 때문에</b>가 알맞아요.",
+   "id": "5-2-M3 waking late",
+   "c": "reason"
+  },
+  {
+   "s": "(산책을 하다가, 나는 하늘의 무지개를 보았다.) While I was taking a walk, I saw a rainbow in the sky. 를 분사구문으로 바르게 바꾼 것은?",
+   "o": [
+    "Taking a walk, I saw a rainbow in the sky.",
+    "Was taking a walk, I saw a rainbow in the sky.",
+    "Took a walk, I saw a rainbow in the sky.",
+    "Being take a walk, I saw a rainbow in the sky."
+   ],
+   "a": 0,
+   "w": "진행형 부사절(was taking)은 be동사 was를 생략하고 <b>Taking a walk, I saw a rainbow in the sky.</b>로 써요.",
+   "id": "5-2-E1 taking walk",
+   "c": "prog"
+  },
+  {
+   "s": "Smiling at me, she walked toward me. 에서 'Smiling at me'의 알맞은 해석은?",
+   "o": [
+    "나에게 미소 지으면서",
+    "나에게 미소 짓지 않아서",
+    "나에게 미소 짓기 전에"
+   ],
+   "a": 0,
+   "w": "걸어오는 동작과 함께 일어나므로 동시 동작 <b>나에게 미소 지으면서</b>가 알맞아요.",
+   "id": "5-2-E2 smiling",
+   "c": "simul"
+  },
+  {
+   "s": "Since I was busy, I forgot to call him. 을 분사구문으로 바르게 바꾼 것은?",
+   "o": [
+    "Was busy, I forgot to call him.",
+    "Be busy, I forgot to call him.",
+    "Being busy, I forgot to call him.",
+    "Busy being, I forgot to call him."
+   ],
+   "a": 2,
+   "w": "부사절 동사가 be동사(was)이고 주절과 시제가 같으므로 <b>Being busy, I forgot to call him.</b>이 맞아요.",
+   "id": "5-2-E3 being busy",
+   "c": "being"
+  },
+  {
+   "s": "(창문을 깬 후 그는 달아났다.) After he broke the window, he ran away. → ____ the window, he ran away.",
+   "o": [
+    "After breaking",
+    "After broke",
+    "After broken",
+    "After break"
+   ],
+   "a": 0,
+   "w": "접속사 After를 남겨도 동사는 현재분사로 써야 하므로 <b>After breaking</b>이 맞아요.",
+   "id": "5-2-E4 after breaking",
+   "c": "keepconj"
+  },
+  {
+   "s": "(늦게 도착했기 때문에 우리는 뒷줄에 앉았다.) Because we arrived late, we sat in the back row. 를 분사구문으로 바르게 바꾼 것은?",
+   "o": [
+    "Arrived late, we sat in the back row.",
+    "Arriving late, we sat in the back row.",
+    "Arrive late, we sat in the back row.",
+    "We arriving late, we sat in the back row."
+   ],
+   "a": 1,
+   "w": "접속사와 주절과 같은 주어 we를 생략하고 arrived를 현재분사로 바꿔 <b>Arriving late, we sat in the back row.</b>로 써요.",
+   "id": "5-2-E5 arriving late",
+   "c": "make"
+  }
+ ],
+ "bank": [
+  {
+   "s": "When he arrived at the station, he called his mom. → ____ at the station, he called his mom.",
+   "o": [
+    "Arriving",
+    "Arrived",
+    "Arrive"
+   ],
+   "a": 0,
+   "w": "접속사 When과 주어 he를 생략하고 arrived를 현재분사 <b>Arriving</b>으로 바꿔요.",
+   "id": "5-2-r01",
+   "c": "make"
+  },
+  {
+   "s": "Because she lost her umbrella, she got wet in the rain. → ____ her umbrella, she got wet in the rain.",
+   "o": [
+    "Lost",
+    "Losing",
+    "Lose"
+   ],
+   "a": 1,
+   "w": "접속사 Because와 주어 she를 생략하고 lost를 현재분사 <b>Losing</b>으로 바꿔요.",
+   "id": "5-2-r02",
+   "c": "make"
+  },
+  {
+   "s": "When I opened the email, I jumped for joy. → ____ the email, I jumped for joy.",
+   "o": [
+    "Opening",
+    "Opened",
+    "Open"
+   ],
+   "a": 0,
+   "w": "접속사 When과 주어 I를 생략하고 opened를 현재분사 <b>Opening</b>으로 바꿔요.",
+   "id": "5-2-r03",
+   "c": "make"
+  },
+  {
+   "s": "Because they knew the shortcut, they got to school on time. → ____ the shortcut, they got to school on time.",
+   "o": [
+    "Knew",
+    "Know",
+    "Knowing"
+   ],
+   "a": 2,
+   "w": "접속사 Because와 주어 they를 생략하고 knew를 현재분사 <b>Knowing</b>으로 바꿔요.",
+   "id": "5-2-r04",
+   "c": "make"
+  },
+  {
+   "s": "When Minji turned the corner, she saw her teacher. → ____ the corner, she saw her teacher.",
+   "o": [
+    "Turning",
+    "Turned",
+    "Turn"
+   ],
+   "a": 0,
+   "w": "접속사 When과 주어 Minji를 생략하고 turned를 현재분사 <b>Turning</b>으로 바꿔요.",
+   "id": "5-2-r05",
+   "c": "make"
+  },
+  {
+   "s": "Because he needed some rest, he sat on the bench. → ____ some rest, he sat on the bench.",
+   "o": [
+    "Needed",
+    "Needing",
+    "Need"
+   ],
+   "a": 1,
+   "w": "접속사 Because와 주어 he를 생략하고 needed를 현재분사 <b>Needing</b>으로 바꿔요.",
+   "id": "5-2-r06",
+   "c": "make"
+  },
+  {
+   "s": "While she was reading a book, she fell asleep. → ____ a book, she fell asleep.",
+   "o": [
+    "Reading",
+    "Was reading",
+    "Read"
+   ],
+   "a": 0,
+   "w": "진행형 부사절(was reading)은 be동사를 생략하고 현재분사 <b>Reading</b>으로 시작해요.",
+   "id": "5-2-r07",
+   "c": "prog"
+  },
+  {
+   "s": "While they were walking home, they talked about the movie. → ____ home, they talked about the movie.",
+   "o": [
+    "Were walking",
+    "Walking",
+    "Walked"
+   ],
+   "a": 1,
+   "w": "진행형 부사절(were walking)은 be동사 were를 생략하고 현재분사 <b>Walking</b>만 남겨요.",
+   "id": "5-2-r08",
+   "c": "prog"
+  },
+  {
+   "s": "While he was cooking pasta, he burned his hand. → ____ pasta, he burned his hand.",
+   "o": [
+    "Cooked",
+    "Was cooking",
+    "Cooking"
+   ],
+   "a": 2,
+   "w": "진행형 부사절(was cooking)은 be동사를 생략하고 현재분사 <b>Cooking</b>으로 바꿔요.",
+   "id": "5-2-r09",
+   "c": "prog"
+  },
+  {
+   "s": "While I was riding my bike, I saw a deer in the park. → ____ my bike, I saw a deer in the park.",
+   "o": [
+    "Riding",
+    "Was riding",
+    "Rode"
+   ],
+   "a": 0,
+   "w": "진행형 부사절(was riding)은 be동사를 생략하고 현재분사 <b>Riding</b>으로 시작해요.",
+   "id": "5-2-r10",
+   "c": "prog"
+  },
+  {
+   "s": "While we were watching the soccer match, we cheered loudly. → ____ the soccer match, we cheered loudly.",
+   "o": [
+    "Watched",
+    "Watching",
+    "Were watching"
+   ],
+   "a": 1,
+   "w": "진행형 부사절(were watching)은 be동사 were를 생략하고 <b>Watching</b>으로 시작해요.",
+   "id": "5-2-r11",
+   "c": "prog"
+  },
+  {
+   "s": "Because she was nervous, she couldn't speak well. → ____ nervous, she couldn't speak well.",
+   "o": [
+    "Being",
+    "Was",
+    "Be"
+   ],
+   "a": 0,
+   "w": "부사절의 동사가 be동사(was)이고 주절과 시제가 같으므로 <b>Being</b>을 써요.",
+   "id": "5-2-r12",
+   "c": "being"
+  },
+  {
+   "s": "Since he is tall, he can reach the top shelf easily. → ____ tall, he can reach the top shelf easily.",
+   "o": [
+    "Is",
+    "Being",
+    "Be"
+   ],
+   "a": 1,
+   "w": "부사절의 동사가 be동사(is)이고 주절과 시제가 같으므로 <b>Being</b>으로 바꿔요.",
+   "id": "5-2-r13",
+   "c": "being"
+  },
+  {
+   "s": "As I was sleepy, I went to bed early last night. → ____ sleepy, I went to bed early last night.",
+   "o": [
+    "Was",
+    "Been",
+    "Being"
+   ],
+   "a": 2,
+   "w": "부사절의 동사가 be동사(was)이고 주절과 시제가 같으므로 <b>Being</b>을 써요.",
+   "id": "5-2-r14",
+   "c": "being"
+  },
+  {
+   "s": "Because they were late for class, they ran down the hall. → ____ late for class, they ran down the hall.",
+   "o": [
+    "Being",
+    "Were",
+    "Be"
+   ],
+   "a": 0,
+   "w": "부사절의 동사가 be동사(were)이고 주절과 시제가 같으므로 <b>Being</b>으로 바꿔요.",
+   "id": "5-2-r15",
+   "c": "being"
+  },
+  {
+   "s": "Since she is kind to everyone, she has many friends. → ____ kind to everyone, she has many friends.",
+   "o": [
+    "Is",
+    "Being",
+    "Been"
+   ],
+   "a": 1,
+   "w": "부사절의 동사가 be동사(is)이고 주절과 시제가 같으므로 <b>Being</b>을 써요.",
+   "id": "5-2-r16",
+   "c": "being"
+  },
+  {
+   "s": "As he was thirsty, he drank two glasses of water. → ____ thirsty, he drank two glasses of water.",
+   "o": [
+    "Was",
+    "Be",
+    "Being"
+   ],
+   "a": 2,
+   "w": "부사절의 동사가 be동사(was)이고 주절과 시제가 같으므로 <b>Being</b>으로 바꿔요.",
+   "id": "5-2-r17",
+   "c": "being"
+  },
+  {
+   "s": "Crossing the street, you should look both ways. 에서 'Crossing the street'의 알맞은 해석은?",
+   "o": [
+    "길을 건널 때",
+    "길을 건너지 않아도",
+    "길을 건너서 기쁘기 때문에"
+   ],
+   "a": 0,
+   "w": "양쪽을 살펴야 하는 때를 나타내므로 시간의 의미 <b>길을 건널 때</b>가 알맞아요.",
+   "id": "5-2-r18",
+   "c": "time"
+  },
+  {
+   "s": "Arriving in Jeju, we took pictures at the airport. 에서 'Arriving in Jeju'의 알맞은 해석은?",
+   "o": [
+    "제주에 도착하지 않아도",
+    "제주에 도착했을 때",
+    "제주에 도착하기 전에"
+   ],
+   "a": 1,
+   "w": "공항에서 사진을 찍은 때를 나타내므로 <b>제주에 도착했을 때</b>가 알맞아요.",
+   "id": "5-2-r19",
+   "c": "time"
+  },
+  {
+   "s": "Living in London, Jisu visited many museums. 에서 'Living in London'의 알맞은 해석은?",
+   "o": [
+    "런던에 살지 않아서",
+    "런던에 살기 전에",
+    "런던에 사는 동안"
+   ],
+   "a": 2,
+   "w": "박물관을 많이 방문한 기간을 나타내므로 시간의 의미 <b>런던에 사는 동안</b>이 알맞아요.",
+   "id": "5-2-r20",
+   "c": "time"
+  },
+  {
+   "s": "Leaving the classroom, he turned off the lights. 에서 'Leaving the classroom'의 알맞은 해석은?",
+   "o": [
+    "교실을 나올 때",
+    "교실을 나오지 않았기 때문에",
+    "교실에 들어갔지만"
+   ],
+   "a": 0,
+   "w": "불을 끈 시점을 나타내므로 시간의 의미 <b>교실을 나올 때</b>가 알맞아요.",
+   "id": "5-2-r21",
+   "c": "time"
+  },
+  {
+   "s": "Opening the window, Mom let in some fresh air. 에서 'Opening the window'의 알맞은 해석은?",
+   "o": [
+    "창문을 열지 않아도",
+    "창문을 열고서",
+    "창문을 열기 전에"
+   ],
+   "a": 1,
+   "w": "창문을 연 뒤 신선한 공기를 들였으므로 시간 순서 <b>창문을 열고서</b>가 알맞아요.",
+   "id": "5-2-r22",
+   "c": "time"
+  },
+  {
+   "s": "Having a bad cold, Sora stayed in bed all day. 에서 'Having a bad cold'의 알맞은 해석은?",
+   "o": [
+    "심한 감기에 걸렸기 때문에",
+    "심한 감기에 걸리기 전에",
+    "심한 감기에 걸려도"
+   ],
+   "a": 0,
+   "w": "하루 종일 침대에 누워 있었던 이유를 말하므로 <b>심한 감기에 걸렸기 때문에</b>가 알맞아요.",
+   "id": "5-2-r23",
+   "c": "reason"
+  },
+  {
+   "s": "Forgetting his wallet, Junho couldn't buy lunch. 에서 'Forgetting his wallet'의 알맞은 해석은?",
+   "o": [
+    "지갑을 챙겼지만",
+    "지갑을 깜빡했기 때문에",
+    "지갑을 찾기 전에"
+   ],
+   "a": 1,
+   "w": "점심을 살 수 없었던 이유를 나타내므로 <b>지갑을 깜빡했기 때문에</b>가 알맞아요.",
+   "id": "5-2-r24",
+   "c": "reason"
+  },
+  {
+   "s": "Living near the subway station, she gets to work fast. 에서 'Living near the subway station'의 알맞은 해석은?",
+   "o": [
+    "지하철역 근처에 살기 전에",
+    "지하철역 근처에 살지만",
+    "지하철역 근처에 살기 때문에"
+   ],
+   "a": 2,
+   "w": "직장에 빨리 도착하는 이유를 나타내므로 <b>지하철역 근처에 살기 때문에</b>가 알맞아요.",
+   "id": "5-2-r25",
+   "c": "reason"
+  },
+  {
+   "s": "Knowing the answer, Taeho raised his hand. 에서 'Knowing the answer'의 알맞은 해석은?",
+   "o": [
+    "답을 알았기 때문에",
+    "답을 모르기 때문에",
+    "답을 알기 전에"
+   ],
+   "a": 0,
+   "w": "손을 든 이유를 나타내므로 <b>답을 알았기 때문에</b>가 알맞아요.",
+   "id": "5-2-r26",
+   "c": "reason"
+  },
+  {
+   "s": "Being very heavy, the box was hard to carry. 에서 'Being very heavy'의 알맞은 해석은?",
+   "o": [
+    "매우 무겁기 전에",
+    "매우 무거웠기 때문에",
+    "매우 가벼웠기 때문에"
+   ],
+   "a": 1,
+   "w": "상자를 나르기 힘들었던 이유를 말하므로 <b>매우 무거웠기 때문에</b>가 알맞아요.",
+   "id": "5-2-r27",
+   "c": "reason"
+  },
+  {
+   "s": "(숙제가 많아서 나는 영화 보러 갈 수 없었다.) ____ a lot of homework, I couldn't go to the movies.",
+   "o": [
+    "Had",
+    "Have",
+    "Having"
+   ],
+   "a": 2,
+   "w": "이유(~ 때문에)를 나타내는 분사구문이므로 현재분사 <b>Having</b>이 맞아요.",
+   "id": "5-2-r28",
+   "c": "reason"
+  },
+  {
+   "s": "Singing a song, he walked along the river. 에서 'Singing a song'의 알맞은 해석은?",
+   "o": [
+    "노래를 부르면서",
+    "노래를 부르기 전에",
+    "노래를 부르지 않아서"
+   ],
+   "a": 0,
+   "w": "강가를 걷는 동작과 동시에 일어나므로 <b>노래를 부르면서</b>가 알맞아요.",
+   "id": "5-2-r29",
+   "c": "simul"
+  },
+  {
+   "s": "Drinking hot tea, we chatted about our weekend. 에서 'Drinking hot tea'의 알맞은 해석은?",
+   "o": [
+    "뜨거운 차를 마시기 전에",
+    "뜨거운 차를 마시면서",
+    "뜨거운 차를 안 마셔서"
+   ],
+   "a": 1,
+   "w": "주말 이야기를 나누며 함께 하는 행동이므로 동시 동작 <b>뜨거운 차를 마시면서</b>가 알맞아요.",
+   "id": "5-2-r30",
+   "c": "simul"
+  },
+  {
+   "s": "Waving goodbye, she got on the train. 에서 'Waving goodbye'의 알맞은 해석은?",
+   "o": [
+    "작별 인사를 하지 않아서",
+    "작별 인사를 하기 전에",
+    "작별 인사를 하며 손을 흔들면서"
+   ],
+   "a": 2,
+   "w": "기차에 타며 동시에 하는 행동이므로 <b>작별 인사를 하며 손을 흔들면서</b>가 알맞아요.",
+   "id": "5-2-r31",
+   "c": "simul"
+  },
+  {
+   "s": "(큰 소리로 웃으면서 우리는 그 코미디 영화를 보았다.) ____ loudly, we watched the comedy movie.",
+   "o": [
+    "Laughing",
+    "Laughed",
+    "Laugh"
+   ],
+   "a": 0,
+   "w": "동시 동작(~하면서)을 나타내는 분사구문이므로 현재분사 <b>Laughing</b>을 써요.",
+   "id": "5-2-r32",
+   "c": "simul"
+  },
+  {
+   "s": "(기타를 치면서 민수는 노래를 불렀다.) ____ the guitar, Minsu sang a song.",
+   "o": [
+    "Played",
+    "Playing",
+    "Play"
+   ],
+   "a": 1,
+   "w": "동시 동작(~하면서)을 나타내는 분사구문이므로 현재분사 <b>Playing</b>을 써요.",
+   "id": "5-2-r33",
+   "c": "simul"
+  },
+  {
+   "s": "(잠자리에 들기 전에 나는 항상 양치를 한다.) ____ to bed, I always brush my teeth.",
+   "o": [
+    "Before going",
+    "Before went",
+    "Before go"
+   ],
+   "a": 0,
+   "w": "의미를 분명히 하려고 접속사 Before를 남겨도 뒤에는 현재분사를 쓰므로 <b>Before going</b>이 맞아요.",
+   "id": "5-2-r34",
+   "c": "keepconj"
+  },
+  {
+   "s": "(수업을 마친 후에 우리는 체육관으로 갔다.) ____ class, we went to the gym.",
+   "o": [
+    "After finished",
+    "After finishing",
+    "After finish"
+   ],
+   "a": 1,
+   "w": "접속사 After 뒤에 현재분사(-ing)를 써서 <b>After finishing</b>으로 나타내요.",
+   "id": "5-2-r35",
+   "c": "keepconj"
+  },
+  {
+   "s": "(박물관에 들어가기 전에 가방을 맡겨야 한다.) ____ the museum, you should leave your bag at the front desk.",
+   "o": [
+    "Before entered",
+    "Before enter",
+    "Before entering"
+   ],
+   "a": 2,
+   "w": "접속사 Before 뒤에 현재분사를 써서 <b>Before entering</b>으로 나타내요.",
+   "id": "5-2-r36",
+   "c": "keepconj"
+  },
+  {
+   "s": "(점심을 먹은 후에 그는 커피를 한 잔 마셨다.) ____ lunch, he drank a cup of coffee.",
+   "o": [
+    "After eating",
+    "After ate",
+    "After eat"
+   ],
+   "a": 0,
+   "w": "접속사 After 뒤에 현재분사를 써서 <b>After eating</b>으로 나타내요.",
+   "id": "5-2-r37",
+   "c": "keepconj"
+  },
+  {
+   "s": "(운동을 하는 동안 너는 물을 충분히 마셔야 한다.) ____, you should drink plenty of water.",
+   "o": [
+    "While exercised",
+    "While exercising",
+    "While exercise"
+   ],
+   "a": 1,
+   "w": "접속사 While 뒤에 현재분사를 이어 써서 <b>While exercising</b>이 맞아요.",
+   "id": "5-2-r38",
+   "c": "keepconj"
+  },
+  {
+   "s": "Seeing the dark clouds, he took an umbrella. → When ____, he took an umbrella.",
+   "o": [
+    "he saw the dark clouds",
+    "he sees the dark clouds",
+    "he seeing the dark clouds"
+   ],
+   "a": 0,
+   "w": "주절 주어 he와 과거 시제(took)에 맞춰 <b>he saw the dark clouds</b>로 바꿔요.",
+   "id": "5-2-r39",
+   "c": "toadverb"
+  },
+  {
+   "s": "Being sick, Mina didn't come to school yesterday. → Because ____, Mina didn't come to school yesterday.",
+   "o": [
+    "she is sick",
+    "she was sick",
+    "she being sick"
+   ],
+   "a": 1,
+   "w": "주절 시제가 과거(didn't come)이므로 Being을 과거형 <b>she was sick</b>으로 바꿔요.",
+   "id": "5-2-r40",
+   "c": "toadverb"
+  },
+  {
+   "s": "After finishing the race, she smiled happily. → After ____, she smiled happily.",
+   "o": [
+    "she finishes the race",
+    "she finishing the race",
+    "she finished the race"
+   ],
+   "a": 2,
+   "w": "주절 주어 she와 과거 시제(smiled)에 맞춰 <b>she finished the race</b>로 바꿔요.",
+   "id": "5-2-r41",
+   "c": "toadverb"
+  },
+  {
+   "s": "Living far from school, he takes the bus every morning. → Because ____, he takes the bus every morning.",
+   "o": [
+    "he lives far from school",
+    "he lived far from school",
+    "he living far from school"
+   ],
+   "a": 0,
+   "w": "주절 주어 he와 현재 시제(takes)에 맞춰 <b>he lives far from school</b>로 바꿔요.",
+   "id": "5-2-r42",
+   "c": "toadverb"
+  },
+  {
+   "s": "Before leaving the house, she checked the windows. → Before ____, she checked the windows.",
+   "o": [
+    "she leaves the house",
+    "she left the house",
+    "she leaving the house"
+   ],
+   "a": 1,
+   "w": "주절 주어 she와 과거 시제(checked)에 맞춰 <b>she left the house</b>로 바꿔요.",
+   "id": "5-2-r43",
+   "c": "toadverb"
+  },
+  {
+   "s": "Listening to the radio, Dad washed his car. → While ____, Dad washed his car.",
+   "o": [
+    "he is listening to the radio",
+    "he listens to the radio",
+    "he was listening to the radio"
+   ],
+   "a": 2,
+   "w": "주절 시제가 과거(washed)이고 동시 진행 동작이므로 <b>he was listening to the radio</b>가 맞아요.",
+   "id": "5-2-r44",
+   "c": "toadverb"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 분사구문 = 접속사·같은 주어 생략 + 동사원형+-ing (진행형은 be동사 생략) · be동사 부사절은 Being · 의미는 시간(~할 때/동안/후에)·이유(~ 때문에)·동시 동작(~하면서) · 의미를 분명히 하려면 After/Before/While + -ing · 부사절로 바꿀 땐 주절 주어와 시제에 맞추기"
+}

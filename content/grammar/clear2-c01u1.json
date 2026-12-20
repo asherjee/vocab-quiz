@@ -1,0 +1,875 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 1 Unit 1",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 1 Unit 1: 현재시제, 과거시제, 미래시제",
+ "concepts": {
+  "present": "현재시제: 현재 상태 · 반복 습관 (3인칭 단수 -s)",
+  "truth": "현재시제: 일반적 사실 · 변함없는 진리",
+  "schedule": "현재시제: 확정된 미래 일정 · 시간표",
+  "past": "과거시제: 과거의 일 (yesterday, last ~, ~ ago)",
+  "history": "과거시제: 역사적 사실 (in + 과거 연도)",
+  "will": "미래시제: will + 동사원형 (예측 · 즉흥 결정)",
+  "goingto": "미래시제: be going to + 동사원형 (미리 정한 계획 · 예측)",
+  "whatdo": "What do you do?(직업) vs. What are you doing?(진행 중인 일)"
+ },
+ "finalIntro": "이제 책 연습문제를 섞어서 풀어요. 문장 속 <b>시간 표현(usually, yesterday, in 1918, tomorrow 등)</b>과 <b>문맥(진리·확정 일정·계획·직업)</b>을 먼저 확인하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 동아리와 과학 시간",
+   "title": "현재시제 (습관 · 진리 · 확정 일정)",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 방과 후 동아리와 내일 현장학습 이야기를 나눠요</div><div class=\"panel\"><div class=\"pic\">🏫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">usually study</b> at the library after school.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Me too! And our science club <b class=\"v\">meets</b> every Friday.</span></div></div><div class=\"panel\"><div class=\"pic\">🌍</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Remember for the quiz: the earth <b class=\"v\">moves</b> around the sun.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Right! Water <b class=\"v\">boils</b> at 100℃, too.</span></div></div><div class=\"panel\"><div class=\"pic\">🚄</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Wait! Our train <b class=\"r\">leaves</b> at 9 a.m. tomorrow!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Tomorrow인데 왜 will leave 대신 <b class=\"r\">leaves</b>를 쓰지?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! tomorrow(내일)가 있는데도 leaves처럼 현재시제를 쓴 이유는 뭘까?</span></summary><div>현재시제는 지금 상태·반복 습관·변함없는 진리뿐 아니라, <b>기차 시간표·개학일처럼 이미 확정된 미래 일정</b>을 말할 때도 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>현재시제</b>: 현재 상태 · 반복 습관(usually, always) · 일반적 사실/진리<br>주어가 3인칭 단수(he, she, it)면 동사에 <b>-(e)s</b>: The earth <b>moves</b> around the sun.<br><b>확정된 미래 일정</b>(시간표·행사): The new semester <b>begins</b> in March. / The plane <b>leaves</b> at 11 a.m.</div>",
+   "qs": [
+    {
+     "s": "My brother usually ____ his homework before dinner.",
+     "o": [
+      "does",
+      "do",
+      "will do"
+     ],
+     "a": 0,
+     "w": "usually(보통)는 반복 습관이므로 현재시제, 3인칭 단수 → <b>does</b>."
+    },
+    {
+     "s": "The train ____ Seoul at 7 a.m. tomorrow.",
+     "o": [
+      "leaves",
+      "left"
+     ],
+     "a": 0,
+     "w": "확정된 기차 시간표는 tomorrow가 있어도 현재시제 → <b>leaves</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 지난 주말과 역사 퀴즈",
+   "title": "과거시제 (과거의 일 · 역사적 사실)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏛️ 지난 주말 이야기와 역사 시험 대비를 해요</div><div class=\"panel\"><div class=\"pic\">🎬</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">watched</b> a movie <b class=\"r\">last night</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice! I <b class=\"v\">called</b> Minji <b class=\"r\">three days ago</b> and we studied together.</span></div></div><div class=\"panel\"><div class=\"pic\">📜</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">History review! The Korean War <b class=\"v\">broke out</b> <b class=\"r\">in 1950</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Got it! 역사적 사실은 언제나 <b class=\"v\">과거시제</b>죠!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 과거시제 문장들에 자주 따라붙는 시간 표현들은 무엇일까?</span></summary><div><b>yesterday, last ~, ~ ago, in + 과거 연도</b>처럼 과거 시점을 분명히 알려 주는 표현과 함께 써요. 또 <b>역사적 사실</b>은 항상 과거시제로 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>과거시제</b>: 과거의 일·동작 · <b>역사적 사실</b> → 동사의 <b>과거형</b> 사용<br>자주 함께 쓰는 표현: <b>yesterday</b>, <b>last</b> night/week/year, ~ <b>ago</b>, <b>in + 과거 연도</b><br>예: Jake <b>went</b> to the movies last night. / The Korean War <b>broke out</b> in 1950.</div>",
+   "qs": [
+    {
+     "s": "I ____ my friend at the library yesterday.",
+     "o": [
+      "meet",
+      "met"
+     ],
+     "a": 1,
+     "w": "yesterday(어제)는 과거 표현이므로 meet의 과거형 → <b>met</b>."
+    },
+    {
+     "s": "World War II ____ in 1945.",
+     "o": [
+      "ends",
+      "ended"
+     ],
+     "a": 1,
+     "w": "in 1945와 함께 역사적 사실을 말하므로 항상 과거시제 → <b>ended</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 주말 계획 세우기",
+   "title": "미래시제 (will vs. be going to)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🚲 내일 주말 계획을 이야기해요</div><div class=\"panel\"><div class=\"pic\">📅</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Do you have plans for tomorrow?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes. I<b class=\"v\">'m going to ride</b> a bike with Jimin.</span></div></div><div class=\"panel\"><div class=\"pic\">💭</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">What about you?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">No plans yet. I think I <b class=\"r\">will stay</b> home and watch TV.</span></div></div><div class=\"panel\"><div class=\"pic\">🌧️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Check the weather! It <b class=\"v\">will rain</b> soon.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Oh no! Then I'm not <b class=\"v\">going to ride</b> my bike tomorrow!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/bear-thinking.webp\" alt=\"곰 아저씨\"><span>🔍 찾아봐! 둘 다 미래를 말하는데, be going to 와 will 은 언제 나눠 쓸까?</span></summary><div><b>be going to + 동사원형</b>은 이미 <b>미리 계획한 일</b>에, <b>will + 동사원형</b>은 말하는 순간 <b>즉흥적으로 결정한 일</b>에 잘 써요. 날씨 같은 미래 예측에는 둘 다 쓸 수 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>미래시제</b>: <b>will + 동사원형</b> / <b>be going to + 동사원형</b><br>· 미리 계획한 일: I<b>'m going to visit</b> my uncle.<br>· 즉흥적으로 결정한 일: I think I <b>will stay</b> home.<br>· 미래 예측(둘 다 가능): It <b>will rain</b> soon. = It <b>is going to rain</b> soon.</div>",
+   "qs": [
+    {
+     "s": "She is going ____ a science report tonight.",
+     "o": [
+      "write",
+      "to write"
+     ],
+     "a": 1,
+     "w": "be going <b>to + 동사원형</b> 형태 → <b>to write</b>."
+    },
+    {
+     "s": "It ____ cloudy tomorrow afternoon.",
+     "o": [
+      "will be",
+      "was"
+     ],
+     "a": 0,
+     "w": "tomorrow afternoon(내일 오후) 미래 예측 + 형용사 앞 be동사 → <b>will be</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 직업 vs. 지금 하는 일",
+   "title": "What do you do? vs. What are you doing?",
+   "html": "<div class=\"comic\"><div class=\"scene\">🩺 진로 탐색 시간에 가족 이야기를 해요</div><div class=\"panel\"><div class=\"pic\">💼</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">What does</b> your father <b class=\"v\">do</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">He is a dentist. He works at a clinic near our school.</span></div></div><div class=\"panel\"><div class=\"pic\">📱</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Then <b class=\"r\">what is</b> your father <b class=\"r\">doing</b> now?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">He is cooking dinner for us right now!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! What does he do? 와 What is he doing? 은 뜻이 어떻게 다를까?</span></summary><div>현재시제 <b>What do/does ~ do?</b>는 평소 하는 일, 즉 <b>직업</b>을 물어요. 현재진행형 <b>What be ~ doing?</b>은 <b>지금 이 순간 진행 중인 일</b>을 물어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>What do/does + 주어 + do?</b> = 직업 묻기 (무슨 일을 하니?)<br>예: What <b>does</b> your father <b>do</b>? — 너희 아버지는 무슨 일을 하시니?<br><b>What be + 주어 + doing?</b> = 진행 중인 일 묻기 (지금 뭐 하고 있니?)<br>예: What <b>is</b> your father <b>doing</b> now? — 너희 아버지는 지금 뭐 하고 계시니?</div>",
+   "qs": [
+    {
+     "s": "(너의 언니는 무슨 일을 하니? — 직업 묻기) ____",
+     "o": [
+      "What does your sister do?",
+      "What is your sister doing?"
+     ],
+     "a": 0,
+     "w": "직업을 물을 때는 현재시제 → <b>What does your sister do?</b>"
+    },
+    {
+     "s": "(너의 형은 지금 무엇을 하고 있니?) ____",
+     "o": [
+      "What does your brother do?",
+      "What is your brother doing now?"
+     ],
+     "a": 1,
+     "w": "지금 진행 중인 일을 물을 때는 현재진행형 → <b>What is your brother doing now?</b>"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "Water boils at 100℃. (알맞은 해석)",
+   "o": [
+    "물은 100도에서 끓는다.",
+    "물은 100도에서 끓을 것이다."
+   ],
+   "a": 0,
+   "w": "변함없는 과학적 진리는 현재시제로 나타내며 '<b>끓는다</b>'로 해석해요.",
+   "id": "1-1-K1 boils",
+   "c": "truth"
+  },
+  {
+   "s": "The bus arrives at 8 o'clock. (알맞은 해석)",
+   "o": [
+    "그 버스는 8시에 도착했다.",
+    "그 버스는 8시에 도착할 것이다."
+   ],
+   "a": 1,
+   "w": "확정된 시간표·일정은 현재시제로 미래를 나타내므로 '<b>8시에 도착할 것이다</b>'가 맞아요.",
+   "id": "1-1-K2 arrives",
+   "c": "schedule"
+  },
+  {
+   "s": "I'm going to meet her. (알맞은 해석)",
+   "o": [
+    "나는 그녀를 만날 것이다.",
+    "나는 그녀를 만나고 있다."
+   ],
+   "a": 0,
+   "w": "be going to + 동사원형은 미래 계획을 뜻하므로 '<b>만날 것이다</b>'로 해석해요.",
+   "id": "1-1-K3 going to",
+   "c": "goingto"
+  },
+  {
+   "s": "He usually ____ tennis at 6 p.m.",
+   "o": [
+    "plays",
+    "will play"
+   ],
+   "a": 0,
+   "w": "usually(보통)처럼 반복되는 습관은 현재시제 + 3인칭 단수 → <b>plays</b>.",
+   "id": "1-1-A1 plays",
+   "c": "present"
+  },
+  {
+   "s": "Henry ____ to bed early yesterday.",
+   "o": [
+    "goes",
+    "went"
+   ],
+   "a": 1,
+   "w": "yesterday(어제)는 과거 표현이므로 go의 과거형 → <b>went</b>.",
+   "id": "1-1-A2 went",
+   "c": "past"
+  },
+  {
+   "s": "The sun ____ in the east.",
+   "o": [
+    "rises",
+    "rose"
+   ],
+   "a": 0,
+   "w": "태양이 동쪽에서 뜬다는 변함없는 진리는 현재시제 → <b>rises</b>.",
+   "id": "1-1-A3 rises",
+   "c": "truth"
+  },
+  {
+   "s": "I'm going ____ lunch with Emily.",
+   "o": [
+    "have",
+    "to have"
+   ],
+   "a": 1,
+   "w": "미래 표현은 be going <b>to + 동사원형</b> → <b>to have</b>.",
+   "id": "1-1-A4 to have",
+   "c": "goingto"
+  },
+  {
+   "s": "I ____ a new tablet PC soon.",
+   "o": [
+    "bought",
+    "will buy"
+   ],
+   "a": 1,
+   "w": "soon(곧)은 미래를 나타내므로 will + 동사원형 → <b>will buy</b>.",
+   "id": "1-1-A5 will buy",
+   "c": "will"
+  },
+  {
+   "s": "(나는 이틀 전에 그 식당에 자리를 예약했다.) I ____ a table at the restaurant two days ago.",
+   "o": [
+    "reserve",
+    "reserved",
+    "will reserve"
+   ],
+   "a": 1,
+   "w": "two days ago(이틀 전)는 과거 표현이므로 reserve의 과거형 → <b>reserved</b>.",
+   "id": "1-1-B1 reserved",
+   "c": "past"
+  },
+  {
+   "s": "(내일 아침에는 화창할 것입니다.) It ____ sunny tomorrow morning.",
+   "o": [
+    "will be",
+    "is",
+    "was",
+    "will"
+   ],
+   "a": 0,
+   "w": "tomorrow morning(내일 아침)은 미래이고 형용사 sunny 앞에 be동사가 필요해요 → <b>will be</b>.",
+   "id": "1-1-B2 will be",
+   "c": "will"
+  },
+  {
+   "s": "(그녀는 항상 선글라스를 낀다.) She always ____ sunglasses.",
+   "o": [
+    "wear",
+    "wears",
+    "wore"
+   ],
+   "a": 1,
+   "w": "always(항상)는 반복 습관이므로 현재시제, 3인칭 단수 주어 → <b>wears</b>.",
+   "id": "1-1-B3 wears",
+   "c": "present"
+  },
+  {
+   "s": "(Lucy는 런던의 서점에서 일한다.) 바르게 고친 문장은?",
+   "o": [
+    "Lucy works at a bookstore in London.",
+    "Lucy work at a bookstore in London.",
+    "Lucy worked at a bookstore in London.",
+    "Lucy will work at a bookstore in London."
+   ],
+   "a": 0,
+   "w": "현재의 사실·상태이고 주어 Lucy가 3인칭 단수이므로 → <b>Lucy works at a bookstore in London.</b>",
+   "id": "1-1-C1 works",
+   "c": "present"
+  },
+  {
+   "s": "(나는 저녁으로 피자를 먹을 것이다.) 바르게 고친 문장은?",
+   "o": [
+    "I ate pizza for dinner.",
+    "I eat pizza for dinner.",
+    "I will eat pizza for dinner.",
+    "I will ate pizza for dinner."
+   ],
+   "a": 2,
+   "w": "미래의 일이므로 will + 동사원형 → <b>I will eat pizza for dinner.</b>",
+   "id": "1-1-C2 will eat",
+   "c": "will"
+  },
+  {
+   "s": "(Ted와 그의 친구들은 지난 주말에 놀이공원에 갔다.) 바르게 고친 문장은?",
+   "o": [
+    "Ted and his friends go to an amusement park last weekend.",
+    "Ted and his friends went to an amusement park last weekend.",
+    "Ted and his friends will go to an amusement park last weekend.",
+    "Ted and his friends goes to an amusement park last weekend."
+   ],
+   "a": 1,
+   "w": "last weekend(지난 주말)는 과거 표현이므로 go의 과거형 → <b>Ted and his friends went to an amusement park last weekend.</b>",
+   "id": "1-1-C3 went",
+   "c": "past"
+  },
+  {
+   "s": "He now ____ at a bank.",
+   "o": [
+    "works",
+    "worked"
+   ],
+   "a": 0,
+   "w": "now(지금)와 함께 현재의 상태를 말하므로 현재시제 → <b>works</b>.",
+   "id": "1-1-M1 works",
+   "c": "present"
+  },
+  {
+   "s": "There ____ no air on the moon.",
+   "o": [
+    "is",
+    "was"
+   ],
+   "a": 0,
+   "w": "달에 공기가 없다는 과학적 사실은 항상 현재시제 → <b>is</b>.",
+   "id": "1-1-M2 is",
+   "c": "truth"
+  },
+  {
+   "s": "Jack ____ Seoul last year.",
+   "o": [
+    "visits",
+    "visited"
+   ],
+   "a": 1,
+   "w": "last year(작년)는 과거 표현이므로 동사의 과거형 → <b>visited</b>.",
+   "id": "1-1-M3 visited",
+   "c": "past"
+  },
+  {
+   "s": "World War I ____ in 1918.",
+   "o": [
+    "ends",
+    "ended"
+   ],
+   "a": 1,
+   "w": "in 1918과 함께 역사적 사실을 말하므로 항상 과거시제 → <b>ended</b>.",
+   "id": "1-1-M4 ended",
+   "c": "history"
+  },
+  {
+   "s": "It will rain tomorrow. = It is ____ rain tomorrow.",
+   "o": [
+    "going to",
+    "going",
+    "go to"
+   ],
+   "a": 0,
+   "w": "will + 동사원형은 <b>be going to + 동사원형</b>으로 바꿔 쓸 수 있어요 → <b>going to</b>.",
+   "id": "1-1-M5 going to",
+   "c": "goingto"
+  },
+  {
+   "s": "(너희 아버지는 무슨 일을 하시니? — 직업 묻기) ____",
+   "o": [
+    "What does your father do?",
+    "What is your father doing now?",
+    "What did your father do?"
+   ],
+   "a": 0,
+   "w": "직업을 물을 때는 현재시제로 <b>What does your father do?</b>라고 해요.",
+   "id": "1-1-E1 what do",
+   "c": "whatdo"
+  }
+ ],
+ "bank": [
+  {
+   "s": "Minho usually ____ to school by subway.",
+   "o": [
+    "goes",
+    "go",
+    "will go"
+   ],
+   "a": 0,
+   "w": "usually(보통)는 반복 습관이므로 현재시제, 3인칭 단수 주어 → <b>goes</b>.",
+   "id": "1-1-r01",
+   "c": "present"
+  },
+  {
+   "s": "My sister ____ basketball every Saturday.",
+   "o": [
+    "play",
+    "plays",
+    "playing"
+   ],
+   "a": 1,
+   "w": "every Saturday(매주 토요일)는 반복 습관, 3인칭 단수 주어 → <b>plays</b>.",
+   "id": "1-1-r02",
+   "c": "present"
+  },
+  {
+   "s": "I always ____ my teeth after lunch.",
+   "o": [
+    "brushing",
+    "brush",
+    "will brush"
+   ],
+   "a": 1,
+   "w": "always(항상)는 반복 습관이므로 현재시제 → <b>brush</b>.",
+   "id": "1-1-r03",
+   "c": "present"
+  },
+  {
+   "s": "Sora ____ in Busan with her family now.",
+   "o": [
+    "lives",
+    "lived",
+    "live"
+   ],
+   "a": 0,
+   "w": "now(지금)와 함께 현재 상태를 말하며 3인칭 단수 주어 → <b>lives</b>.",
+   "id": "1-1-r04",
+   "c": "present"
+  },
+  {
+   "s": "He ____ coffee every morning before work.",
+   "o": [
+    "drinking",
+    "drink",
+    "drinks"
+   ],
+   "a": 2,
+   "w": "every morning(매일 아침)은 반복 습관, 3인칭 단수 주어 → <b>drinks</b>.",
+   "id": "1-1-r05",
+   "c": "present"
+  },
+  {
+   "s": "They ____ members of the school band now.",
+   "o": [
+    "are",
+    "were",
+    "is"
+   ],
+   "a": 0,
+   "w": "now(지금) 현재 상태를 말하며 복수 주어 They → <b>are</b>.",
+   "id": "1-1-r06",
+   "c": "present"
+  },
+  {
+   "s": "Water ____ at 0℃.",
+   "o": [
+    "froze",
+    "freezes",
+    "freezing"
+   ],
+   "a": 1,
+   "w": "물이 0도에서 언다는 과학적 진리는 항상 현재시제 → <b>freezes</b>.",
+   "id": "1-1-r07",
+   "c": "truth"
+  },
+  {
+   "s": "The sun ____ in the west.",
+   "o": [
+    "sets",
+    "set",
+    "will set"
+   ],
+   "a": 0,
+   "w": "태양이 서쪽으로 진다는 변함없는 진리는 현재시제 → <b>sets</b>.",
+   "id": "1-1-r08",
+   "c": "truth"
+  },
+  {
+   "s": "The moon ____ around the earth.",
+   "o": [
+    "moved",
+    "moves",
+    "will move"
+   ],
+   "a": 1,
+   "w": "달이 지구 주위를 돈다는 과학적 사실은 현재시제 → <b>moves</b>.",
+   "id": "1-1-r09",
+   "c": "truth"
+  },
+  {
+   "s": "Light ____ faster than sound.",
+   "o": [
+    "travels",
+    "traveled",
+    "travel"
+   ],
+   "a": 0,
+   "w": "빛이 소리보다 빠르다는 일반적 진리는 현재시제 → <b>travels</b>.",
+   "id": "1-1-r10",
+   "c": "truth"
+  },
+  {
+   "s": "Ice ____ into water in a warm room.",
+   "o": [
+    "turned",
+    "turns",
+    "turn"
+   ],
+   "a": 1,
+   "w": "얼음이 따뜻한 방에서 물로 변한다는 일반적 사실은 현재시제 → <b>turns</b>.",
+   "id": "1-1-r11",
+   "c": "truth"
+  },
+  {
+   "s": "The concert ____ at 7 p.m. tomorrow.",
+   "o": [
+    "starts",
+    "started"
+   ],
+   "a": 0,
+   "w": "확정된 공연 시간표는 tomorrow가 있어도 현재시제로 나타낼 수 있어요 → <b>starts</b>.",
+   "id": "1-1-r12",
+   "c": "schedule"
+  },
+  {
+   "s": "The last train ____ at 11:30 every night.",
+   "o": [
+    "left",
+    "leaves"
+   ],
+   "a": 1,
+   "w": "기차 시간표처럼 확정된 일정은 현재시제 → <b>leaves</b>.",
+   "id": "1-1-r13",
+   "c": "schedule"
+  },
+  {
+   "s": "Our winter vacation ____ next Friday.",
+   "o": [
+    "begins",
+    "began"
+   ],
+   "a": 0,
+   "w": "방학 시작일처럼 확정된 일정은 현재시제 → <b>begins</b>.",
+   "id": "1-1-r14",
+   "c": "schedule"
+  },
+  {
+   "s": "The library ____ at 9 a.m. tomorrow.",
+   "o": [
+    "opened",
+    "opens"
+   ],
+   "a": 1,
+   "w": "도서관 개관 시간표처럼 확정된 일정은 현재시제 → <b>opens</b>.",
+   "id": "1-1-r15",
+   "c": "schedule"
+  },
+  {
+   "s": "Flight 205 ____ in Tokyo at 3 p.m. tomorrow.",
+   "o": [
+    "arrived",
+    "arrives"
+   ],
+   "a": 1,
+   "w": "비행기 도착 시간표처럼 확정된 일정은 현재시제 → <b>arrives</b>.",
+   "id": "1-1-r16",
+   "c": "schedule"
+  },
+  {
+   "s": "I ____ my phone on the bus yesterday.",
+   "o": [
+    "lose",
+    "lost",
+    "will lose"
+   ],
+   "a": 1,
+   "w": "yesterday(어제)는 과거 표현이므로 lose의 과거형 → <b>lost</b>.",
+   "id": "1-1-r17",
+   "c": "past"
+  },
+  {
+   "s": "We ____ a great museum last Saturday.",
+   "o": [
+    "visit",
+    "visited",
+    "will visit"
+   ],
+   "a": 1,
+   "w": "last Saturday(지난 토요일)는 과거 표현 → <b>visited</b>.",
+   "id": "1-1-r18",
+   "c": "past"
+  },
+  {
+   "s": "Jiwon ____ me a text message an hour ago.",
+   "o": [
+    "sends",
+    "will send",
+    "sent"
+   ],
+   "a": 2,
+   "w": "an hour ago(1시간 전)는 과거 표현이므로 send의 과거형 → <b>sent</b>.",
+   "id": "1-1-r19",
+   "c": "past"
+  },
+  {
+   "s": "My dad ____ delicious pasta last night.",
+   "o": [
+    "cooked",
+    "cooks",
+    "will cook"
+   ],
+   "a": 0,
+   "w": "last night(어젯밤)은 과거 표현 → <b>cooked</b>.",
+   "id": "1-1-r20",
+   "c": "past"
+  },
+  {
+   "s": "They ____ soccer in the park two days ago.",
+   "o": [
+    "play",
+    "will play",
+    "played"
+   ],
+   "a": 2,
+   "w": "two days ago(이틀 전)는 과거 표현 → <b>played</b>.",
+   "id": "1-1-r21",
+   "c": "past"
+  },
+  {
+   "s": "She ____ a new backpack yesterday afternoon.",
+   "o": [
+    "buys",
+    "bought",
+    "will buy"
+   ],
+   "a": 1,
+   "w": "yesterday afternoon(어제 오후)은 과거 표현이므로 buy의 과거형 → <b>bought</b>.",
+   "id": "1-1-r22",
+   "c": "past"
+  },
+  {
+   "s": "Columbus ____ America in 1492.",
+   "o": [
+    "discovers",
+    "discovered",
+    "will discover"
+   ],
+   "a": 1,
+   "w": "역사적 사실과 in 1492는 항상 과거시제 → <b>discovered</b>.",
+   "id": "1-1-r23",
+   "c": "history"
+  },
+  {
+   "s": "The Wright brothers ____ the first airplane in 1903.",
+   "o": [
+    "flew",
+    "fly",
+    "will fly"
+   ],
+   "a": 0,
+   "w": "역사적 사실과 in 1903은 과거시제, fly의 과거형 → <b>flew</b>.",
+   "id": "1-1-r24",
+   "c": "history"
+  },
+  {
+   "s": "Thomas Edison ____ the light bulb in 1879.",
+   "o": [
+    "invents",
+    "invented",
+    "will invent"
+   ],
+   "a": 1,
+   "w": "역사적 사실과 in 1879는 항상 과거시제 → <b>invented</b>.",
+   "id": "1-1-r25",
+   "c": "history"
+  },
+  {
+   "s": "Neil Armstrong ____ on the moon in 1969.",
+   "o": [
+    "walked",
+    "walks",
+    "will walk"
+   ],
+   "a": 0,
+   "w": "역사적 사실과 in 1969는 항상 과거시제 → <b>walked</b>.",
+   "id": "1-1-r26",
+   "c": "history"
+  },
+  {
+   "s": "Seoul ____ the Summer Olympics in 1988.",
+   "o": [
+    "hosts",
+    "will host",
+    "hosted"
+   ],
+   "a": 2,
+   "w": "1988년의 역사적 사실은 항상 과거시제 → <b>hosted</b>.",
+   "id": "1-1-r27",
+   "c": "history"
+  },
+  {
+   "s": "It ____ snow heavily tonight.",
+   "o": [
+    "will",
+    "is",
+    "was"
+   ],
+   "a": 0,
+   "w": "tonight(오늘 밤) 미래 예측 + 동사원형 snow 앞에는 조동사 → <b>will</b>.",
+   "id": "1-1-r28",
+   "c": "will"
+  },
+  {
+   "s": "I'm cold. I think I ____ a cup of hot tea.",
+   "o": [
+    "had",
+    "will have",
+    "will had"
+   ],
+   "a": 1,
+   "w": "즉흥적으로 결정할 때 will + 동사원형 → <b>will have</b>.",
+   "id": "1-1-r29",
+   "c": "will"
+  },
+  {
+   "s": "Don't worry. I ____ you with your math homework.",
+   "o": [
+    "helped",
+    "will help",
+    "will helps"
+   ],
+   "a": 1,
+   "w": "말하는 순간 도와주기로 결정할 때 will + 동사원형 → <b>will help</b>.",
+   "id": "1-1-r30",
+   "c": "will"
+  },
+  {
+   "s": "The weather ____ warm next week.",
+   "o": [
+    "will be",
+    "was",
+    "will is"
+   ],
+   "a": 0,
+   "w": "next week(다음 주) 미래 예측 + 형용사 warm 앞에는 be동사가 필요해요 → <b>will be</b>.",
+   "id": "1-1-r31",
+   "c": "will"
+  },
+  {
+   "s": "I'm tired. I think I ____ to bed early tonight.",
+   "o": [
+    "went",
+    "will go",
+    "will went"
+   ],
+   "a": 1,
+   "w": "즉흥적 결정 + tonight → will + 동사원형 <b>will go</b>.",
+   "id": "1-1-r32",
+   "c": "will"
+  },
+  {
+   "s": "He ____ fourteen years old next month.",
+   "o": [
+    "was",
+    "will be",
+    "will is"
+   ],
+   "a": 1,
+   "w": "next month(다음 달) 미래 사실, will 뒤에는 동사원형 be → <b>will be</b>.",
+   "id": "1-1-r33",
+   "c": "will"
+  },
+  {
+   "s": "We are going ____ our aunt this Sunday.",
+   "o": [
+    "visit",
+    "to visit",
+    "visiting"
+   ],
+   "a": 1,
+   "w": "미래 계획은 be going <b>to + 동사원형</b> → <b>to visit</b>.",
+   "id": "1-1-r34",
+   "c": "goingto"
+  },
+  {
+   "s": "She ____ going to join the art club next semester.",
+   "o": [
+    "is",
+    "are",
+    "am"
+   ],
+   "a": 0,
+   "w": "주어 She에 알맞은 be동사는 <b>is</b> (is going to + 동사원형).",
+   "id": "1-1-r35",
+   "c": "goingto"
+  },
+  {
+   "s": "They are ____ a soccer game tomorrow.",
+   "o": [
+    "going to watch",
+    "going watch",
+    "go to watch"
+   ],
+   "a": 0,
+   "w": "미래 계획은 be <b>going to + 동사원형</b> → <b>going to watch</b>.",
+   "id": "1-1-r36",
+   "c": "goingto"
+  },
+  {
+   "s": "I am going to ____ my room this afternoon.",
+   "o": [
+    "cleaned",
+    "cleans",
+    "clean"
+   ],
+   "a": 2,
+   "w": "be going to 뒤에는 반드시 동사원형 → <b>clean</b>.",
+   "id": "1-1-r37",
+   "c": "goingto"
+  },
+  {
+   "s": "Look at the dark sky! It is ____ rain soon.",
+   "o": [
+    "go to",
+    "going to",
+    "going"
+   ],
+   "a": 1,
+   "w": "곧 일어날 미래 예측은 be <b>going to</b> + 동사원형 → <b>going to</b>.",
+   "id": "1-1-r38",
+   "c": "goingto"
+  },
+  {
+   "s": "Are you going ____ to Jeju Island during vacation?",
+   "o": [
+    "to travel",
+    "travel",
+    "traveled"
+   ],
+   "a": 0,
+   "w": "의문문에서도 be + 주어 + going <b>to + 동사원형</b> → <b>to travel</b>.",
+   "id": "1-1-r39",
+   "c": "goingto"
+  },
+  {
+   "s": "(너의 어머니는 무슨 일을 하시니? — 직업 묻기) ____",
+   "o": [
+    "What does your mother do?",
+    "What is your mother doing?",
+    "What did your mother do?"
+   ],
+   "a": 0,
+   "w": "직업을 물을 때는 현재시제 <b>What does your mother do?</b>를 써요.",
+   "id": "1-1-r40",
+   "c": "whatdo"
+  },
+  {
+   "s": "(너는 지금 무엇을 하고 있니?) ____",
+   "o": [
+    "What do you do?",
+    "What are you doing now?",
+    "What did you do?"
+   ],
+   "a": 1,
+   "w": "지금 진행 중인 일을 물을 때는 현재진행형 <b>What are you doing now?</b>를 써요.",
+   "id": "1-1-r41",
+   "c": "whatdo"
+  },
+  {
+   "s": "A: ____  B: He is a firefighter.",
+   "o": [
+    "What does your uncle do?",
+    "What is your uncle doing?"
+   ],
+   "a": 0,
+   "w": "대답이 직업(firefighter)이므로 직업을 묻는 <b>What does your uncle do?</b>가 맞아요.",
+   "id": "1-1-r42",
+   "c": "whatdo"
+  },
+  {
+   "s": "A: ____  B: She is listening to music in her room.",
+   "o": [
+    "What does Minji do?",
+    "What is Minji doing now?"
+   ],
+   "a": 1,
+   "w": "대답이 지금 하고 있는 일(listening to music)이므로 <b>What is Minji doing now?</b>가 맞아요.",
+   "id": "1-1-r43",
+   "c": "whatdo"
+  },
+  {
+   "s": "A: What does your brother do?  B: ____",
+   "o": [
+    "He is a doctor at a hospital.",
+    "He is playing soccer right now."
+   ],
+   "a": 0,
+   "w": "What does ~ do?는 직업을 묻는 질문이므로 <b>He is a doctor at a hospital.</b>이 알맞아요.",
+   "id": "1-1-r44",
+   "c": "whatdo"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 현재시제(상태·습관·진리·확정된 미래 일정, 3인칭 단수 -s) · 과거시제(yesterday, last ~, ~ ago, in+연도·역사적 사실) · 미래시제(will + 동사원형: 예측·즉흥 결정 / be going to + 동사원형: 미리 정한 계획·예측) · What do you do?(직업) vs. What are you doing?(진행 중인 일)"
+}

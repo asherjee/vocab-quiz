@@ -1,0 +1,890 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 8 Unit 1",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 8 Unit 1: 원급, 비교급, 최상급",
+ "concepts": {
+  "asas": "원급 비교: as + 형용사/부사 원급 + as (~만큼 …한/하게)",
+  "notas": "원급 부정: not as[so] + 원급 + as (~만큼 …하지 않은)",
+  "comp": "비교급 비교: -er + than (~보다 더 …한/하게)",
+  "more": "긴 단어 비교: more + 원급 + than / the most + 원급",
+  "emph": "비교급 강조: much · even · far · a lot + 비교급 (very 불가)",
+  "super": "최상급 비교: the + 최상급 + in(장소·집단) / of(복수명사)",
+  "irreg": "불규칙 변화: good/well–better–best, bad–worse–worst, many/much–more–most, little–less–least"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 문장에 <b>as ~ as(원급)</b>, <b>than(비교급)</b>, <b>the + in/of(최상급)</b> 중 어떤 신호가 있는지 먼저 찾고, <b>비교급 강조(very 불가)</b>와 <b>불규칙 변화</b>도 놓치지 마세요.",
+ "steps": [
+  {
+   "tag": "1단계 · 체육 대회 준비",
+   "title": "원급 비교: as ~ as / not as[so] ~ as",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏃 운동장에서 체육 대회를 준비하는 핍과 모모</div><div class=\"panel\"><div class=\"pic\">⏱️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Minho can run <b class=\"v\">as fast as</b> our club captain!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Really? Is he <b class=\"v\">as tall as</b> the captain, too?</span></div></div><div class=\"panel\"><div class=\"pic\">👟</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">No, he is <b class=\"r\">not as tall as</b> the captain.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">My new shoes are <b class=\"r\">not so comfortable as</b> my old ones.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! as ~ as 사이에는 왜 faster나 taller가 아니라 원급을 쓸까?</span></summary><div><b>원급 비교</b>는 두 대상의 정도가 같거나(~만큼 …한) 그에 미치지 못함을 나타내요. 그래서 as와 as 사이에는 비교급(-er)이 아니라 <b>형용사·부사의 원급</b>을 그대로 써요. 부정문에서는 앞의 as 대신 <b>so</b>를 쓸 수도 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>as + 형용사/부사 원급 + as</b> = ~만큼 …한/하게<br>예: Paul is as tall as Justin. / He can run as fast as I can.<br><b>not as[so] + 원급 + as</b> = ~만큼 …하지 않은/않게<br>예: My new shoes are not as[so] comfortable as my old ones.</div>",
+   "qs": [
+    {
+     "s": "My bag is as ____ as yours.",
+     "o": [
+      "big",
+      "bigger"
+     ],
+     "a": 0,
+     "w": "<b>as ~ as</b> 사이에는 형용사의 원급을 쓰므로 <b>big</b>이 맞아요."
+    },
+    {
+     "s": "(이 영화는 그 책만큼 재미있지 않다.) This movie is ____ the book.",
+     "o": [
+      "not as interesting as",
+      "as not interesting as"
+     ],
+     "a": 0,
+     "w": "원급 비교의 부정은 <b>not as[so] + 원급 + as</b> 순서로 써요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 새 노트북 고르기",
+   "title": "비교급 + than · 비교급 강조",
+   "html": "<div class=\"comic\"><div class=\"scene\">💻 곰 아저씨 가게에서 노트북을 비교하는 핍과 모모</div><div class=\"panel\"><div class=\"pic\">🖥️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">This laptop is <b class=\"v\">thinner than</b> that one.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And it is <b class=\"v\">more popular than</b> the old model.</span></div></div><div class=\"panel\"><div class=\"pic\">💸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Wait—it is <b class=\"r\">much</b> more expensive than that one!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Yes, but the battery lasts <b class=\"r\">far</b> longer than before.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! very expensive는 맞는데, 왜 very more expensive는 틀릴까?</span></summary><div><b>very</b>는 형용사·부사의 <b>원급</b>만 강조할 수 있어요. 비교급 앞에서 ‘훨씬 더’를 나타낼 때는 <b>much, even, far, a lot</b> 등을 써야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>비교급 + than</b> = ~보다 더 …한/하게 (짧은 단어: -er / 긴 단어: more + 원급)<br>예: thinner than that one / She sang more beautifully than I did.<br><b>비교급 강조 (훨씬 더)</b>: <b>much · even · far · a lot</b> + 비교급 (<b>very ❌</b>)<br>시험 point: very expensive (⭕) / very more expensive (❌) → <b>much</b> more expensive (⭕)</div>",
+   "qs": [
+    {
+     "s": "Today is ____ colder than yesterday.",
+     "o": [
+      "very",
+      "much"
+     ],
+     "a": 1,
+     "w": "비교급 colder 앞에는 very를 쓸 수 없고 <b>much</b>로 강조해요."
+    },
+    {
+     "s": "She sang ____ than I did.",
+     "o": [
+      "more beautifully",
+      "most beautifully"
+     ],
+     "a": 0,
+     "w": "뒤에 <b>than</b>이 있으므로 비교급 <b>more beautifully</b>가 맞아요."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 학교 축제 결과",
+   "title": "최상급: the + 최상급 + in / of",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏆 축제 인기 부스 결과를 보는 핍, 모모, 곰 아저씨</div><div class=\"panel\"><div class=\"pic\">🎉</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Our quiz booth was <b class=\"v\">the most popular</b> <b class=\"r\">in</b> our school!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">And Jimin is <b class=\"v\">the smartest</b> student <b class=\"r\">in</b> my class.</span></div></div><div class=\"panel\"><div class=\"pic\">🍰</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Try this cake. It is <b class=\"v\">the smallest</b> (one) <b class=\"r\">of</b> the three!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Wait—why <b class=\"r\">in</b> our school, but <b class=\"r\">of</b> the three?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 최상급 뒤에서 in과 of는 어떤 기준으로 구분할까?</span></summary><div><b>장소나 단수 집단</b>(~ 안에서: in the world, in my class) 앞에는 <b>in</b>을, <b>복수명사나 수</b>(~ 중에서: of the three, of the stars) 앞에는 <b>of</b>를 써요. 형용사 최상급 뒤의 반복되는 명사는 생략할 수 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>the + 최상급</b> = 가장 ~한/하게 (짧은 단어: -est / 긴 단어: most + 원급)<br><b>in + 장소·집단</b>(~ 안에서): Mt. Everest is the highest mountain in the world.<br><b>of + 복수명사</b>(~ 중에서): This color is the most popular (one) of the three.<br>※ 형용사 최상급 뒤의 의미가 반복되는 명사는 생략 가능</div>",
+   "qs": [
+    {
+     "s": "Mt. Everest is ____ mountain in the world.",
+     "o": [
+      "highest",
+      "the highest"
+     ],
+     "a": 1,
+     "w": "최상급 앞에는 <b>the</b>를 붙여 <b>the highest</b>로 써요."
+    },
+    {
+     "s": "This color is the most popular ____ the three.",
+     "o": [
+      "in",
+      "of"
+     ],
+     "a": 1,
+     "w": "뒤에 복수 대상(the three)이 오므로 ‘~ 중에서’라는 뜻의 <b>of</b>를 써요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 중간고사 뒤풀이",
+   "title": "불규칙 비교급과 최상급",
+   "html": "<div class=\"comic\"><div class=\"scene\">📝 시험 후 동아리실에서 이야기하는 핍, 모모, 곰 아저씨</div><div class=\"panel\"><div class=\"pic\">📊</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">My math score is <b class=\"v\">better</b> than last time, and science is the <b class=\"v\">best</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">My cold got <b class=\"r\">worse</b> today. It is the <b class=\"r\">worst</b> day ever.</span></div></div><div class=\"panel\"><div class=\"pic\">☕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">You need <b class=\"v\">more</b> sleep and <b class=\"r\">less</b> stress than before.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Right. I will spend the <b class=\"r\">least</b> time on my phone tonight.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! gooder, badder, littler라고 하지 않고 왜 모양이 완전히 바뀔까?</span></summary><div>자주 쓰이는 4가지 표현(<b>good/well, bad/ill, many/much, little</b>)은 -er/-est 규칙을 따르지 않는 <b>불규칙 변화</b>를 해요. 원급–비교급–최상급을 한 세트로 외워 두어야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>불규칙 비교급 · 최상급</b><br>• <b>good / well</b> → <b>better</b> → <b>best</b> (좋은 / 잘)<br>• <b>bad / ill</b> → <b>worse</b> → <b>worst</b> (나쁜 / 아픈)<br>• <b>many / much</b> → <b>more</b> → <b>most</b> (많은)<br>• <b>little</b> → <b>less</b> → <b>least</b> (적은)</div>",
+   "qs": [
+    {
+     "s": "The weather today is ____ than yesterday.",
+     "o": [
+      "badder",
+      "worse"
+     ],
+     "a": 1,
+     "w": "bad의 비교급은 불규칙 변화인 <b>worse</b>예요."
+    },
+    {
+     "s": "He drank ____ water than I did.",
+     "o": [
+      "less",
+      "littler"
+     ],
+     "a": 0,
+     "w": "little(적은)의 비교급은 불규칙 변화인 <b>less</b>예요."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(어제만큼 더운) ____",
+   "o": [
+    "as hot as yesterday",
+    "as hotter as yesterday"
+   ],
+   "a": 0,
+   "w": "원급 비교는 <b>as + 원급 + as</b>이므로 비교급 hotter가 아니라 <b>as hot as yesterday</b>가 맞아요.",
+   "id": "8-1-K1 as hot as",
+   "c": "asas"
+  },
+  {
+   "s": "(너보다 나이가 더 많은) ____",
+   "o": [
+    "old than you",
+    "older than you"
+   ],
+   "a": 1,
+   "w": "‘~보다 더 …한’은 <b>비교급 + than</b>으로 쓰므로 <b>older than you</b>가 맞아요.",
+   "id": "8-1-K2 older than",
+   "c": "comp"
+  },
+  {
+   "s": "(가장 쉬운 방법) ____",
+   "o": [
+    "the easier way",
+    "the easiest way"
+   ],
+   "a": 1,
+   "w": "‘가장 ~한’은 <b>the + 최상급</b>으로 쓰므로 <b>the easiest way</b>가 맞아요.",
+   "id": "8-1-K3 easiest",
+   "c": "super"
+  },
+  {
+   "s": "This watch is ____ expensive than that one.",
+   "o": [
+    "more",
+    "most"
+   ],
+   "a": 0,
+   "w": "뒤에 <b>than</b>이 있고 expensive는 긴 단어이므로 비교급 <b>more</b>가 맞아요.",
+   "id": "8-1-A1 more expensive",
+   "c": "more"
+  },
+  {
+   "s": "Sally is the ____ in our family.",
+   "o": [
+    "younger",
+    "youngest"
+   ],
+   "a": 1,
+   "w": "<b>the</b>와 범위 표현 <b>in our family</b>가 함께 쓰였으므로 최상급 <b>youngest</b>가 맞아요.",
+   "id": "8-1-A2 youngest",
+   "c": "super"
+  },
+  {
+   "s": "I can swim as ____ as Peter.",
+   "o": [
+    "well",
+    "better"
+   ],
+   "a": 0,
+   "w": "<b>as ~ as</b> 사이에는 원급을 쓰므로 better의 원급인 부사 <b>well</b>이 맞아요.",
+   "id": "8-1-A3 as well as",
+   "c": "asas"
+  },
+  {
+   "s": "Dogs can hear ____ better than humans.",
+   "o": [
+    "very",
+    "far"
+   ],
+   "a": 1,
+   "w": "비교급 <b>better</b>는 very로 강조할 수 없고 much, even, <b>far</b>, a lot 등으로 강조해요.",
+   "id": "8-1-A4 far better",
+   "c": "emph"
+  },
+  {
+   "s": "I'm ____ in science than English.",
+   "o": [
+    "interested",
+    "more interested"
+   ],
+   "a": 1,
+   "w": "뒤에 <b>than</b>이 있고 interested는 긴 단어이므로 비교급 <b>more interested</b>가 맞아요.",
+   "id": "8-1-A5 more interested",
+   "c": "more"
+  },
+  {
+   "s": "바르게 고친 문장을 고르세요. (원문: The white carpet is softer as the black one.)",
+   "o": [
+    "The white carpet is softer than the black one.",
+    "The white carpet is softer as the black one.",
+    "The white carpet is more softer than the black one.",
+    "The white carpet is soft than the black one."
+   ],
+   "a": 0,
+   "w": "비교급 softer 뒤에는 as가 아니라 <b>than</b>을 써야 하므로 <b>softer than</b>이 맞아요.",
+   "id": "8-1-B1 softer than",
+   "c": "comp"
+  },
+  {
+   "s": "바르게 고친 문장을 고르세요. (원문: Billy is the quieter student in my class.)",
+   "o": [
+    "Billy is the quieter student in my class.",
+    "Billy is the quietest student in my class.",
+    "Billy is most quietest student in my class.",
+    "Billy is quietest student of my class."
+   ],
+   "a": 1,
+   "w": "<b>the</b>와 범위 표현 <b>in my class</b>가 있으므로 최상급 <b>the quietest</b>로 고쳐야 해요.",
+   "id": "8-1-B2 the quietest",
+   "c": "super"
+  },
+  {
+   "s": "바르게 고친 문장을 고르세요. (원문: Today's situation is bad than yesterday's.)",
+   "o": [
+    "Today's situation is badder than yesterday's.",
+    "Today's situation is worst than yesterday's.",
+    "Today's situation is worse than yesterday's.",
+    "Today's situation is more bad than yesterday's."
+   ],
+   "a": 2,
+   "w": "bad의 비교급은 불규칙 변화인 <b>worse</b>이므로 <b>worse than</b>으로 고쳐야 해요.",
+   "id": "8-1-B3 worse than",
+   "c": "irreg"
+  },
+  {
+   "s": "바르게 고친 문장을 고르세요. (원문: Victoria is as more brave as her brother.)",
+   "o": [
+    "Victoria is as braver as her brother.",
+    "Victoria is as brave as her brother.",
+    "Victoria is as brave than her brother.",
+    "Victoria is more brave as her brother."
+   ],
+   "a": 1,
+   "w": "원급 비교 <b>as ~ as</b> 사이에는 원급만 쓰므로 more를 빼고 <b>as brave as</b>로 고쳐야 해요.",
+   "id": "8-1-B4 as brave as",
+   "c": "asas"
+  },
+  {
+   "s": "바르게 고친 문장을 고르세요. (원문: Julia can run very faster than I can.)",
+   "o": [
+    "Julia can run very faster than I can.",
+    "Julia can run more faster than I can.",
+    "Julia can run very fast than I can.",
+    "Julia can run much faster than I can."
+   ],
+   "a": 3,
+   "w": "비교급 faster 앞에는 very를 쓸 수 없으므로 <b>much faster</b>(even/far/a lot도 가능)로 고쳐야 해요.",
+   "id": "8-1-B5 much faster",
+   "c": "emph"
+  },
+  {
+   "s": "(Olivia는 그녀의 언니만큼 마르지 않았다.) Olivia is ____ her sister.",
+   "o": [
+    "not as thin as",
+    "as not thin as",
+    "not as thinner as",
+    "not thin as"
+   ],
+   "a": 0,
+   "w": "원급 비교의 부정은 <b>not as[so] + 원급 + as</b> 순서로 쓰므로 <b>not as thin as</b>가 맞아요.",
+   "id": "8-1-C1 not as thin as",
+   "c": "notas"
+  },
+  {
+   "s": "(태양은 달보다 훨씬 더 밝다.) The sun is ____ the moon.",
+   "o": [
+    "very brighter than",
+    "much brighter than",
+    "much bright than",
+    "more brighter than"
+   ],
+   "a": 1,
+   "w": "‘훨씬 더 ~한’은 <b>much + 비교급 + than</b>으로 쓰므로 <b>much brighter than</b>이 맞아요.",
+   "id": "8-1-C2 much brighter than",
+   "c": "emph"
+  },
+  {
+   "s": "(나는 너보다 더 적은 돈을 썼어.) I spent ____ you.",
+   "o": [
+    "littler money than",
+    "least money than",
+    "less money than",
+    "more little money than"
+   ],
+   "a": 2,
+   "w": "little(적은)의 비교급은 불규칙 변화인 <b>less</b>이므로 <b>less money than</b>이 맞아요.",
+   "id": "8-1-C3 less money than",
+   "c": "irreg"
+  },
+  {
+   "s": "(치즈케이크는 그 식당에서 가장 인기 있는 디저트이다.) Cheesecake is ____ in the restaurant.",
+   "o": [
+    "the popularest dessert",
+    "most popular dessert",
+    "the more popular dessert",
+    "the most popular dessert"
+   ],
+   "a": 3,
+   "w": "popular는 긴 단어이고 최상급 앞에는 <b>the</b>를 붙이므로 <b>the most popular dessert</b>가 맞아요.",
+   "id": "8-1-C4 the most popular dessert",
+   "c": "more"
+  },
+  {
+   "s": "(그는 그의 아빠만큼 키가 크다.) He is ____ his father.",
+   "o": [
+    "as tall as",
+    "as taller as",
+    "tall as"
+   ],
+   "a": 0,
+   "w": "‘~만큼 …한’은 <b>as + 원급 + as</b>로 쓰므로 <b>as tall as</b>가 맞아요.",
+   "id": "8-1-M1 as tall as",
+   "c": "asas"
+  },
+  {
+   "s": "(그는 그의 아빠보다 키가 더 크다.) He is ____ his father.",
+   "o": [
+    "tall than",
+    "taller than",
+    "more taller than"
+   ],
+   "a": 1,
+   "w": "‘~보다 더 …한’은 <b>비교급 + than</b>으로 쓰므로 <b>taller than</b>이 맞아요.",
+   "id": "8-1-M2 taller than",
+   "c": "comp"
+  },
+  {
+   "s": "(그는 가족 중에서 가장 키가 크다.) He is ____ in his family.",
+   "o": [
+    "most tall",
+    "the taller",
+    "the tallest"
+   ],
+   "a": 2,
+   "w": "‘가장 ~한’은 <b>the + 최상급</b>으로 쓰므로 <b>the tallest</b>가 맞아요.",
+   "id": "8-1-M3 the tallest",
+   "c": "super"
+  }
+ ],
+ "bank": [
+  {
+   "s": "This backpack is as ____ as that suitcase.",
+   "o": [
+    "heavy",
+    "heavier",
+    "heaviest"
+   ],
+   "a": 0,
+   "w": "<b>as ~ as</b> 사이에는 형용사 원급을 쓰므로 <b>heavy</b>가 맞아요.",
+   "id": "8-1-r01",
+   "c": "asas"
+  },
+  {
+   "s": "Jina speaks English as ____ as her sister.",
+   "o": [
+    "more clearly",
+    "clearly",
+    "most clearly"
+   ],
+   "a": 1,
+   "w": "<b>as ~ as</b> 사이에는 부사 원급을 쓰므로 <b>clearly</b>가 맞아요.",
+   "id": "8-1-r02",
+   "c": "asas"
+  },
+  {
+   "s": "My room is ____ my brother's room.",
+   "o": [
+    "as clean as",
+    "as cleaner as",
+    "clean as"
+   ],
+   "a": 0,
+   "w": "‘~만큼 …한’은 <b>as + 원급 + as</b>이므로 <b>as clean as</b>가 맞아요.",
+   "id": "8-1-r03",
+   "c": "asas"
+  },
+  {
+   "s": "Our team practiced as ____ as the other team.",
+   "o": [
+    "harder",
+    "hard",
+    "hardest"
+   ],
+   "a": 1,
+   "w": "<b>as ~ as</b> 사이에는 부사 원급 <b>hard</b>를 써야 해요.",
+   "id": "8-1-r04",
+   "c": "asas"
+  },
+  {
+   "s": "This smartphone is as ____ as a tablet.",
+   "o": [
+    "more useful",
+    "most useful",
+    "useful"
+   ],
+   "a": 2,
+   "w": "긴 형용사도 <b>as ~ as</b> 사이에는 원급 <b>useful</b>을 그대로 써요.",
+   "id": "8-1-r05",
+   "c": "asas"
+  },
+  {
+   "s": "Kevin can jump as ____ as his older brother.",
+   "o": [
+    "high",
+    "higher",
+    "highest"
+   ],
+   "a": 0,
+   "w": "<b>as ~ as</b> 사이에는 원급을 쓰므로 <b>high</b>가 맞아요.",
+   "id": "8-1-r06",
+   "c": "asas"
+  },
+  {
+   "s": "The train moves as ____ as a sports car.",
+   "o": [
+    "faster",
+    "fast",
+    "fastest"
+   ],
+   "a": 1,
+   "w": "<b>as ~ as</b> 사이에는 부사 원급 <b>fast</b>를 써야 해요.",
+   "id": "8-1-r07",
+   "c": "asas"
+  },
+  {
+   "s": "(이 문제는 저 문제만큼 어렵지 않다.) This question is ____ that one.",
+   "o": [
+    "not as difficult as",
+    "as not difficult as",
+    "not as more difficult as"
+   ],
+   "a": 0,
+   "w": "원급 비교 부정은 <b>not as + 원급 + as</b> 순서로 써요.",
+   "id": "8-1-r08",
+   "c": "notas"
+  },
+  {
+   "s": "(이번 주는 지난주만큼 춥지 않다.) This week is ____ last week.",
+   "o": [
+    "not so colder as",
+    "not so cold as",
+    "so not cold as"
+   ],
+   "a": 1,
+   "w": "부정문에서는 <b>not so + 원급 + as</b>를 쓸 수 있으므로 <b>not so cold as</b>가 맞아요.",
+   "id": "8-1-r09",
+   "c": "notas"
+  },
+  {
+   "s": "(그 카페는 도서관만큼 조용하지 않다.) The cafe is ____ the library.",
+   "o": [
+    "not quiet as",
+    "not as quieter as",
+    "not as quiet as"
+   ],
+   "a": 2,
+   "w": "원급 비교 부정은 <b>not as + 원급 + as</b>이므로 <b>not as quiet as</b>가 맞아요.",
+   "id": "8-1-r10",
+   "c": "notas"
+  },
+  {
+   "s": "(내 자전거는 네 것만큼 빠르지 않다.) My bike is ____ yours.",
+   "o": [
+    "not as fast as",
+    "not as faster as",
+    "as not fast as"
+   ],
+   "a": 0,
+   "w": "<b>not as + 원급 + as</b> 사이에 원급 fast를 써서 <b>not as fast as</b>가 맞아요.",
+   "id": "8-1-r11",
+   "c": "notas"
+  },
+  {
+   "s": "(이 재킷은 내 코트만큼 따뜻하지 않다.) This jacket is ____ my coat.",
+   "o": [
+    "not warmer as",
+    "not so warm as",
+    "not so warmest as"
+   ],
+   "a": 1,
+   "w": "부정문에서 ‘~만큼 …하지 않은’은 <b>not so + 원급 + as</b>이므로 <b>not so warm as</b>가 맞아요.",
+   "id": "8-1-r12",
+   "c": "notas"
+  },
+  {
+   "s": "(그는 예전만큼 일찍 일어나지 않는다.) He does ____ before.",
+   "o": [
+    "not wake up as earlier as",
+    "not wake up early as",
+    "not wake up as early as"
+   ],
+   "a": 2,
+   "w": "부정문에서도 <b>as + 원급 + as</b>를 쓰므로 <b>not wake up as early as</b>가 맞아요.",
+   "id": "8-1-r13",
+   "c": "notas"
+  },
+  {
+   "s": "This river is ____ than that lake.",
+   "o": [
+    "deep",
+    "deeper",
+    "deepest"
+   ],
+   "a": 1,
+   "w": "뒤에 <b>than</b>이 있으므로 비교급 <b>deeper</b>가 맞아요.",
+   "id": "8-1-r14",
+   "c": "comp"
+  },
+  {
+   "s": "My desk is wider ____ yours.",
+   "o": [
+    "as",
+    "than",
+    "of"
+   ],
+   "a": 1,
+   "w": "비교급 wider 뒤에서 ‘~보다’를 나타낼 때는 <b>than</b>을 써요.",
+   "id": "8-1-r15",
+   "c": "comp"
+  },
+  {
+   "s": "Summer nights are ____ than winter nights.",
+   "o": [
+    "shorter",
+    "short",
+    "shortest"
+   ],
+   "a": 0,
+   "w": "뒤에 <b>than</b>이 있으므로 비교급 <b>shorter</b>가 맞아요.",
+   "id": "8-1-r16",
+   "c": "comp"
+  },
+  {
+   "s": "The subway arrived ____ than the bus.",
+   "o": [
+    "early",
+    "earliest",
+    "earlier"
+   ],
+   "a": 2,
+   "w": "뒤에 <b>than</b>이 있으므로 early의 비교급 <b>earlier</b>가 맞아요.",
+   "id": "8-1-r17",
+   "c": "comp"
+  },
+  {
+   "s": "This box is ____ than the green one.",
+   "o": [
+    "heavy",
+    "heavier",
+    "more heavier"
+   ],
+   "a": 1,
+   "w": "heavy의 비교급은 y를 i로 고치고 -er을 붙여 <b>heavier</b>로 써요.",
+   "id": "8-1-r18",
+   "c": "comp"
+  },
+  {
+   "s": "Your handwriting is ____ than mine.",
+   "o": [
+    "neater",
+    "neat",
+    "neatest"
+   ],
+   "a": 0,
+   "w": "뒤에 <b>than</b>이 있으므로 비교급 <b>neater</b>가 맞아요.",
+   "id": "8-1-r19",
+   "c": "comp"
+  },
+  {
+   "s": "This winter is ____ than last winter.",
+   "o": [
+    "cold",
+    "more colder",
+    "colder"
+   ],
+   "a": 2,
+   "w": "cold의 비교급은 <b>colder</b>이며 more를 중복해서 붙이지 않아요.",
+   "id": "8-1-r20",
+   "c": "comp"
+  },
+  {
+   "s": "History is ____ interesting than math to me.",
+   "o": [
+    "more",
+    "most",
+    "much"
+   ],
+   "a": 0,
+   "w": "뒤에 <b>than</b>이 있고 interesting은 긴 단어이므로 비교급 <b>more</b>가 맞아요.",
+   "id": "8-1-r21",
+   "c": "more"
+  },
+  {
+   "s": "This sofa is ____ comfortable than that chair.",
+   "o": [
+    "most",
+    "more",
+    "very"
+   ],
+   "a": 1,
+   "w": "뒤에 <b>than</b>이 있으므로 긴 형용사 comfortable의 비교급은 <b>more</b> comfortable이에요.",
+   "id": "8-1-r22",
+   "c": "more"
+  },
+  {
+   "s": "She solved the puzzle ____ carefully than I did.",
+   "o": [
+    "more",
+    "most",
+    "very"
+   ],
+   "a": 0,
+   "w": "부사 carefully(-ly)의 비교급은 앞에 <b>more</b>를 붙여 <b>more</b> carefully로 써요.",
+   "id": "8-1-r23",
+   "c": "more"
+  },
+  {
+   "s": "This is the ____ exciting game of the year.",
+   "o": [
+    "more",
+    "most",
+    "much"
+   ],
+   "a": 1,
+   "w": "앞에 <b>the</b>가 있고 긴 형용사 exciting의 최상급이므로 <b>most</b>가 맞아요.",
+   "id": "8-1-r24",
+   "c": "more"
+  },
+  {
+   "s": "Health is ____ important than money.",
+   "o": [
+    "importantest",
+    "most important",
+    "more important"
+   ],
+   "a": 2,
+   "w": "뒤에 <b>than</b>이 있고 important는 긴 단어이므로 <b>more important</b>가 맞아요.",
+   "id": "8-1-r25",
+   "c": "more"
+  },
+  {
+   "s": "That museum is the ____ famous place in the city.",
+   "o": [
+    "more",
+    "much",
+    "most"
+   ],
+   "a": 2,
+   "w": "<b>the</b>와 범위 표현 <b>in the city</b>가 있으므로 최상급 <b>most</b>가 맞아요.",
+   "id": "8-1-r26",
+   "c": "more"
+  },
+  {
+   "s": "This movie is ____ funnier than the first one.",
+   "o": [
+    "very",
+    "much",
+    "so"
+   ],
+   "a": 1,
+   "w": "비교급 funnier는 very나 so로 강조할 수 없고 <b>much</b>로 강조해요.",
+   "id": "8-1-r27",
+   "c": "emph"
+  },
+  {
+   "s": "Your plan is ____ better than mine.",
+   "o": [
+    "even",
+    "very",
+    "too"
+   ],
+   "a": 0,
+   "w": "비교급 better를 ‘훨씬 더’라고 강조할 때는 <b>even</b>을 쓸 수 있어요(very/too 불가).",
+   "id": "8-1-r28",
+   "c": "emph"
+  },
+  {
+   "s": "The new library is ____ bigger than the old one.",
+   "o": [
+    "very",
+    "many",
+    "far"
+   ],
+   "a": 2,
+   "w": "비교급 bigger 앞에는 very나 many가 아니라 <b>far</b>로 강조해요.",
+   "id": "8-1-r29",
+   "c": "emph"
+  },
+  {
+   "s": "This backpack is ____ lighter than my old one.",
+   "o": [
+    "a lot",
+    "very",
+    "so"
+   ],
+   "a": 0,
+   "w": "비교급 lighter를 강조할 때는 <b>a lot</b>을 쓸 수 있어요(very/so 불가).",
+   "id": "8-1-r30",
+   "c": "emph"
+  },
+  {
+   "s": "This math problem is ____ difficult.",
+   "o": [
+    "much",
+    "very",
+    "far"
+   ],
+   "a": 1,
+   "w": "difficult는 비교급이 아니라 <b>원급</b>이므로 <b>very</b>로 강조해야 해요.",
+   "id": "8-1-r31",
+   "c": "emph"
+  },
+  {
+   "s": "The second exam was ____ more difficult than the first one.",
+   "o": [
+    "very",
+    "much",
+    "so"
+   ],
+   "a": 1,
+   "w": "비교급 <b>more difficult</b> 앞에는 very가 아니라 <b>much</b>로 강조해요.",
+   "id": "8-1-r32",
+   "c": "emph"
+  },
+  {
+   "s": "This is ____ building in our town.",
+   "o": [
+    "the tallest",
+    "tallest",
+    "the taller"
+   ],
+   "a": 0,
+   "w": "‘가장 ~한’은 <b>the + 최상급</b>으로 쓰므로 <b>the tallest</b>가 맞아요.",
+   "id": "8-1-r33",
+   "c": "super"
+  },
+  {
+   "s": "Mina is the fastest runner ____ our school.",
+   "o": [
+    "of",
+    "in",
+    "than"
+   ],
+   "a": 1,
+   "w": "뒤에 장소·집단(our school)이 올 때는 <b>in</b>을 써요.",
+   "id": "8-1-r34",
+   "c": "super"
+  },
+  {
+   "s": "This peach is the sweetest ____ the five.",
+   "o": [
+    "in",
+    "than",
+    "of"
+   ],
+   "a": 2,
+   "w": "뒤에 복수 대상(the five)이 올 때는 ‘~ 중에서’라는 뜻의 <b>of</b>를 써요.",
+   "id": "8-1-r35",
+   "c": "super"
+  },
+  {
+   "s": "January is ____ month of the year.",
+   "o": [
+    "the colder",
+    "coldest",
+    "the coldest"
+   ],
+   "a": 2,
+   "w": "최상급은 <b>the + 최상급</b> 형태이므로 <b>the coldest</b>가 맞아요.",
+   "id": "8-1-r36",
+   "c": "super"
+  },
+  {
+   "s": "Which river is ____ in Korea?",
+   "o": [
+    "the longest",
+    "the longer",
+    "the most long"
+   ],
+   "a": 0,
+   "w": "범위 표현 <b>in Korea</b>와 함께 ‘가장 긴’을 나타내므로 <b>the longest</b>가 맞아요.",
+   "id": "8-1-r37",
+   "c": "super"
+  },
+  {
+   "s": "He is the youngest ____ all the players on the team.",
+   "o": [
+    "in",
+    "of",
+    "than"
+   ],
+   "a": 1,
+   "w": "뒤에 복수명사(all the players)가 오므로 ‘~ 중에서’라는 뜻의 <b>of</b>가 맞아요.",
+   "id": "8-1-r38",
+   "c": "super"
+  },
+  {
+   "s": "My English is ____ now than last year.",
+   "o": [
+    "gooder",
+    "better",
+    "best"
+   ],
+   "a": 1,
+   "w": "good의 비교급은 불규칙 변화인 <b>better</b>예요.",
+   "id": "8-1-r39",
+   "c": "irreg"
+  },
+  {
+   "s": "This is the ____ pizza in our neighborhood.",
+   "o": [
+    "best",
+    "goodest",
+    "better"
+   ],
+   "a": 0,
+   "w": "<b>the</b>와 <b>in our neighborhood</b>가 있으므로 good의 최상급 <b>best</b>가 맞아요.",
+   "id": "8-1-r40",
+   "c": "irreg"
+  },
+  {
+   "s": "The traffic on Friday is ____ than on Monday.",
+   "o": [
+    "badder",
+    "worst",
+    "worse"
+   ],
+   "a": 2,
+   "w": "뒤에 <b>than</b>이 있으므로 bad의 비교급 <b>worse</b>가 맞아요.",
+   "id": "8-1-r41",
+   "c": "irreg"
+  },
+  {
+   "s": "That was the ____ movie of the three.",
+   "o": [
+    "worse",
+    "worst",
+    "baddest"
+   ],
+   "a": 1,
+   "w": "<b>the</b>와 <b>of the three</b>가 있으므로 bad의 최상급 <b>worst</b>가 맞아요.",
+   "id": "8-1-r42",
+   "c": "irreg"
+  },
+  {
+   "s": "She read ____ books than I did this month.",
+   "o": [
+    "more",
+    "most",
+    "manyer"
+   ],
+   "a": 0,
+   "w": "뒤에 <b>than</b>이 있으므로 many의 비교급 <b>more</b>가 맞아요.",
+   "id": "8-1-r43",
+   "c": "irreg"
+  },
+  {
+   "s": "This juice has the ____ sugar of all the drinks.",
+   "o": [
+    "less",
+    "littlest",
+    "least"
+   ],
+   "a": 2,
+   "w": "<b>the</b>와 <b>of all the drinks</b>가 있으므로 little의 최상급 <b>least</b>가 맞아요.",
+   "id": "8-1-r44",
+   "c": "irreg"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 원급: as + 원급 + as / not as[so] + 원급 + as · 비교급: -er / more + 원급 + than · 비교급 강조: much, even, far, a lot (very ❌) · 최상급: the + -est / most + 원급 + in(장소·집단) / of(복수명사) · 불규칙: good/well–better–best, bad/ill–worse–worst, many/much–more–most, little–less–least"
+}

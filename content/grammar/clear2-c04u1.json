@@ -1,0 +1,891 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 4 Unit 1",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 4 Unit 1: 동명사의 역할",
+ "concepts": {
+  "subj": "주어 역할: 문장 맨 앞 ~하는 것은",
+  "subjverb": "동명사 주어 = 단수 취급 (단수 동사 is/makes 등)",
+  "vobj": "동사의 목적어 역할: ~하는 것을 (enjoy·finish·like + -ing)",
+  "pobj": "전치사의 목적어 역할: 전치사(for·of·about 등) + -ing",
+  "comp": "보어 역할: be동사 뒤에서 ~하는 것(이다)",
+  "keepfeel": "동사 관용 구문: keep / feel like / can't help + -ing",
+  "busyworth": "시간·상태 구문: spend + 시간/돈 / be busy / be worth + -ing",
+  "toing": "전치사 to 구문: look forward to / be used to + -ing"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 동명사가 문장에서 <b>주어·목적어·보어</b> 중 어떤 역할인지, 또는 <b>전치사 뒤·동명사 관용 구문</b>인지 확인하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 동아리 쉬는 시간",
+   "title": "주어 역할 + 단수 취급",
+   "html": "<div class=\"comic\"><div class=\"scene\">📸 동아리 방에서 취미와 공부를 이야기하는 핍과 모모</div><div class=\"panel\"><div class=\"pic\">📷</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Taking pictures</b> <b class=\"r\">is</b> my favorite hobby.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice! <b class=\"v\">Editing videos</b> <b class=\"r\">is</b> fun, too.</span></div></div><div class=\"panel\"><div class=\"pic\">📚</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">How is your foreign language club going?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Learning foreign languages</b> <b class=\"r\">is</b> not easy, though.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Taking pictures, Learning foreign languages 뒤에 왜 are 가 아니라 is 가 왔을까?</span></summary><div><b>동명사(동사원형 + -ing)</b>는 문장에서 명사처럼 <b>주어(~하는 것은)</b> 역할을 해요. 뒤에 복수 명사(pictures, languages)가 따라와도 동명사 주어 전체를 <b>단수 취급</b>하므로 단수 동사 <b>is</b> 를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>동명사 = 동사원형 + -ing</b> (문장에서 명사처럼 주어·목적어·보어 역할)<br><b>주어 역할(~하는 것은)</b>: <b>Surfing</b> is fun. / <b>Learning foreign languages</b> is not easy.<br>동명사 주어는 항상 <b>단수 취급</b> → 단수 동사(<b>is / was / makes</b> 등)와 짝!</div>",
+   "qs": [
+    {
+     "s": "Playing board games ____ fun with friends.",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 0,
+     "w": "동명사 주어(Playing board games)는 단수 취급 → <b>is</b>."
+    },
+    {
+     "s": "[Reading webtoons] is my favorite way to relax. (대괄호 부분의 역할은?)",
+     "o": [
+      "주어",
+      "목적어",
+      "보어"
+     ],
+     "a": 0,
+     "w": "문장 맨 앞에서 '~하는 것은'을 나타내므로 <b>주어</b>예요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 시험 전날 카페",
+   "title": "동사·전치사의 목적어 역할",
+   "html": "<div class=\"comic\"><div class=\"scene\">☕ 시험 공부를 마치고 계획을 세우는 핍과 모모</div><div class=\"panel\"><div class=\"pic\">📖</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I just finished <b class=\"v\">studying</b> math. Now I enjoy <b class=\"v\">reading</b> mysteries!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Thank you <b class=\"r\">for inviting</b> me to study together.</span></div></div><div class=\"panel\"><div class=\"pic\">🎢</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Let's go to the amusement park after exams!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Sounds fun, but I'm afraid <b class=\"r\">of riding</b> roller coasters...</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! finish·enjoy 뒤와 전치사 for·of 뒤에는 어떤 형태가 왔을까?</span></summary><div>둘 다 <b>동명사(-ing)</b>가 와서 <b>목적어(~하는 것을)</b> 역할을 해요. 특히 <b>전치사(for, of, about, in 등) 뒤</b>에는 동사원형이나 to부정사가 아니라 반드시 <b>동명사</b>를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>동사의 목적어(~하는 것을)</b>: enjoy / finish / like + <b>-ing</b> (He enjoys <b>reading</b> mysteries.)<br><b>전치사의 목적어</b>: 전치사(for, of, about 등) + <b>-ing</b><br>Thank you <b>for inviting</b> me. / I'm afraid <b>of riding</b> roller coasters. (for invite ❌, about to take ❌)</div>",
+   "qs": [
+    {
+     "s": "My brother enjoys ____ soccer videos.",
+     "o": [
+      "watch",
+      "watching",
+      "to watch"
+     ],
+     "a": 1,
+     "w": "동사 enjoy 는 동명사를 목적어로 써요 → <b>watching</b>."
+    },
+    {
+     "s": "Thank you for ____ me with my science report.",
+     "o": [
+      "help",
+      "to help",
+      "helping"
+     ],
+     "a": 2,
+     "w": "전치사 for 뒤에는 동명사 → <b>helping</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 진로 상담 시간",
+   "title": "보어 역할 (~하는 것)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 곰 아저씨와 취미·직업을 이야기하는 시간</div><div class=\"panel\"><div class=\"pic\">🚲</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">What is your hobby, Pip?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">My hobby is <b class=\"v\">riding</b> my bike around the park.</span></div></div><div class=\"panel\"><div class=\"pic\">📐</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">What does your sister do?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Her job is <b class=\"v\">teaching</b> math at a middle school.</span></div></div><div class=\"panel\"><div class=\"pic\">🤔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Wait! 'My hobby is <b class=\"v\">riding</b>' and 'He is <b class=\"r\">riding</b>' look the same!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Different roles! Here, <b class=\"v\">riding</b> works like a noun and explains 'my hobby'.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! My hobby is riding my bike. 와 He is riding his bike. 는 -ing 의 뜻이 어떻게 다를까?</span></summary><div>주어가 <b>My hobby(취미)</b>일 때 <b>riding</b>은 '타는 것'으로 주어를 설명하는 <b>동명사(보어)</b>예요. 반면 주어가 <b>He(사람)</b>일 때 <b>is riding</b>은 '타고 있는 중이다'라는 <b>진행형(현재분사)</b>이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>보어 역할(~하는 것[이다])</b>: 주어 + be동사 + <b>동명사(-ing)</b> (주어 = ~하는 것)<br>My hobby is <b>riding</b> my bike. (내 취미는 자전거를 타는 것이다)<br>Her job is <b>teaching</b> math. (그녀의 직업은 수학을 가르치는 것이다)</div>",
+   "qs": [
+    {
+     "s": "His dream is ____ a webtoon artist.",
+     "o": [
+      "become",
+      "becoming",
+      "became"
+     ],
+     "a": 1,
+     "w": "be동사 뒤에서 주어(His dream)를 설명하는 보어 → 동명사 <b>becoming</b>."
+    },
+    {
+     "s": "My goal this year is [speaking English fluently]. (대괄호 부분의 뜻과 역할은?)",
+     "o": [
+      "영어를 유창하게 말하는 것 (보어)",
+      "영어를 유창하게 말하는 중인 (진행형)"
+     ],
+     "a": 0,
+     "w": "주어(My goal) = ~하는 것 → 동명사 <b>보어</b>예요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 수학여행 전날",
+   "title": "자주 쓰는 동명사 구문",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎒 수학여행 전날, 준비로 바쁜 핍과 모모</div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I'm <b class=\"v\">busy packing</b> my bag. I <b class=\"v\">spent</b> two hours <b class=\"v\">choosing</b> clothes!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Haha, I <b class=\"v\">feel like eating</b> snacks already.</span></div></div><div class=\"panel\"><div class=\"pic\">🏛️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The science museum is <b class=\"v\">worth visiting</b>. You'll <b class=\"v\">keep taking</b> photos!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">I'm really <b class=\"r\">looking forward to going</b> there!</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\">Wait, why '<b class=\"r\">to going</b>', not 'to go'?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Here, <b>to</b> is a preposition! Use <b class=\"r\">-ing</b> after <b>look forward to</b> and <b>be used to</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! look forward to going, be used to waking up 에서 to 뒤에 왜 동사원형이 아니라 -ing 가 올까?</span></summary><div>이 구문들의 <b>to</b> 는 to부정사의 to 가 아니라 <b>전치사 to</b> 이기 때문이에요. 전치사 뒤에는 명사나 <b>동명사(-ing)</b>가 와야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>동사·형용사 구문 + -ing</b><br>• <b>keep -ing</b> 계속 ~하다 · <b>feel like -ing</b> ~하고 싶다 · <b>can't help -ing</b> ~하지 않을 수 없다<br>• <b>be busy -ing</b> ~하느라 바쁘다 · <b>be worth -ing</b> ~할 가치가 있다 · <b>spend + 시간/돈 + -ing</b> ~하는 데 쓰다<br><b>전치사 to + -ing 주의!</b><br>• <b>look forward to -ing</b> ~하기를 고대하다 · <b>be used to -ing</b> ~하는 데 익숙하다</div>",
+   "qs": [
+    {
+     "s": "I'm looking forward to ____ my friends in Busan.",
+     "o": [
+      "meet",
+      "meeting",
+      "met"
+     ],
+     "a": 1,
+     "w": "look forward to 의 to 는 전치사 → <b>meeting</b>."
+    },
+    {
+     "s": "She spent three hours ____ for the history exam.",
+     "o": [
+      "study",
+      "to study",
+      "studying"
+     ],
+     "a": 2,
+     "w": "spend + 시간 + <b>-ing</b> → <b>studying</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "I finished [reading the book]. (대괄호 부분의 옳은 해석은?)",
+   "o": [
+    "그 책을 읽는 중에",
+    "그 책을 읽는 것을"
+   ],
+   "a": 1,
+   "w": "동사 finished 의 목적어 역할 동명사 → <b>그 책을 읽는 것을</b>.",
+   "id": "4-1-K1 reading",
+   "c": "vobj"
+  },
+  {
+   "s": "My hobby is [watching movies]. (대괄호 부분의 옳은 해석은?)",
+   "o": [
+    "영화를 보는 중인",
+    "영화를 보는 것"
+   ],
+   "a": 1,
+   "w": "be동사 뒤에서 주어(My hobby)를 설명하는 보어 역할 동명사 → <b>영화를 보는 것</b>.",
+   "id": "4-1-K2 watching",
+   "c": "comp"
+  },
+  {
+   "s": "She likes [playing computer games]. (동명사의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 1,
+   "w": "동사 likes 뒤에서 '~하는 것을'을 나타내므로 <b>목적어</b>예요.",
+   "id": "4-1-A1 playing",
+   "c": "vobj"
+  },
+  {
+   "s": "[Mastering a language] is difficult. (동명사의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 0,
+   "w": "문장 맨 앞에서 동사 is 의 주체('~하는 것은')이므로 <b>주어</b>예요.",
+   "id": "4-1-A2 Mastering",
+   "c": "subj"
+  },
+  {
+   "s": "My little sister is afraid of [sleeping alone]. (동명사의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 1,
+   "w": "전치사 of 뒤에서 쓰인 전치사의 <b>목적어</b>예요.",
+   "id": "4-1-A3 sleeping",
+   "c": "pobj"
+  },
+  {
+   "s": "Her job is [counseling students at school]. (동명사의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 2,
+   "w": "be동사 뒤에서 주어(Her job)의 내용을 보충 설명하므로 <b>보어</b>예요.",
+   "id": "4-1-A4 counseling",
+   "c": "comp"
+  },
+  {
+   "s": "[Drinking too much soda] is bad for your teeth. (동명사의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 0,
+   "w": "동사 is 앞에서 '~하는 것은'을 나타내므로 <b>주어</b>예요.",
+   "id": "4-1-A5 Drinking",
+   "c": "subj"
+  },
+  {
+   "s": "어법상 틀린 부분을 바르게 고친 문장은? 「Thank you for invite me to your party.」",
+   "o": [
+    "Thank you for inviting me to your party.",
+    "Thank you for to invite me to your party.",
+    "Thank you for invited me to your party.",
+    "Thank you of inviting me to your party."
+   ],
+   "a": 0,
+   "w": "전치사 for 뒤에는 동명사가 와야 해요 → <b>for inviting</b>.",
+   "id": "4-1-B1 for inviting",
+   "c": "pobj"
+  },
+  {
+   "s": "어법상 틀린 부분을 바르게 고친 문장은? 「Riding roller coasters are really exciting.」",
+   "o": [
+    "Ride roller coasters is really exciting.",
+    "Riding roller coasters is really exciting.",
+    "Riding roller coasters are really excited.",
+    "To riding roller coasters is really exciting."
+   ],
+   "a": 1,
+   "w": "동명사 주어(Riding roller coasters)는 단수 취급 → <b>is</b>.",
+   "id": "4-1-B2 Riding is",
+   "c": "subjverb"
+  },
+  {
+   "s": "어법상 틀린 부분을 바르게 고친 문장은? 「I'm worried about to take the math test.」",
+   "o": [
+    "I'm worried about take the math test.",
+    "I'm worried about took the math test.",
+    "I'm worried about taking the math test.",
+    "I'm worried to taking the math test."
+   ],
+   "a": 2,
+   "w": "전치사 about 뒤에는 to부정사가 아니라 동명사 → <b>about taking</b>.",
+   "id": "4-1-B3 about taking",
+   "c": "pobj"
+  },
+  {
+   "s": "어법상 틀린 부분을 바르게 고친 문장은? 「I'm looking forward to hear from you soon.」",
+   "o": [
+    "I'm looking forward hearing from you soon.",
+    "I'm looking forward to heard from you soon.",
+    "I'm look forward to hearing from you soon.",
+    "I'm looking forward to hearing from you soon."
+   ],
+   "a": 3,
+   "w": "look forward to 의 to 는 전치사이므로 동명사 → <b>to hearing</b>.",
+   "id": "4-1-B4 look forward to",
+   "c": "toing"
+  },
+  {
+   "s": "(그는 컴퓨터를 고치는 데 두 시간을 보냈다.) He ____ his computer.",
+   "o": [
+    "spent two hours fixing",
+    "spent two hours to fix",
+    "spend two hours fixing",
+    "spent two hours fix"
+   ],
+   "a": 0,
+   "w": "과거 시제 + spend + 시간 + -ing → <b>spent two hours fixing</b>.",
+   "id": "4-1-C1 spend fixing",
+   "c": "busyworth"
+  },
+  {
+   "s": "(나는 새로운 사람들을 만나는 데 익숙하다.) I ____ new people.",
+   "o": [
+    "am used to meet",
+    "am used to meeting",
+    "used to meeting",
+    "am used meeting"
+   ],
+   "a": 1,
+   "w": "be used to -ing(~하는 데 익숙하다) → <b>am used to meeting</b>.",
+   "id": "4-1-C2 be used to",
+   "c": "toing"
+  },
+  {
+   "s": "(이 책은 여러 번 읽을 가치가 있다.) This book ____ several times.",
+   "o": [
+    "is worth read",
+    "is worth to read",
+    "is worth reading",
+    "worth reading"
+   ],
+   "a": 2,
+   "w": "be worth -ing(~할 가치가 있다) → <b>is worth reading</b>.",
+   "id": "4-1-C3 be worth",
+   "c": "busyworth"
+  },
+  {
+   "s": "(누군가가 계속해서 문을 두드렸다.) Someone ____ at the door.",
+   "o": [
+    "kept knocking",
+    "kept to knock",
+    "keeps knocking",
+    "kept knock"
+   ],
+   "a": 0,
+   "w": "과거 시제 + keep -ing(계속 ~하다) → <b>kept knocking</b>.",
+   "id": "4-1-C4 keep knocking",
+   "c": "keepfeel"
+  },
+  {
+   "s": "Making sandwiches ____ easy.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "동명사 주어(Making sandwiches)는 단수 취급 → <b>is</b>.",
+   "id": "4-1-M1 Making is",
+   "c": "subjverb"
+  },
+  {
+   "s": "She enjoys ____ horror movies.",
+   "o": [
+    "watching",
+    "to watch"
+   ],
+   "a": 0,
+   "w": "동사 enjoy 는 동명사를 목적어로 써요 → <b>watching</b>.",
+   "id": "4-1-M2 enjoys watching",
+   "c": "vobj"
+  },
+  {
+   "s": "My hobby is ____ my drone.",
+   "o": [
+    "fly",
+    "flying"
+   ],
+   "a": 1,
+   "w": "be동사 뒤에서 주어(My hobby)를 설명하는 보어 → <b>flying</b>.",
+   "id": "4-1-M3 hobby is flying",
+   "c": "comp"
+  },
+  {
+   "s": "I don't feel like ____ out.",
+   "o": [
+    "going",
+    "to go"
+   ],
+   "a": 0,
+   "w": "feel like -ing(~하고 싶다) → <b>going</b>.",
+   "id": "4-1-M4 feel like",
+   "c": "keepfeel"
+  },
+  {
+   "s": "I can't help ____ in love with her.",
+   "o": [
+    "fall",
+    "falling"
+   ],
+   "a": 1,
+   "w": "can't help -ing(~하지 않을 수 없다) → <b>falling</b>.",
+   "id": "4-1-M5 can't help",
+   "c": "keepfeel"
+  }
+ ],
+ "bank": [
+  {
+   "s": "____ early is good for your health.",
+   "o": [
+    "Wake up",
+    "Waking up",
+    "Woke up"
+   ],
+   "a": 1,
+   "w": "문장 맨 앞에서 주어(~하는 것은) 역할 → 동명사 <b>Waking up</b>.",
+   "id": "4-1-r01",
+   "c": "subj"
+  },
+  {
+   "s": "____ a diary in English helps your writing.",
+   "o": [
+    "Keeping",
+    "Keep",
+    "Kept"
+   ],
+   "a": 0,
+   "w": "주어 자리에는 동사원형이 아니라 동명사 <b>Keeping</b>.",
+   "id": "4-1-r02",
+   "c": "subj"
+  },
+  {
+   "s": "____ enough water every day is important.",
+   "o": [
+    "Drink",
+    "Drank",
+    "Drinking"
+   ],
+   "a": 2,
+   "w": "문장의 주어(~하는 것은) → 동명사 <b>Drinking</b>.",
+   "id": "4-1-r03",
+   "c": "subj"
+  },
+  {
+   "s": "[Listening to music] helps me focus. (대괄호 부분의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 0,
+   "w": "동사 helps 앞에서 '~하는 것은'을 나타내므로 <b>주어</b>예요.",
+   "id": "4-1-r04",
+   "c": "subj"
+  },
+  {
+   "s": "[Solving math puzzles] is fun for him. (대괄호 부분의 역할은?)",
+   "o": [
+    "목적어",
+    "주어",
+    "보어"
+   ],
+   "a": 1,
+   "w": "동사 is 앞에서 '~하는 것은'을 나타내므로 <b>주어</b>예요.",
+   "id": "4-1-r05",
+   "c": "subj"
+  },
+  {
+   "s": "Collecting old coins ____ his hobby.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "동명사 주어(Collecting old coins)는 단수 취급 → <b>is</b>.",
+   "id": "4-1-r06",
+   "c": "subjverb"
+  },
+  {
+   "s": "Playing video games for hours ____ your eyes tired.",
+   "o": [
+    "make",
+    "makes"
+   ],
+   "a": 1,
+   "w": "동명사 주어(Playing video games...)는 3인칭 단수 → <b>makes</b>.",
+   "id": "4-1-r07",
+   "c": "subjverb"
+  },
+  {
+   "s": "Memorizing English words ____ time.",
+   "o": [
+    "takes",
+    "take"
+   ],
+   "a": 0,
+   "w": "동명사 주어(Memorizing English words)는 단수 취급 → <b>takes</b>.",
+   "id": "4-1-r08",
+   "c": "subjverb"
+  },
+  {
+   "s": "Walking dogs in the morning ____ a great way to exercise.",
+   "o": [
+    "are",
+    "is"
+   ],
+   "a": 1,
+   "w": "뒤에 복수 명사 dogs가 있어도 동명사 주어 전체는 단수 → <b>is</b>.",
+   "id": "4-1-r09",
+   "c": "subjverb"
+  },
+  {
+   "s": "Writing short stories ____ me happy.",
+   "o": [
+    "makes",
+    "make"
+   ],
+   "a": 0,
+   "w": "동명사 주어(Writing short stories)는 단수 취급 → <b>makes</b>.",
+   "id": "4-1-r10",
+   "c": "subjverb"
+  },
+  {
+   "s": "Minji enjoys ____ comics after school.",
+   "o": [
+    "to read",
+    "reading",
+    "read"
+   ],
+   "a": 1,
+   "w": "동사 enjoy 는 동명사를 목적어로 써요 → <b>reading</b>.",
+   "id": "4-1-r11",
+   "c": "vobj"
+  },
+  {
+   "s": "Did you finish ____ your science project?",
+   "o": [
+    "doing",
+    "to do",
+    "do"
+   ],
+   "a": 0,
+   "w": "동사 finish 는 동명사를 목적어로 써요 → <b>doing</b>.",
+   "id": "4-1-r12",
+   "c": "vobj"
+  },
+  {
+   "s": "I don't like ____ for the bus in the rain.",
+   "o": [
+    "wait",
+    "waited",
+    "waiting"
+   ],
+   "a": 2,
+   "w": "동사 like 의 목적어 자리 → 동명사 <b>waiting</b>.",
+   "id": "4-1-r13",
+   "c": "vobj"
+  },
+  {
+   "s": "He enjoys ____ photos of the night sky.",
+   "o": [
+    "taking",
+    "to take",
+    "take"
+   ],
+   "a": 0,
+   "w": "동사 enjoy 뒤에는 동명사 → <b>taking</b>.",
+   "id": "4-1-r14",
+   "c": "vobj"
+  },
+  {
+   "s": "She finished ____ the email ten minutes ago.",
+   "o": [
+    "write",
+    "to write",
+    "writing"
+   ],
+   "a": 2,
+   "w": "동사 finish 뒤에는 동명사 → <b>writing</b>.",
+   "id": "4-1-r15",
+   "c": "vobj"
+  },
+  {
+   "s": "They enjoy [playing basketball] on weekends. (대괄호 부분의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 1,
+   "w": "동사 enjoy 뒤에서 '~하는 것을'을 나타내므로 <b>목적어</b>예요.",
+   "id": "4-1-r16",
+   "c": "vobj"
+  },
+  {
+   "s": "Thanks for ____ me your umbrella.",
+   "o": [
+    "lending",
+    "lend",
+    "to lend"
+   ],
+   "a": 0,
+   "w": "전치사 for 뒤에는 동명사 → <b>lending</b>.",
+   "id": "4-1-r17",
+   "c": "pobj"
+  },
+  {
+   "s": "He is afraid of ____ in front of the class.",
+   "o": [
+    "speak",
+    "speaking",
+    "to speak"
+   ],
+   "a": 1,
+   "w": "전치사 of 뒤에는 동명사 → <b>speaking</b>.",
+   "id": "4-1-r18",
+   "c": "pobj"
+  },
+  {
+   "s": "We talked about ____ a study group.",
+   "o": [
+    "start",
+    "to start",
+    "starting"
+   ],
+   "a": 2,
+   "w": "전치사 about 뒤에는 동명사 → <b>starting</b>.",
+   "id": "4-1-r19",
+   "c": "pobj"
+  },
+  {
+   "s": "Jina is good at ____ cartoons.",
+   "o": [
+    "drawing",
+    "draw",
+    "to draw"
+   ],
+   "a": 0,
+   "w": "전치사 at 뒤에는 동명사 → <b>drawing</b>.",
+   "id": "4-1-r20",
+   "c": "pobj"
+  },
+  {
+   "s": "He left the room without ____ goodbye.",
+   "o": [
+    "say",
+    "saying",
+    "to say"
+   ],
+   "a": 1,
+   "w": "전치사 without 뒤에는 동명사 → <b>saying</b>.",
+   "id": "4-1-r21",
+   "c": "pobj"
+  },
+  {
+   "s": "She is interested in [baking bread]. (대괄호 부분의 역할은?)",
+   "o": [
+    "주어",
+    "보어",
+    "목적어"
+   ],
+   "a": 2,
+   "w": "전치사 in 뒤에서 쓰인 전치사의 <b>목적어</b>예요.",
+   "id": "4-1-r22",
+   "c": "pobj"
+  },
+  {
+   "s": "My dream is ____ around the world.",
+   "o": [
+    "travel",
+    "traveling",
+    "traveled"
+   ],
+   "a": 1,
+   "w": "주어(My dream)를 설명하는 보어 자리 → 동명사 <b>traveling</b>.",
+   "id": "4-1-r23",
+   "c": "comp"
+  },
+  {
+   "s": "His job is ____ sick animals.",
+   "o": [
+    "helping",
+    "help",
+    "helped"
+   ],
+   "a": 0,
+   "w": "be동사 뒤에서 주어(His job)를 설명하는 보어 → <b>helping</b>.",
+   "id": "4-1-r24",
+   "c": "comp"
+  },
+  {
+   "s": "Her favorite activity is ____ cookies.",
+   "o": [
+    "bake",
+    "baked",
+    "baking"
+   ],
+   "a": 2,
+   "w": "주어(Her favorite activity) = 쿠키 굽는 것 → 보어 <b>baking</b>.",
+   "id": "4-1-r25",
+   "c": "comp"
+  },
+  {
+   "s": "My plan is [saving money] for a new bike. (대괄호 부분의 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 2,
+   "w": "be동사 뒤에서 주어(My plan)의 내용을 설명하므로 <b>보어</b>예요.",
+   "id": "4-1-r26",
+   "c": "comp"
+  },
+  {
+   "s": "His hobby is [growing plants]. (대괄호 부분의 옳은 해석은?)",
+   "o": [
+    "식물을 기르는 중인",
+    "식물을 기르는 것"
+   ],
+   "a": 1,
+   "w": "주어가 His hobby 이므로 진행형이 아니라 동명사 보어 <b>식물을 기르는 것</b>이에요.",
+   "id": "4-1-r27",
+   "c": "comp"
+  },
+  {
+   "s": "It kept ____ all afternoon.",
+   "o": [
+    "raining",
+    "to rain",
+    "rain"
+   ],
+   "a": 0,
+   "w": "<b>keep -ing</b>(계속 ~하다) → <b>raining</b>.",
+   "id": "4-1-r28",
+   "c": "keepfeel"
+  },
+  {
+   "s": "Don't give up—keep ____ until you succeed.",
+   "o": [
+    "try",
+    "trying",
+    "to try"
+   ],
+   "a": 1,
+   "w": "<b>keep -ing</b>(계속 ~하다) → <b>trying</b>.",
+   "id": "4-1-r29",
+   "c": "keepfeel"
+  },
+  {
+   "s": "I feel like ____ cold noodles today.",
+   "o": [
+    "eat",
+    "to eat",
+    "eating"
+   ],
+   "a": 2,
+   "w": "<b>feel like -ing</b>(~하고 싶다) → <b>eating</b>.",
+   "id": "4-1-r30",
+   "c": "keepfeel"
+  },
+  {
+   "s": "She didn't feel like ____ to anyone.",
+   "o": [
+    "talking",
+    "to talk",
+    "talk"
+   ],
+   "a": 0,
+   "w": "<b>feel like -ing</b>(~하고 싶다) → <b>talking</b>.",
+   "id": "4-1-r31",
+   "c": "keepfeel"
+  },
+  {
+   "s": "I couldn't help ____ at his funny joke.",
+   "o": [
+    "laugh",
+    "laughing",
+    "to laugh"
+   ],
+   "a": 1,
+   "w": "<b>can't help -ing</b>(~하지 않을 수 없다) → <b>laughing</b>.",
+   "id": "4-1-r32",
+   "c": "keepfeel"
+  },
+  {
+   "s": "She can't help ____ about the final exam.",
+   "o": [
+    "worry",
+    "to worry",
+    "worrying"
+   ],
+   "a": 2,
+   "w": "<b>can't help -ing</b>(~하지 않을 수 없다) → <b>worrying</b>.",
+   "id": "4-1-r33",
+   "c": "keepfeel"
+  },
+  {
+   "s": "Mom is busy ____ dinner in the kitchen.",
+   "o": [
+    "cooking",
+    "to cook",
+    "cook"
+   ],
+   "a": 0,
+   "w": "<b>be busy -ing</b>(~하느라 바쁘다) → <b>cooking</b>.",
+   "id": "4-1-r34",
+   "c": "busyworth"
+  },
+  {
+   "s": "The students were busy ____ for the festival.",
+   "o": [
+    "prepare",
+    "preparing",
+    "to prepare"
+   ],
+   "a": 1,
+   "w": "<b>be busy -ing</b>(~하느라 바쁘다) → <b>preparing</b>.",
+   "id": "4-1-r35",
+   "c": "busyworth"
+  },
+  {
+   "s": "That documentary is worth ____.",
+   "o": [
+    "watch",
+    "to watch",
+    "watching"
+   ],
+   "a": 2,
+   "w": "<b>be worth -ing</b>(~할 가치가 있다) → <b>watching</b>.",
+   "id": "4-1-r36",
+   "c": "busyworth"
+  },
+  {
+   "s": "This local dish is worth ____.",
+   "o": [
+    "trying",
+    "to try",
+    "try"
+   ],
+   "a": 0,
+   "w": "<b>be worth -ing</b>(~할 가치가 있다) → <b>trying</b>.",
+   "id": "4-1-r37",
+   "c": "busyworth"
+  },
+  {
+   "s": "I spent an hour ____ my room.",
+   "o": [
+    "clean",
+    "cleaning",
+    "to clean"
+   ],
+   "a": 1,
+   "w": "<b>spend + 시간 + -ing</b>(~하는 데 시간을 쓰다) → <b>cleaning</b>.",
+   "id": "4-1-r38",
+   "c": "busyworth"
+  },
+  {
+   "s": "He spent a lot of money ____ concert tickets.",
+   "o": [
+    "buy",
+    "bought",
+    "buying"
+   ],
+   "a": 2,
+   "w": "<b>spend + 돈 + -ing</b>(~하는 데 돈을 쓰다) → <b>buying</b>.",
+   "id": "4-1-r39",
+   "c": "busyworth"
+  },
+  {
+   "s": "We are looking forward to ____ Jeju Island.",
+   "o": [
+    "visiting",
+    "visit",
+    "visited"
+   ],
+   "a": 0,
+   "w": "<b>look forward to -ing</b>의 to 는 전치사 → <b>visiting</b>.",
+   "id": "4-1-r40",
+   "c": "toing"
+  },
+  {
+   "s": "She looks forward to ____ her pen pal in person.",
+   "o": [
+    "meet",
+    "meeting",
+    "met"
+   ],
+   "a": 1,
+   "w": "<b>look forward to -ing</b>(~하기를 고대하다) → <b>meeting</b>.",
+   "id": "4-1-r41",
+   "c": "toing"
+  },
+  {
+   "s": "I'm looking forward to ____ the school soccer club.",
+   "o": [
+    "join",
+    "joined",
+    "joining"
+   ],
+   "a": 2,
+   "w": "<b>look forward to -ing</b>의 to 는 전치사 → <b>joining</b>.",
+   "id": "4-1-r42",
+   "c": "toing"
+  },
+  {
+   "s": "He is used to ____ up at 6 a.m.",
+   "o": [
+    "getting",
+    "get",
+    "got"
+   ],
+   "a": 0,
+   "w": "<b>be used to -ing</b>(~하는 데 익숙하다) → <b>getting</b>.",
+   "id": "4-1-r43",
+   "c": "toing"
+  },
+  {
+   "s": "The students are used to ____ spicy food.",
+   "o": [
+    "eat",
+    "eating",
+    "ate"
+   ],
+   "a": 1,
+   "w": "<b>be used to -ing</b>의 to 는 전치사 → <b>eating</b>.",
+   "id": "4-1-r44",
+   "c": "toing"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 동명사(V-ing): 주어(단수 취급) / 동사·전치사의 목적어 / 보어(~하는 것) · keep / feel like / can't help / be busy / be worth / spend+시간·돈 + -ing · 전치사 to 주의: look forward to -ing / be used to -ing"
+}

@@ -1,0 +1,874 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 11 Unit 4",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 11 Unit 4: 관계부사",
+ "concepts": {
+  "when": "시간 관계부사 when (선행사: the day·the year·the time 등)",
+  "where": "장소 관계부사 where (선행사: the place·the city·the house 등)",
+  "why": "이유 관계부사 why (선행사: the reason)",
+  "how": "방법 관계부사 how (the way 없이 단독으로 사용)",
+  "wayhow": "the way와 how는 함께 쓰지 않음 (둘 중 하나만 사용)",
+  "vspro": "관계대명사(주어·목적어 자리) vs. 관계부사(부사구 자리)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>선행사(시간·장소·이유·방법)</b>를 확인하고, <b>the way와 how를 함께 쓰지 않았는지</b>, <b>뒤 문장에 주어·목적어가 비어 있는지</b> 따져 보세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 수학여행 사진",
+   "title": "관계부사 when · where",
+   "html": "<div class=\"comic\"><div class=\"scene\">📸 핍과 모모가 수학여행 사진을 보며 이야기해요</div><div class=\"panel\"><div class=\"pic\">🌊</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I will never forget the summer <b class=\"v\">when</b> we went to Jeju-do.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Me too! Remember the day <b class=\"v\">when</b> it rained all afternoon?</span></div></div><div class=\"panel\"><div class=\"pic\">☕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Look! This is the cafe <b class=\"r\">where</b> we had lunch.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Oh, and that is the town <b class=\"r\">where</b> my cousin lives!</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\">So \"My cousin lives in the town\" becomes \"the town <b class=\"r\">where</b> my cousin lives\"!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! the summer·the day 뒤엔 when, the cafe·the town 뒤엔 where를 썼어요. 어떤 기준일까?</span></summary><div>앞에 오는 명사(선행사)가 <b>시간</b>이면 <b>when</b>, <b>장소</b>면 <b>where</b>를 써요. 관계부사는 「접속사 + 부사(구)」 역할을 하므로 뒤 문장의 in the town 같은 부사구를 대신하면서 선행사를 수식해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>관계부사</b> = 「접속사 + 부사」 역할, 앞의 명사(선행사)를 수식<br>This is the city. + She was born in the city. → This is the city <b>where</b> she was born.<br><b>when</b> (시간): 선행사 the time, the day, the year, the summer 등<br><b>where</b> (장소): 선행사 the place, the city, the house, the school 등</div>",
+   "qs": [
+    {
+     "s": "I remember the day ____ we first met.",
+     "o": [
+      "when",
+      "where"
+     ],
+     "a": 0,
+     "w": "선행사 the day(시간) → <b>when</b>."
+    },
+    {
+     "s": "This is the park ____ we played badminton.",
+     "o": [
+      "when",
+      "where"
+     ],
+     "a": 1,
+     "w": "선행사 the park(장소) → <b>where</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 동아리 연습 지각",
+   "title": "이유 관계부사 why",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎸 방과 후 밴드 동아리 연습실에 모모가 늦었어요</div><div class=\"panel\"><div class=\"pic\">⏰</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Momo, you are late! Tell us the reason <b class=\"v\">why</b> you missed the bus.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\">I didn't know the reason <b class=\"v\">why</b> the bus stopped early.</span></div></div><div class=\"panel\"><div class=\"pic\">🚌</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Was there heavy traffic on the main road?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes! That's the reason <b class=\"v\">why</b> I walked all the way here.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! the reason 뒤에 어떤 관계부사가 왔고, 뒤 문장의 어순은 어떻게 될까?</span></summary><div>이유를 나타내는 선행사 <b>the reason</b> 뒤에는 관계부사 <b>why</b>를 써요. 의문문처럼 동사가 먼저 나오지 않고, 항상 <b>the reason why + 주어 + 동사</b> 어순으로 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>why</b> (이유): 선행사 <b>the reason</b> 뒤에 쓰임<br>어순: <b>the reason why + 주어 + 동사</b> (~하는 이유)<br>예) She told me the reason <b>why</b> she was angry.</div>",
+   "qs": [
+    {
+     "s": "Do you know the reason ____ he was absent today?",
+     "o": [
+      "why",
+      "where"
+     ],
+     "a": 0,
+     "w": "선행사 the reason(이유) → <b>why</b>."
+    },
+    {
+     "s": "(그녀는 나에게 그가 늦은 이유를 말해 주었다.) She told me ____.",
+     "o": [
+      "the reason why he was late",
+      "the reason where he was late",
+      "the reason why was he late"
+     ],
+     "a": 0,
+     "w": "이유 선행사 <b>the reason why + 주어 + 동사</b> 어순 → <b>the reason why he was late</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 시험 공부 비법",
+   "title": "방법 관계부사 how와 the way",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 중간고사 전날, 핍이 모모에게 공부법을 물어요</div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Momo, you did great! Tell me <b class=\"v\">how</b> you study for tests.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Sure! I'll show you <b class=\"v\">the way</b> I organize my notes.</span></div></div><div class=\"panel\"><div class=\"pic\">🚫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Can I say \"Tell me <b class=\"r\">the way how</b> you study\"?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-surprised.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No! Never put <b class=\"r\">the way</b> and <b class=\"r\">how</b> together!</span></div></div><div class=\"panel\"><div class=\"pic\">👌</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Use only one: \"<b class=\"v\">how</b> you study\" or \"<b class=\"v\">the way</b> you study.\"</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! when·where·why는 선행사와 나란히 쓰는데, how만 다른 규칙은 무엇일까?</span></summary><div>방법을 나타내는 선행사 <b>the way</b>와 관계부사 <b>how</b>는 <b>절대 함께 쓸 수 없어요</b>. 둘 중 <b>하나만</b> 골라 써야 어법상 맞는 문장이에요!</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>how</b> (방법): 선행사 <b>the way</b>와 <b>함께 쓰지 않음</b><br>I'll tell you <b>how</b> I study Chinese. (○)<br>I'll tell you <b>the way</b> I study Chinese. (○)<br>I'll tell you <s>the way how</s> I study Chinese. (×)</div>",
+   "qs": [
+    {
+     "s": "I like ____ he solves math problems.",
+     "o": [
+      "how",
+      "the way how"
+     ],
+     "a": 0,
+     "w": "the way와 how는 함께 쓸 수 없으므로 <b>how</b>만 씁니다."
+    },
+    {
+     "s": "(너에게 내가 기타를 치는 방법을 보여 줄게.) 어법상 올바른 문장은?",
+     "o": [
+      "I'll show you the way how I play the guitar.",
+      "I'll show you the way I play the guitar.",
+      "I'll show you how the way I play the guitar."
+     ],
+     "a": 1,
+     "w": "the way와 how 중 하나만 써야 합니다 → <b>I'll show you the way I play the guitar.</b>"
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 파리 여행 버킷리스트",
+   "title": "관계대명사 vs. 관계부사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🗼 도서관에서 여행 책을 보며 핍과 모모가 비교해요</div><div class=\"panel\"><div class=\"pic\">🗺️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I like the city <b class=\"v\">which</b> has the Eiffel Tower!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And Paris is the city <b class=\"r\">where</b> my aunt lives.</span></div></div><div class=\"panel\"><div class=\"pic\">🤔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Both follow \"the city\"! Why <b class=\"v\">which</b> in one and <b class=\"r\">where</b> in the other?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">\"___ has the Eiffel Tower\" misses a subject (<b class=\"v\">which</b>), while \"my aunt lives\" only misses a place adverb (<b class=\"r\">where</b>).</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 선행사가 똑같이 the city인데, 언제 which를 쓰고 언제 where를 쓸까?</span></summary><div>선행사만 보지 말고 <b>관계사 뒤 문장</b>을 확인하세요! 뒤 문장에 <b>주어·목적어(명사)</b>가 빠져 있으면 <b>관계대명사(which)</b>, 뒤 문장이 완전하고 <b>부사구(in the city)</b> 자리면 <b>관계부사(where)</b>를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>관계대명사 vs. 관계부사</b> — 관계사절 안의 역할로 구분!<br>• <b>관계대명사 (which/that)</b>: 뒤 문장에 <b>주어 또는 목적어(명사)</b>가 비어 있음<br>&nbsp;&nbsp;I like the city <b>which</b> [has the Eiffel Tower]. (주어 없음)<br>• <b>관계부사 (where/when 등)</b>: 뒤 문장이 <b>완전</b>하고 관계사가 <b>부사구</b> 역할<br>&nbsp;&nbsp;I like the city <b>where</b> [I live]. (I live <i>in the city</i>)</div>",
+   "qs": [
+    {
+     "s": "This is the cafe ____ sells great cookies.",
+     "o": [
+      "which",
+      "where"
+     ],
+     "a": 0,
+     "w": "뒤 동사 sells의 <b>주어</b>가 빠져 있으므로 관계대명사 <b>which</b>."
+    },
+    {
+     "s": "This is the cafe ____ we often study together.",
+     "o": [
+      "which",
+      "where"
+     ],
+     "a": 1,
+     "w": "뒤 문장(we often study together)이 완전하고 장소 부사구 자리이므로 관계부사 <b>where</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "the day ____",
+   "o": [
+    "when",
+    "where"
+   ],
+   "a": 0,
+   "w": "선행사 the day는 시간을 나타내므로 <b>when</b>.",
+   "id": "11-4-K1 the day",
+   "c": "when"
+  },
+  {
+   "s": "the reason ____",
+   "o": [
+    "how",
+    "why"
+   ],
+   "a": 1,
+   "w": "선행사 the reason은 이유를 나타내므로 <b>why</b>.",
+   "id": "11-4-K2 the reason",
+   "c": "why"
+  },
+  {
+   "s": "the house ____",
+   "o": [
+    "how",
+    "where"
+   ],
+   "a": 1,
+   "w": "선행사 the house는 장소를 나타내므로 <b>where</b>.",
+   "id": "11-4-K3 the house",
+   "c": "where"
+  },
+  {
+   "s": "Do you know the hotel ____ he is staying?",
+   "o": [
+    "when",
+    "where"
+   ],
+   "a": 1,
+   "w": "선행사 the hotel(장소) + 뒤 문장 완전(at the hotel 자리) → <b>where</b>.",
+   "id": "11-4-A1 hotel",
+   "c": "where"
+  },
+  {
+   "s": "He never told us the reason ____ he had to leave.",
+   "o": [
+    "where",
+    "why"
+   ],
+   "a": 1,
+   "w": "선행사 the reason(이유) → <b>why</b>.",
+   "id": "11-4-A2 reason",
+   "c": "why"
+  },
+  {
+   "s": "We remember the day ____ we won the game.",
+   "o": [
+    "when",
+    "how"
+   ],
+   "a": 0,
+   "w": "선행사 the day(시간) → <b>when</b>.",
+   "id": "11-4-A3 day",
+   "c": "when"
+  },
+  {
+   "s": "(너는 나에게 네가 결석한 이유를 말해야만 한다.) You should tell me the reason ____ you were absent.",
+   "o": [
+    "when",
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 2,
+   "w": "선행사 the reason(이유)을 수식하는 관계부사 → <b>why</b>.",
+   "id": "11-4-B1 reason",
+   "c": "why"
+  },
+  {
+   "s": "(나는 내가 은하수를 봤던 밤을 잊을 수 없을 것이다.) I will never forget the night ____ I saw the Milky Way.",
+   "o": [
+    "when",
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 0,
+   "w": "선행사 the night(시간)을 수식하는 관계부사 → <b>when</b>.",
+   "id": "11-4-B2 night",
+   "c": "when"
+  },
+  {
+   "s": "(그의 고향은 내가 자란 마을에서 멀지 않다.) His hometown is not far from the town ____ I grew up.",
+   "o": [
+    "when",
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 1,
+   "w": "선행사 the town(장소)을 수식하는 관계부사 → <b>where</b>.",
+   "id": "11-4-B3 town",
+   "c": "where"
+  },
+  {
+   "s": "(너에게 내가 이 수학 문제를 푼 방법을 가르쳐 줄게.) I will teach you ____ I solved this math problem.",
+   "o": [
+    "when",
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 3,
+   "w": "방법을 나타내며 선행사 the way가 없으므로 <b>how</b>.",
+   "id": "11-4-B4 how",
+   "c": "how"
+  },
+  {
+   "s": "(나는 그가 나에게 말하는 방식을 좋아하지 않는다.) 바르게 배열한 문장은?",
+   "o": [
+    "I don't like how talks he to me.",
+    "I don't like how he talks to me.",
+    "I don't like the way how he talks to me.",
+    "I don't like he how talks to me."
+   ],
+   "a": 1,
+   "w": "방법은 <b>how + 주어 + 동사</b> 어순(the way와 함께 불가) → <b>I don't like how he talks to me.</b>",
+   "id": "11-4-C1 how",
+   "c": "how"
+  },
+  {
+   "s": "(나는 우리가 자전거를 타곤 했던 그 공원을 좋아한다.) 바르게 배열한 문장은?",
+   "o": [
+    "I like the park where used to we ride our bikes.",
+    "I like the park which we used to ride our bikes.",
+    "I like the park where we used to ride our bikes.",
+    "I like the park we where used to ride our bikes."
+   ],
+   "a": 2,
+   "w": "장소 선행사 the park + <b>where + 주어 + 동사</b> → <b>I like the park where we used to ride our bikes.</b>",
+   "id": "11-4-C2 where",
+   "c": "where"
+  },
+  {
+   "s": "(그는 한국이 월드컵을 개최했던 해에 태어났다.) 바르게 배열한 문장은?",
+   "o": [
+    "He was born in the year when Korea hosted the World Cup.",
+    "He was born in the year when hosted Korea the World Cup.",
+    "He was born in the year where Korea hosted the World Cup.",
+    "He was born in the year which Korea hosted the World Cup."
+   ],
+   "a": 0,
+   "w": "시간 선행사 the year + <b>when + 주어 + 동사</b> → <b>He was born in the year when Korea hosted the World Cup.</b>",
+   "id": "11-4-C3 when",
+   "c": "when"
+  },
+  {
+   "s": "Do you remember the date ____ we saw the musical?",
+   "o": [
+    "when",
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 0,
+   "w": "선행사 the date는 시간을 나타내므로 <b>when</b>.",
+   "id": "11-4-M1 date",
+   "c": "when"
+  },
+  {
+   "s": "This cafe is the place ____ I first met him.",
+   "o": [
+    "when",
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 1,
+   "w": "선행사 the place는 장소를 나타내므로 <b>where</b>.",
+   "id": "11-4-M2 place",
+   "c": "where"
+  },
+  {
+   "s": "I don't know the reason ____ she is depressed.",
+   "o": [
+    "when",
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 2,
+   "w": "선행사 the reason은 이유를 나타내므로 <b>why</b>.",
+   "id": "11-4-M3 reason",
+   "c": "why"
+  },
+  {
+   "s": "어법상 맞으면 ○, 틀리면 ×를 고르세요: Please tell me the way how you made it.",
+   "o": [
+    "○",
+    "×"
+   ],
+   "a": 1,
+   "w": "the way와 how는 함께 쓸 수 없으므로 <b>×</b>. (the way 또는 how 중 하나만 사용)",
+   "id": "11-4-M4 way how",
+   "c": "wayhow"
+  },
+  {
+   "s": "I like the city ____ has the Eiffel Tower.",
+   "o": [
+    "which",
+    "where"
+   ],
+   "a": 0,
+   "w": "뒤 동사 has의 <b>주어</b>가 빠져 있으므로 관계대명사 <b>which</b>.",
+   "id": "11-4-E1 which",
+   "c": "vspro"
+  },
+  {
+   "s": "I like the city ____ I live.",
+   "o": [
+    "which",
+    "where"
+   ],
+   "a": 1,
+   "w": "뒤 문장 I live가 완전하고 장소 부사구(in the city) 자리이므로 관계부사 <b>where</b>.",
+   "id": "11-4-E2 where",
+   "c": "vspro"
+  },
+  {
+   "s": "(나는 내가 중국어를 공부하는 방법을 너에게 말해 줄게.) 어법상 올바른 문장은?",
+   "o": [
+    "I'll tell you the way how I study Chinese.",
+    "I'll tell you the way I study Chinese.",
+    "I'll tell you how the way I study Chinese.",
+    "I'll tell you why I study Chinese."
+   ],
+   "a": 1,
+   "w": "the way와 how는 함께 쓰지 않고 둘 중 하나만 씁니다 → <b>I'll tell you the way I study Chinese.</b>",
+   "id": "11-4-E3 the way",
+   "c": "wayhow"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I remember the summer ____ we went camping together.",
+   "o": [
+    "when",
+    "where"
+   ],
+   "a": 0,
+   "w": "선행사 the summer(시간) → <b>when</b>.",
+   "id": "11-4-r01",
+   "c": "when"
+  },
+  {
+   "s": "Sunday is the day ____ my family eats out.",
+   "o": [
+    "where",
+    "when"
+   ],
+   "a": 1,
+   "w": "선행사 the day(시간) → <b>when</b>.",
+   "id": "11-4-r02",
+   "c": "when"
+  },
+  {
+   "s": "2012 is the year ____ our family moved to Seoul.",
+   "o": [
+    "when",
+    "why",
+    "where"
+   ],
+   "a": 0,
+   "w": "선행사 the year(시간) → <b>when</b>.",
+   "id": "11-4-r03",
+   "c": "when"
+  },
+  {
+   "s": "I'll never forget the moment ____ our team scored a goal.",
+   "o": [
+    "where",
+    "when",
+    "how"
+   ],
+   "a": 1,
+   "w": "선행사 the moment(시간) → <b>when</b>.",
+   "id": "11-4-r04",
+   "c": "when"
+  },
+  {
+   "s": "Do you remember the time ____ we got lost in Busan?",
+   "o": [
+    "why",
+    "how",
+    "when"
+   ],
+   "a": 2,
+   "w": "선행사 the time(시간) → <b>when</b>.",
+   "id": "11-4-r05",
+   "c": "when"
+  },
+  {
+   "s": "Autumn is the season ____ the leaves turn red.",
+   "o": [
+    "when",
+    "where"
+   ],
+   "a": 0,
+   "w": "선행사 the season(시간) → <b>when</b>.",
+   "id": "11-4-r06",
+   "c": "when"
+  },
+  {
+   "s": "We talked about the afternoon ____ we watched the baseball game.",
+   "o": [
+    "where",
+    "when",
+    "why"
+   ],
+   "a": 1,
+   "w": "선행사 the afternoon(시간) → <b>when</b>.",
+   "id": "11-4-r07",
+   "c": "when"
+  },
+  {
+   "s": "(그녀는 내가 처음 자전거를 탔던 날을 기억한다.) She remembers the day ____.",
+   "o": [
+    "when I first rode a bike",
+    "where I first rode a bike",
+    "when first I rode a bike"
+   ],
+   "a": 0,
+   "w": "시간 선행사 the day + <b>when + 주어 + 동사</b> → <b>when I first rode a bike</b>.",
+   "id": "11-4-r08",
+   "c": "when"
+  },
+  {
+   "s": "This is the bakery ____ my mom buys bread.",
+   "o": [
+    "when",
+    "where"
+   ],
+   "a": 1,
+   "w": "선행사 the bakery(장소) → <b>where</b>.",
+   "id": "11-4-r09",
+   "c": "where"
+  },
+  {
+   "s": "That is the gym ____ our basketball club practices.",
+   "o": [
+    "where",
+    "when"
+   ],
+   "a": 0,
+   "w": "선행사 the gym(장소) → <b>where</b>.",
+   "id": "11-4-r10",
+   "c": "where"
+  },
+  {
+   "s": "Can you show me the store ____ you bought those sneakers?",
+   "o": [
+    "why",
+    "where",
+    "when"
+   ],
+   "a": 1,
+   "w": "선행사 the store(장소) → <b>where</b>.",
+   "id": "11-4-r11",
+   "c": "where"
+  },
+  {
+   "s": "Jeju-do is the island ____ my grandparents live.",
+   "o": [
+    "where",
+    "how",
+    "why"
+   ],
+   "a": 0,
+   "w": "선행사 the island(장소) → <b>where</b>.",
+   "id": "11-4-r12",
+   "c": "where"
+  },
+  {
+   "s": "I visited the village ____ my father spent his childhood.",
+   "o": [
+    "when",
+    "why",
+    "where"
+   ],
+   "a": 2,
+   "w": "선행사 the village(장소) → <b>where</b>.",
+   "id": "11-4-r13",
+   "c": "where"
+  },
+  {
+   "s": "This is the classroom ____ we took the science test.",
+   "o": [
+    "where",
+    "when"
+   ],
+   "a": 0,
+   "w": "선행사 the classroom(장소) → <b>where</b>.",
+   "id": "11-4-r14",
+   "c": "where"
+  },
+  {
+   "s": "Let's go back to the beach ____ we took those photos.",
+   "o": [
+    "how",
+    "where",
+    "when"
+   ],
+   "a": 1,
+   "w": "선행사 the beach(장소) → <b>where</b>.",
+   "id": "11-4-r15",
+   "c": "where"
+  },
+  {
+   "s": "(이곳이 우리가 방과 후에 공부하는 도서관이다.) This is the library ____.",
+   "o": [
+    "when we study after school",
+    "where we study after school",
+    "where study we after school"
+   ],
+   "a": 1,
+   "w": "장소 선행사 the library + <b>where + 주어 + 동사</b> → <b>where we study after school</b>.",
+   "id": "11-4-r16",
+   "c": "where"
+  },
+  {
+   "s": "I don't know the reason ____ he looks so tired.",
+   "o": [
+    "why",
+    "where"
+   ],
+   "a": 0,
+   "w": "선행사 the reason(이유) → <b>why</b>.",
+   "id": "11-4-r17",
+   "c": "why"
+  },
+  {
+   "s": "Please explain the reason ____ you changed your mind.",
+   "o": [
+    "how",
+    "why"
+   ],
+   "a": 1,
+   "w": "선행사 the reason(이유) → <b>why</b>.",
+   "id": "11-4-r18",
+   "c": "why"
+  },
+  {
+   "s": "That is the reason ____ I enjoy listening to jazz.",
+   "o": [
+    "where",
+    "when",
+    "why"
+   ],
+   "a": 2,
+   "w": "선행사 the reason(이유) → <b>why</b>.",
+   "id": "11-4-r19",
+   "c": "why"
+  },
+  {
+   "s": "She asked me the reason ____ I didn't join the trip.",
+   "o": [
+    "why",
+    "how",
+    "when"
+   ],
+   "a": 0,
+   "w": "선행사 the reason(이유) → <b>why</b>.",
+   "id": "11-4-r20",
+   "c": "why"
+  },
+  {
+   "s": "Nobody knew the reason ____ the concert was canceled.",
+   "o": [
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 1,
+   "w": "선행사 the reason(이유) → <b>why</b>.",
+   "id": "11-4-r21",
+   "c": "why"
+  },
+  {
+   "s": "Could you tell me the reason ____ the shop closed early?",
+   "o": [
+    "when",
+    "why"
+   ],
+   "a": 1,
+   "w": "선행사 the reason(이유) → <b>why</b>.",
+   "id": "11-4-r22",
+   "c": "why"
+  },
+  {
+   "s": "(그것이 내가 매일 아침 일찍 일어나는 이유이다.) That is ____.",
+   "o": [
+    "the reason why I get up early every morning",
+    "the reason how I get up early every morning",
+    "the reason why get up I early every morning"
+   ],
+   "a": 0,
+   "w": "이유 선행사 <b>the reason why + 주어 + 동사</b> → <b>the reason why I get up early every morning</b>.",
+   "id": "11-4-r23",
+   "c": "why"
+  },
+  {
+   "s": "(그녀는 나에게 자신이 파스타를 만드는 방법을 가르쳐 주었다.) She taught me ____ she makes pasta.",
+   "o": [
+    "how",
+    "why",
+    "where"
+   ],
+   "a": 0,
+   "w": "방법(~하는 방법)을 나타내며 선행사 the way가 없으므로 <b>how</b>.",
+   "id": "11-4-r24",
+   "c": "how"
+  },
+  {
+   "s": "(나는 그가 자전거를 고친 방법을 이해했다.) I understood ____ he fixed the bike.",
+   "o": [
+    "when",
+    "how",
+    "why"
+   ],
+   "a": 1,
+   "w": "방법을 나타내고 the way가 없으므로 <b>how</b>.",
+   "id": "11-4-r25",
+   "c": "how"
+  },
+  {
+   "s": "(네가 그렇게 빨리 그림을 그리는 방법을 나에게 보여 줘.) Show me ____ you draw so fast.",
+   "o": [
+    "where",
+    "why",
+    "how"
+   ],
+   "a": 2,
+   "w": "방법을 나타내는 관계부사 → <b>how</b>.",
+   "id": "11-4-r26",
+   "c": "how"
+  },
+  {
+   "s": "(나는 우리 선생님이 문법을 설명하시는 방식이 좋다.) I like ____ my teacher explains grammar.",
+   "o": [
+    "how",
+    "which",
+    "where"
+   ],
+   "a": 0,
+   "w": "방식을 나타내며 the way가 없으므로 <b>how</b>.",
+   "id": "11-4-r27",
+   "c": "how"
+  },
+  {
+   "s": "(너는 그 마술사가 그 카드를 숨긴 방법을 아니?) Do you know ____ the magician hid the card?",
+   "o": [
+    "where",
+    "how",
+    "when"
+   ],
+   "a": 1,
+   "w": "방법을 묻고 있으며 the way가 없으므로 <b>how</b>.",
+   "id": "11-4-r28",
+   "c": "how"
+  },
+  {
+   "s": "(그가 기타를 연주하는 방식은 정말 멋지다.) ____ he plays the guitar is really cool.",
+   "o": [
+    "Why",
+    "Where",
+    "How"
+   ],
+   "a": 2,
+   "w": "'~하는 방식'을 나타내며 the way가 없으므로 <b>How</b>.",
+   "id": "11-4-r29",
+   "c": "how"
+  },
+  {
+   "s": "(나는 그녀가 동생들을 돌보는 방식을 존경한다.) I admire ____.",
+   "o": [
+    "how takes she care of her brothers",
+    "how she takes care of her brothers",
+    "when she takes care of her brothers"
+   ],
+   "a": 1,
+   "w": "<b>how + 주어 + 동사</b> 어순 → <b>how she takes care of her brothers</b>.",
+   "id": "11-4-r30",
+   "c": "how"
+  },
+  {
+   "s": "I love ____ she decorates her room.",
+   "o": [
+    "the way how",
+    "the way",
+    "which"
+   ],
+   "a": 1,
+   "w": "the way와 how는 함께 쓸 수 없고 둘 중 하나만 씁니다 → <b>the way</b>.",
+   "id": "11-4-r31",
+   "c": "wayhow"
+  },
+  {
+   "s": "Please tell me ____ you made this model plane.",
+   "o": [
+    "how",
+    "the way how",
+    "how the way"
+   ],
+   "a": 0,
+   "w": "the way와 how는 나란히 쓰지 않으므로 <b>how</b>만 써야 합니다.",
+   "id": "11-4-r32",
+   "c": "wayhow"
+  },
+  {
+   "s": "Do you know ____ they celebrate New Year's Day?",
+   "o": [
+    "the way how",
+    "how the way",
+    "the way"
+   ],
+   "a": 2,
+   "w": "the way와 how는 함께 쓰지 않고 둘 중 하나만 씁니다 → <b>the way</b>.",
+   "id": "11-4-r33",
+   "c": "wayhow"
+  },
+  {
+   "s": "어법상 맞으면 ○, 틀리면 ×를 고르세요: I don't like the way how he answered.",
+   "o": [
+    "○",
+    "×"
+   ],
+   "a": 1,
+   "w": "the way와 how는 함께 쓸 수 없으므로 <b>×</b>. (the way 또는 how 중 하나만 사용)",
+   "id": "11-4-r34",
+   "c": "wayhow"
+  },
+  {
+   "s": "어법상 맞으면 ○, 틀리면 ×를 고르세요: She showed us the way she studies English.",
+   "o": [
+    "○",
+    "×"
+   ],
+   "a": 0,
+   "w": "how 없이 <b>the way</b>만 썼으므로 올바른 문장입니다 → <b>○</b>.",
+   "id": "11-4-r35",
+   "c": "wayhow"
+  },
+  {
+   "s": "(나는 네가 영어를 연습하는 방식이 마음에 든다.) 어법상 올바른 문장은?",
+   "o": [
+    "I like the way how you practice English.",
+    "I like how the way you practice English.",
+    "I like how you practice English."
+   ],
+   "a": 2,
+   "w": "the way와 how는 함께 쓸 수 없으므로 <b>I like how you practice English.</b>가 맞습니다.",
+   "id": "11-4-r36",
+   "c": "wayhow"
+  },
+  {
+   "s": "(그는 우리에게 그 퍼즐을 푼 방법을 말해 주었다.) 어법상 올바른 문장은?",
+   "o": [
+    "He told us the way he solved the puzzle.",
+    "He told us the way how he solved the puzzle.",
+    "He told us way how he solved the puzzle."
+   ],
+   "a": 0,
+   "w": "the way와 how 중 하나만 써야 합니다 → <b>He told us the way he solved the puzzle.</b>",
+   "id": "11-4-r37",
+   "c": "wayhow"
+  },
+  {
+   "s": "This is the museum ____ has many famous paintings.",
+   "o": [
+    "which",
+    "where"
+   ],
+   "a": 0,
+   "w": "뒤 동사 has의 <b>주어</b>가 빠져 있으므로 관계대명사 <b>which</b>.",
+   "id": "11-4-r38",
+   "c": "vspro"
+  },
+  {
+   "s": "This is the museum ____ we saw many famous paintings.",
+   "o": [
+    "which",
+    "where"
+   ],
+   "a": 1,
+   "w": "뒤 문장(we saw many famous paintings)이 완전하고 장소 부사구 자리이므로 관계부사 <b>where</b>.",
+   "id": "11-4-r39",
+   "c": "vspro"
+  },
+  {
+   "s": "I want to visit the island ____ is famous for its clean beaches.",
+   "o": [
+    "where",
+    "which"
+   ],
+   "a": 1,
+   "w": "뒤 동사 is의 <b>주어</b>가 비어 있으므로 관계대명사 <b>which</b>.",
+   "id": "11-4-r40",
+   "c": "vspro"
+  },
+  {
+   "s": "That is the restaurant ____ my uncle opened last month.",
+   "o": [
+    "which",
+    "where"
+   ],
+   "a": 0,
+   "w": "동사 opened의 <b>목적어</b>가 빠져 있으므로 관계대명사 <b>which</b>.",
+   "id": "11-4-r41",
+   "c": "vspro"
+  },
+  {
+   "s": "That is the restaurant ____ my uncle works as a chef.",
+   "o": [
+    "which",
+    "where"
+   ],
+   "a": 1,
+   "w": "뒤 문장(my uncle works as a chef)이 완전하고 장소 부사구 자리이므로 관계부사 <b>where</b>.",
+   "id": "11-4-r42",
+   "c": "vspro"
+  },
+  {
+   "s": "I will never forget the day ____ changed my life.",
+   "o": [
+    "when",
+    "which"
+   ],
+   "a": 1,
+   "w": "선행사가 시간(the day)이어도 뒤 동사 changed의 <b>주어</b>가 비어 있으므로 관계대명사 <b>which</b>.",
+   "id": "11-4-r43",
+   "c": "vspro"
+  },
+  {
+   "s": "I will never forget the day ____ I won first prize.",
+   "o": [
+    "when",
+    "which"
+   ],
+   "a": 0,
+   "w": "뒤 문장(I won first prize)이 완전하고 시간 부사구 자리이므로 관계부사 <b>when</b>.",
+   "id": "11-4-r44",
+   "c": "vspro"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 시간 when / 장소 where / 이유 the reason why / 방법 how(또는 the way, <b>the way how ×</b>) · 뒤 문장에 주어·목적어가 빠지면 <b>관계대명사(which)</b>, 뒤 문장이 완전하고 부사구 자리면 <b>관계부사(where/when)</b>"
+}

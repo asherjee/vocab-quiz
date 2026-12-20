@@ -1,0 +1,855 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 1 Unit 2",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 1 Unit 2: 현재진행형, 과거진행형",
+ "concepts": {
+  "presprog": "현재진행형 (am/are/is + -ing): 지금 진행 중인 동작·가까운 미래 계획",
+  "habit": "현재시제 vs 현재진행형: 반복·습관·일반적 사실은 현재시제",
+  "pastprog": "과거진행형 (was/were + -ing): 과거 특정 시점에 진행 중이던 동작",
+  "stative": "진행형 불가 상태동사 (소유·지각·감정·인식)",
+  "have": "have 구분: 소유는 진행형 불가 / '먹다'는 진행형 가능",
+  "begoing": "be going to 구분: + 장소(가는 중이다) vs + 동사원형(~할 것이다)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"지금 진행 중인가? 반복 습관인가? 과거 특정 시점인가? 상태동사인가?\"</b>를 판단하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 동아리 방과 방과 후 계획",
+   "title": "현재진행형 (am / are / is + -ing)",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎸 방과 후 밴드 동아리 연습실</div><div class=\"panel\"><div class=\"pic\">📱</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Where are you? We practice every Friday!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Sorry! I <b class=\"v\">am studying</b> in the library now.</span></div></div><div class=\"panel\"><div class=\"pic\">🌧️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">It <b class=\"v\">is raining</b> outside now. Bring an umbrella!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Got it! And Minho <b class=\"r\">is coming</b> to our club next week.</span></div></div><div class=\"panel\"><div class=\"pic\">🎬</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice! What <b class=\"r\">are</b> you <b class=\"r\">doing</b> tonight?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I<b class=\"r\">'m going</b> to the movies with my sister.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! practice every Friday(현재시제)와 am studying now(현재진행형)는 어떻게 다르고, is coming next week는 왜 현재진행형을 썼을까?</span></summary><div><b>every Friday</b>처럼 반복되는 습관은 현재시제, <b>now</b>처럼 지금 진행 중인 동작은 현재진행형(<b>am/are/is + -ing</b>)을 써요. 또 <b>next week·tonight</b> 같은 미래 표현과 함께 쓰면 <b>가까운 미래의 계획</b>도 나타낼 수 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>현재진행형</b>: <b>am / are / is + 동사원형-ing</b><br>• 지금 진행 중인 동작·상황: It <b>is raining</b> now in Seoul. / Some people <b>are surfing</b> at the beach.<br>• 가까운 미래의 계획: He <b>is coming</b> next week. / What <b>are</b> you <b>doing</b> tonight?<br>• 비교 — 반복·습관은 현재시제: I <b>study</b> English every day. ↔ I <b>am studying</b> English now.</div>",
+   "qs": [
+    {
+     "s": "Look! The bus ____ right now.",
+     "o": [
+      "comes",
+      "is coming"
+     ],
+     "a": 1,
+     "w": "Look!과 right now로 보아 지금 진행 중인 동작이므로 현재진행형 <b>is coming</b>을 써요."
+    },
+    {
+     "s": "He ____ his friends tonight.",
+     "o": [
+      "is meeting",
+      "met"
+     ],
+     "a": 0,
+     "w": "tonight처럼 가까운 미래의 계획은 현재진행형 <b>is meeting</b>으로 나타낼 수 있어요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 어젯밤 연락이 안 된 이유",
+   "title": "과거진행형 (was / were + -ing)",
+   "html": "<div class=\"comic\"><div class=\"scene\">📞 등굣길, 어젯밤 통화 이야기</div><div class=\"panel\"><div class=\"pic\">📱</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I called you at 9 p.m. yesterday. What <b class=\"v\">were</b> you <b class=\"v\">doing</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Sorry! I <b class=\"v\">was taking</b> a shower at that time.</span></div></div><div class=\"panel\"><div class=\"pic\">🏫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">When I saw Momo at the library earlier, she <b class=\"r\">was reading</b> a history book.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I studied hard for the exam last night!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! studied(과거시제)와 was taking / was reading(과거진행형)은 언제 구분해서 쓸까?</span></summary><div>단순히 과거에 있었던 사실(<b>last night</b> 등)은 과거시제를 쓰고, <b>at 9 p.m. yesterday·at that time·when I saw ~</b>처럼 과거의 <b>특정 시점에 진행 중이던 동작</b>은 과거진행형(<b>was/were + -ing</b>)을 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>과거진행형</b>: <b>was / were + 동사원형-ing</b> (단수 주어 was / you·복수 주어 were)<br>• 과거 특정 시점의 진행 동작: What <b>were</b> you <b>doing</b> at 9 p.m. yesterday?<br>• when절과 함께: When I saw Bill, he <b>was talking</b> on the phone.<br>• 비교 — 과거 사실은 과거시제: I <b>took</b> a shower last night. ↔ I <b>was taking</b> a shower at that time.</div>",
+   "qs": [
+    {
+     "s": "What ____ at 8 p.m. yesterday?",
+     "o": [
+      "were you doing",
+      "are you doing"
+     ],
+     "a": 0,
+     "w": "at 8 p.m. yesterday(과거의 특정 시점)이므로 과거진행형 <b>were you doing</b>이 맞아요."
+    },
+    {
+     "s": "When I entered the classroom, my friends ____ about the trip.",
+     "o": [
+      "are talking",
+      "were talking"
+     ],
+     "a": 1,
+     "w": "When I entered(과거 시점)에 진행 중이던 동작이고 복수 주어(my friends)이므로 <b>were talking</b>을 써요."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 진행형으로 못 쓰는 동사와 have",
+   "title": "상태동사 vs 동작동사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍜 학교 앞 분식집 점심시간</div><div class=\"panel\"><div class=\"pic\">🥢</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I <b class=\"v\">am having</b> ramen right now. Want some?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes, please! I <b class=\"r\">have</b> two extra spoons here.</span></div></div><div class=\"panel\"><div class=\"pic\">😋</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">It smells great! I <b class=\"r\">love</b> spicy food.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Wait—why 'I <b class=\"r\">have</b>' and 'I <b class=\"r\">love</b>', not 'am having' or 'am loving'?</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I <b class=\"r\">know</b> why! Owning things and feelings are states, not actions.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 같은 have인데 'am having ramen'은 되고 'I have two extra spoons'는 왜 진행형으로 안 썼을까?</span></summary><div>진행형은 <b>동작</b>을 나타내는 동사에만 쓸 수 있어요. <b>have</b>가 '먹다' 뜻일 때는 동작이라 진행형(<b>am having</b>)이 가능하지만, '가지고 있다(소유)' 뜻일 때는 상태라서 진행형으로 쓰지 않아요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>진행형으로 쓸 수 없는 상태동사</b> (동작이 아닌 상태를 나타냄)<br>• <b>소유</b>: have, belong 등 · <b>지각</b>: see, hear, smell, sound, taste 등<br>• <b>감정</b>: like, hate, love 등 · <b>인식</b>: know, understand, believe 등<br>• <b>have 주의</b>: 소유는 진행형 ❌ (He <b>has</b> a lot of money.) / '먹다'는 진행형 ⭕ (He <b>is having</b> lunch now.)</div>",
+   "qs": [
+    {
+     "s": "I ____ the answer to this math problem.",
+     "o": [
+      "know",
+      "am knowing"
+     ],
+     "a": 0,
+     "w": "know는 인식을 나타내는 상태동사이므로 진행형 대신 <b>know</b>를 써요."
+    },
+    {
+     "s": "My family ____ dinner at a restaurant right now.",
+     "o": [
+      "has",
+      "is having"
+     ],
+     "a": 1,
+     "w": "여기서 have는 '먹다'라는 동작을 뜻하므로 현재진행형 <b>is having</b>을 쓸 수 있어요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · be going to 헷갈리지 않기",
+   "title": "현재진행형 vs 미래",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 주말 아침, 서점 앞길</div><div class=\"panel\"><div class=\"pic\">🚶</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Hi, Pip! Where are you going?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I<b class=\"v\">'m going to</b> the bookstore now.</span></div></div><div class=\"panel\"><div class=\"pic\">📖</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Oh, what are you going to do there?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I<b class=\"r\">'m going to</b> buy a new comic book!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 둘 다 I'm going to로 시작하는데, 뜻이 왜 다를까?</span></summary><div><b>to 뒤에 무엇이 오는지</b> 확인하세요! <b>to + 장소(명사)</b>면 '~에 가는 중이다'(현재진행형), <b>to + 동사원형</b>이면 '~할 것이다'(미래)예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>be going to 구분하기</b><br>• <b>be going to + 장소(명사)</b> = ~에 가는 중이다 <b>〈현재진행형〉</b><br>&nbsp;&nbsp;I'm going to <b>the market</b> now. (나는 지금 시장에 가는 중이다.)<br>• <b>be going to + 동사원형</b> = ~할 것이다 <b>〈미래〉</b><br>&nbsp;&nbsp;I'm going to <b>buy</b> some vegetables. (나는 야채를 살 것이다.)</div>",
+   "qs": [
+    {
+     "s": "She is going to the library now. → ____",
+     "o": [
+      "그녀는 지금 도서관에 가는 중이다.",
+      "그녀는 지금 도서관에 갈 것이다."
+     ],
+     "a": 0,
+     "w": "to 뒤에 장소(the library)가 왔으므로 현재진행형 '<b>그녀는 지금 도서관에 가는 중이다.</b>'가 맞아요."
+    },
+    {
+     "s": "We are going to visit our science teacher. → ____",
+     "o": [
+      "우리는 과학 선생님을 방문하는 중이다.",
+      "우리는 과학 선생님을 방문할 것이다."
+     ],
+     "a": 1,
+     "w": "to 뒤에 동사원형(visit)이 왔으므로 미래 표현 '<b>우리는 과학 선생님을 방문할 것이다.</b>'가 맞아요."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "It was raining. → ____",
+   "o": [
+    "비가 오는 중이다.",
+    "비가 오는 중이었다."
+   ],
+   "a": 1,
+   "w": "<b>was + -ing</b>는 과거진행형이므로 '<b>비가 오는 중이었다.</b>'가 맞아요.",
+   "id": "1-2-K1 was raining",
+   "c": "pastprog"
+  },
+  {
+   "s": "I'm going to the park now. → ____",
+   "o": [
+    "나는 지금 공원에 갈 것이다.",
+    "나는 지금 공원에 가는 중이다."
+   ],
+   "a": 1,
+   "w": "be going to 뒤에 장소(the park)가 왔으므로 현재진행형 '<b>나는 지금 공원에 가는 중이다.</b>'가 맞아요.",
+   "id": "1-2-K2 going to",
+   "c": "begoing"
+  },
+  {
+   "s": "He is having pizza. → ____",
+   "o": [
+    "그는 피자를 가지고 있다.",
+    "그는 피자를 먹고 있다."
+   ],
+   "a": 1,
+   "w": "have가 진행형(<b>is having</b>)으로 쓰이면 소유가 아니라 '먹다' 뜻이므로 '<b>그는 피자를 먹고 있다.</b>'가 맞아요.",
+   "id": "1-2-K3 having pizza",
+   "c": "have"
+  },
+  {
+   "s": "I ____ you.",
+   "o": [
+    "believe",
+    "am believing"
+   ],
+   "a": 0,
+   "w": "believe는 인식을 나타내는 상태동사로 진행형을 쓰지 않으므로 <b>believe</b>가 맞아요.",
+   "id": "1-2-A1 believe",
+   "c": "stative"
+  },
+  {
+   "s": "The students ____ a math test now.",
+   "o": [
+    "take",
+    "are taking"
+   ],
+   "a": 1,
+   "w": "now(지금 진행 중)와 복수 주어(The students)에 맞춰 현재진행형 <b>are taking</b>을 써요.",
+   "id": "1-2-A2 are taking",
+   "c": "presprog"
+  },
+  {
+   "s": "He ____ his email every morning.",
+   "o": [
+    "checks",
+    "is checking"
+   ],
+   "a": 0,
+   "w": "every morning처럼 반복되는 습관은 현재시제 <b>checks</b>를 써요.",
+   "id": "1-2-A3 checks",
+   "c": "habit"
+  },
+  {
+   "s": "My little sister ____ spiders.",
+   "o": [
+    "hates",
+    "is hating"
+   ],
+   "a": 0,
+   "w": "hate는 감정을 나타내는 상태동사이므로 진행형 대신 현재시제 <b>hates</b>를 써요.",
+   "id": "1-2-A4 hates",
+   "c": "stative"
+  },
+  {
+   "s": "Jenny ____ her homework when I called.",
+   "o": [
+    "does",
+    "was doing"
+   ],
+   "a": 1,
+   "w": "when I called(과거의 특정 시점)에 진행 중이던 동작이므로 과거진행형 <b>was doing</b>이 맞아요.",
+   "id": "1-2-A5 was doing",
+   "c": "pastprog"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: I am having three sisters.) ____",
+   "o": [
+    "I have three sisters.",
+    "I am having three sisters.",
+    "I has three sisters.",
+    "I was having three sisters."
+   ],
+   "a": 0,
+   "w": "세 명의 여동생이 있다는 소유 상태는 진행형으로 쓸 수 없으므로 <b>I have three sisters.</b>로 고쳐요.",
+   "id": "1-2-B1 have",
+   "c": "have"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: What were you reading now?) ____",
+   "o": [
+    "What were you reading now?",
+    "What are you reading now?",
+    "What is you reading now?",
+    "What do you reading now?"
+   ],
+   "a": 1,
+   "w": "now가 있으므로 과거진행형 were를 현재진행형 are로 바꿔 <b>What are you reading now?</b>라고 써요.",
+   "id": "1-2-B2 are reading",
+   "c": "presprog"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: We are understanding your situation.) ____",
+   "o": [
+    "We are understanding your situation.",
+    "We were understanding your situation.",
+    "We understand your situation.",
+    "We understands your situation."
+   ],
+   "a": 2,
+   "w": "understand는 인식 상태동사로 진행형을 쓰지 않으므로 <b>We understand your situation.</b>으로 고쳐요.",
+   "id": "1-2-B3 understand",
+   "c": "stative"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: It is snowing a lot in winter.) ____",
+   "o": [
+    "It is snowing a lot in winter.",
+    "It snow a lot in winter.",
+    "It snows a lot in winter.",
+    "It was snowing a lot in winter."
+   ],
+   "a": 2,
+   "w": "겨울마다 반복되는 일반적인 사실(in winter)은 현재시제로 쓰므로 <b>It snows a lot in winter.</b>가 맞아요.",
+   "id": "1-2-B4 snows",
+   "c": "habit"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: She is sleeping when we arrived home.) ____",
+   "o": [
+    "She is sleeping when we arrived home.",
+    "She were sleeping when we arrived home.",
+    "She was sleeping when we arrived home.",
+    "She sleeps when we arrived home."
+   ],
+   "a": 2,
+   "w": "when we arrived home(과거 시점)에 진행 중이던 동작이므로 과거진행형 <b>She was sleeping when we arrived home.</b>으로 고쳐요.",
+   "id": "1-2-B5 was sleeping",
+   "c": "pastprog"
+  },
+  {
+   "s": "(우리는 지금 야구 경기장에 가고 있다.) We ____ to the baseball stadium now.",
+   "o": [
+    "are going",
+    "is going",
+    "were going",
+    "go"
+   ],
+   "a": 0,
+   "w": "복수 주어 We와 now(지금 진행 중)에 맞춰 현재진행형 <b>are going</b>을 써요.",
+   "id": "1-2-C1 are going",
+   "c": "presprog"
+  },
+  {
+   "s": "(두 소년이 K-pop 음악에 맞춰 춤을 추고 있었다.) Two boys ____ to K-pop music.",
+   "o": [
+    "was dancing",
+    "were dancing",
+    "are dancing",
+    "were danceing"
+   ],
+   "a": 1,
+   "w": "복수 주어(Two boys)의 과거진행형이고 dance는 e를 빼고 -ing를 붙이므로 <b>were dancing</b>이 맞아요.",
+   "id": "1-2-C2 were dancing",
+   "c": "pastprog"
+  },
+  {
+   "s": "(나는 영자 신문을 읽고 있다.) I ____ an English newspaper.",
+   "o": [
+    "am reading",
+    "was reading",
+    "is reading",
+    "read"
+   ],
+   "a": 0,
+   "w": "주어 I의 현재진행형('읽고 있다')이므로 <b>am reading</b>을 써요.",
+   "id": "1-2-C3 am reading",
+   "c": "presprog"
+  },
+  {
+   "s": "(Jack은 그때 수영장에서 수영을 하고 있었다.) Jack ____ in the pool at that time.",
+   "o": [
+    "is swimming",
+    "were swimming",
+    "was swiming",
+    "was swimming"
+   ],
+   "a": 3,
+   "w": "단수 주어 Jack의 과거진행형이고 swim은 m을 한 번 더 써서 -ing를 붙이므로 <b>was swimming</b>이 맞아요.",
+   "id": "1-2-C4 was swimming",
+   "c": "pastprog"
+  },
+  {
+   "s": "I ____ my bike every day.",
+   "o": [
+    "ride",
+    "am riding"
+   ],
+   "a": 0,
+   "w": "every day처럼 매일 반복되는 습관은 현재시제 <b>ride</b>를 써요.",
+   "id": "1-2-M1 ride",
+   "c": "habit"
+  },
+  {
+   "s": "(내가 들어왔을 때 그는 TV를 보고 있었다.) He ____ TV when I came in.",
+   "o": [
+    "watched",
+    "was watching"
+   ],
+   "a": 1,
+   "w": "내가 들어왔을 때(when I came in) 이미 TV를 보고 있던 중이었으므로 과거진행형 <b>was watching</b>이 맞아요.",
+   "id": "1-2-M2 was watching",
+   "c": "pastprog"
+  },
+  {
+   "s": "We ____ a plan.",
+   "o": [
+    "have",
+    "are having"
+   ],
+   "a": 0,
+   "w": "계획을 '가지고 있다'는 소유 상태이므로 진행형 대신 <b>have</b>를 써요.",
+   "id": "1-2-M3 have",
+   "c": "have"
+  }
+ ],
+ "bank": [
+  {
+   "s": "Look! The kids ____ soccer on the playground.",
+   "o": [
+    "play",
+    "are playing"
+   ],
+   "a": 1,
+   "w": "Look!으로 지금 진행 중인 동작을 나타내므로 현재진행형 <b>are playing</b>을 써요.",
+   "id": "1-2-r01",
+   "c": "presprog"
+  },
+  {
+   "s": "Be quiet! The baby ____ in the room now.",
+   "o": [
+    "is sleeping",
+    "sleeps"
+   ],
+   "a": 0,
+   "w": "now(지금 진행 중)와 단수 주어(The baby)에 맞춰 <b>is sleeping</b>을 써요.",
+   "id": "1-2-r02",
+   "c": "presprog"
+  },
+  {
+   "s": "What ____ you doing in the kitchen right now?",
+   "o": [
+    "are",
+    "were",
+    "do"
+   ],
+   "a": 0,
+   "w": "right now(지금) 진행 중인 동작을 묻는 의문문이므로 <b>are</b>가 맞아요.",
+   "id": "1-2-r03",
+   "c": "presprog"
+  },
+  {
+   "s": "Minji ____ a letter to her cousin now.",
+   "o": [
+    "writes",
+    "is writing",
+    "is writeing"
+   ],
+   "a": 1,
+   "w": "now가 있으므로 현재진행형이고 write는 e를 빼고 -ing를 붙여 <b>is writing</b>을 써요.",
+   "id": "1-2-r04",
+   "c": "presprog"
+  },
+  {
+   "s": "The dogs ____ across the grass right now.",
+   "o": [
+    "is running",
+    "are runing",
+    "are running"
+   ],
+   "a": 2,
+   "w": "복수 주어(The dogs)이고 run은 n을 한 번 더 써서 -ing를 붙이므로 <b>are running</b>이 맞아요.",
+   "id": "1-2-r05",
+   "c": "presprog"
+  },
+  {
+   "s": "My aunt ____ from Jeju tomorrow.",
+   "o": [
+    "is arriving",
+    "arrived"
+   ],
+   "a": 0,
+   "w": "tomorrow처럼 가까운 미래의 계획은 현재진행형 <b>is arriving</b>으로 나타낼 수 있어요.",
+   "id": "1-2-r06",
+   "c": "presprog"
+  },
+  {
+   "s": "We ____ for Busan early tomorrow morning.",
+   "o": [
+    "are leaving",
+    "left"
+   ],
+   "a": 0,
+   "w": "tomorrow morning처럼 가까운 미래의 계획은 현재진행형 <b>are leaving</b>으로 나타낼 수 있어요.",
+   "id": "1-2-r07",
+   "c": "presprog"
+  },
+  {
+   "s": "Sora ____ her grandparents next Sunday.",
+   "o": [
+    "visited",
+    "is visiting"
+   ],
+   "a": 1,
+   "w": "next Sunday(가까운 미래의 계획)는 현재진행형 <b>is visiting</b>으로 나타낼 수 있어요.",
+   "id": "1-2-r08",
+   "c": "presprog"
+  },
+  {
+   "s": "My dad ____ coffee every morning.",
+   "o": [
+    "drinks",
+    "is drinking"
+   ],
+   "a": 0,
+   "w": "every morning처럼 반복되는 습관은 현재시제 <b>drinks</b>를 써요.",
+   "id": "1-2-r09",
+   "c": "habit"
+  },
+  {
+   "s": "We ____ to the library every Saturday.",
+   "o": [
+    "are going",
+    "go"
+   ],
+   "a": 1,
+   "w": "every Saturday(매주 반복되는 습관)에는 현재시제 <b>go</b>를 써요.",
+   "id": "1-2-r10",
+   "c": "habit"
+  },
+  {
+   "s": "The museum ____ at 9 a.m. every day.",
+   "o": [
+    "is opening",
+    "opens"
+   ],
+   "a": 1,
+   "w": "매일 반복되는 일정(every day)은 현재시제 <b>opens</b>를 써요.",
+   "id": "1-2-r11",
+   "c": "habit"
+  },
+  {
+   "s": "It ____ a lot in July in Korea.",
+   "o": [
+    "is raining",
+    "rains"
+   ],
+   "a": 1,
+   "w": "매년 7월에 반복되는 계절적 사실은 현재시제 <b>rains</b>를 써요.",
+   "id": "1-2-r12",
+   "c": "habit"
+  },
+  {
+   "s": "Yuna usually ____ the subway to school.",
+   "o": [
+    "takes",
+    "is taking"
+   ],
+   "a": 0,
+   "w": "usually처럼 평소의 습관을 말할 때는 현재시제 <b>takes</b>를 써요.",
+   "id": "1-2-r13",
+   "c": "habit"
+  },
+  {
+   "s": "They ____ basketball after school on Wednesdays.",
+   "o": [
+    "play",
+    "are playing"
+   ],
+   "a": 0,
+   "w": "on Wednesdays(수요일마다 반복되는 습관)에는 현재시제 <b>play</b>를 써요.",
+   "id": "1-2-r14",
+   "c": "habit"
+  },
+  {
+   "s": "My brother always ____ his hands before meals.",
+   "o": [
+    "is washing",
+    "washes"
+   ],
+   "a": 1,
+   "w": "always와 함께 쓰여 평소 습관을 나타내므로 현재시제 <b>washes</b>가 맞아요.",
+   "id": "1-2-r15",
+   "c": "habit"
+  },
+  {
+   "s": "I ____ a comic book at 10 p.m. last night.",
+   "o": [
+    "am reading",
+    "was reading"
+   ],
+   "a": 1,
+   "w": "at 10 p.m. last night(과거의 특정 시점)이므로 과거진행형 <b>was reading</b>을 써요.",
+   "id": "1-2-r16",
+   "c": "pastprog"
+  },
+  {
+   "s": "The students ____ the classroom at that time.",
+   "o": [
+    "was cleaning",
+    "were cleaning",
+    "are cleaning"
+   ],
+   "a": 1,
+   "w": "at that time(과거 시점)이고 주어가 복수(The students)이므로 <b>were cleaning</b>이 맞아요.",
+   "id": "1-2-r17",
+   "c": "pastprog"
+  },
+  {
+   "s": "When the bell rang, Mina ____ on the board.",
+   "o": [
+    "writes",
+    "is writing",
+    "was writing"
+   ],
+   "a": 2,
+   "w": "When the bell rang(과거 시점)에 진행 중이던 동작이므로 과거진행형 <b>was writing</b>을 써요.",
+   "id": "1-2-r18",
+   "c": "pastprog"
+  },
+  {
+   "s": "What ____ you doing when the rain started?",
+   "o": [
+    "were",
+    "was",
+    "are"
+   ],
+   "a": 0,
+   "w": "과거 시점(when the rain started)에 주어 you의 과거진행형이므로 <b>were</b>를 써요.",
+   "id": "1-2-r19",
+   "c": "pastprog"
+  },
+  {
+   "s": "Mom ____ dinner when Dad got home.",
+   "o": [
+    "cooks",
+    "was cooking",
+    "is cooking"
+   ],
+   "a": 1,
+   "w": "when Dad got home(과거 시점)에 진행 중이던 동작이므로 <b>was cooking</b>이 맞아요.",
+   "id": "1-2-r20",
+   "c": "pastprog"
+  },
+  {
+   "s": "We ____ for the bus at 8 o'clock yesterday morning.",
+   "o": [
+    "were waiting",
+    "was waiting",
+    "are waiting"
+   ],
+   "a": 0,
+   "w": "어제 아침 8시(과거 특정 시점)에 복수 주어 We가 진행하던 동작이므로 <b>were waiting</b>을 써요.",
+   "id": "1-2-r21",
+   "c": "pastprog"
+  },
+  {
+   "s": "Jinho ____ on the bench when I passed by.",
+   "o": [
+    "is sitting",
+    "was sitting",
+    "was siting"
+   ],
+   "a": 1,
+   "w": "과거 시점(when I passed by)의 진행형이고 sit은 t를 한 번 더 써서 <b>was sitting</b>이 맞아요.",
+   "id": "1-2-r22",
+   "c": "pastprog"
+  },
+  {
+   "s": "My cousins ____ board games at that time.",
+   "o": [
+    "was playing",
+    "were playing",
+    "are playing"
+   ],
+   "a": 1,
+   "w": "at that time(과거 특정 시점)이고 주어가 복수(My cousins)이므로 <b>were playing</b>이 맞아요.",
+   "id": "1-2-r23",
+   "c": "pastprog"
+  },
+  {
+   "s": "That soup ____ really delicious.",
+   "o": [
+    "smells",
+    "is smelling"
+   ],
+   "a": 0,
+   "w": "smell(~한 냄새가 나다)은 지각 상태동사이므로 진행형 대신 <b>smells</b>를 써요.",
+   "id": "1-2-r24",
+   "c": "stative"
+  },
+  {
+   "s": "This red umbrella ____ to my older sister.",
+   "o": [
+    "is belonging",
+    "belongs"
+   ],
+   "a": 1,
+   "w": "belong(속하다)은 소유를 나타내는 상태동사이므로 <b>belongs</b>를 써요.",
+   "id": "1-2-r25",
+   "c": "stative"
+  },
+  {
+   "s": "I ____ your story completely.",
+   "o": [
+    "am believing",
+    "believe"
+   ],
+   "a": 1,
+   "w": "believe(믿다)는 인식 상태동사로 진행형을 쓰지 않으므로 <b>believe</b>가 맞아요.",
+   "id": "1-2-r26",
+   "c": "stative"
+  },
+  {
+   "s": "Your plan ____ very exciting!",
+   "o": [
+    "sounds",
+    "is sounding"
+   ],
+   "a": 0,
+   "w": "sound(~하게 들리다)는 지각 상태동사이므로 진행형 대신 <b>sounds</b>를 써요.",
+   "id": "1-2-r27",
+   "c": "stative"
+  },
+  {
+   "s": "Most students in my class ____ chocolate ice cream.",
+   "o": [
+    "are loving",
+    "love"
+   ],
+   "a": 1,
+   "w": "love(매우 좋아하다)는 감정 상태동사이므로 진행형 대신 <b>love</b>가 맞아요.",
+   "id": "1-2-r28",
+   "c": "stative"
+  },
+  {
+   "s": "Now I ____ the main idea of the story.",
+   "o": [
+    "understand",
+    "am understanding"
+   ],
+   "a": 0,
+   "w": "Now가 있어도 understand는 인식 상태동사이므로 진행형 대신 <b>understand</b>를 써요.",
+   "id": "1-2-r29",
+   "c": "stative"
+  },
+  {
+   "s": "This orange juice ____ too sweet.",
+   "o": [
+    "is tasting",
+    "tastes"
+   ],
+   "a": 1,
+   "w": "taste(~한 맛이 나다)는 지각 상태동사이므로 진행형으로 쓰지 않고 <b>tastes</b>를 써요.",
+   "id": "1-2-r30",
+   "c": "stative"
+  },
+  {
+   "s": "Suji ____ two cute puppies at home.",
+   "o": [
+    "has",
+    "is having"
+   ],
+   "a": 0,
+   "w": "강아지를 '가지고 있다(기르다)'는 소유 상태이므로 진행형 대신 <b>has</b>를 써요.",
+   "id": "1-2-r31",
+   "c": "have"
+  },
+  {
+   "s": "Look! The boys ____ sandwiches in the cafeteria.",
+   "o": [
+    "has",
+    "are having"
+   ],
+   "a": 1,
+   "w": "Look!과 함께 쓰여 샌드위치를 '먹는 중'이라는 동작을 나타내므로 <b>are having</b>이 맞아요.",
+   "id": "1-2-r32",
+   "c": "have"
+  },
+  {
+   "s": "I ____ a brand-new blue backpack.",
+   "o": [
+    "am having",
+    "have"
+   ],
+   "a": 1,
+   "w": "가방을 '가지고 있다'는 소유 의미이므로 진행형 불가, <b>have</b>가 맞아요.",
+   "id": "1-2-r33",
+   "c": "have"
+  },
+  {
+   "s": "We ____ breakfast together right now.",
+   "o": [
+    "are having",
+    "have"
+   ],
+   "a": 0,
+   "w": "right now와 함께 아침을 '먹고 있다'는 동작을 뜻하므로 <b>are having</b>을 써요.",
+   "id": "1-2-r34",
+   "c": "have"
+  },
+  {
+   "s": "(내가 전화했을 때 그녀는 가족과 저녁을 먹고 있었다.) She ____ dinner with her family when I called.",
+   "o": [
+    "had",
+    "was having"
+   ],
+   "a": 1,
+   "w": "when I called(과거 시점)에 저녁을 '먹고 있던 중'이므로 <b>was having</b>이 맞아요.",
+   "id": "1-2-r35",
+   "c": "have"
+  },
+  {
+   "s": "My school ____ a large gym and a big library.",
+   "o": [
+    "is having",
+    "has"
+   ],
+   "a": 1,
+   "w": "학교가 시설을 '가지고 있다'는 소유 상태이므로 진행형 대신 <b>has</b>를 써요.",
+   "id": "1-2-r36",
+   "c": "have"
+  },
+  {
+   "s": "They are having noodles now. → ____",
+   "o": [
+    "그들은 지금 국수를 가지고 있다.",
+    "그들은 지금 국수를 먹고 있다."
+   ],
+   "a": 1,
+   "w": "have가 진행형(<b>are having</b>)으로 쓰이면 '먹다' 뜻이므로 '<b>그들은 지금 국수를 먹고 있다.</b>'가 맞아요.",
+   "id": "1-2-r37",
+   "c": "have"
+  },
+  {
+   "s": "I'm going to the subway station now. → ____",
+   "o": [
+    "나는 지금 지하철역에 갈 것이다.",
+    "나는 지금 지하철역에 가는 중이다."
+   ],
+   "a": 1,
+   "w": "be going to 뒤에 장소(the subway station)가 왔으므로 현재진행형 '<b>나는 지금 지하철역에 가는 중이다.</b>'가 맞아요.",
+   "id": "1-2-r38",
+   "c": "begoing"
+  },
+  {
+   "s": "He is going to join the tennis club. → ____",
+   "o": [
+    "그는 테니스 동아리에 가입하는 중이다.",
+    "그는 테니스 동아리에 가입할 것이다."
+   ],
+   "a": 1,
+   "w": "be going to 뒤에 동사원형(join)이 왔으므로 미래 표현 '<b>그는 테니스 동아리에 가입할 것이다.</b>'가 맞아요.",
+   "id": "1-2-r39",
+   "c": "begoing"
+  },
+  {
+   "s": "We are going to the science museum right now. → ____",
+   "o": [
+    "우리는 지금 과학 박물관에 가는 중이다.",
+    "우리는 지금 과학 박물관에 갈 것이다."
+   ],
+   "a": 0,
+   "w": "to 뒤에 장소(the science museum)가 왔으므로 현재진행형 '<b>우리는 지금 과학 박물관에 가는 중이다.</b>'로 해석해요.",
+   "id": "1-2-r40",
+   "c": "begoing"
+  },
+  {
+   "s": "She is going to bake cookies this afternoon. → ____",
+   "o": [
+    "그녀는 오늘 오후에 쿠키를 굽는 중이다.",
+    "그녀는 오늘 오후에 쿠키를 구울 것이다."
+   ],
+   "a": 1,
+   "w": "to 뒤에 동사원형(bake)이 왔으므로 미래 표현 '<b>그녀는 오늘 오후에 쿠키를 구울 것이다.</b>'가 맞아요.",
+   "id": "1-2-r41",
+   "c": "begoing"
+  },
+  {
+   "s": "(나는 지금 우체국에 가는 중이다.) I am going ____ now.",
+   "o": [
+    "to the post office",
+    "visit the post office",
+    "to visit the post office"
+   ],
+   "a": 0,
+   "w": "'~에 가는 중이다'(현재진행형)는 <b>be going to + 장소</b>이므로 <b>to the post office</b>가 맞아요.",
+   "id": "1-2-r42",
+   "c": "begoing"
+  },
+  {
+   "s": "(그들은 내일 새 영화를 볼 것이다.) They are going ____ a new movie tomorrow.",
+   "o": [
+    "to the watch",
+    "to watch",
+    "watching"
+   ],
+   "a": 1,
+   "w": "미래 표현('~할 것이다')은 <b>be going to + 동사원형</b>이므로 <b>to watch</b>가 맞아요.",
+   "id": "1-2-r43",
+   "c": "begoing"
+  },
+  {
+   "s": "다음 중 현재진행형('~에 가는 중이다')으로 쓰인 문장은? ____",
+   "o": [
+    "She is going to study art.",
+    "He is going to the gym now.",
+    "We are going to eat out tonight."
+   ],
+   "a": 1,
+   "w": "to 뒤에 장소(the gym)가 온 <b>He is going to the gym now.</b>가 현재진행형이에요.",
+   "id": "1-2-r44",
+   "c": "begoing"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 현재진행형(am/are/is + -ing): 지금 진행 중·가까운 미래 계획 · 반복·습관은 현재시제 · 과거진행형(was/were + -ing): 과거 특정 시점 진행 · 상태동사(소유·지각·감정·인식)는 진행형 불가 (단, '먹다' have는 가능) · be going to + 장소(가는 중) vs + 동사원형(~할 것이다)"
+}

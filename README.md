@@ -67,6 +67,7 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
 - 만화 캐릭터: 핍(토끼)·모모(고양이)·곰 아저씨(흰 곰), 표정 happy/surprised/thinking → `content/grammar/chars/<이름>-<표정>.webp` (happy 는 사용자 제공 그림, 놀람·고민은 agy CLI(Gemini) 생성, 배경 제거 후 256px).
 - 오늘의 문법 복습(`grammarReviewPart`, 라벨 "오늘의 문법 복습", kind `grammar_review`, **80%** 4/5/6): 어제까지 본 단원에서 하루 15문제(복습 단원 3개 이상이면 20문제, `grammarReviewSizeBig`) = 책 문제(final) 30%(5) + 새 예문(bank) 70%(10) (`RULES.grammarBookShare`, 2026-12-20). 최근 14일 틀린 개념 먼저(개념당 2, 절반까지) → 최근 단원 → 예전 단원 5문제. 페이지 `<kid>/grammar-review.html`(같은 `web/grammar.html` 템플릿, `review: true`). 서버가 그날 문제 id·수를 검증(`GBANK`).
 - PDF 에서 단원 내용 뽑기는 Codex CLI 에 맡기고(`codex_slot` 락) 결과를 확인해서 쓴다.
+- Joy 중학영문법 클리어 2 (2026-12-21): 같은 형식, **중학교 수준**. 챕터 11 → 1 (챕터 안은 Unit 1 부터), 목·일 공개(11-1 은 12/21). slug `clear2-cCCuU`, 스크립트 `tools/grammar_clear2_cCCuU.py`, 문제 id `"<챕터>-<유닛>-<섹션><번호> ..."`(K 개념 우선 확인, M 30초 완성 map, E 책 설명 예문). 추출 Codex(gpt-6.2-sol low), 단원 생성·보기 검사 agy(gemini-4-neon-high), Claude 검토. 스캔본에 연습문제 쪽이 없는 9-2, 3-3 은 실전 문제를 책 설명 예문으로 만들었다.
 
 ## 크레딧 규칙
 

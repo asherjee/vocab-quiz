@@ -1,0 +1,871 @@
+{
+ "title": "중학영문법 클리어 2 · Chapter 10 Unit 2",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 10 Unit 2: 명령문 + and / or, 짝을 이루는 접속사",
+ "concepts": {
+  "impand": "명령문, and ~ = …해라, 그러면 ~",
+  "impor": "명령문, or ~ = …해라, 그러지 않으면 ~",
+  "impif": "명령문, and / or ↔ If / Unless 전환",
+  "both": "both A and B = A와 B 둘 다 (항상 복수)",
+  "either": "either A or B = A나 B 둘 중 하나",
+  "neither": "neither A nor B = A도 B도 아닌",
+  "notonly": "not only A but (also) B = B as well as A",
+  "agree": "상관접속사 주어의 수 일치 (both 복수 / 나머지 B에 일치)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>명령문 뒤가 긍정 결과(and)인지 부정 결과(or)인지</b>, 그리고 <b>상관접속사의 짝과 동사 수 일치(both는 복수, 나머지는 B에 일치)</b>를 확인하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 아침 등굣길",
+   "title": "명령문, and / or ~",
+   "html": "<div class=\"comic\"><div class=\"scene\">🚌 핍과 모모가 등굣길에 서둘러요</div><div class=\"panel\"><div class=\"pic\">🏃</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Hurry up, <b class=\"v\">and</b> we'll catch the bus!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Run faster, <b class=\"r\">or</b> we'll be late for class!</span></div></div><div class=\"panel\"><div class=\"pic\">🏫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Study steadily, <b class=\"v\">and</b> you'll do well on the exam.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">If</b> we study steadily, we'll get good grades!</span></div></div><div class=\"panel\"><div class=\"pic\">⏰</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Get up early, <b class=\"r\">or</b> you'll miss the school bus.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">That means '<b class=\"r\">Unless</b> you get up early, you'll miss it'!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 명령문 뒤에 and가 붙을 때와 or가 붙을 때, 뜻과 if / unless 전환이 어떻게 다를까?</span></summary><div><b>명령문, and ~</b>는 '…해라, <b>그러면</b> ~'이라서 긍정 조건 <b>If you ~</b>로 바꿀 수 있어요. 반대로 <b>명령문, or ~</b>는 '…해라, <b>그러지 않으면</b> ~'이라서 부정 조건 <b>If you don't ~</b> 또는 <b>Unless you ~</b>로 바꿔요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>명령문, and ~</b> = …해라, 그러면 ~ (= <b>If</b> you …)<br>예: Exercise regularly, <b>and</b> you'll be healthier. (= If you exercise regularly, …)<br><b>명령문, or ~</b> = …해라, 그러지 않으면 ~ (= <b>If</b> you don't … / <b>Unless</b> you …)<br>예: Be careful, <b>or</b> you might get hurt. (= Unless you are careful, …)</div>",
+   "qs": [
+    {
+     "s": "Study hard, ____ you'll pass the test.",
+     "o": [
+      "and",
+      "or"
+     ],
+     "a": 0,
+     "w": "열심히 공부하면 합격할 것이므로 '…해라, 그러면' 뜻의 <b>and</b>를 써요."
+    },
+    {
+     "s": "Wear a jacket, ____ you'll catch a cold.",
+     "o": [
+      "and",
+      "or"
+     ],
+     "a": 1,
+     "w": "재킷을 입지 않으면 감기에 걸릴 것이므로 '그러지 않으면' 뜻의 <b>or</b>를 써요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 동아리 박람회",
+   "title": "both A and B · either A or B · neither A nor B",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎨 핍과 모모가 새 학기 동아리를 골라요</div><div class=\"panel\"><div class=\"pic\">🎸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I like <b class=\"v\">both</b> painting <b class=\"v\">and</b> playing guitar.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice! You can join <b class=\"v\">either</b> the art club <b class=\"v\">or</b> the band club.</span></div></div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">How about a sports club? Soccer or basketball?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Hmm, I'm good at <b class=\"r\">neither</b> soccer <b class=\"r\">nor</b> basketball.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! both, either, neither는 각각 어떤 접속사와 짝을 이루고, A와 B는 어떤 형태로 쓸까?</span></summary><div>셋 다 두 대상을 연결하는 <b>상관접속사</b>예요. <b>both ~ and</b>는 '둘 다', <b>either ~ or</b>는 '둘 중 하나', <b>neither ~ nor</b>는 '둘 다 아닌' 뜻이에요. 이때 A와 B는 문법적으로 <b>같은 형태</b>(명사-명사, 동명사-동명사 등)로 맞춰요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>both A and B</b>: A와 B 둘 다 (both cooking and baking)<br><b>either A or B</b>: A나 B 둘 중 하나 (either pasta or pizza)<br><b>neither A nor B</b>: A도 B도 아닌 (neither bored nor interested)<br>※ 연결되는 두 대상 A와 B는 문법적으로 같은 형태(병렬 구조)여야 해요.</div>",
+   "qs": [
+    {
+     "s": "You can take ____ the subway or the bus to school.",
+     "o": [
+      "both",
+      "either",
+      "neither"
+     ],
+     "a": 1,
+     "w": "뒤에 <b>or</b>와 짝을 이뤄 '둘 중 하나'를 뜻하는 접속사는 <b>either</b>예요."
+    },
+    {
+     "s": "The movie was neither exciting ____ funny.",
+     "o": [
+      "and",
+      "or",
+      "nor"
+     ],
+     "a": 2,
+     "w": "<b>neither</b>는 <b>nor</b>와 짝을 이뤄 'A도 B도 아닌'을 뜻해요."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 학교 축제 준비",
+   "title": "not only A but (also) B = B as well as A",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎤 학교 축제 무대를 함께 준비해요</div><div class=\"panel\"><div class=\"pic\">🎶</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Momo is good at <b class=\"v\">not only</b> singing <b class=\"v\">but also</b> dancing!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Wow, she's good at dancing <b class=\"r\">as well as</b> singing!</span></div></div><div class=\"panel\"><div class=\"pic\">🎭</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Pip helps <b class=\"v\">not only</b> the band <b class=\"v\">but also</b> the drama club.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Look — in <b class=\"r\">as well as</b>, the order of A and B flips!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! not only singing but also dancing을 as well as로 바꿨을 때 무엇이 달라졌을까?</span></summary><div>A와 B의 <b>순서가 반대로</b> 바뀌었어요! <b>not only A but (also) B</b>는 <b>B as well as A</b>와 같은 뜻이에요. 또한 also는 생략할 수 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>not only A but (also) B</b> = A뿐만 아니라 B도<br>= <b>B as well as A</b> (A와 B 순서가 바뀜에 주의!)<br>예: She likes <b>not only</b> singing <b>but also</b> dancing.<br>= She likes dancing <b>as well as</b> singing.</div>",
+   "qs": [
+    {
+     "s": "He speaks not only Korean ____ Japanese.",
+     "o": [
+      "but also",
+      "and also",
+      "as well as"
+     ],
+     "a": 0,
+     "w": "<b>not only A but (also) B</b>가 올바른 짝이에요."
+    },
+    {
+     "s": "Minji plays not only the piano but also the violin. → Minji plays the violin ____ the piano.",
+     "o": [
+      "as well as",
+      "as soon as",
+      "as well or"
+     ],
+     "a": 0,
+     "w": "<b>not only A but also B = B as well as A</b>이므로 <b>as well as</b>를 써요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 시험 전날 복습",
+   "title": "주어로 쓰일 때 동사 수 일치",
+   "html": "<div class=\"comic\"><div class=\"scene\">📝 중간고사 전날, 수 일치 핵심을 정리해요</div><div class=\"panel\"><div class=\"pic\">🤔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Both</b> Momo <b class=\"v\">and</b> I <b class=\"v\">are</b> ready for the test. Why not 'am'?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b>Both A and B</b> means two people together, so it's <b>always plural</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Then what about <b class=\"r\">either</b>, <b class=\"r\">neither</b>, and <b class=\"r\">not only</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Match the verb to <b>B</b>! '<b class=\"r\">Either</b> you <b class=\"r\">or</b> Minho <b class=\"r\">has</b> the notes.'</span></div></div><div class=\"panel\"><div class=\"pic\">🎯</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">So '<b class=\"r\">Neither</b> Leo <b class=\"r\">nor</b> I <b class=\"r\">am</b> nervous' — B is 'I', so 'am'!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And in <b class=\"r\">B as well as A</b>, it also matches B — the one in front!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! Both Momo and I 뒤에는 are, Neither Leo nor I 뒤에는 am. 왜 동사가 다를까?</span></summary><div><b>Both A and B</b>는 둘 다를 가리키므로 B가 I나 단수여도 <b>항상 복수 동사</b>를 써요. 반면 <b>either A or B / neither A nor B / not only A but also B</b>는 동사를 <b>B에 일치</b>시켜요. (B as well as A도 강조 대상인 앞쪽 B에 수 일치!)</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>Both A and B</b> + <b>복수 동사</b> (항상 복수 취급)<br>예: Both learning and playing <b>are</b> important.<br><b>Either A or B / Neither A nor B / Not only A but (also) B</b> + <b>B에 수 일치</b><br>예: Either you or Harry <b>has</b> to cook dinner. / Not only you but also Tom <b>is</b> wrong.<br>※ <b>B as well as A</b>도 <b>B</b>(앞쪽)에 수 일치: Tom as well as you <b>is</b> wrong.</div>",
+   "qs": [
+    {
+     "s": "Both Mina and I ____ in the same class.",
+     "o": [
+      "am",
+      "are"
+     ],
+     "a": 1,
+     "w": "<b>Both A and B</b>가 주어면 항상 복수 취급하므로 <b>are</b>를 써요."
+    },
+    {
+     "s": "Not only you but also Junho ____ to visit Jeju.",
+     "o": [
+      "want",
+      "wants"
+     ],
+     "a": 1,
+     "w": "<b>not only A but also B</b>는 B(<b>Junho</b>, 3인칭 단수)에 수 일치 → <b>wants</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(택시를 타, 그러면 늦지 않을 거야.) ____",
+   "o": [
+    "Take a taxi, or you won't be late.",
+    "Take a taxi, and you won't be late."
+   ],
+   "a": 1,
+   "w": "'…해라, 그러면 ~'은 <b>명령문, and ~</b>로 써요. → <b>Take a taxi, and you won't be late.</b>",
+   "id": "10-2-K1 and",
+   "c": "impand"
+  },
+  {
+   "s": "(나는 여름도 겨울도 좋아하지 않는다.) ____",
+   "o": [
+    "I like either summer or winter.",
+    "I like neither summer nor winter."
+   ],
+   "a": 1,
+   "w": "'A도 B도 아닌'은 <b>neither A nor B</b>예요. → <b>I like neither summer nor winter.</b>",
+   "id": "10-2-K2 neither",
+   "c": "neither"
+  },
+  {
+   "s": "Put on your coat, ____ you'll be cold.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "코트를 입지 않으면 추울 것이므로 '그러지 않으면' 뜻의 <b>or</b>가 맞아요.",
+   "id": "10-2-A1 or",
+   "c": "impor"
+  },
+  {
+   "s": "I have been to ____ Spain and France.",
+   "o": [
+    "either",
+    "both"
+   ],
+   "a": 1,
+   "w": "뒤의 <b>and</b>와 짝을 이뤄 '둘 다'를 뜻하는 접속사는 <b>both</b>(both A and B)예요.",
+   "id": "10-2-A2 both",
+   "c": "both"
+  },
+  {
+   "s": "Either Jack ____ you have to clean the window.",
+   "o": [
+    "or",
+    "nor"
+   ],
+   "a": 0,
+   "w": "<b>either</b>는 <b>or</b>와 짝을 이뤄요(either A or B). nor는 neither의 짝이에요.",
+   "id": "10-2-A3 either",
+   "c": "either"
+  },
+  {
+   "s": "Neither Sally nor her brother ____ baseball.",
+   "o": [
+    "like",
+    "likes"
+   ],
+   "a": 1,
+   "w": "neither A nor B가 주어면 동사를 B(<b>her brother</b>, 3인칭 단수)에 일치시켜 <b>likes</b>를 써요.",
+   "id": "10-2-A4 likes",
+   "c": "agree"
+  },
+  {
+   "s": "Jenny is good at not only running but also swimming. → Jenny is good at swimming ____ running.",
+   "o": [
+    "as well as",
+    "as well",
+    "as well or",
+    "so well as"
+   ],
+   "a": 0,
+   "w": "<b>not only A but also B = B as well as A</b>이므로 <b>as well as</b>를 써요.",
+   "id": "10-2-B1 as well as",
+   "c": "notonly"
+  },
+  {
+   "s": "Go straight, and you'll find the restroom. → ____ straight, you'll find the restroom.",
+   "o": [
+    "If you go",
+    "Unless you go",
+    "If you don't go",
+    "If you will go"
+   ],
+   "a": 0,
+   "w": "'명령문, and ~'는 긍정 조건 <b>If you ~</b>로 바꾸며, 조건절에는 현재시제를 써요. → <b>If you go</b>",
+   "id": "10-2-B2 If",
+   "c": "impif"
+  },
+  {
+   "s": "Take this medicine, or you won't get better. → ____ this medicine, you won't get better.",
+   "o": [
+    "Unless you take",
+    "If you take",
+    "Unless you don't take",
+    "Unless you will take"
+   ],
+   "a": 0,
+   "w": "'명령문, or ~'는 부정 조건 <b>Unless you ~</b>로 바꿔요(unless 자체에 부정 뜻 포함). → <b>Unless you take</b>",
+   "id": "10-2-B3 Unless",
+   "c": "impif"
+  },
+  {
+   "s": "(나는 행복하지도 슬프지도 않았다.) ____",
+   "o": [
+    "I felt neither happy nor sad.",
+    "I felt neither happy or sad.",
+    "I felt either happy nor sad.",
+    "I didn't feel neither happy nor sad."
+   ],
+   "a": 0,
+   "w": "과거시제 felt에 'A도 B도 아닌'의 <b>neither A nor B</b>를 써요(이중 부정 금지). → <b>I felt neither happy nor sad.</b>",
+   "id": "10-2-C1 neither",
+   "c": "neither"
+  },
+  {
+   "s": "(언니와 나는 둘 다 뮤지컬 보는 것을 즐긴다.) ____",
+   "o": [
+    "Both my sister and I enjoys watching musicals.",
+    "Both my sister and I enjoy watching musicals.",
+    "Both my sister or I enjoy watching musicals.",
+    "Either my sister and I enjoy watching musicals."
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>는 항상 복수 동사를 써요. → <b>Both my sister and I enjoy watching musicals.</b>",
+   "id": "10-2-C2 both",
+   "c": "both"
+  },
+  {
+   "s": "(너는 점심으로 햄버거나 샌드위치 중 하나를 먹을 수 있다.) ____",
+   "o": [
+    "You can have either a hamburger nor a sandwich for lunch.",
+    "You can have neither a hamburger or a sandwich for lunch.",
+    "You can have either a hamburger or a sandwich for lunch.",
+    "You can have both a hamburger or a sandwich for lunch."
+   ],
+   "a": 2,
+   "w": "'둘 중 하나'는 <b>either A or B</b>로 써요. → <b>You can have either a hamburger or a sandwich for lunch.</b>",
+   "id": "10-2-C3 either",
+   "c": "either"
+  },
+  {
+   "s": "(너뿐만 아니라 Chris도 연극부에 가입하고 싶어 한다.) ____",
+   "o": [
+    "Not only you but also Chris want to join the drama club.",
+    "Not only you but also Chris wants to join the drama club.",
+    "Not only Chris but also you wants to join the drama club.",
+    "Not only you and also Chris wants to join the drama club."
+   ],
+   "a": 1,
+   "w": "<b>Not only A but also B</b>는 B(<b>Chris</b>, 3인칭 단수)에 수 일치 → <b>Not only you but also Chris wants to join the drama club.</b>",
+   "id": "10-2-C4 not only",
+   "c": "notonly"
+  },
+  {
+   "s": "Go straight, ____ you'll find the bank.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 0,
+   "w": "똑바로 가면 은행을 찾을 것이므로 '…해라, 그러면' 뜻의 <b>and</b>가 맞아요.",
+   "id": "10-2-M1 and",
+   "c": "impand"
+  },
+  {
+   "s": "Go to bed early, ____ you'll be tired tomorrow.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "일찍 자지 않으면 내일 피곤할 것이므로 '그러지 않으면' 뜻의 <b>or</b>가 맞아요.",
+   "id": "10-2-M2 or",
+   "c": "impor"
+  },
+  {
+   "s": "Both Yuna and I ____ very hungry.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>가 주어면 B가 I여도 항상 복수 동사 <b>are</b>를 써요.",
+   "id": "10-2-M3 both are",
+   "c": "both"
+  },
+  {
+   "s": "Either you or I ____ wrong.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 0,
+   "w": "<b>Either A or B</b>가 주어면 동사를 B(<b>I</b>)에 일치시켜 <b>am</b>을 써요.",
+   "id": "10-2-M4 either am",
+   "c": "agree"
+  },
+  {
+   "s": "I'm good at neither math ____ English.",
+   "o": [
+    "or",
+    "nor"
+   ],
+   "a": 1,
+   "w": "<b>neither</b>와 짝을 이루는 접속사는 <b>nor</b>예요(neither A nor B).",
+   "id": "10-2-M5 nor",
+   "c": "neither"
+  },
+  {
+   "s": "Neither Paul nor I ____ good at sports.",
+   "o": [
+    "am",
+    "is"
+   ],
+   "a": 0,
+   "w": "<b>Neither A nor B</b>가 주어면 동사를 B(<b>I</b>)에 일치시켜 <b>am</b>을 써요.",
+   "id": "10-2-E1 neither am",
+   "c": "agree"
+  },
+  {
+   "s": "Both Judy and I ____ interested in science.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>가 주어면 항상 복수 취급하므로 <b>are</b>를 써요.",
+   "id": "10-2-E2 both are",
+   "c": "agree"
+  }
+ ],
+ "bank": [
+  {
+   "s": "Turn left at the corner, ____ you'll see the library.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 0,
+   "w": "모퉁이에서 왼쪽으로 돌면 도서관이 보일 것이므로 '그러면' 뜻의 <b>and</b>가 맞아요.",
+   "id": "10-2-r01",
+   "c": "impand"
+  },
+  {
+   "s": "Follow these steps, ____ you can make delicious pancakes.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 1,
+   "w": "이 단계를 따르면 맛있는 팬케이크를 만들 수 있으므로 <b>and</b>를 써요.",
+   "id": "10-2-r02",
+   "c": "impand"
+  },
+  {
+   "s": "Listen carefully to the teacher, ____ you'll understand the lesson.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 0,
+   "w": "설명을 잘 들으면 수업을 이해할 것이므로 긍정 결과를 잇는 <b>and</b>가 맞아요.",
+   "id": "10-2-r03",
+   "c": "impand"
+  },
+  {
+   "s": "Practice the song every day, ____ you'll play it well.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 1,
+   "w": "매일 연습하면 잘 연주할 것이므로 '…해라, 그러면' 뜻의 <b>and</b>를 써요.",
+   "id": "10-2-r04",
+   "c": "impand"
+  },
+  {
+   "s": "Smile at others, ____ they will smile back at you.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 0,
+   "w": "다른 사람에게 웃어 주면 함께 웃어 줄 것이므로 <b>and</b>가 알맞아요.",
+   "id": "10-2-r05",
+   "c": "impand"
+  },
+  {
+   "s": "Bring an umbrella, ____ you'll get wet in the rain.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "우산을 챙기지 않으면 비에 젖을 것이므로 '그러지 않으면' 뜻의 <b>or</b>를 써요.",
+   "id": "10-2-r06",
+   "c": "impor"
+  },
+  {
+   "s": "Write down the password, ____ you might forget it.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 0,
+   "w": "비밀번호를 적어 두지 않으면 잊어버릴 수 있으므로 <b>or</b>가 맞아요.",
+   "id": "10-2-r07",
+   "c": "impor"
+  },
+  {
+   "s": "Leave now, ____ we'll miss the last train.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "지금 출발하지 않으면 막차를 놓칠 것이므로 <b>or</b>를 써요.",
+   "id": "10-2-r08",
+   "c": "impor"
+  },
+  {
+   "s": "Water the plant regularly, ____ it will die.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 0,
+   "w": "식물에 물을 주지 않으면 죽을 것이므로 '그러지 않으면'의 <b>or</b>가 알맞아요.",
+   "id": "10-2-r09",
+   "c": "impor"
+  },
+  {
+   "s": "Speak louder, ____ nobody at the back can hear you.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "크게 말하지 않으면 뒤에서 못 듣기 때문에 <b>or</b>를 써요.",
+   "id": "10-2-r10",
+   "c": "impor"
+  },
+  {
+   "s": "Read this book, and you'll learn a lot. → ____ this book, you'll learn a lot.",
+   "o": [
+    "If you read",
+    "Unless you read",
+    "If you don't read"
+   ],
+   "a": 0,
+   "w": "'명령문, and ~'는 긍정 조건 <b>If you ~</b>로 바꿔요. → <b>If you read</b>",
+   "id": "10-2-r11",
+   "c": "impif"
+  },
+  {
+   "s": "Save your money, or you won't buy the bike. → ____ your money, you won't buy the bike.",
+   "o": [
+    "If you save",
+    "Unless you save",
+    "Unless you don't save"
+   ],
+   "a": 1,
+   "w": "'명령문, or ~'는 부정 조건 <b>Unless you ~</b>로 바꿔요. → <b>Unless you save</b>",
+   "id": "10-2-r12",
+   "c": "impif"
+  },
+  {
+   "s": "Start early, or you'll arrive late. → ____ early, you'll arrive late.",
+   "o": [
+    "If you start",
+    "If you don't start",
+    "Unless you don't start"
+   ],
+   "a": 1,
+   "w": "'명령문, or ~'는 <b>If you don't ~</b>로 바꿀 수 있어요. → <b>If you don't start</b>",
+   "id": "10-2-r13",
+   "c": "impif"
+  },
+  {
+   "s": "If you ask for help, someone will help you. → ____, and someone will help you.",
+   "o": [
+    "Ask for help",
+    "Asking for help",
+    "Don't ask for help"
+   ],
+   "a": 0,
+   "w": "<b>If you ~</b> 조건절은 동사원형으로 시작하는 <b>명령문, and ~</b>로 바꿔요. → <b>Ask for help</b>",
+   "id": "10-2-r14",
+   "c": "impif"
+  },
+  {
+   "s": "Unless you lock the door, it isn't safe. → Lock the door, ____ it isn't safe.",
+   "o": [
+    "and",
+    "or",
+    "so"
+   ],
+   "a": 1,
+   "w": "<b>Unless you ~</b>(하지 않으면)는 <b>명령문, or ~</b>와 같은 뜻이에요.",
+   "id": "10-2-r15",
+   "c": "impif"
+  },
+  {
+   "s": "Check your bag, or you'll leave your notebook behind. → ____ your bag, you'll leave your notebook behind.",
+   "o": [
+    "If you check",
+    "Unless you check",
+    "Unless you will check"
+   ],
+   "a": 1,
+   "w": "'명령문, or ~'는 <b>Unless you ~</b>로 바꾸며 조건절에는 will을 쓰지 않아요. → <b>Unless you check</b>",
+   "id": "10-2-r16",
+   "c": "impif"
+  },
+  {
+   "s": "We visited ____ Busan and Gyeongju during the break.",
+   "o": [
+    "both",
+    "either",
+    "neither"
+   ],
+   "a": 0,
+   "w": "뒤의 <b>and</b>와 짝을 이뤄 '둘 다'를 뜻하는 접속사는 <b>both</b>예요.",
+   "id": "10-2-r17",
+   "c": "both"
+  },
+  {
+   "s": "The cafe is famous for both its coffee ____ its cakes.",
+   "o": [
+    "or",
+    "and",
+    "nor"
+   ],
+   "a": 1,
+   "w": "<b>both</b>는 <b>and</b>와 짝을 이뤄요(both A and B).",
+   "id": "10-2-r18",
+   "c": "both"
+  },
+  {
+   "s": "He enjoys both reading novels and ____ short stories.",
+   "o": [
+    "write",
+    "writing",
+    "to write"
+   ],
+   "a": 1,
+   "w": "both A and B에서 A(reading)가 동명사이므로 B도 같은 형태인 <b>writing</b>을 써요.",
+   "id": "10-2-r19",
+   "c": "both"
+  },
+  {
+   "s": "(그 방은 넓기도 하고 밝기도 하다.) The room is ____.",
+   "o": [
+    "both large and bright",
+    "both large or bright",
+    "either large and bright"
+   ],
+   "a": 0,
+   "w": "'A와 B 둘 다'는 <b>both A and B</b>로 써요. → <b>both large and bright</b>",
+   "id": "10-2-r20",
+   "c": "both"
+  },
+  {
+   "s": "Both math and history ____ my favorite subjects.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>가 주어면 항상 복수 취급하므로 <b>are</b>가 맞아요.",
+   "id": "10-2-r21",
+   "c": "both"
+  },
+  {
+   "s": "We can meet ____ today or tomorrow.",
+   "o": [
+    "both",
+    "either",
+    "neither"
+   ],
+   "a": 1,
+   "w": "뒤의 <b>or</b>와 짝을 이뤄 '둘 중 하나'를 뜻하는 접속사는 <b>either</b>예요.",
+   "id": "10-2-r22",
+   "c": "either"
+  },
+  {
+   "s": "You can pay either by card ____ in cash.",
+   "o": [
+    "and",
+    "or",
+    "nor"
+   ],
+   "a": 1,
+   "w": "<b>either</b>는 <b>or</b>와 짝을 이뤄요(either A or B).",
+   "id": "10-2-r23",
+   "c": "either"
+  },
+  {
+   "s": "After dinner, I either watch TV or ____ to music.",
+   "o": [
+    "listen",
+    "listening",
+    "to listen"
+   ],
+   "a": 0,
+   "w": "either A or B에서 A(watch)가 동사원형이므로 B도 같은 형태인 <b>listen</b>을 써요.",
+   "id": "10-2-r24",
+   "c": "either"
+  },
+  {
+   "s": "(너는 차나 주스 중 하나를 마실 수 있다.) You can drink ____.",
+   "o": [
+    "either tea or juice",
+    "neither tea nor juice",
+    "both tea and juice"
+   ],
+   "a": 0,
+   "w": "'A나 B 둘 중 하나'는 <b>either A or B</b>예요. → <b>either tea or juice</b>",
+   "id": "10-2-r25",
+   "c": "either"
+  },
+  {
+   "s": "My umbrella is either in my locker ____ on the bus.",
+   "o": [
+    "nor",
+    "or",
+    "and"
+   ],
+   "a": 1,
+   "w": "<b>either</b>와 짝을 이루는 접속사는 <b>or</b>예요.",
+   "id": "10-2-r26",
+   "c": "either"
+  },
+  {
+   "s": "The soup was ____ too salty nor too spicy.",
+   "o": [
+    "both",
+    "either",
+    "neither"
+   ],
+   "a": 2,
+   "w": "뒤의 <b>nor</b>와 짝을 이뤄 '둘 다 아닌'을 뜻하는 접속사는 <b>neither</b>예요.",
+   "id": "10-2-r27",
+   "c": "neither"
+  },
+  {
+   "s": "She wears neither glasses ____ a watch.",
+   "o": [
+    "or",
+    "nor",
+    "and"
+   ],
+   "a": 1,
+   "w": "<b>neither</b>는 <b>nor</b>와 짝을 이뤄요(neither A nor B).",
+   "id": "10-2-r28",
+   "c": "neither"
+  },
+  {
+   "s": "(나는 커피도 녹차도 마시지 않는다.) ____",
+   "o": [
+    "I drink neither coffee nor green tea.",
+    "I don't drink neither coffee nor green tea.",
+    "I drink neither coffee or green tea."
+   ],
+   "a": 0,
+   "w": "<b>neither</b>에 이미 부정 뜻이 있어 don't를 중복해 쓰지 않고 <b>nor</b>와 짝을 이뤄요.",
+   "id": "10-2-r29",
+   "c": "neither"
+  },
+  {
+   "s": "Today is neither windy ____ rainy, so let's ride bikes.",
+   "o": [
+    "and",
+    "or",
+    "nor"
+   ],
+   "a": 2,
+   "w": "'바람도 불지 않고 비도 오지 않는' → <b>neither A nor B</b>이므로 <b>nor</b>.",
+   "id": "10-2-r30",
+   "c": "neither"
+  },
+  {
+   "s": "He could neither swim nor ____.",
+   "o": [
+    "skate",
+    "skating",
+    "to skate"
+   ],
+   "a": 0,
+   "w": "A(swim)가 조동사 뒤 동사원형이므로 B도 같은 형태인 <b>skate</b>를 써요.",
+   "id": "10-2-r31",
+   "c": "neither"
+  },
+  {
+   "s": "(그 영화는 지루하지도 무섭지도 않았다.) The movie was ____.",
+   "o": [
+    "neither boring nor scary",
+    "either boring or scary",
+    "neither boring or scary"
+   ],
+   "a": 0,
+   "w": "'A도 B도 아닌'은 <b>neither A nor B</b>예요. → <b>neither boring nor scary</b>",
+   "id": "10-2-r32",
+   "c": "neither"
+  },
+  {
+   "s": "This app is ____ useful but also free.",
+   "o": [
+    "both",
+    "not only",
+    "neither"
+   ],
+   "a": 1,
+   "w": "뒤의 <b>but also</b>와 짝을 이루는 표현은 <b>not only</b>예요.",
+   "id": "10-2-r33",
+   "c": "notonly"
+  },
+  {
+   "s": "He is good at not only science ____ art.",
+   "o": [
+    "but also",
+    "and also",
+    "or also"
+   ],
+   "a": 0,
+   "w": "<b>not only A but (also) B</b>가 올바른 짝이에요.",
+   "id": "10-2-r34",
+   "c": "notonly"
+  },
+  {
+   "s": "The jacket is not only warm but also ____.",
+   "o": [
+    "light",
+    "lightly",
+    "lightness"
+   ],
+   "a": 0,
+   "w": "A(warm, 형용사)와 같은 품사로 맞춰 형용사 <b>light</b>를 써요.",
+   "id": "10-2-r35",
+   "c": "notonly"
+  },
+  {
+   "s": "Mina speaks not only English but also Spanish. → Mina speaks Spanish ____ English.",
+   "o": [
+    "as well as",
+    "as well or",
+    "not only"
+   ],
+   "a": 0,
+   "w": "<b>not only A but also B = B as well as A</b>이므로 <b>as well as</b>를 써요.",
+   "id": "10-2-r36",
+   "c": "notonly"
+  },
+  {
+   "s": "The park has not only a lake but also a zoo. → The park has a zoo ____ a lake.",
+   "o": [
+    "as soon as",
+    "as well as",
+    "as far as"
+   ],
+   "a": 1,
+   "w": "'A뿐만 아니라 B도'는 <b>B as well as A</b>로 바꿀 수 있어요. → <b>as well as</b>",
+   "id": "10-2-r37",
+   "c": "notonly"
+  },
+  {
+   "s": "(그녀는 친절할 뿐만 아니라 똑똑하기도 하다.) ____",
+   "o": [
+    "She is not only kind but also smart.",
+    "She is not only kind and also smart.",
+    "She is not only kind or smart."
+   ],
+   "a": 0,
+   "w": "'A뿐만 아니라 B도'는 <b>not only A but also B</b>예요.",
+   "id": "10-2-r38",
+   "c": "notonly"
+  },
+  {
+   "s": "Either you or Jinho ____ to bring the snacks.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 1,
+   "w": "<b>either A or B</b>가 주어면 동사를 B(<b>Jinho</b>, 3인칭 단수)에 일치시켜 <b>has</b>를 써요.",
+   "id": "10-2-r39",
+   "c": "agree"
+  },
+  {
+   "s": "Neither my parents nor my sister ____ spicy food.",
+   "o": [
+    "like",
+    "likes"
+   ],
+   "a": 1,
+   "w": "<b>neither A nor B</b>는 B(<b>my sister</b>, 3인칭 단수)에 수 일치 → <b>likes</b>.",
+   "id": "10-2-r40",
+   "c": "agree"
+  },
+  {
+   "s": "Neither the teacher nor the students ____ in the room now.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>neither A nor B</b>는 B(<b>the students</b>, 복수)에 수 일치 → <b>are</b>.",
+   "id": "10-2-r41",
+   "c": "agree"
+  },
+  {
+   "s": "Not only Mia but also her friends ____ playing badminton.",
+   "o": [
+    "enjoys",
+    "enjoy"
+   ],
+   "a": 1,
+   "w": "<b>not only A but also B</b>는 B(<b>her friends</b>, 복수)에 수 일치 → <b>enjoy</b>.",
+   "id": "10-2-r42",
+   "c": "agree"
+  },
+  {
+   "s": "Both Sora and I ____ going to the concert tonight.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>는 B가 I여도 항상 복수 취급하므로 <b>are</b>를 써요.",
+   "id": "10-2-r43",
+   "c": "agree"
+  },
+  {
+   "s": "Kevin as well as his brothers ____ soccer every Sunday.",
+   "o": [
+    "play",
+    "plays"
+   ],
+   "a": 1,
+   "w": "<b>B as well as A</b>는 앞쪽의 B(<b>Kevin</b>, 3인칭 단수)에 동사를 일치시켜 <b>plays</b>를 써요.",
+   "id": "10-2-r44",
+   "c": "agree"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 명령문, and(그러면 = If you ~) / or(그러지 않으면 = If you don't ~ / Unless you ~) · both A and B(둘 다, 항상 복수) · either A or B(둘 중 하나) · neither A nor B(둘 다 아닌) · not only A but (also) B = B as well as A · 수 일치: both만 복수, 나머지는 B에 일치"
+}

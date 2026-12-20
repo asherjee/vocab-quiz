@@ -132,6 +132,286 @@
       "release_time": "00:00"
     },
     {
+      "slug": "clear2-c11u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 11-2",
+      "shortLabel": "문법 11-2",
+      "topic": "관계대명사의 역할",
+      "released": "2026-12-24",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c11u3",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 11-3",
+      "shortLabel": "문법 11-3",
+      "topic": "관계대명사 what, 관계대명사의 생략",
+      "released": "2026-12-27",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c11u4",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 11-4",
+      "shortLabel": "문법 11-4",
+      "topic": "관계부사",
+      "released": "2026-12-31",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c10u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 10-1",
+      "shortLabel": "문법 10-1",
+      "topic": "시간·이유·조건의 접속사",
+      "released": "2027-01-03",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c10u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 10-2",
+      "shortLabel": "문법 10-2",
+      "topic": "명령문 + and / or, 짝을 이루는 접속사",
+      "released": "2027-01-07",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c09u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 9-1",
+      "shortLabel": "문법 9-1",
+      "topic": "감각동사, 수여동사",
+      "released": "2027-01-10",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c09u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 9-2",
+      "shortLabel": "문법 9-2",
+      "topic": "목적격보어가 필요한 동사",
+      "released": "2027-01-14",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c08u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 8-1",
+      "shortLabel": "문법 8-1",
+      "topic": "원급, 비교급, 최상급",
+      "released": "2027-01-17",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c08u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 8-2",
+      "shortLabel": "문법 8-2",
+      "topic": "다양한 비교 표현",
+      "released": "2027-01-21",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c07u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 7-1",
+      "shortLabel": "문법 7-1",
+      "topic": "부정대명사 I (one, another, other)",
+      "released": "2027-01-24",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c07u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 7-2",
+      "shortLabel": "문법 7-2",
+      "topic": "부정대명사 II (each, every, both, all, some, any)",
+      "released": "2027-01-28",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c07u3",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 7-3",
+      "shortLabel": "문법 7-3",
+      "topic": "재귀대명사",
+      "released": "2027-01-31",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c06u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 6-1",
+      "shortLabel": "문법 6-1",
+      "topic": "수동태의 기본 개념",
+      "released": "2027-02-04",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c06u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 6-2",
+      "shortLabel": "문법 6-2",
+      "topic": "수동태의 여러 가지 형태",
+      "released": "2027-02-07",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c06u3",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 6-3",
+      "shortLabel": "문법 6-3",
+      "topic": "주의해야 할 수동태",
+      "released": "2027-02-11",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c05u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 5-1",
+      "shortLabel": "문법 5-1",
+      "topic": "현재분사와 과거분사",
+      "released": "2027-02-14",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c05u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 5-2",
+      "shortLabel": "문법 5-2",
+      "topic": "분사구문",
+      "released": "2027-02-18",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c04u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 4-1",
+      "shortLabel": "문법 4-1",
+      "topic": "동명사의 역할",
+      "released": "2027-02-21",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c04u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 4-2",
+      "shortLabel": "문법 4-2",
+      "topic": "동명사와 to부정사",
+      "released": "2027-02-25",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c03u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 3-1",
+      "shortLabel": "문법 3-1",
+      "topic": "to부정사의 명사적 용법",
+      "released": "2027-02-28",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c03u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 3-2",
+      "shortLabel": "문법 3-2",
+      "topic": "to부정사의 형용사적·부사적 용법",
+      "released": "2027-03-04",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c03u3",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 3-3",
+      "shortLabel": "문법 3-3",
+      "topic": "to부정사의 의미상 주어, to부정사 구문",
+      "released": "2027-03-07",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c02u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 2-1",
+      "shortLabel": "문법 2-1",
+      "topic": "can, may, will",
+      "released": "2027-03-11",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c02u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 2-2",
+      "shortLabel": "문법 2-2",
+      "topic": "must, should, had better, used to",
+      "released": "2027-03-14",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c01u1",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 1-1",
+      "shortLabel": "문법 1-1",
+      "topic": "현재시제, 과거시제, 미래시제",
+      "released": "2027-03-18",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c01u2",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 1-2",
+      "shortLabel": "문법 1-2",
+      "topic": "현재진행형, 과거진행형",
+      "released": "2027-03-21",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c01u3",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 1-3",
+      "shortLabel": "문법 1-3",
+      "topic": "현재완료의 개념",
+      "released": "2027-03-25",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "clear2-c01u4",
+      "kid": "Joy",
+      "kind": "grammar",
+      "heading": "Grammar 1-4",
+      "shortLabel": "문법 1-4",
+      "topic": "현재완료의 쓰임",
+      "released": "2027-03-28",
+      "release_time": "00:00"
+    },
+    {
       "slug": "day39",
       "kid": "Joy",
       "heading": "DAY 39 Knowledge & Study",
