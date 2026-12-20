@@ -1,0 +1,825 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 11",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 11: Modal Verbs",
+ "concepts": {
+  "canability": "can + 동사원형 = 지금 할 수 있는 능력",
+  "couldability": "could + 동사원형 = 과거에 할 수 있었던 능력",
+  "permission": "can으로 허락을 묻거나 허락·금지를 말하기",
+  "modalbase": "can·could·should 뒤에는 동사원형, can의 부정은 can't/cannot",
+  "advice": "should/shouldn't + 동사원형 = 좋은/나쁜 생각을 알려 주는 조언",
+  "necessity": "have/has to + 동사원형 = 꼭 해야 하는 필요",
+  "noneed": "don't/doesn't have to + 동사원형 = 할 필요가 없음"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"지금 할 수 있어? 과거에 할 수 있었어? 해도 돼? 하는 게 좋아? 꼭 해야 해?\"</b> 중 어떤 뜻인지 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 자전거 놀이터",
+   "title": "can · could",
+   "html": "<div class=\"comic\"><div class=\"scene\">🚲 핍과 모모가 자전거를 타요</div><div class=\"panel\"><div class=\"pic\">🚲</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">can ride</b> a bike now!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Great!</span></div></div><div class=\"panel\"><div class=\"pic\">🛴</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"r\">couldn't ride</b> one at age 5.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">But you can now!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! now에는 can, at age 5에는 could를 썼어요. 무엇이 다를까?</span></summary><div><b>지금</b> 할 수 있으면 can, <b>과거</b>에 할 수 있었으면 could를 써요. 못 했으면 couldn't예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>지금의 능력 → <b>can + 동사원형</b>: I can swim.<br>과거의 능력 → <b>could + 동사원형</b>: I could swim at age 6.<br>질문: Can you swim? / Could you swim then?</div>",
+   "qs": [
+    {
+     "s": "I ____ read now.",
+     "o": [
+      "can",
+      "could"
+     ],
+     "a": 0,
+     "w": "now(지금)의 능력 → <b>can</b>."
+    },
+    {
+     "s": "Momo ____ count at age 4.",
+     "o": [
+      "can",
+      "could"
+     ],
+     "a": 1,
+     "w": "at age 4(과거)의 능력 → <b>could</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 공원 안내판",
+   "title": "허락의 can",
+   "html": "<div class=\"comic\"><div class=\"scene\">🌳 공원에서 규칙을 확인해요</div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Can I play</b> here?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Yes, you <b class=\"v\">can</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🚫🐶</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Can I bring my dog?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No. You <b class=\"r\">can't</b> bring dogs here.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 같은 can인데 자전거를 탈 수 있다는 말과 무엇이 다를까?</span></summary><div>여기서는 실력이 아니라 <b>해도 되는지</b> 묻고 답해요. can은 지금의 <b>허락</b>에도 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>허락 묻기 → <b>Can I + 동사원형?</b><br>허락 → You can + 동사원형. · 금지 → You <b>can't/cannot</b> + 동사원형.<br>can의 부정은 don't can이 아니에요.</div>",
+   "qs": [
+    {
+     "s": "____ I use your pencil?",
+     "o": [
+      "Can",
+      "Do"
+     ],
+     "a": 0,
+     "w": "해도 되는지 묻는 허락 → <b>Can I</b>."
+    },
+    {
+     "s": "You ____ run in the library.",
+     "o": [
+      "don't can",
+      "cannot"
+     ],
+     "a": 1,
+     "w": "can의 부정은 <b>cannot</b> 또는 can't예요."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 보건실",
+   "title": "should · shouldn't",
+   "html": "<div class=\"comic\"><div class=\"scene\">🤒 모모가 감기에 걸렸어요</div><div class=\"panel\"><div class=\"pic\">🌡️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I feel sick.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">You <b class=\"v\">should rest</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🍦</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Can Momo eat ice cream?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-surprised.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No. Momo <b class=\"r\">shouldn't eat</b> it.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! should rest와 shouldn't eat은 명령일까, 좋은 생각을 알려 주는 말일까?</span></summary><div>꼭 지키라는 명령보다 <b>이렇게 하는 게 좋아</b>라고 알려 주는 <b>조언</b>이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>좋은 생각을 조언 → <b>should + 동사원형</b><br>나쁜 생각을 말림 → <b>shouldn't + 동사원형</b><br>should 뒤에는 to나 -ing를 붙이지 않아요.</div>",
+   "qs": [
+    {
+     "s": "You should ____ some water.",
+     "o": [
+      "drink",
+      "drinking"
+     ],
+     "a": 0,
+     "w": "should 뒤에는 동사원형 <b>drink</b>."
+    },
+    {
+     "s": "The plate is hot. You ____ touch it.",
+     "o": [
+      "should",
+      "shouldn't"
+     ],
+     "a": 1,
+     "w": "뜨거운 접시는 만지지 않는 게 좋아요 → <b>shouldn't</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 소풍 준비",
+   "title": "have to · don't have to",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧺 핍과 모모가 소풍을 준비해요</div><div class=\"panel\"><div class=\"pic\">🥪</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">have to make</b> sandwiches.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">have to bring</b> water.</span></div></div><div class=\"panel\"><div class=\"pic\">☀️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Momo <b class=\"r\">has to wear</b> a hat.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">But I <b class=\"v\">don't have to bring</b> a coat.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! have to와 don't have to는 반대예요. 각각 어떤 뜻일까?</span></summary><div>have/has to는 <b>꼭 해야 해</b>, don't/doesn't have to는 <b>할 필요 없어</b>라는 뜻이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>I/you/we/they → <b>have to</b> · he/she → <b>has to</b><br>필요 없음 → <b>don't/doesn't have to</b><br>have/has to는 should보다 더 강한 <b>필요</b>를 말해요.</div>",
+   "qs": [
+    {
+     "s": "She ____ wear a school uniform.",
+     "o": [
+      "have to",
+      "has to"
+     ],
+     "a": 1,
+     "w": "she 뒤에는 <b>has to</b>."
+    },
+    {
+     "s": "It's Sunday. We ____ go to school.",
+     "o": [
+      "don't have to",
+      "have to"
+     ],
+     "a": 0,
+     "w": "일요일에는 학교에 갈 <b>필요가 없어요</b> → don't have to."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "My baby sister can read, and she's only 4! → ____",
+   "o": [
+    "할 수 있다 (능력)",
+    "해도 된다 (허락)"
+   ],
+   "a": 0,
+   "w": "네 살 동생이 읽을 <b>수 있는 능력</b> → A.",
+   "id": "11-A1 can read",
+   "c": "canability"
+  },
+  {
+   "s": "I couldn't hear him. He spoke too softly. → ____",
+   "o": [
+    "할 수 있다 (능력)",
+    "해도 된다 (허락)"
+   ],
+   "a": 0,
+   "w": "목소리가 너무 작아서 들을 <b>수 없었던 능력</b> → A.",
+   "id": "11-A2 couldn't hear",
+   "c": "couldability"
+  },
+  {
+   "s": "You can't bring your dog into the restaurant. → ____",
+   "o": [
+    "할 수 있다 (능력)",
+    "해도 된다 (허락)"
+   ],
+   "a": 1,
+   "w": "식당에 개를 데려오면 안 된다는 <b>금지</b> → P.",
+   "id": "11-A3 can't bring",
+   "c": "permission"
+  },
+  {
+   "s": "Sonia couldn't speak English last year. → ____",
+   "o": [
+    "할 수 있다 (능력)",
+    "해도 된다 (허락)"
+   ],
+   "a": 0,
+   "w": "작년에 영어를 말할 <b>수 없었던 능력</b> → A.",
+   "id": "11-A5 couldn't speak",
+   "c": "couldability"
+  },
+  {
+   "s": "You can watch TV after dinner. → ____",
+   "o": [
+    "할 수 있다 (능력)",
+    "해도 된다 (허락)"
+   ],
+   "a": 1,
+   "w": "저녁 식사 뒤에 TV를 봐도 된다는 <b>허락</b> → P.",
+   "id": "11-A7 can watch",
+   "c": "permission"
+  },
+  {
+   "s": "Michel can ____ that heavy table.",
+   "o": [
+    "move",
+    "to move"
+   ],
+   "a": 0,
+   "w": "can 뒤에는 동사원형 <b>move</b>.",
+   "id": "11-B1 move",
+   "c": "modalbase"
+  },
+  {
+   "s": "Can ____ a phone call?",
+   "o": [
+    "I making",
+    "I make"
+   ],
+   "a": 1,
+   "w": "Can I 뒤에는 동사원형 <b>make</b>.",
+   "id": "11-B2 I make",
+   "c": "permission"
+  },
+  {
+   "s": "Students ____ talk during the test.",
+   "o": [
+    "don't can",
+    "cannot"
+   ],
+   "a": 1,
+   "w": "can의 부정은 <b>cannot</b> 또는 can't예요.",
+   "id": "11-B3 cannot",
+   "c": "modalbase"
+  },
+  {
+   "s": "Could your mom ____ a car then?",
+   "o": [
+    "drive",
+    "drives"
+   ],
+   "a": 0,
+   "w": "could 뒤에는 동사원형 <b>drive</b>.",
+   "id": "11-B4 drive",
+   "c": "modalbase"
+  },
+  {
+   "s": "____ you talk before age 2?",
+   "o": [
+    "Can",
+    "Could"
+   ],
+   "a": 1,
+   "w": "before age 2는 과거의 능력 → <b>Could</b>.",
+   "id": "11-B6 Could",
+   "c": "couldability"
+  },
+  {
+   "s": "You should ____ \"please\" and \"thank you.\"",
+   "o": [
+    "saying",
+    "say"
+   ],
+   "a": 1,
+   "w": "should 뒤에는 동사원형 <b>say</b>.",
+   "id": "11-C1 say",
+   "c": "advice"
+  },
+  {
+   "s": "Greg ____ see a doctor.",
+   "o": [
+    "has to",
+    "should to"
+   ],
+   "a": 0,
+   "w": "꼭 진찰을 받아야 하고, Greg는 한 사람 → <b>has to</b>.",
+   "id": "11-C2 has to",
+   "c": "necessity"
+  },
+  {
+   "s": "We can walk. Mom doesn't have to ____ us.",
+   "o": [
+    "drive",
+    "driving"
+   ],
+   "a": 0,
+   "w": "doesn't have to 뒤에는 동사원형 <b>drive</b>.",
+   "id": "11-C3 drive",
+   "c": "noneed"
+  },
+  {
+   "s": "It's a holiday. We ____ go to school.",
+   "o": [
+    "should not to",
+    "don't have to"
+   ],
+   "a": 1,
+   "w": "휴일에는 학교에 갈 필요가 없어요 → <b>don't have to</b>.",
+   "id": "11-C4 don't have to",
+   "c": "noneed"
+  },
+  {
+   "s": "I ____ to finish my homework. Then I can play outside.",
+   "o": [
+    "should",
+    "have"
+   ],
+   "a": 1,
+   "w": "놀기 전에 숙제를 꼭 끝내야 해요 → <b>have</b> to.",
+   "id": "11-C5 have to",
+   "c": "necessity"
+  },
+  {
+   "s": "The weather will be cool later. → ____",
+   "o": [
+    "You should bring a sweater.",
+    "You shouldn't bring a sweater."
+   ],
+   "a": 0,
+   "w": "쌀쌀해질 때 스웨터를 가져가는 게 좋아요 → <b>You should bring a sweater.</b>",
+   "id": "11-D1 sweater",
+   "c": "advice"
+  },
+  {
+   "s": "We can't go into the theater yet. → ____",
+   "o": [
+    "We don't have to buy tickets first.",
+    "We have to buy tickets first."
+   ],
+   "a": 1,
+   "w": "극장에 들어가려면 표를 먼저 사야 해요 → <b>We have to buy tickets first.</b>",
+   "id": "11-D2 tickets",
+   "c": "necessity"
+  },
+  {
+   "s": "The plate is hot. → ____",
+   "o": [
+    "You shouldn't touch it.",
+    "You don't have to touch it."
+   ],
+   "a": 0,
+   "w": "뜨거운 접시는 만지지 않는 게 좋다는 조언 → <b>You shouldn't touch it.</b>",
+   "id": "11-D3 hot plate",
+   "c": "advice"
+  },
+  {
+   "s": "I can carry these bags easily. → ____",
+   "o": [
+    "You shouldn't help me.",
+    "You don't have to help me."
+   ],
+   "a": 1,
+   "w": "혼자 쉽게 들 수 있으니 도울 필요가 없어요 → <b>You don't have to help me.</b>",
+   "id": "11-D4 no help",
+   "c": "noneed"
+  },
+  {
+   "s": "Fast food isn't healthy. → ____",
+   "o": [
+    "We shouldn't eat a lot of it.",
+    "We don't have to eat a lot of it."
+   ],
+   "a": 0,
+   "w": "건강에 좋지 않으니 많이 먹지 않는 게 좋아요 → <b>We shouldn't eat a lot of it.</b>",
+   "id": "11-D6 fast food",
+   "c": "advice"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I ____ swim now.",
+   "o": [
+    "can",
+    "could"
+   ],
+   "a": 0,
+   "w": "now(지금)의 능력 → <b>can</b>.",
+   "id": "11-r01",
+   "c": "canability"
+  },
+  {
+   "s": "Ben can ____ a bike now.",
+   "o": [
+    "ride",
+    "rode"
+   ],
+   "a": 0,
+   "w": "can 뒤에는 동사원형 <b>ride</b>.",
+   "id": "11-r02",
+   "c": "canability"
+  },
+  {
+   "s": "A: Can Amy skate? B: Yes, she ____.",
+   "o": [
+    "can",
+    "could"
+   ],
+   "a": 0,
+   "w": "Can으로 물은 지금의 능력 → Yes, she <b>can</b>.",
+   "id": "11-r03",
+   "c": "canability"
+  },
+  {
+   "s": "My little brother ____ count to ten now.",
+   "o": [
+    "can",
+    "couldn't"
+   ],
+   "a": 0,
+   "w": "now(지금) 할 수 있는 능력 → <b>can</b>.",
+   "id": "11-r04",
+   "c": "canability"
+  },
+  {
+   "s": "We can ____ the big box together.",
+   "o": [
+    "carry",
+    "carrying"
+   ],
+   "a": 0,
+   "w": "can 뒤에는 동사원형 <b>carry</b>.",
+   "id": "11-r05",
+   "c": "canability"
+  },
+  {
+   "s": "A: Can you draw a cat? B: No, I ____.",
+   "o": [
+    "can't",
+    "couldn't"
+   ],
+   "a": 0,
+   "w": "Can으로 물은 지금의 능력 → No, I <b>can't</b>.",
+   "id": "11-r06",
+   "c": "canability"
+  },
+  {
+   "s": "I ____ read at age 5.",
+   "o": [
+    "can",
+    "could"
+   ],
+   "a": 1,
+   "w": "at age 5(과거)의 능력 → <b>could</b>.",
+   "id": "11-r07",
+   "c": "couldability"
+  },
+  {
+   "s": "Mina couldn't ____ last year.",
+   "o": [
+    "swim",
+    "swam"
+   ],
+   "a": 0,
+   "w": "couldn't 뒤에는 동사원형 <b>swim</b>.",
+   "id": "11-r08",
+   "c": "couldability"
+  },
+  {
+   "s": "____ you write your name at age 4?",
+   "o": [
+    "Can",
+    "Could"
+   ],
+   "a": 1,
+   "w": "at age 4(과거)의 능력 → <b>Could</b>.",
+   "id": "11-r09",
+   "c": "couldability"
+  },
+  {
+   "s": "A: Could he walk then? B: Yes, he ____.",
+   "o": [
+    "can",
+    "could"
+   ],
+   "a": 1,
+   "w": "Could로 물은 과거의 능력 → Yes, he <b>could</b>.",
+   "id": "11-r10",
+   "c": "couldability"
+  },
+  {
+   "s": "She ____ play the piano when she was six.",
+   "o": [
+    "could",
+    "can"
+   ],
+   "a": 0,
+   "w": "when she was six(과거)의 능력 → <b>could</b>.",
+   "id": "11-r11",
+   "c": "couldability"
+  },
+  {
+   "s": "A: Could you speak English then? B: No, I ____.",
+   "o": [
+    "can't",
+    "couldn't"
+   ],
+   "a": 1,
+   "w": "Could로 물은 과거의 능력 → No, I <b>couldn't</b>.",
+   "id": "11-r12",
+   "c": "couldability"
+  },
+  {
+   "s": "____ I play outside?",
+   "o": [
+    "Can",
+    "Do"
+   ],
+   "a": 0,
+   "w": "밖에서 놀아도 되는지 묻는 허락 → <b>Can I</b>.",
+   "id": "11-r13",
+   "c": "permission"
+  },
+  {
+   "s": "You ____ have some juice.",
+   "o": [
+    "can",
+    "couldn't"
+   ],
+   "a": 0,
+   "w": "주스를 마셔도 된다는 허락 → <b>can</b>.",
+   "id": "11-r14",
+   "c": "permission"
+  },
+  {
+   "s": "You ____ use your phone in class.",
+   "o": [
+    "can't",
+    "don't can"
+   ],
+   "a": 0,
+   "w": "수업 중 휴대폰 사용 금지 → <b>can't</b>.",
+   "id": "11-r15",
+   "c": "permission"
+  },
+  {
+   "s": "A: Can I sit here? B: Yes, you ____.",
+   "o": [
+    "can",
+    "could"
+   ],
+   "a": 0,
+   "w": "허락을 묻는 Can I에 허락하기 → Yes, you <b>can</b>.",
+   "id": "11-r16",
+   "c": "permission"
+  },
+  {
+   "s": "Students ____ eat in the library.",
+   "o": [
+    "cannot",
+    "don't can"
+   ],
+   "a": 0,
+   "w": "도서관에서 먹으면 안 돼요. can의 부정 → <b>cannot</b>.",
+   "id": "11-r17",
+   "c": "permission"
+  },
+  {
+   "s": "A: Can I watch TV now? B: No, you ____.",
+   "o": [
+    "can't",
+    "don't"
+   ],
+   "a": 0,
+   "w": "허락하지 않을 때 → No, you <b>can't</b>.",
+   "id": "11-r18",
+   "c": "permission"
+  },
+  {
+   "s": "Leo can ____ very fast.",
+   "o": [
+    "run",
+    "runs"
+   ],
+   "a": 0,
+   "w": "can 뒤에는 동사원형 <b>run</b>.",
+   "id": "11-r19",
+   "c": "modalbase"
+  },
+  {
+   "s": "Could your sister ____ then?",
+   "o": [
+    "dance",
+    "dances"
+   ],
+   "a": 0,
+   "w": "could 뒤에는 동사원형 <b>dance</b>.",
+   "id": "11-r20",
+   "c": "modalbase"
+  },
+  {
+   "s": "You should ____ your hands.",
+   "o": [
+    "wash",
+    "washing"
+   ],
+   "a": 0,
+   "w": "should 뒤에는 동사원형 <b>wash</b>.",
+   "id": "11-r21",
+   "c": "modalbase"
+  },
+  {
+   "s": "I ____ lift this heavy chair.",
+   "o": [
+    "don't can",
+    "cannot"
+   ],
+   "a": 1,
+   "w": "can의 부정은 <b>cannot</b> 또는 can't예요.",
+   "id": "11-r22",
+   "c": "modalbase"
+  },
+  {
+   "s": "She can't ____ the door.",
+   "o": [
+    "open",
+    "opens"
+   ],
+   "a": 0,
+   "w": "can't 뒤에는 동사원형 <b>open</b>.",
+   "id": "11-r23",
+   "c": "modalbase"
+  },
+  {
+   "s": "We should not ____ here.",
+   "o": [
+    "shout",
+    "shouting"
+   ],
+   "a": 0,
+   "w": "should not 뒤에는 동사원형 <b>shout</b>.",
+   "id": "11-r24",
+   "c": "modalbase"
+  },
+  {
+   "s": "You look tired. You ____ rest.",
+   "o": [
+    "should",
+    "shouldn't"
+   ],
+   "a": 0,
+   "w": "피곤할 때 쉬는 건 좋은 생각 → <b>should</b>.",
+   "id": "11-r25",
+   "c": "advice"
+  },
+  {
+   "s": "It's cold. You ____ wear a coat.",
+   "o": [
+    "should",
+    "shouldn't"
+   ],
+   "a": 0,
+   "w": "추울 때 코트를 입는 게 좋아요 → <b>should</b>.",
+   "id": "11-r26",
+   "c": "advice"
+  },
+  {
+   "s": "You ____ eat too much candy.",
+   "o": [
+    "should",
+    "shouldn't"
+   ],
+   "a": 1,
+   "w": "사탕을 너무 많이 먹는 건 좋지 않아요 → <b>shouldn't</b>.",
+   "id": "11-r27",
+   "c": "advice"
+  },
+  {
+   "s": "The floor is wet. You ____ run.",
+   "o": [
+    "should",
+    "shouldn't"
+   ],
+   "a": 1,
+   "w": "젖은 바닥에서 뛰는 건 위험해요 → <b>shouldn't</b>.",
+   "id": "11-r28",
+   "c": "advice"
+  },
+  {
+   "s": "You should ____ your homework now.",
+   "o": [
+    "do",
+    "doing"
+   ],
+   "a": 0,
+   "w": "should 뒤에는 동사원형 <b>do</b>.",
+   "id": "11-r29",
+   "c": "advice"
+  },
+  {
+   "s": "It's sunny. You ____ wear a hat.",
+   "o": [
+    "should",
+    "shouldn't"
+   ],
+   "a": 0,
+   "w": "햇빛이 강할 때 모자를 쓰는 게 좋아요 → <b>should</b>.",
+   "id": "11-r30",
+   "c": "advice"
+  },
+  {
+   "s": "You shouldn't ____ to bed late.",
+   "o": [
+    "go",
+    "going"
+   ],
+   "a": 0,
+   "w": "shouldn't 뒤에는 동사원형 <b>go</b>.",
+   "id": "11-r31",
+   "c": "advice"
+  },
+  {
+   "s": "I ____ finish this work today.",
+   "o": [
+    "have to",
+    "has to"
+   ],
+   "a": 0,
+   "w": "I 뒤에는 <b>have to</b>.",
+   "id": "11-r32",
+   "c": "necessity"
+  },
+  {
+   "s": "Jina ____ clean her room today.",
+   "o": [
+    "have to",
+    "has to"
+   ],
+   "a": 1,
+   "w": "Jina 한 사람 → <b>has to</b>.",
+   "id": "11-r33",
+   "c": "necessity"
+  },
+  {
+   "s": "We ____ wear seat belts.",
+   "o": [
+    "have to",
+    "has to"
+   ],
+   "a": 0,
+   "w": "we 뒤에는 <b>have to</b>.",
+   "id": "11-r34",
+   "c": "necessity"
+  },
+  {
+   "s": "Dad ____ go to work now.",
+   "o": [
+    "have to",
+    "has to"
+   ],
+   "a": 1,
+   "w": "Dad 한 사람 → <b>has to</b>.",
+   "id": "11-r35",
+   "c": "necessity"
+  },
+  {
+   "s": "You have to ____ a ticket first.",
+   "o": [
+    "buy",
+    "buying"
+   ],
+   "a": 0,
+   "w": "have to 뒤에는 동사원형 <b>buy</b>.",
+   "id": "11-r36",
+   "c": "necessity"
+  },
+  {
+   "s": "The dog ____ eat every day.",
+   "o": [
+    "have to",
+    "has to"
+   ],
+   "a": 1,
+   "w": "the dog 한 마리 → <b>has to</b>.",
+   "id": "11-r37",
+   "c": "necessity"
+  },
+  {
+   "s": "They ____ be at school by nine.",
+   "o": [
+    "have to",
+    "has to"
+   ],
+   "a": 0,
+   "w": "they 뒤에는 <b>have to</b>.",
+   "id": "11-r38",
+   "c": "necessity"
+  },
+  {
+   "s": "It's Saturday. I ____ get up early.",
+   "o": [
+    "have to",
+    "don't have to"
+   ],
+   "a": 1,
+   "w": "토요일에는 일찍 일어날 <b>필요가 없어요</b>.",
+   "id": "11-r39",
+   "c": "noneed"
+  },
+  {
+   "s": "We can walk. Dad ____ drive us.",
+   "o": [
+    "has to",
+    "doesn't have to"
+   ],
+   "a": 1,
+   "w": "걸어갈 수 있으니 아빠가 태워 줄 <b>필요가 없어요</b>.",
+   "id": "11-r40",
+   "c": "noneed"
+  },
+  {
+   "s": "You ____ bring food. We have enough.",
+   "o": [
+    "don't have to",
+    "have to"
+   ],
+   "a": 0,
+   "w": "음식이 충분하니 가져올 <b>필요가 없어요</b>.",
+   "id": "11-r41",
+   "c": "noneed"
+  },
+  {
+   "s": "Mina ____ cook tonight. Dad will cook.",
+   "o": [
+    "has to",
+    "doesn't have to"
+   ],
+   "a": 1,
+   "w": "아빠가 요리하니 Mina가 요리할 <b>필요가 없어요</b>.",
+   "id": "11-r42",
+   "c": "noneed"
+  },
+  {
+   "s": "They don't have to ____ today.",
+   "o": [
+    "study",
+    "studying"
+   ],
+   "a": 0,
+   "w": "don't have to 뒤에는 동사원형 <b>study</b>.",
+   "id": "11-r43",
+   "c": "noneed"
+  },
+  {
+   "s": "He doesn't have to ____ a uniform today.",
+   "o": [
+    "wear",
+    "wears"
+   ],
+   "a": 0,
+   "w": "doesn't have to 뒤에는 동사원형 <b>wear</b>.",
+   "id": "11-r44",
+   "c": "noneed"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 지금 능력 can / 과거 능력 could · 허락도 can · can·could·should 뒤에는 동사원형 · 조언 should/shouldn't · 필요 have/has to · 필요 없음 don't/doesn't have to"
+}

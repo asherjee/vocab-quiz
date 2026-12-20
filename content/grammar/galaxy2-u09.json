@@ -1,0 +1,836 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 9",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 9: Simple Past I",
+ "concepts": {
+  "affirmative": "과거 긍정문: 주어 + 동사의 과거형",
+  "negative": "과거 부정문: did not(didn't) + 동사원형",
+  "question": "과거 의문문: Did + 주어 + 동사원형?",
+  "shortanswer": "Did 짧은 대답: Yes, 주어 + did. / No, 주어 + didn't.",
+  "time": "과거 시간 표현: yesterday, last night, an hour ago, in 2007",
+  "ed": "대부분의 규칙동사: 동사 + -ed",
+  "finale": "-e로 끝나는 동사: -d만 붙임",
+  "double": "모음 + 자음으로 끝나면 끝 자음을 한 번 더 쓰고 -ed",
+  "yied": "자음 + y로 끝나면 y를 i로 바꾸고 -ed"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"지난 일? 안 한 일? Did로 묻기? -ed 철자?\"</b> 중 무엇을 확인하는지 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 학교 축구",
+   "title": "과거에 한 일",
+   "html": "<div class=\"comic\"><div class=\"scene\">⚽ 핀과 모모가 어제 경기를 떠올려요</div><div class=\"panel\"><div class=\"pic\">🏟️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">We <b class=\"v\">played</b> soccer yesterday.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">scored</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">📅</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Our team <b class=\"r\">played</b> well last night.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">What a great game!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! played와 scored는 왜 -ed로 끝날까?</span></summary><div>yesterday, last night처럼 <b>지난 때</b>의 일을 말해서 동사를 과거형으로 썼어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>지난 일을 말할 때: <b>주어 + 동사의 과거형</b><br>과거 시간 표현: <b>yesterday</b>, <b>last night</b>, <b>an hour ago</b>, <b>in 2007</b></div>",
+   "qs": [
+    {
+     "s": "We ____ at the park yesterday.",
+     "o": [
+      "walked",
+      "walk"
+     ],
+     "a": 0,
+     "w": "yesterday는 지난 때 → <b>walked</b>."
+    },
+    {
+     "s": "Mina called me ____.",
+     "o": [
+      "last night",
+      "tomorrow"
+     ],
+     "a": 0,
+     "w": "called는 과거형이니 과거 표현 <b>last night</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 방 청소",
+   "title": "didn't + 동사원형",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧹 핀과 모모가 어제 한 일을 말해요</div><div class=\"panel\"><div class=\"pic\">🧸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I cleaned my room.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"r\">didn't clean</b> mine.</span></div></div><div class=\"panel\"><div class=\"pic\">🎮</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">didn't play</b> games.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Good. Clean your room now!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! didn't 뒤에 cleaned가 아니라 clean을 쓴 이유는?</span></summary><div>didn't 안에 이미 <b>과거의 뜻</b>이 들어 있어요. 그래서 뒤의 동사는 원래 모양으로 돌아가요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>과거 부정문: <b>주어 + did not(didn't) + 동사원형</b><br>I didn't <b>score</b>. (○) · I didn't scored. (✕)</div>",
+   "qs": [
+    {
+     "s": "She didn't ____ TV last night.",
+     "o": [
+      "watched",
+      "watch"
+     ],
+     "a": 1,
+     "w": "didn't 뒤에는 동사원형 <b>watch</b>."
+    },
+    {
+     "s": "We ____ visit the zoo yesterday.",
+     "o": [
+      "didn't",
+      "don't"
+     ],
+     "a": 0,
+     "w": "yesterday의 부정문 → <b>didn't</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 곰 아저씨의 퀴즈",
+   "title": "Did 질문과 짧은 대답",
+   "html": "<div class=\"comic\"><div class=\"scene\">❓ 곰 아저씨가 어제 일을 물어봐요</div><div class=\"panel\"><div class=\"pic\">📚</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">Did</b> you <b class=\"r\">study</b> yesterday?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I <b class=\"v\">did</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🏀</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Did Pip play basketball?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">No, I <b class=\"r\">didn't</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! Did로 물으면 동사와 짧은 대답은 어떻게 바뀐었을까?</span></summary><div>Did가 과거를 나타내므로 동사는 <b>원형</b>이에요. 대답은 Yes면 <b>did</b>, No면 <b>didn't</b>로 짧게 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>질문: <b>Did + 주어 + 동사원형?</b><br>대답: <b>Yes, 주어 + did.</b> / <b>No, 주어 + didn't.</b></div>",
+   "qs": [
+    {
+     "s": "Did Ben ____ the door?",
+     "o": [
+      "open",
+      "opened"
+     ],
+     "a": 0,
+     "w": "Did 뒤에는 동사원형 <b>open</b>."
+    },
+    {
+     "s": "Did they finish? — Yes, they ____.",
+     "o": [
+      "did",
+      "didn't"
+     ],
+     "a": 0,
+     "w": "Yes로 대답하면 <b>did</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 과거형 제작소",
+   "title": "규칙동사 -ed 철자",
+   "html": "<div class=\"comic\"><div class=\"scene\">✍️ 동사를 과거형으로 바꿠어요</div><div class=\"panel\"><div class=\"pic\">walk ➡️ walked</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Most verbs add <b class=\"v\">-ed</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">love ends in e, so <b class=\"v\">loved</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">plan ➡️ planned</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-surprised.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Double the last letter: <b class=\"r\">planned</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">study becomes <b class=\"r\">studied</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! walk, love, plan, study는 어떻게 다르게 바뀌었을까?</span></summary><div>끝 철자를 보고 -ed를 붙이는 방법이 달라져요. <b>e</b>, <b>모음+자음</b>, <b>자음+y</b>를 찾아봐요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>대부분: walk → walk<b>ed</b><br>-e: love → love<b>d</b><br>모음 + 자음: plan → plan<b>ned</b><br>자음 + y: study → stud<b>ied</b></div>",
+   "qs": [
+    {
+     "s": "shop → ____",
+     "o": [
+      "shoped",
+      "shopped"
+     ],
+     "a": 1,
+     "w": "모음 o + 자음 p로 끝나서 p를 한 번 더 쓴 <b>shopped</b>."
+    },
+    {
+     "s": "carry → ____",
+     "o": [
+      "carried",
+      "carryed"
+     ],
+     "a": 0,
+     "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>carried</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "I ____ my vacation last month.",
+   "o": [
+    "enjoy",
+    "enjoyed"
+   ],
+   "a": 1,
+   "w": "last month의 일이므로 과거형 <b>enjoyed</b>.",
+   "id": "9-A1 enjoyed",
+   "c": "affirmative"
+  },
+  {
+   "s": "The baby ____ at me.",
+   "o": [
+    "smiling",
+    "smiled"
+   ],
+   "a": 1,
+   "w": "지난 일을 말하는 문장에는 과거형 <b>smiled</b>.",
+   "id": "9-A2 smiled",
+   "c": "affirmative"
+  },
+  {
+   "s": "The rain ____ at 9:00 last night.",
+   "o": [
+    "started",
+    "starts"
+   ],
+   "a": 0,
+   "w": "last night은 과거 표현이므로 <b>started</b>.",
+   "id": "9-A3 last night",
+   "c": "time"
+  },
+  {
+   "s": "Gail ____ me a question in an email.",
+   "o": [
+    "asked",
+    "did ask"
+   ],
+   "a": 0,
+   "w": "일반 과거 긍정문은 동사의 과거형 <b>asked</b>.",
+   "id": "9-A4 asked",
+   "c": "affirmative"
+  },
+  {
+   "s": "Jeff ____ change his clothes yesterday.",
+   "o": [
+    "doesn't",
+    "didn't"
+   ],
+   "a": 1,
+   "w": "yesterday의 부정문은 <b>didn't</b> + 동사원형.",
+   "id": "9-A5 didn't",
+   "c": "negative"
+  },
+  {
+   "s": "Q: ____ they finish their homework yesterday? A: Yes, they ____.",
+   "o": [
+    "Does; did",
+    "Did; did",
+    "Did; didn't"
+   ],
+   "a": 1,
+   "w": "과거 질문은 <b>Did</b>, Yes의 짧은 대답은 <b>did</b>.",
+   "id": "9-B1 Did did",
+   "c": "shortanswer"
+  },
+  {
+   "s": "Q: ____ you have any dreams last night? A: No, I ____.",
+   "o": [
+    "Did; didn't",
+    "Do; didn't",
+    "Did; did"
+   ],
+   "a": 0,
+   "w": "last night의 질문은 <b>Did</b>, No의 대답은 <b>didn't</b>.",
+   "id": "9-B2 Did didn't",
+   "c": "shortanswer"
+  },
+  {
+   "s": "Q: ____ at the park? A: Yes, we ____.",
+   "o": [
+    "Did you exercise; did",
+    "You exercised; did",
+    "Did you exercise; didn't"
+   ],
+   "a": 0,
+   "w": "질문은 <b>Did you exercise</b>, Yes의 대답은 <b>did</b>.",
+   "id": "9-B3 exercise did",
+   "c": "question"
+  },
+  {
+   "s": "Q: Did Irina ____ the game? A: No, she ____.",
+   "o": [
+    "watched; didn't",
+    "watch; didn't",
+    "watch; did"
+   ],
+   "a": 1,
+   "w": "Did 뒤에는 동사원형 <b>watch</b>, No의 대답은 <b>didn't</b>.",
+   "id": "9-B4 watch didn't",
+   "c": "question"
+  },
+  {
+   "s": "play → ____",
+   "o": [
+    "playd",
+    "played",
+    "playied"
+   ],
+   "a": 1,
+   "w": "대부분의 동사는 -ed를 붙여 <b>played</b>.",
+   "id": "9-C1 played",
+   "c": "ed"
+  },
+  {
+   "s": "love → ____",
+   "o": [
+    "loveed",
+    "loved",
+    "lovied"
+   ],
+   "a": 1,
+   "w": "-e로 끝나면 -d만 붙여 <b>loved</b>.",
+   "id": "9-C2 loved",
+   "c": "finale"
+  },
+  {
+   "s": "shop → ____",
+   "o": [
+    "shoped",
+    "shopped",
+    "shopied"
+   ],
+   "a": 1,
+   "w": "끝 자음 p를 한 번 더 쓰고 -ed → <b>shopped</b>.",
+   "id": "9-C4 shopped",
+   "c": "double"
+  },
+  {
+   "s": "marry → ____",
+   "o": [
+    "marryed",
+    "married",
+    "marryied"
+   ],
+   "a": 1,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>married</b>.",
+   "id": "9-C5 married",
+   "c": "yied"
+  },
+  {
+   "s": "dry → ____",
+   "o": [
+    "dryed",
+    "dried",
+    "dryied"
+   ],
+   "a": 1,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>dried</b>.",
+   "id": "9-C8 dried",
+   "c": "yied"
+  },
+  {
+   "s": "I ____ my mom.",
+   "o": [
+    "callied",
+    "called"
+   ],
+   "a": 1,
+   "w": "call은 그대로 -ed를 붙여 <b>called</b>.",
+   "id": "9-D1 called",
+   "c": "ed"
+  },
+  {
+   "s": "He ____ at me.",
+   "o": [
+    "smiled",
+    "smilied"
+   ],
+   "a": 0,
+   "w": "smile은 -e로 끝나서 -d만 붙인 <b>smiled</b>.",
+   "id": "9-D2 smiled",
+   "c": "finale"
+  },
+  {
+   "s": "They ____ a big box.",
+   "o": [
+    "carryed",
+    "carried"
+   ],
+   "a": 1,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>carried</b>.",
+   "id": "9-D3 carried",
+   "c": "yied"
+  },
+  {
+   "s": "The plane ____ on time.",
+   "o": [
+    "arriveed",
+    "arrived"
+   ],
+   "a": 1,
+   "w": "arrive는 -e로 끝나서 -d만 붙인 <b>arrived</b>.",
+   "id": "9-D4 arrived",
+   "c": "finale"
+  },
+  {
+   "s": "My sister ____ very hard.",
+   "o": [
+    "studied",
+    "studyed"
+   ],
+   "a": 0,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>studied</b>.",
+   "id": "9-D5 studied",
+   "c": "yied"
+  },
+  {
+   "s": "We once ____ in the city.",
+   "o": [
+    "liveed",
+    "lived"
+   ],
+   "a": 1,
+   "w": "live는 -e로 끝나서 -d만 붙인 <b>lived</b>.",
+   "id": "9-D6 lived",
+   "c": "finale"
+  }
+ ],
+ "bank": [
+  {
+   "s": "We ____ the kitchen yesterday.",
+   "o": [
+    "clean",
+    "cleaned"
+   ],
+   "a": 1,
+   "w": "yesterday의 일 → 과거형 <b>cleaned</b>.",
+   "id": "9-r01",
+   "c": "affirmative"
+  },
+  {
+   "s": "Tom ____ the window this morning.",
+   "o": [
+    "opened",
+    "open"
+   ],
+   "a": 0,
+   "w": "오늘 아침에 한 일 → <b>opened</b>.",
+   "id": "9-r02",
+   "c": "affirmative"
+  },
+  {
+   "s": "I ____ my aunt last Sunday.",
+   "o": [
+    "visit",
+    "visited"
+   ],
+   "a": 1,
+   "w": "last Sunday의 일 → <b>visited</b>.",
+   "id": "9-r03",
+   "c": "affirmative"
+  },
+  {
+   "s": "The movie ____ at 8:00.",
+   "o": [
+    "ended",
+    "end"
+   ],
+   "a": 0,
+   "w": "지난 일을 말하므로 과거형 <b>ended</b>.",
+   "id": "9-r04",
+   "c": "affirmative"
+  },
+  {
+   "s": "Mina ____ home after school.",
+   "o": [
+    "walk",
+    "walked"
+   ],
+   "a": 1,
+   "w": "방과 후에 한 일 → <b>walked</b>.",
+   "id": "9-r05",
+   "c": "affirmative"
+  },
+  {
+   "s": "I didn't ____ my bag.",
+   "o": [
+    "pack",
+    "packed"
+   ],
+   "a": 0,
+   "w": "didn't 뒤에는 동사원형 <b>pack</b>.",
+   "id": "9-r06",
+   "c": "negative"
+  },
+  {
+   "s": "She ____ call me yesterday.",
+   "o": [
+    "doesn't",
+    "didn't"
+   ],
+   "a": 1,
+   "w": "yesterday의 부정문 → <b>didn't</b>.",
+   "id": "9-r07",
+   "c": "negative"
+  },
+  {
+   "s": "We did not ____ the bus.",
+   "o": [
+    "miss",
+    "missed"
+   ],
+   "a": 0,
+   "w": "did not 뒤에는 동사원형 <b>miss</b>.",
+   "id": "9-r08",
+   "c": "negative"
+  },
+  {
+   "s": "Ben didn't ____ his room.",
+   "o": [
+    "tidied",
+    "tidy"
+   ],
+   "a": 1,
+   "w": "didn't 뒤에는 동사원형 <b>tidy</b>.",
+   "id": "9-r09",
+   "c": "negative"
+  },
+  {
+   "s": "They ____ play outside last night.",
+   "o": [
+    "don't",
+    "didn't"
+   ],
+   "a": 1,
+   "w": "last night의 부정문 → <b>didn't</b>.",
+   "id": "9-r10",
+   "c": "negative"
+  },
+  {
+   "s": "____ you wash the dishes?",
+   "o": [
+    "Do",
+    "Did"
+   ],
+   "a": 1,
+   "w": "지난 일을 묻는 말 → <b>Did</b>.",
+   "id": "9-r11",
+   "c": "question"
+  },
+  {
+   "s": "Did Amy ____ the letter?",
+   "o": [
+    "mail",
+    "mailed"
+   ],
+   "a": 0,
+   "w": "Did 뒤에는 동사원형 <b>mail</b>.",
+   "id": "9-r12",
+   "c": "question"
+  },
+  {
+   "s": "____ they arrive on time?",
+   "o": [
+    "Did",
+    "Does"
+   ],
+   "a": 0,
+   "w": "주어가 they여도 과거 질문은 <b>Did</b>.",
+   "id": "9-r13",
+   "c": "question"
+  },
+  {
+   "s": "Did the baby ____?",
+   "o": [
+    "cry",
+    "cried"
+   ],
+   "a": 0,
+   "w": "Did 뒤에는 동사원형 <b>cry</b>.",
+   "id": "9-r14",
+   "c": "question"
+  },
+  {
+   "s": "Did Dad ____ the car yesterday?",
+   "o": [
+    "washed",
+    "wash"
+   ],
+   "a": 1,
+   "w": "Did 뒤에는 동사원형 <b>wash</b>.",
+   "id": "9-r15",
+   "c": "question"
+  },
+  {
+   "s": "Did you cook dinner? — Yes, I ____.",
+   "o": [
+    "did",
+    "didn't"
+   ],
+   "a": 0,
+   "w": "Yes의 짧은 대답 → <b>did</b>.",
+   "id": "9-r16",
+   "c": "shortanswer"
+  },
+  {
+   "s": "Did Leo call? — No, he ____.",
+   "o": [
+    "did",
+    "didn't"
+   ],
+   "a": 1,
+   "w": "No의 짧은 대답 → <b>didn't</b>.",
+   "id": "9-r17",
+   "c": "shortanswer"
+  },
+  {
+   "s": "Did they dance? — Yes, they ____.",
+   "o": [
+    "do",
+    "did"
+   ],
+   "a": 1,
+   "w": "Did로 물은 Yes 대답 → <b>did</b>.",
+   "id": "9-r18",
+   "c": "shortanswer"
+  },
+  {
+   "s": "Did Sara smile? — No, she ____.",
+   "o": [
+    "doesn't",
+    "didn't"
+   ],
+   "a": 1,
+   "w": "Did로 물은 No 대답 → <b>didn't</b>.",
+   "id": "9-r19",
+   "c": "shortanswer"
+  },
+  {
+   "s": "We visited Grandpa ____.",
+   "o": [
+    "last Sunday",
+    "next Sunday"
+   ],
+   "a": 0,
+   "w": "visited와 어울리는 과거 표현 → <b>last Sunday</b>.",
+   "id": "9-r20",
+   "c": "time"
+  },
+  {
+   "s": "Jina walked to school ____.",
+   "o": [
+    "tomorrow",
+    "yesterday"
+   ],
+   "a": 1,
+   "w": "walked와 어울리는 과거 표현 → <b>yesterday</b>.",
+   "id": "9-r21",
+   "c": "time"
+  },
+  {
+   "s": "The class ended ten minutes ____.",
+   "o": [
+    "ago",
+    "next"
+   ],
+   "a": 0,
+   "w": "지금보다 10분 전 → ten minutes <b>ago</b>.",
+   "id": "9-r22",
+   "c": "time"
+  },
+  {
+   "s": "My family lived here ____ 2018.",
+   "o": [
+    "in",
+    "on"
+   ],
+   "a": 0,
+   "w": "지난 연도는 <b>in</b> 2018.",
+   "id": "9-r23",
+   "c": "time"
+  },
+  {
+   "s": "jump → ____",
+   "o": [
+    "jumped",
+    "jumpd"
+   ],
+   "a": 0,
+   "w": "jump + -ed → <b>jumped</b>.",
+   "id": "9-r24",
+   "c": "ed"
+  },
+  {
+   "s": "help → ____",
+   "o": [
+    "helpied",
+    "helped"
+   ],
+   "a": 1,
+   "w": "help + -ed → <b>helped</b>.",
+   "id": "9-r25",
+   "c": "ed"
+  },
+  {
+   "s": "paint → ____",
+   "o": [
+    "painted",
+    "paintd"
+   ],
+   "a": 0,
+   "w": "paint + -ed → <b>painted</b>.",
+   "id": "9-r26",
+   "c": "ed"
+  },
+  {
+   "s": "cook → ____",
+   "o": [
+    "cooked",
+    "cookied"
+   ],
+   "a": 0,
+   "w": "cook + -ed → <b>cooked</b>.",
+   "id": "9-r27",
+   "c": "ed"
+  },
+  {
+   "s": "start → ____",
+   "o": [
+    "startd",
+    "started"
+   ],
+   "a": 1,
+   "w": "start + -ed → <b>started</b>.",
+   "id": "9-r28",
+   "c": "ed"
+  },
+  {
+   "s": "dance → ____",
+   "o": [
+    "danced",
+    "danceed"
+   ],
+   "a": 0,
+   "w": "-e로 끝나서 -d만 붙여 <b>danced</b>.",
+   "id": "9-r29",
+   "c": "finale"
+  },
+  {
+   "s": "close → ____",
+   "o": [
+    "closeed",
+    "closed"
+   ],
+   "a": 1,
+   "w": "-e로 끝나서 -d만 붙여 <b>closed</b>.",
+   "id": "9-r30",
+   "c": "finale"
+  },
+  {
+   "s": "use → ____",
+   "o": [
+    "used",
+    "useed"
+   ],
+   "a": 0,
+   "w": "-e로 끝나서 -d만 붙여 <b>used</b>.",
+   "id": "9-r31",
+   "c": "finale"
+  },
+  {
+   "s": "move → ____",
+   "o": [
+    "moveed",
+    "moved"
+   ],
+   "a": 1,
+   "w": "-e로 끝나서 -d만 붙여 <b>moved</b>.",
+   "id": "9-r32",
+   "c": "finale"
+  },
+  {
+   "s": "bake → ____",
+   "o": [
+    "baked",
+    "bakeed"
+   ],
+   "a": 0,
+   "w": "-e로 끝나서 -d만 붙여 <b>baked</b>.",
+   "id": "9-r33",
+   "c": "finale"
+  },
+  {
+   "s": "hop → ____",
+   "o": [
+    "hoped",
+    "hopped"
+   ],
+   "a": 1,
+   "w": "끝 자음 p를 한 번 더 쓰고 -ed → <b>hopped</b>.",
+   "id": "9-r34",
+   "c": "double"
+  },
+  {
+   "s": "clap → ____",
+   "o": [
+    "clapped",
+    "claped"
+   ],
+   "a": 0,
+   "w": "끝 자음 p를 한 번 더 쓰고 -ed → <b>clapped</b>.",
+   "id": "9-r35",
+   "c": "double"
+  },
+  {
+   "s": "drop → ____",
+   "o": [
+    "droped",
+    "dropped"
+   ],
+   "a": 1,
+   "w": "끝 자음 p를 한 번 더 쓰고 -ed → <b>dropped</b>.",
+   "id": "9-r36",
+   "c": "double"
+  },
+  {
+   "s": "nod → ____",
+   "o": [
+    "nodded",
+    "noded"
+   ],
+   "a": 0,
+   "w": "끝 자음 d를 한 번 더 쓰고 -ed → <b>nodded</b>.",
+   "id": "9-r37",
+   "c": "double"
+  },
+  {
+   "s": "hug → ____",
+   "o": [
+    "huged",
+    "hugged"
+   ],
+   "a": 1,
+   "w": "끝 자음 g를 한 번 더 쓰고 -ed → <b>hugged</b>.",
+   "id": "9-r38",
+   "c": "double"
+  },
+  {
+   "s": "try → ____",
+   "o": [
+    "tried",
+    "tryed"
+   ],
+   "a": 0,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>tried</b>.",
+   "id": "9-r39",
+   "c": "yied"
+  },
+  {
+   "s": "copy → ____",
+   "o": [
+    "copyed",
+    "copied"
+   ],
+   "a": 1,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>copied</b>.",
+   "id": "9-r40",
+   "c": "yied"
+  },
+  {
+   "s": "worry → ____",
+   "o": [
+    "worried",
+    "worryed"
+   ],
+   "a": 0,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>worried</b>.",
+   "id": "9-r41",
+   "c": "yied"
+  },
+  {
+   "s": "hurry → ____",
+   "o": [
+    "hurryed",
+    "hurried"
+   ],
+   "a": 1,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>hurried</b>.",
+   "id": "9-r42",
+   "c": "yied"
+  },
+  {
+   "s": "tidy → ____",
+   "o": [
+    "tidied",
+    "tidyed"
+   ],
+   "a": 0,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>tidied</b>.",
+   "id": "9-r43",
+   "c": "yied"
+  },
+  {
+   "s": "fry → ____",
+   "o": [
+    "fryed",
+    "fried"
+   ],
+   "a": 1,
+   "w": "자음 + y는 y를 i로 바꾸고 -ed → <b>fried</b>.",
+   "id": "9-r44",
+   "c": "yied"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 과거 긍정문은 동사의 과거형 · 부정문은 didn't + 동사원형 · 질문은 Did + 주어 + 동사원형 · Yes면 did / No면 didn't · 규칙동사는 끝 철자에 따라 -ed, -d, 자음+-ed, -ied"
+}

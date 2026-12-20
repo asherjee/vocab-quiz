@@ -1,0 +1,832 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 8",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 8: Future",
+ "concepts": {
+  "will": "will + 동사원형으로 미래 말하기",
+  "goingto": "am/is/are going to + 동사원형으로 미래 말하기",
+  "willneg": "will not (= won't) + 동사원형으로 미래 부정하기",
+  "goingneg": "am/is/are not going to + 동사원형으로 미래 부정하기",
+  "future": "will/be going to와 미래 시간 표현으로 미래 문장 알아보기",
+  "willq": "Will + 주어 + 동사원형 ...?",
+  "goingq": "Am/Are/Is + 주어 + going to + 동사원형 ...?",
+  "willans": "Will 질문에는 will/won't로 짧게 대답하기",
+  "goingans": "be going to 질문에는 am/is/are로 짧게 대답하기"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"미래 문장인가? will인가? be going to인가? 질문인가? 짧은 대답인가?\"</b>를 살펴보세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 소풍 약속",
+   "title": "will / be going to",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧺 핍과 모모가 소풍을 준비해요</div><div class=\"panel\"><div class=\"pic\">☀️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">We're <b class=\"v\">going to</b> have a picnic tomorrow!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Great! <b class=\"r\">I'll</b> bring juice.</span></div></div><div class=\"panel\"><div class=\"pic\">🥪</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Momo <b class=\"v\">is going to</b> make sandwiches.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I <b class=\"r\">will</b> bring a big mat.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! will 뒤와 going to 뒤에는 동사가 어떤 모습으로 올까?</span></summary><div>둘 다 <b>동사원형</b>이 와요. will bring, going to have처럼 동사에 -s나 to를 더 붙이지 않아요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>will + 동사원형</b>: I will help. (= I'll help.)<br><b>am/is/are going to + 동사원형</b>: I am / He is / They are going to help.<br>tomorrow, next month, later 같은 말은 미래를 알려 줘요.</div>",
+   "qs": [
+    {
+     "s": "She ____ going to make a cake.",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 0,
+     "w": "She와 짝인 be동사는 <b>is</b>."
+    },
+    {
+     "s": "We will ____ soccer tomorrow.",
+     "o": [
+      "play",
+      "to play"
+     ],
+     "a": 0,
+     "w": "will 뒤에는 <b>동사원형 play</b>가 와요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 비 오는 날",
+   "title": "will not / not going to",
+   "html": "<div class=\"comic\"><div class=\"scene\">🌧️ 소풍 날에 비가 와요</div><div class=\"panel\"><div class=\"pic\">☔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Oh no! We <b class=\"v\">won't</b> play outside.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"r\">am not going to</b> ride my bike.</span></div></div><div class=\"panel\"><div class=\"pic\">🏠</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The rain <b class=\"v\">will not</b> stop soon.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Then we are <b class=\"r\">not going to</b> get wet!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! won't와 not going to는 문장에서 무엇을 뜻할까?</span></summary><div>앞으로 그 일을 <b>하지 않을 것</b>이라는 뜻이에요. won't는 will not을 줄인 말이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>will not (= won't) + 동사원형</b>: He won't come.<br><b>am/is/are + not going to + 동사원형</b>: They are not going to come.<br>not은 be동사 바로 뒤에 놓아요.</div>",
+   "qs": [
+    {
+     "s": "The test ____ be hard.",
+     "o": [
+      "won't",
+      "isn't"
+     ],
+     "a": 0,
+     "w": "뒤에 be가 있으므로 <b>won't be</b>가 맞아요."
+    },
+    {
+     "s": "They ____ going to stay home.",
+     "o": [
+      "aren't",
+      "isn't"
+     ],
+     "a": 0,
+     "w": "They와 짝인 부정형은 <b>aren't</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 놀이터 계획",
+   "title": "미래의 Yes/No 질문",
+   "html": "<div class=\"comic\"><div class=\"scene\">🛝 비가 그치고 놀이터에 가요</div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Will you play</b> soccer later?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Sure!</span></div></div><div class=\"panel\"><div class=\"pic\">🎠</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"r\">Is Pip going to ride</b> this?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">It looks fast!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 평서문의 you will, Pip is는 질문에서 어떤 순서로 바뀌었을까?</span></summary><div>질문에서는 <b>Will</b>이나 <b>Am/Are/Is</b>가 주어보다 앞으로 가요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>Will + 주어 + 동사원형 ...?</b>: Will you study tonight?<br><b>Am/Are/Is + 주어 + going to + 동사원형 ...?</b>: Is he going to study tonight?</div>",
+   "qs": [
+    {
+     "s": "____ she help us later?",
+     "o": [
+      "Will",
+      "Is"
+     ],
+     "a": 0,
+     "w": "뒤에 동사원형 help가 바로 오므로 <b>Will</b>."
+    },
+    {
+     "s": "____ they going to swim?",
+     "o": [
+      "Are",
+      "Will"
+     ],
+     "a": 0,
+     "w": "they going to 앞에는 <b>Are</b>가 와요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 곰 아저씨의 질문",
+   "title": "Yes/No 짧은 대답",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏪 곰 아저씨가 내일 계획을 물어요</div><div class=\"panel\"><div class=\"pic\">🧹</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">Will</b> you help me tomorrow?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes, I <b class=\"v\">will</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">📦</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"r\">Are</b> you going to move these boxes?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">No, I <b class=\"r\">am not</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 질문에 나온 Will과 Are는 짧은 대답에서 어떻게 쓰였을까?</span></summary><div>질문의 첫 말을 그대로 맞춰요. Will 질문에는 will/won't, be going to 질문에는 am/is/are를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>Will she come? → Yes, she <b>will</b>. / No, she <b>won't</b>.<br>Are they going to come? → Yes, they <b>are</b>. / No, they <b>aren't</b>.</div>",
+   "qs": [
+    {
+     "s": "Will Tom join us? — Yes, he ____.",
+     "o": [
+      "will",
+      "is"
+     ],
+     "a": 0,
+     "w": "Will 질문에는 <b>will</b>로 대답해요."
+    },
+    {
+     "s": "Is Mina going to sing? — No, she ____.",
+     "o": [
+      "won't",
+      "isn't"
+     ],
+     "a": 1,
+     "w": "Is ... going to 질문에는 <b>isn't</b>로 대답해요."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "미래 이야기일까? Our team will lose the game.",
+   "o": [
+    "미래 ✓",
+    "미래 아님"
+   ],
+   "a": 0,
+   "w": "<b>will lose</b>가 미래를 나타내므로 ✓ 해요.",
+   "id": "8-A1 will lose",
+   "c": "will"
+  },
+  {
+   "s": "미래 이야기일까? Lee is going to arrive late.",
+   "o": [
+    "미래 ✓",
+    "미래 아님"
+   ],
+   "a": 0,
+   "w": "<b>is going to arrive</b>가 미래를 나타내므로 ✓ 해요.",
+   "id": "8-A2 going to arrive",
+   "c": "goingto"
+  },
+  {
+   "s": "미래 이야기일까? We go to the park on Saturdays.",
+   "o": [
+    "미래 ✓",
+    "미래 아님"
+   ],
+   "a": 1,
+   "w": "토요일마다 하는 일을 나타내는 현재 문장이므로 <b>No check</b>.",
+   "id": "8-A3 Saturdays",
+   "c": "future"
+  },
+  {
+   "s": "미래 이야기일까? You're walking too fast!",
+   "o": [
+    "미래 ✓",
+    "미래 아님"
+   ],
+   "a": 1,
+   "w": "지금 걷고 있는 일을 나타내므로 미래가 아니에요: <b>No check</b>.",
+   "id": "8-A5 walking",
+   "c": "future"
+  },
+  {
+   "s": "미래 이야기일까? I'm not going to sleep late tomorrow.",
+   "o": [
+    "미래 ✓",
+    "미래 아님"
+   ],
+   "a": 0,
+   "w": "<b>am not going to sleep</b>이 미래의 부정을 나타내므로 ✓ 해요.",
+   "id": "8-A6 not going",
+   "c": "goingneg"
+  },
+  {
+   "s": "The rain will ____ soon.",
+   "o": [
+    "stop",
+    "to stop"
+   ],
+   "a": 0,
+   "w": "will 뒤에는 동사원형 <b>stop</b>이 와요.",
+   "id": "8-B1 stop",
+   "c": "will"
+  },
+  {
+   "s": "The stores ____ going to be open on Saturday.",
+   "o": [
+    "aren't",
+    "isn't"
+   ],
+   "a": 0,
+   "w": "The stores는 여러 곳이므로 <b>aren't</b> going to.",
+   "id": "8-B2 aren't",
+   "c": "goingneg"
+  },
+  {
+   "s": "I'm going ____ an artist.",
+   "o": [
+    "become",
+    "to become"
+   ],
+   "a": 1,
+   "w": "be going <b>to become</b> 순서로 써요.",
+   "id": "8-B3 to become",
+   "c": "goingto"
+  },
+  {
+   "s": "The test ____ be easy.",
+   "o": [
+    "won't",
+    "isn't"
+   ],
+   "a": 0,
+   "w": "will not의 줄임말 <b>won't</b> 뒤에 be를 써요.",
+   "id": "8-B4 won't",
+   "c": "willneg"
+  },
+  {
+   "s": "Q: What do you want to drink? A: Hmm, ____ have water.",
+   "o": [
+    "I'll",
+    "I'll be"
+   ],
+   "a": 0,
+   "w": "will 뒤에는 have가 바로 와요: <b>I'll</b> have water.",
+   "id": "8-B6 I'll",
+   "c": "will"
+  },
+  {
+   "s": "____ you going to sit here?",
+   "o": [
+    "Will",
+    "Are"
+   ],
+   "a": 1,
+   "w": "be going to 질문은 <b>Are</b> you going to ...?",
+   "id": "8-C1 Are",
+   "c": "goingq"
+  },
+  {
+   "s": "____ it snow next month?",
+   "o": [
+    "Will",
+    "Is"
+   ],
+   "a": 0,
+   "w": "동사원형 snow가 바로 오므로 <b>Will</b> it snow ...?",
+   "id": "8-C2 Will",
+   "c": "willq"
+  },
+  {
+   "s": "____ be the winner?",
+   "o": [
+    "Will he",
+    "He will"
+   ],
+   "a": 0,
+   "w": "질문은 Will이 주어 앞에 와요: <b>Will he</b> be ...?",
+   "id": "8-C3 Will he",
+   "c": "willq"
+  },
+  {
+   "s": "____ going to choose a class leader?",
+   "o": [
+    "They are",
+    "Are they"
+   ],
+   "a": 1,
+   "w": "질문은 Are가 주어 앞에 와요: <b>Are they</b> going to ...?",
+   "id": "8-C4 Are they",
+   "c": "goingq"
+  },
+  {
+   "s": "____ Gia going to study in the library?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 0,
+   "w": "Gia는 한 명이므로 <b>Is</b> Gia going to ...?",
+   "id": "8-C5 Is",
+   "c": "goingq"
+  },
+  {
+   "s": "Will Marie join you?",
+   "o": [
+    "Yes, she will.",
+    "Yes, it is.",
+    "Yes, they are."
+   ],
+   "a": 0,
+   "w": "Marie는 she, Will 질문에는 will: <b>Yes, she will.</b>",
+   "id": "8-D1 she will",
+   "c": "willans"
+  },
+  {
+   "s": "Is the club going to meet today?",
+   "o": [
+    "Yes, they will.",
+    "Yes, it is.",
+    "Yes, I am."
+   ],
+   "a": 1,
+   "w": "the club은 it, Is 질문에는 is: <b>Yes, it is.</b>",
+   "id": "8-D2 it is",
+   "c": "goingans"
+  },
+  {
+   "s": "Will your parents go to Paris?",
+   "o": [
+    "Yes, they are.",
+    "Yes, she will.",
+    "Yes, they will."
+   ],
+   "a": 2,
+   "w": "your parents는 they, Will 질문에는 will: <b>Yes, they will.</b>",
+   "id": "8-D3 they will",
+   "c": "willans"
+  },
+  {
+   "s": "Are they going to sleep?",
+   "o": [
+    "Yes, they are.",
+    "Yes, they will.",
+    "No, it won't."
+   ],
+   "a": 0,
+   "w": "Are they 질문에는 are: <b>Yes, they are.</b>",
+   "id": "8-D4 they are",
+   "c": "goingans"
+  },
+  {
+   "s": "Will the bus stop here?",
+   "o": [
+    "Yes, it is.",
+    "No, it won't.",
+    "Yes, they will."
+   ],
+   "a": 1,
+   "w": "the bus는 it, Will의 부정 대답은 won't: <b>No, it won't.</b>",
+   "id": "8-D5 it won't",
+   "c": "willans"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I will ____ you after school.",
+   "o": [
+    "call",
+    "to call"
+   ],
+   "a": 0,
+   "w": "will 뒤에는 동사원형 <b>call</b>.",
+   "id": "8-r01",
+   "c": "will"
+  },
+  {
+   "s": "She'll ____ her grandma tomorrow.",
+   "o": [
+    "visit",
+    "visits"
+   ],
+   "a": 0,
+   "w": "She'll = She will, 뒤에는 동사원형 <b>visit</b>.",
+   "id": "8-r02",
+   "c": "will"
+  },
+  {
+   "s": "We will ____ a new game later.",
+   "o": [
+    "play",
+    "played"
+   ],
+   "a": 0,
+   "w": "will 뒤에는 동사원형 <b>play</b>.",
+   "id": "8-r03",
+   "c": "will"
+  },
+  {
+   "s": "Dad ____ cook dinner tonight.",
+   "o": [
+    "will",
+    "will be"
+   ],
+   "a": 0,
+   "w": "동사원형 cook 앞에는 <b>will</b>.",
+   "id": "8-r04",
+   "c": "will"
+  },
+  {
+   "s": "The baby will ____ soon.",
+   "o": [
+    "wake up",
+    "wakes up"
+   ],
+   "a": 0,
+   "w": "will 뒤에는 동사원형 <b>wake up</b>.",
+   "id": "8-r05",
+   "c": "will"
+  },
+  {
+   "s": "I ____ going to clean my room.",
+   "o": [
+    "am",
+    "is"
+   ],
+   "a": 0,
+   "w": "I와 짝인 be동사는 <b>am</b>.",
+   "id": "8-r06",
+   "c": "goingto"
+  },
+  {
+   "s": "Leo is going to ____ a kite.",
+   "o": [
+    "fly",
+    "flies"
+   ],
+   "a": 0,
+   "w": "going to 뒤에는 동사원형 <b>fly</b>.",
+   "id": "8-r07",
+   "c": "goingto"
+  },
+  {
+   "s": "We ____ going to watch a movie.",
+   "o": [
+    "are",
+    "is"
+   ],
+   "a": 0,
+   "w": "We와 짝인 be동사는 <b>are</b>.",
+   "id": "8-r08",
+   "c": "goingto"
+  },
+  {
+   "s": "Mom is going ____ cookies.",
+   "o": [
+    "bake",
+    "to bake"
+   ],
+   "a": 1,
+   "w": "be going <b>to bake</b> 순서로 써요.",
+   "id": "8-r09",
+   "c": "goingto"
+  },
+  {
+   "s": "They are going to ____ lunch outside.",
+   "o": [
+    "eat",
+    "eating"
+   ],
+   "a": 0,
+   "w": "going to 뒤에는 동사원형 <b>eat</b>.",
+   "id": "8-r10",
+   "c": "goingto"
+  },
+  {
+   "s": "I ____ forget your birthday.",
+   "o": [
+    "won't",
+    "isn't"
+   ],
+   "a": 0,
+   "w": "미래의 부정은 <b>won't</b> forget.",
+   "id": "8-r11",
+   "c": "willneg"
+  },
+  {
+   "s": "The bus will ____ come early.",
+   "o": [
+    "not",
+    "isn't"
+   ],
+   "a": 0,
+   "w": "will 뒤에 <b>not</b>을 놓아 부정해요.",
+   "id": "8-r12",
+   "c": "willneg"
+  },
+  {
+   "s": "He won't ____ late tomorrow.",
+   "o": [
+    "be",
+    "is"
+   ],
+   "a": 0,
+   "w": "won't 뒤에는 동사원형 <b>be</b>.",
+   "id": "8-r13",
+   "c": "willneg"
+  },
+  {
+   "s": "We ____ lose the key again.",
+   "o": [
+    "won't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "동사원형 lose 앞의 미래 부정은 <b>won't</b>.",
+   "id": "8-r14",
+   "c": "willneg"
+  },
+  {
+   "s": "It will not ____ tonight.",
+   "o": [
+    "rain",
+    "rains"
+   ],
+   "a": 0,
+   "w": "will not 뒤에는 동사원형 <b>rain</b>.",
+   "id": "8-r15",
+   "c": "willneg"
+  },
+  {
+   "s": "She ____ going to buy that bag.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "She와 짝인 부정형은 <b>isn't</b>.",
+   "id": "8-r16",
+   "c": "goingneg"
+  },
+  {
+   "s": "We are ____ going to stay long.",
+   "o": [
+    "not",
+    "no"
+   ],
+   "a": 0,
+   "w": "be동사 뒤에 <b>not</b>을 놓아요.",
+   "id": "8-r17",
+   "c": "goingneg"
+  },
+  {
+   "s": "I ____ not going to take the bus.",
+   "o": [
+    "am",
+    "is"
+   ],
+   "a": 0,
+   "w": "I am not going to ...가 맞아요: <b>am</b>.",
+   "id": "8-r18",
+   "c": "goingneg"
+  },
+  {
+   "s": "The boys ____ going to play outside.",
+   "o": [
+    "aren't",
+    "isn't"
+   ],
+   "a": 0,
+   "w": "The boys는 여러 명이므로 <b>aren't</b>.",
+   "id": "8-r19",
+   "c": "goingneg"
+  },
+  {
+   "s": "Ben is not going to ____ TV.",
+   "o": [
+    "watch",
+    "watches"
+   ],
+   "a": 0,
+   "w": "going to 뒤에는 동사원형 <b>watch</b>.",
+   "id": "8-r20",
+   "c": "goingneg"
+  },
+  {
+   "s": "We will go camping ____.",
+   "o": [
+    "next weekend",
+    "last weekend"
+   ],
+   "a": 0,
+   "w": "미래에는 <b>next weekend</b>가 어울려요.",
+   "id": "8-r21",
+   "c": "future"
+  },
+  {
+   "s": "Mina is going to call me ____.",
+   "o": [
+    "tomorrow",
+    "yesterday"
+   ],
+   "a": 0,
+   "w": "미래에는 <b>tomorrow</b>가 어울려요.",
+   "id": "8-r22",
+   "c": "future"
+  },
+  {
+   "s": "I'll finish the book ____.",
+   "o": [
+    "later",
+    "last night"
+   ],
+   "a": 0,
+   "w": "미래를 나타내는 말은 <b>later</b>.",
+   "id": "8-r23",
+   "c": "future"
+  },
+  {
+   "s": "They will move to Seoul ____.",
+   "o": [
+    "next month",
+    "last month"
+   ],
+   "a": 0,
+   "w": "미래에는 <b>next month</b>가 어울려요.",
+   "id": "8-r24",
+   "c": "future"
+  },
+  {
+   "s": "____ you open the window?",
+   "o": [
+    "Will",
+    "Are"
+   ],
+   "a": 0,
+   "w": "동사원형 open이 바로 오므로 <b>Will</b>.",
+   "id": "8-r25",
+   "c": "willq"
+  },
+  {
+   "s": "Will Amy ____ us later?",
+   "o": [
+    "join",
+    "joins"
+   ],
+   "a": 0,
+   "w": "Will 질문에서도 동사원형 <b>join</b>.",
+   "id": "8-r26",
+   "c": "willq"
+  },
+  {
+   "s": "____ the dog bark at me?",
+   "o": [
+    "Will",
+    "Is"
+   ],
+   "a": 0,
+   "w": "동사원형 bark가 바로 오므로 <b>Will</b>.",
+   "id": "8-r27",
+   "c": "willq"
+  },
+  {
+   "s": "____ come to the party?",
+   "o": [
+    "Will he",
+    "He will"
+   ],
+   "a": 0,
+   "w": "질문은 Will이 주어 앞에 와요: <b>Will he</b>.",
+   "id": "8-r28",
+   "c": "willq"
+  },
+  {
+   "s": "Will it ____ cold tonight?",
+   "o": [
+    "be",
+    "is"
+   ],
+   "a": 0,
+   "w": "Will 뒤에는 동사원형 <b>be</b>.",
+   "id": "8-r29",
+   "c": "willq"
+  },
+  {
+   "s": "____ you going to make pizza?",
+   "o": [
+    "Are",
+    "Will"
+   ],
+   "a": 0,
+   "w": "you going to 앞에는 <b>Are</b>.",
+   "id": "8-r30",
+   "c": "goingq"
+  },
+  {
+   "s": "____ he going to take a shower?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 0,
+   "w": "he와 짝인 be동사는 <b>Is</b>.",
+   "id": "8-r31",
+   "c": "goingq"
+  },
+  {
+   "s": "____ I going to meet your teacher?",
+   "o": [
+    "Am",
+    "Is"
+   ],
+   "a": 0,
+   "w": "I와 짝인 be동사는 <b>Am</b>.",
+   "id": "8-r32",
+   "c": "goingq"
+  },
+  {
+   "s": "____ going to visit the zoo?",
+   "o": [
+    "Are they",
+    "They are"
+   ],
+   "a": 0,
+   "w": "질문은 Are가 주어 앞에 와요: <b>Are they</b>.",
+   "id": "8-r33",
+   "c": "goingq"
+  },
+  {
+   "s": "Is Sue going to ____ tennis?",
+   "o": [
+    "play",
+    "plays"
+   ],
+   "a": 0,
+   "w": "going to 뒤에는 동사원형 <b>play</b>.",
+   "id": "8-r34",
+   "c": "goingq"
+  },
+  {
+   "s": "Will Jack help you? — Yes, he ____.",
+   "o": [
+    "will",
+    "is"
+   ],
+   "a": 0,
+   "w": "Will 질문에는 <b>will</b>로 대답해요.",
+   "id": "8-r35",
+   "c": "willans"
+  },
+  {
+   "s": "Will the cat come back? — No, it ____.",
+   "o": [
+    "won't",
+    "isn't"
+   ],
+   "a": 0,
+   "w": "Will의 부정 대답은 <b>won't</b>.",
+   "id": "8-r36",
+   "c": "willans"
+  },
+  {
+   "s": "Will your friends wait? — Yes, they ____.",
+   "o": [
+    "will",
+    "are"
+   ],
+   "a": 0,
+   "w": "Will 질문에는 <b>will</b>로 대답해요.",
+   "id": "8-r37",
+   "c": "willans"
+  },
+  {
+   "s": "Will I need a coat? — No, you ____.",
+   "o": [
+    "won't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "Will의 부정 대답은 <b>won't</b>.",
+   "id": "8-r38",
+   "c": "willans"
+  },
+  {
+   "s": "Will Mom drive us? — Yes, she ____.",
+   "o": [
+    "will",
+    "does"
+   ],
+   "a": 0,
+   "w": "Will 질문에는 <b>will</b>로 대답해요.",
+   "id": "8-r39",
+   "c": "willans"
+  },
+  {
+   "s": "Is Jina going to dance? — Yes, she ____.",
+   "o": [
+    "is",
+    "will"
+   ],
+   "a": 0,
+   "w": "Is ... going to 질문에는 <b>is</b>로 대답해요.",
+   "id": "8-r40",
+   "c": "goingans"
+  },
+  {
+   "s": "Are the kids going to run? — No, they ____.",
+   "o": [
+    "aren't",
+    "won't"
+   ],
+   "a": 0,
+   "w": "Are ... going to 질문의 부정 대답은 <b>aren't</b>.",
+   "id": "8-r41",
+   "c": "goingans"
+  },
+  {
+   "s": "Are you going to read this? — Yes, I ____.",
+   "o": [
+    "am",
+    "will"
+   ],
+   "a": 0,
+   "w": "Are you going to 질문에는 <b>am</b>으로 대답해요.",
+   "id": "8-r42",
+   "c": "goingans"
+  },
+  {
+   "s": "Is the movie going to start? — No, it ____.",
+   "o": [
+    "isn't",
+    "won't"
+   ],
+   "a": 0,
+   "w": "Is ... going to 질문의 부정 대답은 <b>isn't</b>.",
+   "id": "8-r43",
+   "c": "goingans"
+  },
+  {
+   "s": "Are we going to leave now? — Yes, we ____.",
+   "o": [
+    "are",
+    "will"
+   ],
+   "a": 0,
+   "w": "Are ... going to 질문에는 <b>are</b>로 대답해요.",
+   "id": "8-r44",
+   "c": "goingans"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 미래는 will + 동사원형 또는 am/is/are going to + 동사원형 · 부정은 won't 또는 be not going to · 질문은 Will/Am/Are/Is가 주어 앞으로 · 짧은 대답은 질문에 나온 will 또는 be동사를 맞춰 쓰기"
+}

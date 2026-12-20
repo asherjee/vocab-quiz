@@ -237,6 +237,126 @@
       "topic": "How many·How much / Whose·What·Which",
       "released": "2026-12-20",
       "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u15",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 15",
+      "shortLabel": "문법 15",
+      "topic": "at·on·in / before·after·during·for·until",
+      "released": "2026-12-24",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u14",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 14",
+      "shortLabel": "문법 14",
+      "topic": "Adverbs (-ly · 자리 · 시간 부사)",
+      "released": "2026-12-27",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u13",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 13",
+      "shortLabel": "문법 13",
+      "topic": "Comparatives · Superlatives",
+      "released": "2026-12-31",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u12",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 12",
+      "shortLabel": "문법 12",
+      "topic": "Linking Verbs + Adjectives",
+      "released": "2027-01-03",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u11",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 11",
+      "shortLabel": "문법 11",
+      "topic": "can · could · should · have to",
+      "released": "2027-01-07",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u10",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 10",
+      "shortLabel": "문법 10",
+      "topic": "Simple Past II (불규칙 · didn't · Did ~?)",
+      "released": "2027-01-10",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u09",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 9",
+      "shortLabel": "문법 9",
+      "topic": "Simple Past I (-ed · didn't · Did ~?)",
+      "released": "2027-01-14",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u08",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 8",
+      "shortLabel": "문법 8",
+      "topic": "Future (will · be going to)",
+      "released": "2027-01-17",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u07",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 7",
+      "shortLabel": "문법 7",
+      "topic": "Simple Present vs. Present Continuous",
+      "released": "2027-01-21",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u06",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 6",
+      "shortLabel": "문법 6",
+      "topic": "Present Continuous (be + -ing)",
+      "released": "2027-01-24",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u05",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 5",
+      "shortLabel": "문법 5",
+      "topic": "Simple Present (-s · do · does)",
+      "released": "2027-01-28",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u04",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 4",
+      "shortLabel": "문법 4",
+      "topic": "The Verb Be (am · is · are · was · were)",
+      "released": "2027-01-31",
+      "release_time": "00:00"
     }
   ],
   "boxes": {

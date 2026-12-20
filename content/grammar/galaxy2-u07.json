@@ -1,0 +1,825 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 7",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 7: Simple Present vs. Present Continuous",
+ "concepts": {
+  "simple": "단순현재 = 습관·일정·사실",
+  "continuous": "현재진행 = 지금 하고 있는 일",
+  "nonaction": "생각·감정 동사는 보통 -ing 형태로 쓰지 않음",
+  "simpleq": "단순현재 질문 = Do/Does + 주어 + 동사원형?",
+  "continuousq": "현재진행 질문 = Am/Are/Is + 주어 + 동사-ing?",
+  "simpleshort": "Do/Does 질문은 do/does로 짧게 대답",
+  "continuousshort": "Am/Are/Is 질문은 am/are/is로 짧게 대답"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"평소의 일인지, 지금 하는 일인지\"</b> 확인하고, 생각·감정 동사인지 살펴보세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 등굣하는 길",
+   "title": "평소와 지금",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 핍과 모모가 학교에 가요</div><div class=\"panel\"><div class=\"pic\">🚏</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">take</b> the bus every day.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">walk</b> to school.</span></div></div><div class=\"panel\"><div class=\"pic\">🌧️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">But it <b class=\"r\">is raining</b> now!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">The bus <b class=\"r\">is coming</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! every day 문장과 now 문장의 동사 모양은 어떻게 다를까?</span></summary><div>every day와 함께는 <b>take, walk</b>. 지금 눈앞에서 일어나는 일은 <b>is raining, is coming</b>을 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>습관·일정·사실 → <b>단순현재</b>: I walk every day. / School starts at 9:00.<br>지금 하고 있는 일 → <b>am/are/is + 동사-ing</b>: I am walking now.</div>",
+   "qs": [
+    {
+     "s": "Mina ____ soccer every Saturday.",
+     "o": [
+      "plays",
+      "is playing"
+     ],
+     "a": 0,
+     "w": "every Saturday는 습관 → <b>plays</b>."
+    },
+    {
+     "s": "Look! The dog ____.",
+     "o": [
+      "runs",
+      "is running"
+     ],
+     "a": 1,
+     "w": "Look!은 지금 보라는 뜻 → <b>is running</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 교실 퀴즈",
+   "title": "생각·감정 동사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧠 곰 아저씨가 퀴즈를 내요</div><div class=\"panel\"><div class=\"pic\">🐾</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Do you <b class=\"v\">know</b> this animal?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes! I <b class=\"v\">remember</b> it.</span></div></div><div class=\"panel\"><div class=\"pic\">🐼</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"r\">love</b> pandas!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-surprised.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Not 'I am loving pandas'!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! know, remember, love에는 왜 -ing를 붙이지 않았을까?</span></summary><div>몸을 움직이는 행동이 아니라 <b>생각이나 감정</b>을 말하는 동사이기 때문이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>hate, know, like, love, need, remember, understand, want 같은 <b>상태동사</b>는 보통 현재진행형으로 쓰지 않아요.<br>We are needing a break. ❌ → We <b>need</b> a break. ⭕</div>",
+   "qs": [
+    {
+     "s": "I ____ this song.",
+     "o": [
+      "love",
+      "am loving"
+     ],
+     "a": 0,
+     "w": "love는 감정을 나타내는 상태동사 → <b>love</b>."
+    },
+    {
+     "s": "She ____ the answer.",
+     "o": [
+      "is knowing",
+      "knows"
+     ],
+     "a": 1,
+     "w": "know는 상태동사 → <b>knows</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 쉬는 시간",
+   "title": "Do/Does? Am/Are/Is?",
+   "html": "<div class=\"comic\"><div class=\"scene\">⚽ 운동장에서 친구를 만나요</div><div class=\"panel\"><div class=\"pic\">📅</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Do</b> you play soccer every day?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I do.</span></div></div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"r\">Are</b> you playing soccer now?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">No, I'm not.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! play와 playing 앞에 각각 어떤 말을 써서 질문했을까?</span></summary><div>단순현재 play 앞에는 <b>Do</b>, 현재진행 playing 앞에는 <b>Are</b>를 썼어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>단순현재 질문: <b>Do/Does + 주어 + 동사원형?</b><br>현재진행 질문: <b>Am/Are/Is + 주어 + 동사-ing?</b></div>",
+   "qs": [
+    {
+     "s": "____ he walk to school every day?",
+     "o": [
+      "Does",
+      "Is"
+     ],
+     "a": 0,
+     "w": "every day의 단순현재 질문 → <b>Does</b> he walk?"
+    },
+    {
+     "s": "____ they eating lunch now?",
+     "o": [
+      "Do",
+      "Are"
+     ],
+     "a": 1,
+     "w": "eating이 있는 현재진행 질문 → <b>Are</b> they eating?"
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 전화 통화",
+   "title": "짧게 대답하기",
+   "html": "<div class=\"comic\"><div class=\"scene\">📞 핍과 모모가 통화해요</div><div class=\"panel\"><div class=\"pic\">🍳</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Do</b> you cook every day?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I <b class=\"v\">do</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🥣</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"r\">Are</b> you cooking now?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I <b class=\"r\">am</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Do로 물으면 do, Are로 물으면 am으로 대답했어. 어떤 규칙일까?</span></summary><div>질문 맨 앞의 말을 보면 되요. <b>Do/Does</b> 질문은 do/does, <b>Am/Are/Is</b> 질문은 am/are/is로 대답해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>Does she work? → Yes, she <b>does</b>. / No, she <b>doesn't</b>.<br>Is she working? → Yes, she <b>is</b>. / No, she <b>isn't</b>.</div>",
+   "qs": [
+    {
+     "s": "A: Does Tom swim? B: Yes, he ____.",
+     "o": [
+      "does",
+      "is"
+     ],
+     "a": 0,
+     "w": "Does로 물었으므로 <b>does</b>로 대답해요."
+    },
+    {
+     "s": "A: Is Tom swimming? B: No, he ____.",
+     "o": [
+      "doesn't",
+      "isn't"
+     ],
+     "a": 1,
+     "w": "Is로 물었으므로 <b>isn't</b>로 대답해요."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "Which sentence is correct?",
+   "o": [
+    "Dan walks to school every day.",
+    "Dan is walking to school every day."
+   ],
+   "a": 0,
+   "w": "every day는 반복되는 습관 → <b>Dan walks to school every day.</b>",
+   "id": "7-A1 walks every day",
+   "c": "simple"
+  },
+  {
+   "s": "Which sentence is correct?",
+   "o": [
+    "Get dressed. We go now.",
+    "Get dressed. We’re going now."
+   ],
+   "a": 1,
+   "w": "now는 지금 하고 있는 일 → <b>We’re going now.</b>",
+   "id": "7-A2 going now",
+   "c": "continuous"
+  },
+  {
+   "s": "Which sentence is correct?",
+   "o": [
+    "Let’s stay inside. It rains.",
+    "Let’s stay inside. It’s raining."
+   ],
+   "a": 1,
+   "w": "지금 비가 와서 안에 있자는 뜻 → <b>It’s raining.</b>",
+   "id": "7-A3 raining",
+   "c": "continuous"
+  },
+  {
+   "s": "Which sentence is correct?",
+   "o": [
+    "I have art class on Fridays.",
+    "I’m having art class on Fridays."
+   ],
+   "a": 0,
+   "w": "on Fridays는 반복되는 일정 → <b>I have art class on Fridays.</b>",
+   "id": "7-A4 art class",
+   "c": "simple"
+  },
+  {
+   "s": "Which sentence is correct?",
+   "o": [
+    "He’s healthy. He doesn’t smoke.",
+    "He’s healthy. He isn’t smoking."
+   ],
+   "a": 0,
+   "w": "흡연하지 않는 평소의 사실 → <b>He doesn’t smoke.</b>",
+   "id": "7-A5 smoke",
+   "c": "simple"
+  },
+  {
+   "s": "I’m so cold! I ____ a coat.",
+   "o": [
+    "don’t wear",
+    "am not wearing"
+   ],
+   "a": 1,
+   "w": "지금 추운 이유를 말해요 → <b>am not wearing</b> a coat.",
+   "id": "7-B1 not wearing",
+   "c": "continuous"
+  },
+  {
+   "s": "Dad ____ work at 9:00 every morning.",
+   "o": [
+    "starts",
+    "is starting"
+   ],
+   "a": 0,
+   "w": "every morning의 일정 → <b>starts</b>.",
+   "id": "7-B2 starts",
+   "c": "simple"
+  },
+  {
+   "s": "June ____ a lot about animals.",
+   "o": [
+    "knows",
+    "is knowing"
+   ],
+   "a": 0,
+   "w": "know는 상태동사 → <b>knows</b>.",
+   "id": "7-B3 knows",
+   "c": "nonaction"
+  },
+  {
+   "s": "Listen—the baby ____.",
+   "o": [
+    "laughs",
+    "is laughing"
+   ],
+   "a": 1,
+   "w": "Listen은 지금 들으라는 뜻 → <b>is laughing</b>.",
+   "id": "7-B4 laughing",
+   "c": "continuous"
+  },
+  {
+   "s": "____ the problem?",
+   "o": [
+    "Do you understand",
+    "Are you understanding"
+   ],
+   "a": 0,
+   "w": "understand는 상태동사 → <b>Do you understand</b>.",
+   "id": "7-B5 understand",
+   "c": "nonaction"
+  },
+  {
+   "s": "____ soon?",
+   "o": [
+    "Are we leaving",
+    "Do we leave"
+   ],
+   "a": 0,
+   "w": "곧 떠나는 현재진행 질문 → <b>Are we leaving</b> soon?",
+   "id": "7-C1 leaving",
+   "c": "continuousq"
+  },
+  {
+   "s": "____ sports?",
+   "o": [
+    "Does Brian like",
+    "Is Brian liking"
+   ],
+   "a": 0,
+   "w": "like는 상태동사이며 Does 뒤에는 동사원형 → <b>Does Brian like</b>.",
+   "id": "7-C2 like",
+   "c": "nonaction"
+  },
+  {
+   "s": "____ breakfast every morning?",
+   "o": [
+    "Do you eat",
+    "Are you eating"
+   ],
+   "a": 0,
+   "w": "every morning의 습관을 물음 → <b>Do you eat</b>.",
+   "id": "7-C3 eat",
+   "c": "simpleq"
+  },
+  {
+   "s": "____ your homework right now?",
+   "o": [
+    "Are you doing",
+    "Do you do"
+   ],
+   "a": 0,
+   "w": "right now의 현재진행 질문 → <b>Are you doing</b>.",
+   "id": "7-C4 doing",
+   "c": "continuousq"
+  },
+  {
+   "s": "____ on vacation every summer?",
+   "o": [
+    "Are they going",
+    "Do they go"
+   ],
+   "a": 1,
+   "w": "every summer의 반복되는 습관 → <b>Do they go</b>.",
+   "id": "7-C5 go",
+   "c": "simpleq"
+  },
+  {
+   "s": "Does she work in the hospital?",
+   "o": [
+    "Yes, she does.",
+    "Yes, she is."
+   ],
+   "a": 0,
+   "w": "Does로 물었으므로 <b>Yes, she does.</b>",
+   "id": "7-D1 she does",
+   "c": "simpleshort"
+  },
+  {
+   "s": "Is Sunny working now?",
+   "o": [
+    "Yes, she does.",
+    "Yes, she is."
+   ],
+   "a": 1,
+   "w": "Is로 물었으므로 <b>Yes, she is.</b>",
+   "id": "7-D2 she is",
+   "c": "continuousshort"
+  },
+  {
+   "s": "Are you exercising?",
+   "o": [
+    "No, I’m not.",
+    "No, I don’t."
+   ],
+   "a": 0,
+   "w": "Are로 물었으므로 <b>No, I’m not.</b>",
+   "id": "7-D3 not",
+   "c": "continuousshort"
+  },
+  {
+   "s": "Do you exercise?",
+   "o": [
+    "No, I’m not.",
+    "No, I don’t."
+   ],
+   "a": 1,
+   "w": "Do로 물었으므로 <b>No, I don’t.</b>",
+   "id": "7-D4 dont",
+   "c": "simpleshort"
+  },
+  {
+   "s": "Do you go to bed early?",
+   "o": [
+    "Yes, I do.",
+    "Yes, I am."
+   ],
+   "a": 0,
+   "w": "Do로 물었으므로 <b>Yes, I do.</b>",
+   "id": "7-D5 I do",
+   "c": "simpleshort"
+  }
+ ],
+ "bank": [
+  {
+   "s": "Leo ____ his bike every Sunday.",
+   "o": [
+    "rides",
+    "is riding"
+   ],
+   "a": 0,
+   "w": "every Sunday의 습관 → <b>rides</b>.",
+   "id": "7-r01",
+   "c": "simple"
+  },
+  {
+   "s": "The store ____ at 10:00 every day.",
+   "o": [
+    "opens",
+    "is opening"
+   ],
+   "a": 0,
+   "w": "매일 같은 시간의 일정 → <b>opens</b>.",
+   "id": "7-r02",
+   "c": "simple"
+  },
+  {
+   "s": "Birds ____ wings.",
+   "o": [
+    "have",
+    "are having"
+   ],
+   "a": 0,
+   "w": "새에게 날개가 있다는 사실 → <b>have</b>.",
+   "id": "7-r03",
+   "c": "simple"
+  },
+  {
+   "s": "My sister ____ milk every morning.",
+   "o": [
+    "drinks",
+    "is drinking"
+   ],
+   "a": 0,
+   "w": "every morning의 습관 → <b>drinks</b>.",
+   "id": "7-r04",
+   "c": "simple"
+  },
+  {
+   "s": "Our class ____ at 2:30 on Fridays.",
+   "o": [
+    "ends",
+    "is ending"
+   ],
+   "a": 0,
+   "w": "on Fridays의 일정 → <b>ends</b>.",
+   "id": "7-r05",
+   "c": "simple"
+  },
+  {
+   "s": "Fish ____ in water.",
+   "o": [
+    "live",
+    "are living"
+   ],
+   "a": 0,
+   "w": "물고기에 대한 사실 → <b>live</b>.",
+   "id": "7-r06",
+   "c": "simple"
+  },
+  {
+   "s": "Be quiet. The baby ____ now.",
+   "o": [
+    "sleeps",
+    "is sleeping"
+   ],
+   "a": 1,
+   "w": "now 지금 자고 있음 → <b>is sleeping</b>.",
+   "id": "7-r07",
+   "c": "continuous"
+  },
+  {
+   "s": "Look! Amy ____ a kite.",
+   "o": [
+    "flies",
+    "is flying"
+   ],
+   "a": 1,
+   "w": "Look!은 지금 보라는 뜻 → <b>is flying</b>.",
+   "id": "7-r08",
+   "c": "continuous"
+  },
+  {
+   "s": "We ____ dinner right now.",
+   "o": [
+    "eat",
+    "are eating"
+   ],
+   "a": 1,
+   "w": "right now 지금 먹고 있음 → <b>are eating</b>.",
+   "id": "7-r09",
+   "c": "continuous"
+  },
+  {
+   "s": "Listen! Dad ____ a song.",
+   "o": [
+    "sings",
+    "is singing"
+   ],
+   "a": 1,
+   "w": "Listen!은 지금 들으라는 뜻 → <b>is singing</b>.",
+   "id": "7-r10",
+   "c": "continuous"
+  },
+  {
+   "s": "I ____ my room at the moment.",
+   "o": [
+    "clean",
+    "am cleaning"
+   ],
+   "a": 1,
+   "w": "at the moment는 바로 지금 → <b>am cleaning</b>.",
+   "id": "7-r11",
+   "c": "continuous"
+  },
+  {
+   "s": "The children ____ in the yard now.",
+   "o": [
+    "play",
+    "are playing"
+   ],
+   "a": 1,
+   "w": "now 지금 놀고 있음 → <b>are playing</b>.",
+   "id": "7-r12",
+   "c": "continuous"
+  },
+  {
+   "s": "Watch out! The ball ____ at you.",
+   "o": [
+    "comes",
+    "is coming"
+   ],
+   "a": 1,
+   "w": "Watch out!은 지금 일어나는 일 → <b>is coming</b>.",
+   "id": "7-r13",
+   "c": "continuous"
+  },
+  {
+   "s": "I ____ your name.",
+   "o": [
+    "remember",
+    "am remembering"
+   ],
+   "a": 0,
+   "w": "remember는 생각 상태 → <b>remember</b>.",
+   "id": "7-r14",
+   "c": "nonaction"
+  },
+  {
+   "s": "Mina ____ a new pencil.",
+   "o": [
+    "needs",
+    "is needing"
+   ],
+   "a": 0,
+   "w": "need는 상태동사 → <b>needs</b>.",
+   "id": "7-r15",
+   "c": "nonaction"
+  },
+  {
+   "s": "We ____ this game.",
+   "o": [
+    "like",
+    "are liking"
+   ],
+   "a": 0,
+   "w": "like는 감정 상태 → <b>like</b>.",
+   "id": "7-r16",
+   "c": "nonaction"
+  },
+  {
+   "s": "He ____ the math question.",
+   "o": [
+    "understands",
+    "is understanding"
+   ],
+   "a": 0,
+   "w": "understand는 상태동사 → <b>understands</b>.",
+   "id": "7-r17",
+   "c": "nonaction"
+  },
+  {
+   "s": "They ____ some water.",
+   "o": [
+    "want",
+    "are wanting"
+   ],
+   "a": 0,
+   "w": "want는 상태동사 → <b>want</b>.",
+   "id": "7-r18",
+   "c": "nonaction"
+  },
+  {
+   "s": "Jin ____ scary movies.",
+   "o": [
+    "hates",
+    "is hating"
+   ],
+   "a": 0,
+   "w": "hate는 감정 상태 → <b>hates</b>.",
+   "id": "7-r19",
+   "c": "nonaction"
+  },
+  {
+   "s": "I ____ that man.",
+   "o": [
+    "know",
+    "am knowing"
+   ],
+   "a": 0,
+   "w": "know는 생각 상태 → <b>know</b>.",
+   "id": "7-r20",
+   "c": "nonaction"
+  },
+  {
+   "s": "____ you walk to school every day?",
+   "o": [
+    "Do",
+    "Are"
+   ],
+   "a": 0,
+   "w": "every day의 단순현재 질문 → <b>Do</b>.",
+   "id": "7-r21",
+   "c": "simpleq"
+  },
+  {
+   "s": "____ Ella play tennis on Saturdays?",
+   "o": [
+    "Does",
+    "Is"
+   ],
+   "a": 0,
+   "w": "Ella의 단순현재 질문 → <b>Does</b>.",
+   "id": "7-r22",
+   "c": "simpleq"
+  },
+  {
+   "s": "Does your dad ____ at a bank?",
+   "o": [
+    "works",
+    "work"
+   ],
+   "a": 1,
+   "w": "Does 뒤에는 동사원형 → <b>work</b>.",
+   "id": "7-r23",
+   "c": "simpleq"
+  },
+  {
+   "s": "Do the buses ____ at 8:00?",
+   "o": [
+    "leave",
+    "leaving"
+   ],
+   "a": 0,
+   "w": "Do 뒤에는 동사원형 → <b>leave</b>.",
+   "id": "7-r24",
+   "c": "simpleq"
+  },
+  {
+   "s": "____ this shop close at 8:00?",
+   "o": [
+    "Does",
+    "Is"
+   ],
+   "a": 0,
+   "w": "close를 쓴 단순현재 질문 → <b>Does</b>.",
+   "id": "7-r25",
+   "c": "simpleq"
+  },
+  {
+   "s": "____ your brother like apples?",
+   "o": [
+    "Does",
+    "Is"
+   ],
+   "a": 0,
+   "w": "like를 쓴 단순현재 질문 → <b>Does</b>.",
+   "id": "7-r26",
+   "c": "simpleq"
+  },
+  {
+   "s": "____ you reading now?",
+   "o": [
+    "Do",
+    "Are"
+   ],
+   "a": 1,
+   "w": "reading이 있는 현재진행 질문 → <b>Are</b>.",
+   "id": "7-r27",
+   "c": "continuousq"
+  },
+  {
+   "s": "____ Mom cooking dinner?",
+   "o": [
+    "Does",
+    "Is"
+   ],
+   "a": 1,
+   "w": "cooking이 있는 현재진행 질문 → <b>Is</b>.",
+   "id": "7-r28",
+   "c": "continuousq"
+  },
+  {
+   "s": "Are the boys ____ outside?",
+   "o": [
+    "playing",
+    "play"
+   ],
+   "a": 0,
+   "w": "Are + 동사-ing → <b>playing</b>.",
+   "id": "7-r29",
+   "c": "continuousq"
+  },
+  {
+   "s": "Is the cat ____ on the sofa?",
+   "o": [
+    "sleep",
+    "sleeping"
+   ],
+   "a": 1,
+   "w": "Is + 동사-ing → <b>sleeping</b>.",
+   "id": "7-r30",
+   "c": "continuousq"
+  },
+  {
+   "s": "____ I talking too loudly?",
+   "o": [
+    "Am",
+    "Do"
+   ],
+   "a": 0,
+   "w": "I의 현재진행 질문 → <b>Am</b> I talking?",
+   "id": "7-r31",
+   "c": "continuousq"
+  },
+  {
+   "s": "____ they waiting for the bus now?",
+   "o": [
+    "Are",
+    "Do"
+   ],
+   "a": 0,
+   "w": "waiting이 있는 현재진행 질문 → <b>Are</b>.",
+   "id": "7-r32",
+   "c": "continuousq"
+  },
+  {
+   "s": "A: Do you read every night? B: Yes, I ____.",
+   "o": [
+    "do",
+    "am"
+   ],
+   "a": 0,
+   "w": "Do로 물었으므로 <b>do</b>.",
+   "id": "7-r33",
+   "c": "simpleshort"
+  },
+  {
+   "s": "A: Does Ben swim? B: No, he ____.",
+   "o": [
+    "isn't",
+    "doesn't"
+   ],
+   "a": 1,
+   "w": "Does로 물었으므로 <b>doesn't</b>.",
+   "id": "7-r34",
+   "c": "simpleshort"
+  },
+  {
+   "s": "A: Do they live here? B: Yes, they ____.",
+   "o": [
+    "do",
+    "are"
+   ],
+   "a": 0,
+   "w": "Do로 물었으므로 <b>do</b>.",
+   "id": "7-r35",
+   "c": "simpleshort"
+  },
+  {
+   "s": "A: Does she like cats? B: Yes, she ____.",
+   "o": [
+    "does",
+    "is"
+   ],
+   "a": 0,
+   "w": "Does로 물었으므로 <b>does</b>.",
+   "id": "7-r36",
+   "c": "simpleshort"
+  },
+  {
+   "s": "A: Do we have class today? B: No, we ____.",
+   "o": [
+    "aren't",
+    "don't"
+   ],
+   "a": 1,
+   "w": "Do로 물었으므로 <b>don't</b>.",
+   "id": "7-r37",
+   "c": "simpleshort"
+  },
+  {
+   "s": "A: Does the movie start at 7:00? B: Yes, it ____.",
+   "o": [
+    "does",
+    "is"
+   ],
+   "a": 0,
+   "w": "Does로 물었으므로 <b>does</b>.",
+   "id": "7-r38",
+   "c": "simpleshort"
+  },
+  {
+   "s": "A: Are you studying now? B: Yes, I ____.",
+   "o": [
+    "do",
+    "am"
+   ],
+   "a": 1,
+   "w": "Are you로 물었으므로 <b>am</b>.",
+   "id": "7-r39",
+   "c": "continuousshort"
+  },
+  {
+   "s": "A: Is Mia sleeping? B: No, she ____.",
+   "o": [
+    "doesn't",
+    "isn't"
+   ],
+   "a": 1,
+   "w": "Is로 물었으므로 <b>isn't</b>.",
+   "id": "7-r40",
+   "c": "continuousshort"
+  },
+  {
+   "s": "A: Are they running? B: Yes, they ____.",
+   "o": [
+    "are",
+    "do"
+   ],
+   "a": 0,
+   "w": "Are로 물었으므로 <b>are</b>.",
+   "id": "7-r41",
+   "c": "continuousshort"
+  },
+  {
+   "s": "A: Is Dad driving? B: Yes, he ____.",
+   "o": [
+    "does",
+    "is"
+   ],
+   "a": 1,
+   "w": "Is로 물었으므로 <b>is</b>.",
+   "id": "7-r42",
+   "c": "continuousshort"
+  },
+  {
+   "s": "A: Are we leaving now? B: No, we ____.",
+   "o": [
+    "don't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "Are로 물었으므로 <b>aren't</b>.",
+   "id": "7-r43",
+   "c": "continuousshort"
+  },
+  {
+   "s": "A: Is it raining? B: No, it ____.",
+   "o": [
+    "doesn't",
+    "isn't"
+   ],
+   "a": 1,
+   "w": "Is로 물었으므로 <b>isn't</b>.",
+   "id": "7-r44",
+   "c": "continuousshort"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 습관·일정·사실은 단순현재 · 지금 하는 일은 am/are/is + 동사-ing · 생각·감정 동사는 보통 -ing 안 쓰기 · Do/Does 질문은 do/does로, Am/Are/Is 질문은 am/are/is로 대답"
+}

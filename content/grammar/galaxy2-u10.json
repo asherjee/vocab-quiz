@@ -1,0 +1,833 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 10",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 10: Simple Past II",
+ "concepts": {
+  "irregular": "불규칙동사는 -ed가 아닌 특별한 과거형을 씀",
+  "negative": "과거 부정문은 didn't + 동사원형",
+  "question": "과거 의문문은 Did + 주어 + 동사원형",
+  "pastpair": "불규칙동사의 동사원형과 과거형 짝 익히기",
+  "sameform": "cut·hit·hurt·put·read는 과거형도 모양이 같음"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"과거형을 바로 써야 해? did/didn't 뒤라 동사원형을 써야 해? 모양이 그대로인 동사야?\"</b>를 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 미술 시간",
+   "title": "특별한 과거형",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎨 핍과 모모가 작품을 만들었어요</div><div class=\"panel\"><div class=\"pic\">🖼️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">drew</b> a fox yesterday!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">made</b> a bowl!</span></div></div><div class=\"panel\"><div class=\"pic\">🍎</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Then I <b class=\"r\">ate</b> an apple.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Drawed? Maked? Eated?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! drawed, maked, eated가 아니라 drew, made, ate라고 했어요. 왜일까?</span></summary><div>이 동사들은 -ed를 붙이지 않고 <b>모양이 특별하게 바뀌는 불규칙동사</b>예요. 과거형을 하나씩 짝으로 익혀요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>불규칙동사의 과거형은 <b>-ed 규칙을 따르지 않아요</b>.<br>draw → <b>drew</b> · make → <b>made</b> · eat → <b>ate</b> · go → <b>went</b></div>",
+   "qs": [
+    {
+     "s": "We ____ to the zoo yesterday.",
+     "o": [
+      "go",
+      "went"
+     ],
+     "a": 1,
+     "w": "yesterday(어제)의 go → <b>went</b>."
+    },
+    {
+     "s": "Mina ____ a cake last night.",
+     "o": [
+      "made",
+      "maked"
+     ],
+     "a": 0,
+     "w": "make의 불규칙 과거형은 <b>made</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 사라진 쿠키",
+   "title": "didn't + 동사원형",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍪 쿠키 접시가 비었어요</div><div class=\"panel\"><div class=\"pic\">🍽️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-surprised.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Who ate the cookies?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">didn't eat</b> them!</span></div></div><div class=\"panel\"><div class=\"pic\">🐼</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"r\">didn't take</b> them!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Hmm...</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! ate와 took 대신 didn't eat, didn't take라고 했어요. didn't 뒤에서 무엇이 달라졌을까?</span></summary><div>didn't가 이미 <b>과거</b>를 나타내요. 그래서 뒤 동사는 과거형이 아니라 <b>동사원형</b>으로 돌아가요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>과거 부정문 → 주어 + <b>did not/didn't + 동사원형</b><br>I didn't eat it. · She didn't bring it.<br>didn't ate / didn't brought ❌</div>",
+   "qs": [
+    {
+     "s": "He didn't ____ his bag.",
+     "o": [
+      "find",
+      "found"
+     ],
+     "a": 0,
+     "w": "didn't 뒤에는 동사원형 <b>find</b>."
+    },
+    {
+     "s": "We ____ know the answer.",
+     "o": [
+      "did not",
+      "not did"
+     ],
+     "a": 0,
+     "w": "과거 부정은 <b>did not + 동사원형</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 어제 한 일",
+   "title": "Did로 묻기",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 곰 아저씨가 어제 일을 물어요</div><div class=\"panel\"><div class=\"pic\">📚</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">Did</b> you <b class=\"v\">read</b> a book?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes, I did.</span></div></div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">What <b class=\"r\">did</b> Momo <b class=\"r\">do</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I played soccer!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Did you read와 What did Momo do에서 did 뒤 동사는 어떤 모양일까?</span></summary><div>의문문의 did가 과거를 맡아요. 주어 뒤에는 <b>동사원형</b> read, do가 와요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>예/아니요 질문 → <b>Did + 주어 + 동사원형?</b><br>묻는 말 질문 → What/Where/When + <b>did + 주어 + 동사원형?</b><br>Did she bring it? (Did she brought it? ❌)</div>",
+   "qs": [
+    {
+     "s": "Did Ben ____ the ball?",
+     "o": [
+      "catch",
+      "caught"
+     ],
+     "a": 0,
+     "w": "Did 뒤에는 동사원형 <b>catch</b>."
+    },
+    {
+     "s": "What did you ____ at lunch?",
+     "o": [
+      "eat",
+      "ate"
+     ],
+     "a": 0,
+     "w": "did 뒤에는 동사원형 <b>eat</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 동사 카드 게임",
+   "title": "과거형 짝 외우기",
+   "html": "<div class=\"comic\"><div class=\"scene\">🃏 불규칙동사 짝을 찾아요</div><div class=\"panel\"><div class=\"pic\">🔔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Ring and... <b class=\"v\">rang</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Sing and <b class=\"v\">sang</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">✂️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Cut and... cut?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Right! Some stay the <b class=\"r\">same</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! rang, sang처럼 바뀌는 동사도 있고 cut처럼 그대로인 동사도 있어요. 어떤 것들을 그대로 쓸까?</span></summary><div><b>cut, hit, hurt, put, read</b>는 과거형도 철자가 같아요. read는 철자는 같지만 과거에는 ‘레드’라고 읽어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>바뀌는 짝: ring–<b>rang</b> · sing–<b>sang</b> · speak–<b>spoke</b> · win–<b>won</b><br>그대로인 짝: cut–<b>cut</b> · hit–<b>hit</b> · hurt–<b>hurt</b> · put–<b>put</b> · read–<b>read</b></div>",
+   "qs": [
+    {
+     "s": "The past form of win is ____.",
+     "o": [
+      "won",
+      "win"
+     ],
+     "a": 0,
+     "w": "win의 과거형은 <b>won</b>."
+    },
+    {
+     "s": "Yesterday, the shoes ____ my feet.",
+     "o": [
+      "hurt",
+      "hurted"
+     ],
+     "a": 0,
+     "w": "hurt의 과거형도 <b>hurt</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "We ____ the answer.",
+   "o": [
+    "not did know",
+    "did not know"
+   ],
+   "a": 1,
+   "w": "과거 부정은 <b>did not know</b> 순서예요.",
+   "id": "10-A1 did not know",
+   "c": "negative"
+  },
+  {
+   "s": "Dennis ____ his arm two years ago.",
+   "o": [
+    "breaks",
+    "broke"
+   ],
+   "a": 1,
+   "w": "two years ago는 과거이고, break의 과거형은 <b>broke</b>.",
+   "id": "10-A2 broke",
+   "c": "irregular"
+  },
+  {
+   "s": "The dog didn’t ____ all its food.",
+   "o": [
+    "eat",
+    "ate"
+   ],
+   "a": 0,
+   "w": "didn't 뒤에는 동사원형 <b>eat</b>.",
+   "id": "10-A3 eat",
+   "c": "negative"
+  },
+  {
+   "s": "Ann ____ send an email last week.",
+   "o": [
+    "doesn’t",
+    "didn’t"
+   ],
+   "a": 1,
+   "w": "last week는 과거이므로 <b>didn't</b> send.",
+   "id": "10-A4 didn't",
+   "c": "negative"
+  },
+  {
+   "s": "Did ____ her book?",
+   "o": [
+    "she bring",
+    "bring she"
+   ],
+   "a": 0,
+   "w": "Did + 주어 + 동사원형 순서 → <b>Did she bring</b>.",
+   "id": "10-A5 she bring",
+   "c": "question"
+  },
+  {
+   "s": "Choose the correct sentence: ____",
+   "o": [
+    "Did Marie get an A?",
+    "Did Marie got an A?"
+   ],
+   "a": 0,
+   "w": "Did 뒤에는 동사원형 <b>get</b>.",
+   "id": "10-B1 get",
+   "c": "question"
+  },
+  {
+   "s": "Choose the correct sentence: ____",
+   "o": [
+    "I didn’t leave early last night.",
+    "I don’t leave early last night."
+   ],
+   "a": 0,
+   "w": "last night의 부정은 <b>I didn't leave early last night.</b>",
+   "id": "10-B2 didn't leave",
+   "c": "negative"
+  },
+  {
+   "s": "Choose the correct sentence: ____",
+   "o": [
+    "Did you ate dinner?",
+    "Did you eat dinner?"
+   ],
+   "a": 1,
+   "w": "Did 뒤에는 동사원형 <b>eat</b>.",
+   "id": "10-B3 eat",
+   "c": "question"
+  },
+  {
+   "s": "Choose the correct sentence: ____",
+   "o": [
+    "He feels fine yesterday.",
+    "He felt fine yesterday."
+   ],
+   "a": 1,
+   "w": "yesterday의 feel은 과거형 <b>felt</b>.",
+   "id": "10-B4 felt",
+   "c": "irregular"
+  },
+  {
+   "s": "Choose the correct sentence: ____",
+   "o": [
+    "I find my bag in his room this morning.",
+    "I found my bag in his room this morning."
+   ],
+   "a": 1,
+   "w": "과거의 find는 <b>found</b>.",
+   "id": "10-B5 found",
+   "c": "irregular"
+  },
+  {
+   "s": "Cross out the incorrect pair: ____",
+   "o": [
+    "sing – sang",
+    "shoot – shot",
+    "fly – flied",
+    "say – said"
+   ],
+   "a": 2,
+   "w": "fly의 과거형은 flew이므로 <b>fly – flied</b>가 틀린 짝이에요.",
+   "id": "10-C1 fly flied",
+   "c": "pastpair"
+  },
+  {
+   "s": "Cross out the incorrect pair: ____",
+   "o": [
+    "choose – chosen",
+    "sell – sold",
+    "send – sent",
+    "forget – forgot"
+   ],
+   "a": 0,
+   "w": "choose의 과거형은 chose이므로 <b>choose – chosen</b>이 틀린 짝이에요.",
+   "id": "10-C2 choose chosen",
+   "c": "pastpair"
+  },
+  {
+   "s": "Cross out the incorrect pair: ____",
+   "o": [
+    "ring – rang",
+    "lend – lent",
+    "speak – speaked",
+    "wake – woke"
+   ],
+   "a": 2,
+   "w": "speak의 과거형은 spoke이므로 <b>speak – speaked</b>가 틀린 짝이에요.",
+   "id": "10-C3 speak speaked",
+   "c": "pastpair"
+  },
+  {
+   "s": "Cross out the incorrect pair: ____",
+   "o": [
+    "cut – cut",
+    "put – put",
+    "hit – hit",
+    "win – win"
+   ],
+   "a": 3,
+   "w": "win의 과거형은 won이므로 <b>win – win</b>이 틀린 짝이에요.",
+   "id": "10-C4 win win",
+   "c": "sameform"
+  },
+  {
+   "s": "Cross out the incorrect pair: ____",
+   "o": [
+    "hear – heart",
+    "spend – spent",
+    "teach – taught",
+    "lose – lost"
+   ],
+   "a": 0,
+   "w": "hear의 과거형은 heard이므로 <b>hear – heart</b>가 틀린 짝이에요.",
+   "id": "10-C6 hear heart",
+   "c": "pastpair"
+  },
+  {
+   "s": "Those shoes ____ my feet.",
+   "o": [
+    "hurt",
+    "hurted"
+   ],
+   "a": 0,
+   "w": "hurt의 과거형도 모양이 같은 <b>hurt</b>.",
+   "id": "10-D1 hurt",
+   "c": "sameform"
+  },
+  {
+   "s": "The girl always ____ “please” and “thank you.”",
+   "o": [
+    "sayed",
+    "said"
+   ],
+   "a": 1,
+   "w": "say의 불규칙 과거형은 <b>said</b>.",
+   "id": "10-D2 said",
+   "c": "irregular"
+  },
+  {
+   "s": "Hank didn’t ____ his toothbrush.",
+   "o": [
+    "bring",
+    "brought"
+   ],
+   "a": 0,
+   "w": "didn't 뒤에는 동사원형 <b>bring</b>.",
+   "id": "10-D3 bring",
+   "c": "negative"
+  },
+  {
+   "s": "Did he ____ you about the meeting?",
+   "o": [
+    "tell",
+    "told"
+   ],
+   "a": 0,
+   "w": "Did 뒤에는 동사원형 <b>tell</b>.",
+   "id": "10-D4 tell",
+   "c": "question"
+  },
+  {
+   "s": "Kayla didn’t ____ any water.",
+   "o": [
+    "drank",
+    "drink"
+   ],
+   "a": 1,
+   "w": "didn't 뒤에는 동사원형 <b>drink</b>.",
+   "id": "10-D5 drink",
+   "c": "negative"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I ____ a bird yesterday.",
+   "o": [
+    "see",
+    "saw"
+   ],
+   "a": 1,
+   "w": "yesterday의 see → <b>saw</b>.",
+   "id": "10-r01",
+   "c": "irregular"
+  },
+  {
+   "s": "Dad ____ home late last night.",
+   "o": [
+    "came",
+    "come"
+   ],
+   "a": 0,
+   "w": "last night의 come → <b>came</b>.",
+   "id": "10-r02",
+   "c": "irregular"
+  },
+  {
+   "s": "We ____ pizza for dinner yesterday.",
+   "o": [
+    "ate",
+    "eated"
+   ],
+   "a": 0,
+   "w": "eat의 불규칙 과거형은 <b>ate</b>.",
+   "id": "10-r03",
+   "c": "irregular"
+  },
+  {
+   "s": "Mina ____ a blue dress last Sunday.",
+   "o": [
+    "wore",
+    "weared"
+   ],
+   "a": 0,
+   "w": "wear의 불규칙 과거형은 <b>wore</b>.",
+   "id": "10-r04",
+   "c": "irregular"
+  },
+  {
+   "s": "My team ____ the game yesterday.",
+   "o": [
+    "won",
+    "winned"
+   ],
+   "a": 0,
+   "w": "win의 불규칙 과거형은 <b>won</b>.",
+   "id": "10-r05",
+   "c": "irregular"
+  },
+  {
+   "s": "Ben ____ a letter last week.",
+   "o": [
+    "wrote",
+    "writed"
+   ],
+   "a": 0,
+   "w": "write의 불규칙 과거형은 <b>wrote</b>.",
+   "id": "10-r06",
+   "c": "irregular"
+  },
+  {
+   "s": "The baby ____ on the floor.",
+   "o": [
+    "sat",
+    "sitted"
+   ],
+   "a": 0,
+   "w": "sit의 불규칙 과거형은 <b>sat</b>.",
+   "id": "10-r07",
+   "c": "irregular"
+  },
+  {
+   "s": "I ____ my teacher at the store yesterday.",
+   "o": [
+    "met",
+    "meet"
+   ],
+   "a": 0,
+   "w": "yesterday의 meet → <b>met</b>.",
+   "id": "10-r08",
+   "c": "irregular"
+  },
+  {
+   "s": "She ____ me a small gift.",
+   "o": [
+    "gave",
+    "gived"
+   ],
+   "a": 0,
+   "w": "give의 불규칙 과거형은 <b>gave</b>.",
+   "id": "10-r09",
+   "c": "irregular"
+  },
+  {
+   "s": "I didn't ____ my keys.",
+   "o": [
+    "find",
+    "found"
+   ],
+   "a": 0,
+   "w": "didn't 뒤에는 동사원형 <b>find</b>.",
+   "id": "10-r10",
+   "c": "negative"
+  },
+  {
+   "s": "Tom didn't ____ breakfast.",
+   "o": [
+    "ate",
+    "eat"
+   ],
+   "a": 1,
+   "w": "didn't 뒤에는 동사원형 <b>eat</b>.",
+   "id": "10-r11",
+   "c": "negative"
+  },
+  {
+   "s": "We didn't ____ to school yesterday.",
+   "o": [
+    "went",
+    "go"
+   ],
+   "a": 1,
+   "w": "didn't 뒤에는 동사원형 <b>go</b>.",
+   "id": "10-r12",
+   "c": "negative"
+  },
+  {
+   "s": "Amy ____ see the movie last night.",
+   "o": [
+    "doesn't",
+    "didn't"
+   ],
+   "a": 1,
+   "w": "last night는 과거 → <b>didn't</b> see.",
+   "id": "10-r13",
+   "c": "negative"
+  },
+  {
+   "s": "He did not ____ the window.",
+   "o": [
+    "broke",
+    "break"
+   ],
+   "a": 1,
+   "w": "did not 뒤에는 동사원형 <b>break</b>.",
+   "id": "10-r14",
+   "c": "negative"
+  },
+  {
+   "s": "The bird didn't ____ away.",
+   "o": [
+    "flew",
+    "fly"
+   ],
+   "a": 1,
+   "w": "didn't 뒤에는 동사원형 <b>fly</b>.",
+   "id": "10-r15",
+   "c": "negative"
+  },
+  {
+   "s": "They ____ know my name.",
+   "o": [
+    "not did",
+    "did not"
+   ],
+   "a": 1,
+   "w": "과거 부정은 <b>did not + 동사원형</b>.",
+   "id": "10-r16",
+   "c": "negative"
+  },
+  {
+   "s": "Jina didn't ____ her lunch.",
+   "o": [
+    "bring",
+    "brought"
+   ],
+   "a": 0,
+   "w": "didn't 뒤에는 동사원형 <b>bring</b>.",
+   "id": "10-r17",
+   "c": "negative"
+  },
+  {
+   "s": "Dad didn't ____ the old bike.",
+   "o": [
+    "sell",
+    "sold"
+   ],
+   "a": 0,
+   "w": "didn't 뒤에는 동사원형 <b>sell</b>.",
+   "id": "10-r18",
+   "c": "negative"
+  },
+  {
+   "s": "Did you ____ the song?",
+   "o": [
+    "heard",
+    "hear"
+   ],
+   "a": 1,
+   "w": "Did 뒤에는 동사원형 <b>hear</b>.",
+   "id": "10-r19",
+   "c": "question"
+  },
+  {
+   "s": "Did she ____ a new bag?",
+   "o": [
+    "bought",
+    "buy"
+   ],
+   "a": 1,
+   "w": "Did 뒤에는 동사원형 <b>buy</b>.",
+   "id": "10-r20",
+   "c": "question"
+  },
+  {
+   "s": "Did ____ the bus?",
+   "o": [
+    "he catch",
+    "catch he"
+   ],
+   "a": 0,
+   "w": "Did + 주어 + 동사원형 → <b>Did he catch</b>.",
+   "id": "10-r21",
+   "c": "question"
+  },
+  {
+   "s": "____ they swim yesterday?",
+   "o": [
+    "Did",
+    "Do"
+   ],
+   "a": 0,
+   "w": "yesterday의 과거 질문은 <b>Did</b>.",
+   "id": "10-r22",
+   "c": "question"
+  },
+  {
+   "s": "What did Momo ____?",
+   "o": [
+    "made",
+    "make"
+   ],
+   "a": 1,
+   "w": "did 뒤에는 동사원형 <b>make</b>.",
+   "id": "10-r23",
+   "c": "question"
+  },
+  {
+   "s": "Where did you ____ the book?",
+   "o": [
+    "put",
+    "putted"
+   ],
+   "a": 0,
+   "w": "did 뒤에는 동사원형 <b>put</b>.",
+   "id": "10-r24",
+   "c": "question"
+  },
+  {
+   "s": "When did the class ____?",
+   "o": [
+    "began",
+    "begin"
+   ],
+   "a": 1,
+   "w": "did 뒤에는 동사원형 <b>begin</b>.",
+   "id": "10-r25",
+   "c": "question"
+  },
+  {
+   "s": "What ____ Pip draw yesterday?",
+   "o": [
+    "did",
+    "does"
+   ],
+   "a": 0,
+   "w": "yesterday의 과거 질문이므로 What <b>did</b> Pip draw?",
+   "id": "10-r26",
+   "c": "question"
+  },
+  {
+   "s": "Did the dog ____ the ball?",
+   "o": [
+    "caught",
+    "catch"
+   ],
+   "a": 1,
+   "w": "Did 뒤에는 동사원형 <b>catch</b>.",
+   "id": "10-r27",
+   "c": "question"
+  },
+  {
+   "s": "The past form of go is ____.",
+   "o": [
+    "went",
+    "goed"
+   ],
+   "a": 0,
+   "w": "go의 과거형은 <b>went</b>.",
+   "id": "10-r28",
+   "c": "pastpair"
+  },
+  {
+   "s": "Choose the correct pair: ____",
+   "o": [
+    "sleep – slept",
+    "sleep – sleeped"
+   ],
+   "a": 0,
+   "w": "sleep의 과거형은 <b>slept</b>.",
+   "id": "10-r29",
+   "c": "pastpair"
+  },
+  {
+   "s": "Choose the correct pair: ____",
+   "o": [
+    "teach – teached",
+    "teach – taught"
+   ],
+   "a": 1,
+   "w": "teach의 과거형은 <b>taught</b>.",
+   "id": "10-r30",
+   "c": "pastpair"
+  },
+  {
+   "s": "The past form of speak is ____.",
+   "o": [
+    "spoke",
+    "speaked"
+   ],
+   "a": 0,
+   "w": "speak의 과거형은 <b>spoke</b>.",
+   "id": "10-r31",
+   "c": "pastpair"
+  },
+  {
+   "s": "Choose the correct pair: ____",
+   "o": [
+    "buy – bought",
+    "buy – buyed"
+   ],
+   "a": 0,
+   "w": "buy의 과거형은 <b>bought</b>.",
+   "id": "10-r32",
+   "c": "pastpair"
+  },
+  {
+   "s": "The past form of drink is ____.",
+   "o": [
+    "drank",
+    "drinked"
+   ],
+   "a": 0,
+   "w": "drink의 과거형은 <b>drank</b>.",
+   "id": "10-r33",
+   "c": "pastpair"
+  },
+  {
+   "s": "Choose the correct pair: ____",
+   "o": [
+    "leave – left",
+    "leave – leaved"
+   ],
+   "a": 0,
+   "w": "leave의 과거형은 <b>left</b>.",
+   "id": "10-r34",
+   "c": "pastpair"
+  },
+  {
+   "s": "The past form of know is ____.",
+   "o": [
+    "knowed",
+    "knew"
+   ],
+   "a": 1,
+   "w": "know의 과거형은 <b>knew</b>.",
+   "id": "10-r35",
+   "c": "pastpair"
+  },
+  {
+   "s": "Choose the correct pair: ____",
+   "o": [
+    "throw – threw",
+    "throw – throwed"
+   ],
+   "a": 0,
+   "w": "throw의 과거형은 <b>threw</b>.",
+   "id": "10-r36",
+   "c": "pastpair"
+  },
+  {
+   "s": "Yesterday, I ____ the paper.",
+   "o": [
+    "cut",
+    "cutted"
+   ],
+   "a": 0,
+   "w": "cut의 과거형도 <b>cut</b>.",
+   "id": "10-r37",
+   "c": "sameform"
+  },
+  {
+   "s": "The ball ____ the wall.",
+   "o": [
+    "hit",
+    "hitted"
+   ],
+   "a": 0,
+   "w": "hit의 과거형도 <b>hit</b>.",
+   "id": "10-r38",
+   "c": "sameform"
+  },
+  {
+   "s": "Mom ____ the cups on the table.",
+   "o": [
+    "put",
+    "putted"
+   ],
+   "a": 0,
+   "w": "put의 과거형도 <b>put</b>.",
+   "id": "10-r39",
+   "c": "sameform"
+  },
+  {
+   "s": "I ____ a funny book last night.",
+   "o": [
+    "readed",
+    "read"
+   ],
+   "a": 1,
+   "w": "read의 과거형도 철자는 <b>read</b>예요.",
+   "id": "10-r40",
+   "c": "sameform"
+  },
+  {
+   "s": "My new shoes ____ my toes yesterday.",
+   "o": [
+    "hurt",
+    "hurted"
+   ],
+   "a": 0,
+   "w": "hurt의 과거형도 <b>hurt</b>.",
+   "id": "10-r41",
+   "c": "sameform"
+  },
+  {
+   "s": "Choose the correct pair: ____",
+   "o": [
+    "hit – hitted",
+    "hit – hit"
+   ],
+   "a": 1,
+   "w": "hit의 과거형도 <b>hit</b>.",
+   "id": "10-r42",
+   "c": "sameform"
+  },
+  {
+   "s": "Choose the correct pair: ____",
+   "o": [
+    "put – put",
+    "put – putted"
+   ],
+   "a": 0,
+   "w": "put의 과거형도 <b>put</b>.",
+   "id": "10-r43",
+   "c": "sameform"
+  },
+  {
+   "s": "The past form of cut is ____.",
+   "o": [
+    "cut",
+    "cutted"
+   ],
+   "a": 0,
+   "w": "cut의 과거형도 <b>cut</b>.",
+   "id": "10-r44",
+   "c": "sameform"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 불규칙 과거형은 -ed 대신 특별한 모양 · 과거 부정은 didn't + 동사원형 · 과거 질문은 Did + 주어 + 동사원형 · cut·hit·hurt·put·read는 과거에도 같은 모양"
+}

@@ -1,0 +1,841 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 15",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 15: Prepositions of Time",
+ "concepts": {
+  "at": "at + 시각·noon·night",
+  "on": "on + 요일·날짜 (Friday afternoon 도 on)",
+  "in": "in + 달·계절·연도·아침/오후/저녁",
+  "fromto": "from A to B = A부터 B까지",
+  "beforeafter": "before = ~전에 / after = ~후에",
+  "during": "during + 일·행사 (~하는 동안)",
+  "for": "for + 시간 길이 (three hours 동안)",
+  "until": "until = ~까지 계속",
+  "inlater": "in + 시간 = 지금부터 ~후에 (in two hours)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"몇 시? 무슨 요일? 몇 월? 얼마 동안? 언제까지?\"</b> 중 무엇을 말하는지 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 소풍 약속",
+   "title": "at · on · in",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧺 핍과 모모가 소풍 약속을 해요</div><div class=\"panel\"><div class=\"pic\">📅</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Let's go on a picnic <b class=\"v\">on</b> Saturday!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Good! <b class=\"v\">At</b> 10:00?</span></div></div><div class=\"panel\"><div class=\"pic\">🌞</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">OK! See you <b class=\"v\">in</b> the morning!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Wait, it's cold <b class=\"v\">in</b> December!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 10:00 은 at, Saturday 는 on, December 는 in. 무슨 차이일까?</span></summary><div><b>시간이 짧을수록</b> at, 하루 단위면 on, <b>길면</b> in 이에요. 10:00(딱 한 시각) → 토요일(하루) → 12월(한 달)</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>at</b> + 시각: at 3:00, at noon, at night<br><b>on</b> + 요일·날짜: on Tuesday, on May 8, on Friday afternoon<br><b>in</b> + 달·계절·연도·아침/오후/저녁: in July, in the winter, in 2014, in the morning</div>",
+   "qs": [
+    {
+     "s": "I have soccer practice ____ Monday.",
+     "o": [
+      "on",
+      "in"
+     ],
+     "a": 0,
+     "w": "Monday(요일) → <b>on</b>."
+    },
+    {
+     "s": "It's hot ____ August.",
+     "o": [
+      "at",
+      "in"
+     ],
+     "a": 1,
+     "w": "August(달) → <b>in</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 곰 아저씨 가게",
+   "title": "from ~ to ~ / until",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏪 곰 아저씨 가게가 문을 열어요</div><div class=\"panel\"><div class=\"pic\">🕘➡️🕕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">My shop is open <b class=\"v\">from</b> 9:00 <b class=\"v\">to</b> 6:00.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Every day?</span></div></div><div class=\"panel\"><div class=\"pic\">🎮</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Can I play here <b class=\"r\">until</b> 6:00?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Sure! Play <b class=\"r\">until</b> I close.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! from 9:00 to 6:00 과 until 6:00 은 뭐가 다를까?</span></summary><div>from ~ to ~ 는 <b>시작과 끝</b>을 둘 다 말해요. until 은 <b>끝나는 때</b>만 말하고, 그때까지 <b>계속</b> 한다는 뜻이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>from</b> A <b>to</b> B = A부터 B까지: from June to September<br><b>until</b> = ~까지 계속: Please stay until 3:00.</div>",
+   "qs": [
+    {
+     "s": "The library is open ____ 9:00 to 5:00.",
+     "o": [
+      "from",
+      "at"
+     ],
+     "a": 0,
+     "w": "시작과 끝 → <b>from</b> 9:00 to 5:00."
+    },
+    {
+     "s": "Let's play ____ lunchtime.",
+     "o": [
+      "until",
+      "on"
+     ],
+     "a": 0,
+     "w": "점심때까지 <b>계속</b> 놀자 → <b>until</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 학교 연극",
+   "title": "before · after · during",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎭 핍과 모모가 연극을 해요</div><div class=\"panel\"><div class=\"pic\">📖</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Let's practice <b class=\"v\">before</b> the show!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Good idea!</span></div></div><div class=\"panel\"><div class=\"pic\">📵</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Don't use your phone <b class=\"r\">during</b> the show.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">OK!</span></div></div><div class=\"panel\"><div class=\"pic\">🎉</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Good luck! I'll see you <b class=\"v\">after</b> the show!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 연극 전, 연극하는 동안, 연극 끝나고. 각각 어떤 말을 썼을까?</span></summary><div>연극 <b>전</b> → before, 연극<b>하는 동안</b> → during, 연극 <b>끝나고</b> → after</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>before</b> = ~전에 · <b>after</b> = ~후에 · <b>during</b> + 일·행사 = ~하는 동안<br>during the movie, during class, during the holidays</div>",
+   "qs": [
+    {
+     "s": "Wash your hands ____ dinner.",
+     "o": [
+      "before",
+      "during"
+     ],
+     "a": 0,
+     "w": "밥 먹기 <b>전에</b> 손 씻기 → <b>before</b>."
+    },
+    {
+     "s": "Don't talk ____ the test.",
+     "o": [
+      "after",
+      "during"
+     ],
+     "a": 1,
+     "w": "시험 <b>보는 동안</b> → <b>during</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 기다리는 시간",
+   "title": "for · in",
+   "html": "<div class=\"comic\"><div class=\"scene\">⏰ 공연을 기다려요</div><div class=\"panel\"><div class=\"pic\">🕒🕓🕔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">We talked <b class=\"v\">for</b> three hours!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">That's long!</span></div></div><div class=\"panel\"><div class=\"pic\">⏳</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The show starts <b class=\"r\">in</b> five minutes!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Five minutes? Let's hurry!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! during three hours, after five minutes 라고 하면 왜 틀릴까?</span></summary><div>three hours 처럼 <b>숫자로 된 시간 길이</b>는 for. \"지금부터 5분 뒤\"는 in five minutes 라고 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>for</b> + 시간 길이: for three hours, for two days (during three hours ❌)<br><b>in</b> + 시간 = 지금부터 ~후에: in five minutes, in an hour (after two hours ❌)</div>",
+   "qs": [
+    {
+     "s": "I waited ____ twenty minutes.",
+     "o": [
+      "for",
+      "during"
+     ],
+     "a": 0,
+     "w": "twenty minutes(시간 길이) → <b>for</b>."
+    },
+    {
+     "s": "The bus will come ____ ten minutes.",
+     "o": [
+      "in",
+      "after"
+     ],
+     "a": 0,
+     "w": "지금부터 10분 뒤 → <b>in</b> ten minutes."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "____ 7:35 p.m.",
+   "o": [
+    "in",
+    "on",
+    "at",
+    "from"
+   ],
+   "a": 2,
+   "w": "시각 → <b>at</b> 7:35 p.m.",
+   "id": "15-A1 7:35",
+   "c": "at"
+  },
+  {
+   "s": "____ Saturday evening",
+   "o": [
+    "in",
+    "on",
+    "at",
+    "from"
+   ],
+   "a": 1,
+   "w": "요일 + 저녁도 <b>on</b>: on Saturday evening.",
+   "id": "15-A6 Saturday evening",
+   "c": "on"
+  },
+  {
+   "s": "____ July 3rd",
+   "o": [
+    "in",
+    "on",
+    "at",
+    "from"
+   ],
+   "a": 1,
+   "w": "날짜 → <b>on</b> July 3rd.",
+   "id": "15-A8 July 3rd",
+   "c": "on"
+  },
+  {
+   "s": "____ 1999",
+   "o": [
+    "in",
+    "on",
+    "at",
+    "from"
+   ],
+   "a": 0,
+   "w": "연도 → <b>in</b> 1999.",
+   "id": "15-A9 1999",
+   "c": "in"
+  },
+  {
+   "s": "____ night",
+   "o": [
+    "in",
+    "on",
+    "at",
+    "from"
+   ],
+   "a": 2,
+   "w": "night 는 <b>at</b> night. (in the evening 과 다르게 외워요)",
+   "id": "15-A10 night",
+   "c": "at"
+  },
+  {
+   "s": "Our vacation is ____ August 10th to August 17th.",
+   "o": [
+    "from",
+    "on"
+   ],
+   "a": 0,
+   "w": "시작과 끝 → <b>from</b> ~ to ~.",
+   "id": "15-B2 from",
+   "c": "fromto"
+  },
+  {
+   "s": "Will you please call me ____ Thursday morning?",
+   "o": [
+    "to",
+    "on"
+   ],
+   "a": 1,
+   "w": "요일 + 아침 → <b>on</b> Thursday morning.",
+   "id": "15-B3 on Thursday",
+   "c": "on"
+  },
+  {
+   "s": "I'll be 30 years old ____ 2035.",
+   "o": [
+    "on",
+    "in"
+   ],
+   "a": 1,
+   "w": "연도 → <b>in</b> 2035.",
+   "id": "15-B4 in 2035",
+   "c": "in"
+  },
+  {
+   "s": "The last bus came ____ 11:30.",
+   "o": [
+    "on",
+    "at"
+   ],
+   "a": 1,
+   "w": "시각 → <b>at</b> 11:30.",
+   "id": "15-B6 at 11:30",
+   "c": "at"
+  },
+  {
+   "s": "No one is home ____ the afternoon.",
+   "o": [
+    "on",
+    "in"
+   ],
+   "a": 1,
+   "w": "오후 → <b>in</b> the afternoon.",
+   "id": "15-B7 in the afternoon",
+   "c": "in"
+  },
+  {
+   "s": "Wash your hands ____ lunch.",
+   "o": [
+    "before",
+    "until"
+   ],
+   "a": 0,
+   "w": "점심 먹기 <b>전에</b> → <b>before</b>.",
+   "id": "15-C1 before",
+   "c": "beforeafter"
+  },
+  {
+   "s": "The plane will arrive ____ an hour.",
+   "o": [
+    "after",
+    "in"
+   ],
+   "a": 1,
+   "w": "지금부터 한 시간 뒤 → <b>in</b> an hour.",
+   "id": "15-C2 in an hour",
+   "c": "inlater"
+  },
+  {
+   "s": "Mom was tired ____ her long workday.",
+   "o": [
+    "after",
+    "for"
+   ],
+   "a": 0,
+   "w": "긴 일이 <b>끝난 후</b> → <b>after</b>.",
+   "id": "15-C3 after",
+   "c": "beforeafter"
+  },
+  {
+   "s": "The store is open ____ 10:00 p.m.",
+   "o": [
+    "for",
+    "until"
+   ],
+   "a": 1,
+   "w": "밤 10시<b>까지 계속</b> → <b>until</b>.",
+   "id": "15-C4 until",
+   "c": "until"
+  },
+  {
+   "s": "Grandma lived with us ____ two months.",
+   "o": [
+    "for",
+    "during"
+   ],
+   "a": 0,
+   "w": "two months(시간 길이) → <b>for</b>.",
+   "id": "15-C5 for",
+   "c": "for"
+  },
+  {
+   "s": "We don't have to study ____ the holidays.",
+   "o": [
+    "in",
+    "during"
+   ],
+   "a": 1,
+   "w": "방학<b>인 동안</b> → <b>during</b> the holidays.",
+   "id": "15-C7 during",
+   "c": "during"
+  },
+  {
+   "s": "Don't use your phone ____",
+   "o": [
+    "during the movie.",
+    "for two days.",
+    "in an hour."
+   ],
+   "a": 0,
+   "w": "영화 <b>보는 동안</b> → during the movie.",
+   "id": "15-D1 during the movie",
+   "c": "during"
+  },
+  {
+   "s": "The big storm will last ____",
+   "o": [
+    "before class.",
+    "for two days.",
+    "during the movie."
+   ],
+   "a": 1,
+   "w": "이틀 <b>동안</b>(시간 길이) → for two days.",
+   "id": "15-D2 for two days",
+   "c": "for"
+  },
+  {
+   "s": "You have to finish your homework ____",
+   "o": [
+    "before class.",
+    "for two days.",
+    "until 11 a.m. last Sunday."
+   ],
+   "a": 0,
+   "w": "수업 <b>전에</b> 끝내야 해요 → before class.",
+   "id": "15-D3 before class",
+   "c": "beforeafter"
+  },
+  {
+   "s": "She slept ____",
+   "o": [
+    "before class.",
+    "until 11 a.m. last Sunday.",
+    "during the movie."
+   ],
+   "a": 1,
+   "w": "11시<b>까지 계속</b> 잤어요 → until 11 a.m. last Sunday.",
+   "id": "15-D5 until 11",
+   "c": "until"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I go to bed ____ 9:30.",
+   "o": [
+    "at",
+    "on"
+   ],
+   "a": 0,
+   "w": "시각 → <b>at</b> 9:30.",
+   "id": "15-r01",
+   "c": "at"
+  },
+  {
+   "s": "The movie starts ____ 7:00 p.m.",
+   "o": [
+    "at",
+    "in"
+   ],
+   "a": 0,
+   "w": "시각 → <b>at</b> 7:00 p.m.",
+   "id": "15-r02",
+   "c": "at"
+  },
+  {
+   "s": "We eat lunch ____ noon.",
+   "o": [
+    "at",
+    "on"
+   ],
+   "a": 0,
+   "w": "noon(낮 12시) → <b>at</b> noon.",
+   "id": "15-r03",
+   "c": "at"
+  },
+  {
+   "s": "Owls hunt ____ night.",
+   "o": [
+    "at",
+    "in"
+   ],
+   "a": 0,
+   "w": "night 는 <b>at</b> night.",
+   "id": "15-r04",
+   "c": "at"
+  },
+  {
+   "s": "School starts ____ 8:40.",
+   "o": [
+    "at",
+    "on"
+   ],
+   "a": 0,
+   "w": "시각 → <b>at</b> 8:40.",
+   "id": "15-r05",
+   "c": "at"
+  },
+  {
+   "s": "I have a piano lesson ____ Tuesday.",
+   "o": [
+    "on",
+    "in"
+   ],
+   "a": 0,
+   "w": "요일 → <b>on</b> Tuesday.",
+   "id": "15-r06",
+   "c": "on"
+  },
+  {
+   "s": "My birthday is ____ May 5th.",
+   "o": [
+    "on",
+    "in"
+   ],
+   "a": 0,
+   "w": "날짜 → <b>on</b> May 5th.",
+   "id": "15-r07",
+   "c": "on"
+  },
+  {
+   "s": "We go swimming ____ Sunday afternoon.",
+   "o": [
+    "on",
+    "in"
+   ],
+   "a": 0,
+   "w": "요일 + 오후 → <b>on</b> Sunday afternoon.",
+   "id": "15-r08",
+   "c": "on"
+  },
+  {
+   "s": "Let's meet ____ Friday.",
+   "o": [
+    "on",
+    "at"
+   ],
+   "a": 0,
+   "w": "요일 → <b>on</b> Friday.",
+   "id": "15-r09",
+   "c": "on"
+  },
+  {
+   "s": "The test is ____ October 2nd.",
+   "o": [
+    "on",
+    "at"
+   ],
+   "a": 0,
+   "w": "날짜 → <b>on</b> October 2nd.",
+   "id": "15-r10",
+   "c": "on"
+  },
+  {
+   "s": "It snows a lot ____ the winter.",
+   "o": [
+    "in",
+    "on"
+   ],
+   "a": 0,
+   "w": "계절 → <b>in</b> the winter.",
+   "id": "15-r11",
+   "c": "in"
+  },
+  {
+   "s": "I was born ____ 2016.",
+   "o": [
+    "in",
+    "on"
+   ],
+   "a": 0,
+   "w": "연도 → <b>in</b> 2016.",
+   "id": "15-r12",
+   "c": "in"
+  },
+  {
+   "s": "School starts ____ March.",
+   "o": [
+    "in",
+    "on"
+   ],
+   "a": 0,
+   "w": "달 → <b>in</b> March.",
+   "id": "15-r13",
+   "c": "in"
+  },
+  {
+   "s": "I read books ____ the evening.",
+   "o": [
+    "in",
+    "at"
+   ],
+   "a": 0,
+   "w": "저녁 → <b>in</b> the evening.",
+   "id": "15-r14",
+   "c": "in"
+  },
+  {
+   "s": "We go to the beach ____ the summer.",
+   "o": [
+    "in",
+    "at"
+   ],
+   "a": 0,
+   "w": "계절 → <b>in</b> the summer.",
+   "id": "15-r15",
+   "c": "in"
+  },
+  {
+   "s": "Dad jogs ____ the morning.",
+   "o": [
+    "in",
+    "on"
+   ],
+   "a": 0,
+   "w": "아침 → <b>in</b> the morning.",
+   "id": "15-r16",
+   "c": "in"
+  },
+  {
+   "s": "I study ____ 4:00 to 5:00.",
+   "o": [
+    "from",
+    "at"
+   ],
+   "a": 0,
+   "w": "시작과 끝 → <b>from</b> 4:00 to 5:00.",
+   "id": "15-r17",
+   "c": "fromto"
+  },
+  {
+   "s": "The museum is open ____ Tuesday to Sunday.",
+   "o": [
+    "from",
+    "on"
+   ],
+   "a": 0,
+   "w": "시작과 끝 → <b>from</b> Tuesday to Sunday.",
+   "id": "15-r18",
+   "c": "fromto"
+  },
+  {
+   "s": "We have vacation from July ____ August.",
+   "o": [
+    "to",
+    "on"
+   ],
+   "a": 0,
+   "w": "from A <b>to</b> B.",
+   "id": "15-r19",
+   "c": "fromto"
+  },
+  {
+   "s": "The class is ____ 1:00 to 1:40.",
+   "o": [
+    "from",
+    "in"
+   ],
+   "a": 0,
+   "w": "시작과 끝 → <b>from</b> 1:00 to 1:40.",
+   "id": "15-r20",
+   "c": "fromto"
+  },
+  {
+   "s": "Put on your shoes ____ you go outside.",
+   "o": [
+    "before",
+    "during"
+   ],
+   "a": 0,
+   "w": "나가기 <b>전에</b> 신발 신기 → <b>before</b>.",
+   "id": "15-r21",
+   "c": "beforeafter"
+  },
+  {
+   "s": "We play soccer ____ school.",
+   "o": [
+    "after",
+    "during"
+   ],
+   "a": 0,
+   "w": "학교 <b>끝나고</b> → <b>after</b> school.",
+   "id": "15-r22",
+   "c": "beforeafter"
+  },
+  {
+   "s": "Let's have dessert ____ dinner.",
+   "o": [
+    "after",
+    "until"
+   ],
+   "a": 0,
+   "w": "저녁 먹은 <b>후에</b> 디저트 → <b>after</b>.",
+   "id": "15-r23",
+   "c": "beforeafter"
+  },
+  {
+   "s": "I was tired ____ the long game.",
+   "o": [
+    "after",
+    "for"
+   ],
+   "a": 0,
+   "w": "긴 경기가 <b>끝난 후</b> → <b>after</b>.",
+   "id": "15-r24",
+   "c": "beforeafter"
+  },
+  {
+   "s": "Do your homework ____ dinner.",
+   "o": [
+    "before",
+    "until"
+   ],
+   "a": 0,
+   "w": "저녁 먹기 <b>전에</b> → <b>before</b>.",
+   "id": "15-r25",
+   "c": "beforeafter"
+  },
+  {
+   "s": "We had ice cream ____ the movie.",
+   "o": [
+    "after",
+    "for"
+   ],
+   "a": 0,
+   "w": "영화 <b>끝나고</b> → <b>after</b>.",
+   "id": "15-r26",
+   "c": "beforeafter"
+  },
+  {
+   "s": "Don't talk ____ the test.",
+   "o": [
+    "during",
+    "for"
+   ],
+   "a": 0,
+   "w": "시험 <b>보는 동안</b> → <b>during</b>.",
+   "id": "15-r27",
+   "c": "during"
+  },
+  {
+   "s": "I fell asleep ____ the movie.",
+   "o": [
+    "during",
+    "for"
+   ],
+   "a": 0,
+   "w": "영화 <b>보는 동안</b> → <b>during</b>.",
+   "id": "15-r28",
+   "c": "during"
+  },
+  {
+   "s": "Don't eat ____ class.",
+   "o": [
+    "during",
+    "for"
+   ],
+   "a": 0,
+   "w": "수업<b>하는 동안</b> → <b>during</b> class.",
+   "id": "15-r29",
+   "c": "during"
+  },
+  {
+   "s": "We visited Grandma ____ the holidays.",
+   "o": [
+    "during",
+    "for"
+   ],
+   "a": 0,
+   "w": "방학<b>인 동안</b> → <b>during</b>.",
+   "id": "15-r30",
+   "c": "during"
+  },
+  {
+   "s": "I waited ____ twenty minutes.",
+   "o": [
+    "for",
+    "during"
+   ],
+   "a": 0,
+   "w": "twenty minutes(시간 길이) → <b>for</b>.",
+   "id": "15-r31",
+   "c": "for"
+  },
+  {
+   "s": "We stayed in Busan ____ three days.",
+   "o": [
+    "for",
+    "during"
+   ],
+   "a": 0,
+   "w": "three days(시간 길이) → <b>for</b>.",
+   "id": "15-r32",
+   "c": "for"
+  },
+  {
+   "s": "She practiced the piano ____ an hour.",
+   "o": [
+    "for",
+    "during"
+   ],
+   "a": 0,
+   "w": "an hour(시간 길이) → <b>for</b>.",
+   "id": "15-r33",
+   "c": "for"
+  },
+  {
+   "s": "They talked ____ two hours.",
+   "o": [
+    "for",
+    "during"
+   ],
+   "a": 0,
+   "w": "two hours(시간 길이) → <b>for</b>.",
+   "id": "15-r34",
+   "c": "for"
+  },
+  {
+   "s": "Boil the eggs ____ ten minutes.",
+   "o": [
+    "for",
+    "until"
+   ],
+   "a": 0,
+   "w": "ten minutes(시간 길이) → <b>for</b>.",
+   "id": "15-r35",
+   "c": "for"
+  },
+  {
+   "s": "I'll wait here ____ 5:00.",
+   "o": [
+    "until",
+    "for"
+   ],
+   "a": 0,
+   "w": "5시<b>까지 계속</b> → <b>until</b>.",
+   "id": "15-r36",
+   "c": "until"
+  },
+  {
+   "s": "The pool is open ____ 8:00 p.m.",
+   "o": [
+    "until",
+    "for"
+   ],
+   "a": 0,
+   "w": "밤 8시<b>까지 계속</b> → <b>until</b>.",
+   "id": "15-r37",
+   "c": "until"
+  },
+  {
+   "s": "Let's play ____ lunchtime.",
+   "o": [
+    "until",
+    "for"
+   ],
+   "a": 0,
+   "w": "점심때<b>까지 계속</b> → <b>until</b>.",
+   "id": "15-r38",
+   "c": "until"
+  },
+  {
+   "s": "He slept ____ noon.",
+   "o": [
+    "until",
+    "for"
+   ],
+   "a": 0,
+   "w": "낮 12시<b>까지 계속</b> → <b>until</b>.",
+   "id": "15-r39",
+   "c": "until"
+  },
+  {
+   "s": "The bus will come ____ ten minutes.",
+   "o": [
+    "in",
+    "after"
+   ],
+   "a": 0,
+   "w": "지금부터 10분 뒤 → <b>in</b> ten minutes.",
+   "id": "15-r40",
+   "c": "inlater"
+  },
+  {
+   "s": "Dinner will be ready ____ five minutes.",
+   "o": [
+    "in",
+    "during"
+   ],
+   "a": 0,
+   "w": "지금부터 5분 뒤 → <b>in</b> five minutes.",
+   "id": "15-r41",
+   "c": "inlater"
+  },
+  {
+   "s": "I'll be back ____ an hour.",
+   "o": [
+    "in",
+    "until"
+   ],
+   "a": 0,
+   "w": "지금부터 한 시간 뒤 → <b>in</b> an hour.",
+   "id": "15-r42",
+   "c": "inlater"
+  },
+  {
+   "s": "The show starts ____ two minutes.",
+   "o": [
+    "in",
+    "for"
+   ],
+   "a": 0,
+   "w": "지금부터 2분 뒤 → <b>in</b> two minutes.",
+   "id": "15-r43",
+   "c": "inlater"
+  },
+  {
+   "s": "The train leaves ____ half an hour.",
+   "o": [
+    "in",
+    "on"
+   ],
+   "a": 0,
+   "w": "지금부터 30분 뒤 → <b>in</b> half an hour.",
+   "id": "15-r44",
+   "c": "inlater"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 시각 at, 요일·날짜 on, 달·계절·연도·아침 in · from A to B · before 전 / after 후 / during 하는 동안 · for + 시간 길이 · until 까지 계속 · in five minutes = 5분 뒤"
+}

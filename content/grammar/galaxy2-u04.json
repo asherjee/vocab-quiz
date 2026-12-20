@@ -1,0 +1,835 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 4",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 4: The Verb Be",
+ "concepts": {
+  "present_am": "현재의 I에는 am / 부정은 am not",
+  "present_is": "현재의 he·she·it·하나에는 is",
+  "present_are": "현재의 you·we·they·여럿에는 are",
+  "present_neg": "현재 부정: am not / isn't / aren't",
+  "present_q": "현재 질문: Am/Are/Is + 주어 ...?",
+  "past_was": "과거의 I·he·she·it·하나에는 was",
+  "past_were": "과거의 you·we·they·여럿에는 were",
+  "past_q": "과거 질문: Was/Were + 주어 ...?"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"지금일까, 지난 일일까? 주어가 하나일까, 여럿일까? 질문일까?\"</b>를 살펴보세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 교실에서",
+   "title": "현재형 am · is · are",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 새 학기 교실에서 인사해요</div><div class=\"panel\"><div class=\"pic\">🙋</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">am</b> Pip.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">am</b> Momo!</span></div></div><div class=\"panel\"><div class=\"pic\">👨‍🏫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I <b class=\"r\">am</b> your teacher.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">He <b class=\"r\">is</b> nice!</span></div></div><div class=\"panel\"><div class=\"pic\">🦊🐼</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">We <b class=\"v\">are</b> in the same class.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! I는 am, he는 is, we는 are. 주어가 바뀌면 무엇이 달라질까?</span></summary><div>be동사는 주어와 짝을 맞춰요. <b>I-am</b>, <b>he/she/it-is</b>, <b>you/we/they-are</b>로 짝지어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>I am</b> · <b>He/She/It is</b> · <b>You/We/They are</b><br>한 사람·한 물건은 is, 여러 사람·여러 물건은 are예요.</div>",
+   "qs": [
+    {
+     "s": "I ____ ten years old.",
+     "o": [
+      "am",
+      "is"
+     ],
+     "a": 0,
+     "w": "I와 짝은 <b>am</b>."
+    },
+    {
+     "s": "My friends ____ kind.",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 1,
+     "w": "friends는 여러 명 → <b>are</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 오늘의 상태",
+   "title": "현재 부정문과 질문",
+   "html": "<div class=\"comic\"><div class=\"scene\">🌦️ 소풍을 가도 될까요?</div><div class=\"panel\"><div class=\"pic\">☁️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">It <b class=\"v\">isn't</b> sunny.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">We <b class=\"v\">aren't</b> ready.</span></div></div><div class=\"panel\"><div class=\"pic\">🎒</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"r\">Are</b> you ready now?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I <b class=\"r\">am</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! isn't와 aren't는 어떤 뜻이고, Are you ...?에서는 왜 Are가 앞에 왔을까?</span></summary><div>isn't와 aren't는 <b>아니다</b>라는 뜻이에요. 질문할 때는 be동사를 <b>주어 앞으로</b> 보내요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>부정: am not · is not = <b>isn't</b> · are not = <b>aren't</b><br>질문: <b>Am/Are/Is + 주어</b> ...? → Are you ready? / Is it sunny?</div>",
+   "qs": [
+    {
+     "s": "She ____ sad. She is happy.",
+     "o": [
+      "isn't",
+      "aren't"
+     ],
+     "a": 0,
+     "w": "she의 부정은 <b>isn't</b>."
+    },
+    {
+     "s": "____ they at school?",
+     "o": [
+      "Are",
+      "Is"
+     ],
+     "a": 0,
+     "w": "they와 짝은 are, 질문에서는 앞으로 → <b>Are</b> they ...?"
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 어제의 공원",
+   "title": "과거형 was · were",
+   "html": "<div class=\"comic\"><div class=\"scene\">🛝 어제 공원 이야기를 해요</div><div class=\"panel\"><div class=\"pic\">🌧️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">It <b class=\"v\">was</b> rainy yesterday.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">was</b> at home.</span></div></div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The kids <b class=\"r\">were</b> in the gym.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">They <b class=\"r\">weren't</b> outside!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 현재의 is·are가 어제 이야기에서는 무엇으로 바뀌었을까?</span></summary><div>is는 <b>was</b>로, are는 <b>were</b>로 바뀌어요. I도 과거에는 was를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>과거: <b>I/He/She/It was</b> · <b>You/We/They were</b><br>과거 부정: was not = <b>wasn't</b> · were not = <b>weren't</b></div>",
+   "qs": [
+    {
+     "s": "My dog ____ sleepy last night.",
+     "o": [
+      "was",
+      "were"
+     ],
+     "a": 0,
+     "w": "dog 한 마리의 과거 → <b>was</b>."
+    },
+    {
+     "s": "We ____ busy yesterday.",
+     "o": [
+      "was",
+      "were"
+     ],
+     "a": 1,
+     "w": "we의 과거 → <b>were</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 박물관 기억",
+   "title": "과거 질문과 짧은 대답",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏛️ 어제 박물관은 어땠을까요?</div><div class=\"panel\"><div class=\"pic\">🖼️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Was</b> the museum fun?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes, it <b class=\"v\">was</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">👫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"r\">Were</b> the children quiet?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">No, they <b class=\"r\">weren't</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Was the museum ...?과 Were the children ...?에서 was와 were는 어디에 있을까?</span></summary><div>과거 질문에서도 be동사를 <b>주어 앞으로</b> 보내요. 하나면 Was, 여럿이면 Were로 시작해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>과거 질문: <b>Was/Were + 주어</b> ...?<br>Was it fun? → Yes, it was. / No, it wasn't.<br>Were they quiet? → Yes, they were. / No, they weren't.</div>",
+   "qs": [
+    {
+     "s": "____ Mina sick yesterday?",
+     "o": [
+      "Was",
+      "Were"
+     ],
+     "a": 0,
+     "w": "Mina 한 명의 과거 질문 → <b>Was</b>."
+    },
+    {
+     "s": "Were the boys tired? — Yes, they ____.",
+     "o": [
+      "was",
+      "were"
+     ],
+     "a": 1,
+     "w": "boys를 they로 받아 <b>were</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "We ____ in the computer club.",
+   "o": [
+    "am",
+    "is",
+    "are"
+   ],
+   "a": 2,
+   "w": "we와 짝은 <b>are</b>.",
+   "id": "4-A1 we are",
+   "c": "present_are"
+  },
+  {
+   "s": "She ____ angry at you.",
+   "o": [
+    "am not",
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "she의 현재 부정은 <b>isn't</b>.",
+   "id": "4-A2 she isn't",
+   "c": "present_neg"
+  },
+  {
+   "s": "I ____ hungry after basketball practice.",
+   "o": [
+    "am",
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "I와 짝은 <b>am</b>.",
+   "id": "4-A3 I am",
+   "c": "present_am"
+  },
+  {
+   "s": "Billy and Don ____ at school today.",
+   "o": [
+    "am not",
+    "isn't",
+    "aren't"
+   ],
+   "a": 2,
+   "w": "Billy and Don은 두 명 → <b>aren't</b>.",
+   "id": "4-A5 aren't",
+   "c": "present_neg"
+  },
+  {
+   "s": "Q: Are those TVs new? A: No, they ____.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "TVs를 they로 받으므로 <b>aren't</b>.",
+   "id": "4-A8 TVs aren't",
+   "c": "present_q"
+  },
+  {
+   "s": "You and Jumi ____",
+   "o": [
+    "are old friends.",
+    "is near the beach.",
+    "aren't dry."
+   ],
+   "a": 0,
+   "w": "You and Jumi는 두 명 → <b>are old friends.</b>",
+   "id": "4-B1 old friends",
+   "c": "present_are"
+  },
+  {
+   "s": "Our hotel ____",
+   "o": [
+    "isn't very sweet.",
+    "is near the beach.",
+    "are old friends."
+   ],
+   "a": 1,
+   "w": "hotel 하나이므로 <b>is near the beach.</b>",
+   "id": "4-B2 hotel is",
+   "c": "present_is"
+  },
+  {
+   "s": "That cake ____",
+   "o": [
+    "isn't very sweet.",
+    "aren't dry.",
+    "am not afraid of snakes."
+   ],
+   "a": 0,
+   "w": "cake 하나의 부정 → <b>isn't very sweet.</b>",
+   "id": "4-B3 cake isn't",
+   "c": "present_neg"
+  },
+  {
+   "s": "Those towels ____",
+   "o": [
+    "is near the beach.",
+    "aren't dry.",
+    "isn't very sweet."
+   ],
+   "a": 1,
+   "w": "towels는 여러 장 → <b>aren't dry.</b>",
+   "id": "4-B4 towels aren't",
+   "c": "present_neg"
+  },
+  {
+   "s": "I ____",
+   "o": [
+    "are old friends.",
+    "am not afraid of snakes.",
+    "is near the beach."
+   ],
+   "a": 1,
+   "w": "I의 부정은 <b>am not</b>.",
+   "id": "4-B5 I am not",
+   "c": "present_am"
+  },
+  {
+   "s": "I ____ sick last week.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 0,
+   "w": "I의 과거형은 <b>was</b>.",
+   "id": "4-C1 I was",
+   "c": "past_was"
+  },
+  {
+   "s": "That milk ____ fresh in the morning.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 0,
+   "w": "milk는 하나로 보아 과거형 <b>was</b>.",
+   "id": "4-C2 milk was",
+   "c": "past_was"
+  },
+  {
+   "s": "Q: Were your parents at home? A: Yes, they ____.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 1,
+   "w": "parents를 they로 받아 <b>were</b>.",
+   "id": "4-C4 parents were",
+   "c": "past_were"
+  },
+  {
+   "s": "____ at the hotel?",
+   "o": [
+    "Were they",
+    "They were"
+   ],
+   "a": 0,
+   "w": "질문은 Were가 주어 앞에 와서 <b>Were they</b> ...?",
+   "id": "4-C6 were they",
+   "c": "past_q"
+  },
+  {
+   "s": "____ funny?",
+   "o": [
+    "Was the movie",
+    "The movie was"
+   ],
+   "a": 0,
+   "w": "질문은 Was가 주어 앞에 와서 <b>Was the movie</b> ...?",
+   "id": "4-C7 was movie",
+   "c": "past_q"
+  },
+  {
+   "s": "The TV show ____ very good. It was boring.",
+   "o": [
+    "was",
+    "wasn't"
+   ],
+   "a": 1,
+   "w": "지루했으니 좋지 않았어요 → <b>wasn't</b>.",
+   "id": "4-D1 show wasn't",
+   "c": "past_was"
+  },
+  {
+   "s": "Mary and I ____ best friends. We were always together.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 1,
+   "w": "Mary and I는 두 명이고 늘 함께였어요 → <b>were</b>.",
+   "id": "4-D2 friends were",
+   "c": "past_were"
+  },
+  {
+   "s": "We ____ cold. We were hot.",
+   "o": [
+    "were",
+    "weren't"
+   ],
+   "a": 1,
+   "w": "더웠으니 춥지 않았어요 → <b>weren't</b>.",
+   "id": "4-D3 weren't cold",
+   "c": "past_were"
+  },
+  {
+   "s": "Sam ____ at school last week. He was very sick.",
+   "o": [
+    "was",
+    "wasn't"
+   ],
+   "a": 1,
+   "w": "매우 아팠으니 학교에 없었어요 → <b>wasn't</b>.",
+   "id": "4-D5 Sam wasn't",
+   "c": "past_was"
+  },
+  {
+   "s": "The weather ____ bad yesterday. It was windy and rainy.",
+   "o": [
+    "was",
+    "wasn't"
+   ],
+   "a": 0,
+   "w": "바람이 불고 비가 왔으니 날씨가 나빴어요 → <b>was</b>.",
+   "id": "4-D6 weather was",
+   "c": "past_was"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I ____ ready for school.",
+   "o": [
+    "am",
+    "is"
+   ],
+   "a": 0,
+   "w": "I와 짝은 <b>am</b>.",
+   "id": "4-r01",
+   "c": "present_am"
+  },
+  {
+   "s": "I ____ nine years old.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 0,
+   "w": "I와 짝은 <b>am</b>.",
+   "id": "4-r02",
+   "c": "present_am"
+  },
+  {
+   "s": "I ____ in the art club.",
+   "o": [
+    "is",
+    "am"
+   ],
+   "a": 1,
+   "w": "I와 짝은 <b>am</b>.",
+   "id": "4-r03",
+   "c": "present_am"
+  },
+  {
+   "s": "I ____ happy today.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 0,
+   "w": "I와 짝은 <b>am</b>.",
+   "id": "4-r04",
+   "c": "present_am"
+  },
+  {
+   "s": "I ____ a good swimmer.",
+   "o": [
+    "is",
+    "am"
+   ],
+   "a": 1,
+   "w": "I와 짝은 <b>am</b>.",
+   "id": "4-r05",
+   "c": "present_am"
+  },
+  {
+   "s": "My cat ____ sleepy.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "cat 한 마리 → <b>is</b>.",
+   "id": "4-r06",
+   "c": "present_is"
+  },
+  {
+   "s": "She ____ my cousin.",
+   "o": [
+    "are",
+    "is"
+   ],
+   "a": 1,
+   "w": "she와 짝은 <b>is</b>.",
+   "id": "4-r07",
+   "c": "present_is"
+  },
+  {
+   "s": "This book ____ funny.",
+   "o": [
+    "is",
+    "am"
+   ],
+   "a": 0,
+   "w": "book 한 권 → <b>is</b>.",
+   "id": "4-r08",
+   "c": "present_is"
+  },
+  {
+   "s": "He ____ in the kitchen.",
+   "o": [
+    "are",
+    "is"
+   ],
+   "a": 1,
+   "w": "he와 짝은 <b>is</b>.",
+   "id": "4-r09",
+   "c": "present_is"
+  },
+  {
+   "s": "The bus ____ here.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "bus 한 대 → <b>is</b>.",
+   "id": "4-r10",
+   "c": "present_is"
+  },
+  {
+   "s": "We ____ on the same team.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "we와 짝은 <b>are</b>.",
+   "id": "4-r11",
+   "c": "present_are"
+  },
+  {
+   "s": "They ____ at the library.",
+   "o": [
+    "are",
+    "is"
+   ],
+   "a": 0,
+   "w": "they와 짝은 <b>are</b>.",
+   "id": "4-r12",
+   "c": "present_are"
+  },
+  {
+   "s": "You ____ very kind.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 1,
+   "w": "you와 짝은 <b>are</b>.",
+   "id": "4-r13",
+   "c": "present_are"
+  },
+  {
+   "s": "These shoes ____ new.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "shoes는 여러 짝 → <b>are</b>.",
+   "id": "4-r14",
+   "c": "present_are"
+  },
+  {
+   "s": "Tom and Ben ____ brothers.",
+   "o": [
+    "are",
+    "is"
+   ],
+   "a": 0,
+   "w": "Tom and Ben은 두 명 → <b>are</b>.",
+   "id": "4-r15",
+   "c": "present_are"
+  },
+  {
+   "s": "I ____ tired. I have lots of energy.",
+   "o": [
+    "am not",
+    "isn't"
+   ],
+   "a": 0,
+   "w": "I의 부정은 <b>am not</b>.",
+   "id": "4-r16",
+   "c": "present_neg"
+  },
+  {
+   "s": "The soup ____ hot. It is cold.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "soup은 하나로 보고, 차가우니 <b>isn't</b> hot.",
+   "id": "4-r17",
+   "c": "present_neg"
+  },
+  {
+   "s": "We ____ late. We are early.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "we의 부정은 <b>aren't</b>.",
+   "id": "4-r18",
+   "c": "present_neg"
+  },
+  {
+   "s": "Jake ____ at home. He is at school.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "Jake 한 명의 부정 → <b>isn't</b>.",
+   "id": "4-r19",
+   "c": "present_neg"
+  },
+  {
+   "s": "Those shoes ____ clean. They are dirty.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "shoes는 여러 짝 → <b>aren't</b>.",
+   "id": "4-r20",
+   "c": "present_neg"
+  },
+  {
+   "s": "You ____ alone. I am with you.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "you의 부정은 <b>aren't</b>.",
+   "id": "4-r21",
+   "c": "present_neg"
+  },
+  {
+   "s": "____ she your sister?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 0,
+   "w": "she와 짝인 is를 앞으로 → <b>Is</b> she ...?",
+   "id": "4-r22",
+   "c": "present_q"
+  },
+  {
+   "s": "____ you ready?",
+   "o": [
+    "Are",
+    "Is"
+   ],
+   "a": 0,
+   "w": "you와 짝인 are를 앞으로 → <b>Are</b> you ...?",
+   "id": "4-r23",
+   "c": "present_q"
+  },
+  {
+   "s": "____ the dogs hungry?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 1,
+   "w": "dogs는 여러 마리 → <b>Are</b> the dogs ...?",
+   "id": "4-r24",
+   "c": "present_q"
+  },
+  {
+   "s": "Are the kids outside? — Yes, they ____.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "kids를 they로 받아 <b>are</b>.",
+   "id": "4-r25",
+   "c": "present_q"
+  },
+  {
+   "s": "Is the bus here? — No, it ____.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "bus를 it으로 받아 <b>isn't</b>.",
+   "id": "4-r26",
+   "c": "present_q"
+  },
+  {
+   "s": "I ____ at the zoo yesterday.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 0,
+   "w": "I의 과거형은 <b>was</b>.",
+   "id": "4-r27",
+   "c": "past_was"
+  },
+  {
+   "s": "Mina ____ busy last night.",
+   "o": [
+    "were",
+    "was"
+   ],
+   "a": 1,
+   "w": "Mina 한 명의 과거 → <b>was</b>.",
+   "id": "4-r28",
+   "c": "past_was"
+  },
+  {
+   "s": "The game ____ fun yesterday.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 0,
+   "w": "game 하나의 과거 → <b>was</b>.",
+   "id": "4-r29",
+   "c": "past_was"
+  },
+  {
+   "s": "My lunch ____ in my bag.",
+   "o": [
+    "were",
+    "was"
+   ],
+   "a": 1,
+   "w": "lunch는 하나로 보고 과거형 <b>was</b>.",
+   "id": "4-r30",
+   "c": "past_was"
+  },
+  {
+   "s": "It ____ cold this morning.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 0,
+   "w": "it의 과거형은 <b>was</b>.",
+   "id": "4-r31",
+   "c": "past_was"
+  },
+  {
+   "s": "Dad ____ at work yesterday.",
+   "o": [
+    "were",
+    "was"
+   ],
+   "a": 1,
+   "w": "Dad 한 명의 과거 → <b>was</b>.",
+   "id": "4-r32",
+   "c": "past_was"
+  },
+  {
+   "s": "We ____ tired after the game.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 1,
+   "w": "we의 과거형은 <b>were</b>.",
+   "id": "4-r33",
+   "c": "past_were"
+  },
+  {
+   "s": "The girls ____ at the park.",
+   "o": [
+    "were",
+    "was"
+   ],
+   "a": 0,
+   "w": "girls는 여러 명 → <b>were</b>.",
+   "id": "4-r34",
+   "c": "past_were"
+  },
+  {
+   "s": "You ____ very quiet yesterday.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 1,
+   "w": "you의 과거형은 <b>were</b>.",
+   "id": "4-r35",
+   "c": "past_were"
+  },
+  {
+   "s": "My shoes ____ wet after the rain.",
+   "o": [
+    "were",
+    "was"
+   ],
+   "a": 0,
+   "w": "shoes는 여러 짝 → <b>were</b>.",
+   "id": "4-r36",
+   "c": "past_were"
+  },
+  {
+   "s": "Mom and Dad ____ in the garden.",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 1,
+   "w": "Mom and Dad은 두 명 → <b>were</b>.",
+   "id": "4-r37",
+   "c": "past_were"
+  },
+  {
+   "s": "They ____ happy at the party.",
+   "o": [
+    "were",
+    "was"
+   ],
+   "a": 0,
+   "w": "they의 과거형은 <b>were</b>.",
+   "id": "4-r38",
+   "c": "past_were"
+  },
+  {
+   "s": "____ the movie good?",
+   "o": [
+    "Was",
+    "Were"
+   ],
+   "a": 0,
+   "w": "movie 하나의 과거 질문 → <b>Was</b>.",
+   "id": "4-r39",
+   "c": "past_q"
+  },
+  {
+   "s": "____ your friends at school?",
+   "o": [
+    "Was",
+    "Were"
+   ],
+   "a": 1,
+   "w": "friends는 여러 명 → <b>Were</b>.",
+   "id": "4-r40",
+   "c": "past_q"
+  },
+  {
+   "s": "____ you tired last night?",
+   "o": [
+    "Were",
+    "Was"
+   ],
+   "a": 0,
+   "w": "you의 과거 질문 → <b>Were</b>.",
+   "id": "4-r41",
+   "c": "past_q"
+  },
+  {
+   "s": "Was Amy at the party? — Yes, she ____.",
+   "o": [
+    "were",
+    "was"
+   ],
+   "a": 1,
+   "w": "Amy를 she로 받아 <b>was</b>.",
+   "id": "4-r42",
+   "c": "past_q"
+  },
+  {
+   "s": "Were the boys noisy? — No, they ____.",
+   "o": [
+    "wasn't",
+    "weren't"
+   ],
+   "a": 1,
+   "w": "boys를 they로 받아 <b>weren't</b>.",
+   "id": "4-r43",
+   "c": "past_q"
+  },
+  {
+   "s": "____ at home yesterday?",
+   "o": [
+    "Were they",
+    "They were"
+   ],
+   "a": 0,
+   "w": "질문은 were가 주어 앞에 와서 <b>Were they</b> ...?",
+   "id": "4-r44",
+   "c": "past_q"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 현재는 I-am, 하나-is, you·여럿-are · 부정은 am not / isn't / aren't · 과거는 I·하나-was, you·여럿-were · 질문은 be동사를 주어 앞으로"
+}

@@ -1,0 +1,833 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 12",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 12: Linking Verbs and Adjectives",
+ "concepts": {
+  "be": "be동사 뒤의 형용사는 주어의 상태를 설명",
+  "feel": "feel + 형용사 = ~하게 느껴지다",
+  "look": "look + 형용사 = ~하게 보이다",
+  "smell": "smell + 형용사 = ~한 냄새가 나다",
+  "sound": "sound + 형용사 = ~하게 들리다",
+  "taste": "taste + 형용사 = ~한 맛이 나다",
+  "linking": "연결동사는 주어와 주어를 설명하는 형용사를 연결",
+  "action": "동작동사는 주어가 하는 행동을 나타내며 목적어나 부사가 뒤에 옴"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 동사가 주어의 상태를 <b>이어 주는지</b>, 주어가 하는 <b>행동</b>인지 살펴보세요. 연결동사 뒤에는 주어를 설명하는 형용사가 와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 학교 발표",
+   "title": "연결동사 + 형용사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 핍과 모모가 발표를 준비해요</div><div class=\"panel\"><div class=\"pic\">🎤</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">I <b class=\"v\">am</b> nervous.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Your idea <b class=\"v\">is</b> great!</span></div></div><div class=\"panel\"><div class=\"pic\">🌟</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Now I <b class=\"r\">feel</b> happy!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">You are ready.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! am nervous, is great, feel happy에서 동사 뒤에는 어떤 말이 왔을까?</span></summary><div>nervous, great, happy는 모두 <b>형용사</b>예요. 주어가 어떤 상태인지 설명해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>형용사는 사람이나 사물의 모습을 설명해요: a <b>happy</b> boy, a <b>tall</b> tree<br><b>연결동사 + 형용사</b>: Momo is happy. · Momo feels happy.<br>연결동사는 주어와 주어의 설명을 이어 줘요.</div>",
+   "qs": [
+    {
+     "s": "The sky is ____.",
+     "o": [
+      "blue",
+      "bluely"
+     ],
+     "a": 0,
+     "w": "be동사 is 뒤에서 하늘을 설명하는 <b>blue</b>가 와요."
+    },
+    {
+     "s": "I feel ____ today.",
+     "o": [
+      "glad",
+      "gladly"
+     ],
+     "a": 0,
+     "w": "feel 뒤에서 나의 상태를 설명하는 형용사 <b>glad</b>가 와요."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 옷 가게",
+   "title": "feel · look",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧥 곰 아저씨의 옷 가게예요</div><div class=\"panel\"><div class=\"pic\">🧣</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">This scarf <b class=\"v\">feels</b> soft.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">It <b class=\"v\">looks</b> nice, too!</span></div></div><div class=\"panel\"><div class=\"pic\">👒</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">This hat <b class=\"r\">looks</b> funny.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Ha! It feels warm.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 손으로 알게 된 soft와 눈으로 알게 된 nice 앞에는 각각 어떤 동사를 썼을까?</span></summary><div>만져서 느끼면 <b>feel</b>, 눈으로 보이는 모습이면 <b>look</b>을 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>feel + 형용사</b> = ~하게 느껴지다: The scarf feels soft.<br><b>look + 형용사</b> = ~하게 보이다: The hat looks funny.</div>",
+   "qs": [
+    {
+     "s": "The blanket ____ warm.",
+     "o": [
+      "feels",
+      "sounds"
+     ],
+     "a": 0,
+     "w": "담요를 만져서 느껴요 → <b>feels</b> warm."
+    },
+    {
+     "s": "The new bike ____ cool.",
+     "o": [
+      "looks",
+      "tastes"
+     ],
+     "a": 0,
+     "w": "자전거의 보이는 모습 → <b>looks</b> cool."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 간식 시간",
+   "title": "smell · sound · taste",
+   "html": "<div class=\"comic\"><div class=\"scene\">🥪 소풍에서 간식을 먹어요</div><div class=\"panel\"><div class=\"pic\">🍞</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">The bread <b class=\"v\">smells</b> good!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">It <b class=\"v\">tastes</b> sweet.</span></div></div><div class=\"panel\"><div class=\"pic\">🎵</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The music <b class=\"r\">sounds</b> great.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">What a nice picnic!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 코, 귀, 혀로 알게 된 느낌을 말할 때 어떤 동사를 썼을까?</span></summary><div>코로 맡으면 <b>smell</b>, 귀로 들으면 <b>sound</b>, 혀로 맛보면 <b>taste</b>예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>smell + 형용사</b> = ~한 냄새가 나다<br><b>sound + 형용사</b> = ~하게 들리다<br><b>taste + 형용사</b> = ~한 맛이 나다: smells good · sounds great · tastes sweet</div>",
+   "qs": [
+    {
+     "s": "The song ____ beautiful.",
+     "o": [
+      "sounds",
+      "smells"
+     ],
+     "a": 0,
+     "w": "노래는 귀로 들어요 → <b>sounds</b> beautiful."
+    },
+    {
+     "s": "The lemon ____ sour.",
+     "o": [
+      "tastes",
+      "looks at"
+     ],
+     "a": 0,
+     "w": "레몬의 맛 → <b>tastes</b> sour."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 같은 동사의 두 얼굴",
+   "title": "연결동사 vs. 동작동사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🌷 공원에서 꽃을 만났어요</div><div class=\"panel\"><div class=\"pic\">🌷</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">The flowers <b class=\"v\">smell</b> nice.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"r\">smell</b> the flowers.</span></div></div><div class=\"panel\"><div class=\"pic\">🍰</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The cake <b class=\"v\">tastes</b> good.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Can I <b class=\"r\">taste</b> the cake?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! smell nice와 smell the flowers에서 smell의 일이 어떻게 다를까?</span></summary><div>smell nice는 꽃을 <b>설명</b>해서 연결동사예요. smell the flowers는 핍이 냄새를 <b>맡는 행동</b>이라 동작동사예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>연결동사 + 형용사</b>: The flowers smell <b>nice</b>. (꽃의 상태)<br><b>동작동사 + 목적어/부사</b>: I smell <b>the flowers</b>. · She sings <b>happily</b>.<br>feel, look, smell, taste도 문장에 따라 연결동사와 동작동사 둘 다 될 수 있어요.</div>",
+   "qs": [
+    {
+     "s": "The puppy smelled the socks. — smelled는?",
+     "o": [
+      "Linking verb",
+      "Action verb"
+     ],
+     "a": 1,
+     "w": "강아지가 양말 냄새를 <b>맡는 행동</b> → Action verb."
+    },
+    {
+     "s": "The socks smelled bad. — smelled는?",
+     "o": [
+      "Linking verb",
+      "Action verb"
+     ],
+     "a": 0,
+     "w": "bad가 양말의 상태를 설명해요 → <b>Linking verb</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "The music ____ great.",
+   "o": [
+    "tastes",
+    "sounds"
+   ],
+   "a": 1,
+   "w": "음악은 귀로 들어요 → <b>sounds</b> great.",
+   "id": "12-A1 sounds",
+   "c": "sound"
+  },
+  {
+   "s": "The soup ____ delicious.",
+   "o": [
+    "feels",
+    "tastes"
+   ],
+   "a": 1,
+   "w": "수프의 맛을 말해요 → <b>tastes</b> delicious.",
+   "id": "12-A2 tastes",
+   "c": "taste"
+  },
+  {
+   "s": "The rose ____ sweet.",
+   "o": [
+    "smells",
+    "feels"
+   ],
+   "a": 0,
+   "w": "장미의 냄새를 말해요 → <b>smells</b> sweet.",
+   "id": "12-A3 smells",
+   "c": "smell"
+  },
+  {
+   "s": "This pillow ____ soft.",
+   "o": [
+    "feels",
+    "sounds"
+   ],
+   "a": 0,
+   "w": "베개의 촉감을 말해요 → <b>feels</b> soft.",
+   "id": "12-A4 feels",
+   "c": "feel"
+  },
+  {
+   "s": "The earth ____ round.",
+   "o": [
+    "feels",
+    "is"
+   ],
+   "a": 1,
+   "w": "지구가 둥글다는 사실은 be동사 <b>is</b>로 연결해요.",
+   "id": "12-A6 is round",
+   "c": "be"
+  },
+  {
+   "s": "Let’s watch this movie. → ____",
+   "o": [
+    "The movie looks exciting.",
+    "It smells bad.",
+    "You sound so tired."
+   ],
+   "a": 0,
+   "w": "보자고 권할 만큼 영화가 재미있어 보여요 → The movie looks <b>exciting</b>.",
+   "id": "12-B1 exciting",
+   "c": "look"
+  },
+  {
+   "s": "Don’t drink the milk. → ____",
+   "o": [
+    "I felt so lucky.",
+    "It smells bad.",
+    "It looks interesting."
+   ],
+   "a": 1,
+   "w": "마시면 안 되는 우유는 냄새가 나빠요 → It smells <b>bad</b>.",
+   "id": "12-B2 smells bad",
+   "c": "smell"
+  },
+  {
+   "s": "I can’t eat any more. → ____",
+   "o": [
+    "The soup tastes salty.",
+    "The movie looks exciting.",
+    "I felt so lucky."
+   ],
+   "a": 0,
+   "w": "수프 맛이 너무 짜요 → The soup tastes <b>salty</b>.",
+   "id": "12-B3 tastes salty",
+   "c": "taste"
+  },
+  {
+   "s": "I passed the exam. → ____",
+   "o": [
+    "You sound so tired.",
+    "It smells bad.",
+    "I felt so lucky."
+   ],
+   "a": 2,
+   "w": "시험에 합격해서 운이 좋다고 느꼈어요 → I felt so <b>lucky</b>.",
+   "id": "12-B4 felt lucky",
+   "c": "feel"
+  },
+  {
+   "s": "Are you OK? → ____",
+   "o": [
+    "You sound so tired.",
+    "The soup tastes delicious.",
+    "It looks interesting."
+   ],
+   "a": 0,
+   "w": "목소리가 아주 피곤하게 들려요 → You sound so <b>tired</b>.",
+   "id": "12-B5 sounds tired",
+   "c": "sound"
+  },
+  {
+   "s": "The puppy smelled the socks. — smelled는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 1,
+   "w": "강아지가 양말 냄새를 맡는 <b>행동</b> → Action verb.",
+   "id": "12-C1 smelled socks",
+   "c": "action"
+  },
+  {
+   "s": "The pasta looked delicious. — looked는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "delicious가 파스타를 설명해요 → <b>Linking verb</b>.",
+   "id": "12-C2 looked delicious",
+   "c": "linking"
+  },
+  {
+   "s": "The dirty socks smelled bad. — smelled는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "bad가 양말을 설명해요 → <b>Linking verb</b>.",
+   "id": "12-C3 smelled bad",
+   "c": "linking"
+  },
+  {
+   "s": "I tasted my mom’s coffee. — tasted는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 1,
+   "w": "내가 커피 맛을 보는 <b>행동</b> → Action verb.",
+   "id": "12-C4 tasted coffee",
+   "c": "action"
+  },
+  {
+   "s": "The hungry kid looked at the pasta. — looked는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 1,
+   "w": "looked at은 파스타를 바라본 <b>행동</b> → Action verb.",
+   "id": "12-C5 looked at",
+   "c": "action"
+  },
+  {
+   "s": "The coffee tasted sweet. — tasted는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "sweet가 커피의 맛을 설명해요 → <b>Linking verb</b>.",
+   "id": "12-C6 tasted sweet",
+   "c": "linking"
+  },
+  {
+   "s": "My brother ____ nice today.",
+   "o": [
+    "sounds",
+    "looks"
+   ],
+   "a": 1,
+   "w": "오늘 보기에 멋져 보여요 → <b>looks</b> nice.",
+   "id": "12-A5 looks nice",
+   "c": "look"
+  },
+  {
+   "s": "The new bicycle ____ expensive.",
+   "o": [
+    "looks",
+    "feels"
+   ],
+   "a": 0,
+   "w": "보기에 비싸 보여요 → <b>looks</b> expensive.",
+   "id": "12-A7 looks expensive",
+   "c": "look"
+  },
+  {
+   "s": "Let's visit the new museum. → ____",
+   "o": [
+    "The movie looks exciting.",
+    "It looks interesting.",
+    "It smells bad."
+   ],
+   "a": 1,
+   "w": "새 박물관은 <b>재미있어 보여요</b> → It looks interesting.",
+   "id": "12-B6 looks interesting",
+   "c": "look"
+  },
+  {
+   "s": "Pet ____. It feels ____.",
+   "o": [
+    "the pancakes; delicious",
+    "the dog; soft",
+    "the noodles; great"
+   ],
+   "a": 1,
+   "w": "개를 쓰다듬으니 부드러워요 → <b>the dog; soft</b>.",
+   "id": "12-D4 dog",
+   "c": "feel"
+  }
+ ],
+ "bank": [
+  {
+   "s": "The sky is ____ today.",
+   "o": [
+    "clear",
+    "clearly"
+   ],
+   "a": 0,
+   "w": "is 뒤에서 하늘을 설명하는 형용사 <b>clear</b>가 와요.",
+   "id": "12-r01",
+   "c": "be"
+  },
+  {
+   "s": "My hands are ____.",
+   "o": [
+    "cold",
+    "coldly"
+   ],
+   "a": 0,
+   "w": "are 뒤에서 손의 상태를 설명해요 → <b>cold</b>.",
+   "id": "12-r02",
+   "c": "be"
+  },
+  {
+   "s": "The little cat is ____.",
+   "o": [
+    "cute",
+    "cutely"
+   ],
+   "a": 0,
+   "w": "is 뒤에서 고양이를 설명하는 형용사 <b>cute</b>가 와요.",
+   "id": "12-r03",
+   "c": "be"
+  },
+  {
+   "s": "We are ____ now.",
+   "o": [
+    "ready",
+    "readily"
+   ],
+   "a": 0,
+   "w": "are 뒤에서 우리의 상태를 설명해요 → <b>ready</b>.",
+   "id": "12-r04",
+   "c": "be"
+  },
+  {
+   "s": "This towel feels ____.",
+   "o": [
+    "soft",
+    "softly"
+   ],
+   "a": 0,
+   "w": "feel 뒤에는 촉감을 설명하는 형용사 <b>soft</b>가 와요.",
+   "id": "12-r05",
+   "c": "feel"
+  },
+  {
+   "s": "The water feels ____.",
+   "o": [
+    "cold",
+    "coldly"
+   ],
+   "a": 0,
+   "w": "물의 느낌을 설명해요 → feels <b>cold</b>.",
+   "id": "12-r06",
+   "c": "feel"
+  },
+  {
+   "s": "I feel ____ after the game.",
+   "o": [
+    "tired",
+    "tiredly"
+   ],
+   "a": 0,
+   "w": "나의 상태를 설명하는 형용사 <b>tired</b>가 와요.",
+   "id": "12-r07",
+   "c": "feel"
+  },
+  {
+   "s": "The puppy's fur feels ____.",
+   "o": [
+    "smooth",
+    "smoothly"
+   ],
+   "a": 0,
+   "w": "털의 촉감을 설명해요 → feels <b>smooth</b>.",
+   "id": "12-r08",
+   "c": "feel"
+  },
+  {
+   "s": "Mina felt ____ about the test.",
+   "o": [
+    "nervous",
+    "nervously"
+   ],
+   "a": 0,
+   "w": "felt 뒤에서 Mina의 상태를 설명해요 → <b>nervous</b>.",
+   "id": "12-r09",
+   "c": "feel"
+  },
+  {
+   "s": "Your new hat looks ____.",
+   "o": [
+    "nice",
+    "nicely"
+   ],
+   "a": 0,
+   "w": "모자의 보이는 모습을 설명해요 → looks <b>nice</b>.",
+   "id": "12-r10",
+   "c": "look"
+  },
+  {
+   "s": "The clouds look ____.",
+   "o": [
+    "dark",
+    "darkly"
+   ],
+   "a": 0,
+   "w": "구름의 보이는 모습을 설명해요 → look <b>dark</b>.",
+   "id": "12-r11",
+   "c": "look"
+  },
+  {
+   "s": "That cake looks ____.",
+   "o": [
+    "delicious",
+    "deliciously"
+   ],
+   "a": 0,
+   "w": "케이크가 맛있어 보여요 → looks <b>delicious</b>.",
+   "id": "12-r12",
+   "c": "look"
+  },
+  {
+   "s": "The baby looks ____.",
+   "o": [
+    "sleepy",
+    "sleepily"
+   ],
+   "a": 0,
+   "w": "아기의 상태를 설명하는 형용사 <b>sleepy</b>가 와요.",
+   "id": "12-r13",
+   "c": "look"
+  },
+  {
+   "s": "These shoes look ____.",
+   "o": [
+    "new",
+    "newly"
+   ],
+   "a": 0,
+   "w": "신발의 모습을 설명해요 → look <b>new</b>.",
+   "id": "12-r14",
+   "c": "look"
+  },
+  {
+   "s": "Dad looks ____ today.",
+   "o": [
+    "happy",
+    "happily"
+   ],
+   "a": 0,
+   "w": "Dad의 표정을 설명해요 → looks <b>happy</b>.",
+   "id": "12-r15",
+   "c": "look"
+  },
+  {
+   "s": "The old house looks ____.",
+   "o": [
+    "scary",
+    "scarily"
+   ],
+   "a": 0,
+   "w": "집이 무섭게 보여요 → looks <b>scary</b>.",
+   "id": "12-r16",
+   "c": "look"
+  },
+  {
+   "s": "The cookies smell ____.",
+   "o": [
+    "good",
+    "well"
+   ],
+   "a": 0,
+   "w": "쿠키의 냄새를 설명하는 형용사 <b>good</b>가 와요.",
+   "id": "12-r17",
+   "c": "smell"
+  },
+  {
+   "s": "This soap smells ____.",
+   "o": [
+    "sweet",
+    "sweetly"
+   ],
+   "a": 0,
+   "w": "비누에서 달콤한 냄새가 나요 → smells <b>sweet</b>.",
+   "id": "12-r18",
+   "c": "smell"
+  },
+  {
+   "s": "The trash smells ____.",
+   "o": [
+    "bad",
+    "badly"
+   ],
+   "a": 0,
+   "w": "쓰레기의 냄새를 설명해요 → smells <b>bad</b>.",
+   "id": "12-r19",
+   "c": "smell"
+  },
+  {
+   "s": "The flowers smell ____.",
+   "o": [
+    "nice",
+    "nicely"
+   ],
+   "a": 0,
+   "w": "꽃의 냄새를 설명하는 형용사 <b>nice</b>가 와요.",
+   "id": "12-r20",
+   "c": "smell"
+  },
+  {
+   "s": "The bread smells ____.",
+   "o": [
+    "fresh",
+    "freshly"
+   ],
+   "a": 0,
+   "w": "빵의 냄새를 설명해요 → smells <b>fresh</b>.",
+   "id": "12-r21",
+   "c": "smell"
+  },
+  {
+   "s": "These socks smell ____.",
+   "o": [
+    "terrible",
+    "terribly"
+   ],
+   "a": 0,
+   "w": "양말의 냄새를 설명하는 형용사 <b>terrible</b>이 와요.",
+   "id": "12-r22",
+   "c": "smell"
+  },
+  {
+   "s": "The song sounds ____.",
+   "o": [
+    "beautiful",
+    "beautifully"
+   ],
+   "a": 0,
+   "w": "노래가 어떻게 들리는지 설명해요 → sounds <b>beautiful</b>.",
+   "id": "12-r23",
+   "c": "sound"
+  },
+  {
+   "s": "Your plan sounds ____.",
+   "o": [
+    "great",
+    "greatly"
+   ],
+   "a": 0,
+   "w": "계획이 아주 좋게 들려요 → sounds <b>great</b>.",
+   "id": "12-r24",
+   "c": "sound"
+  },
+  {
+   "s": "The baby sounds ____.",
+   "o": [
+    "hungry",
+    "hungrily"
+   ],
+   "a": 0,
+   "w": "아기의 상태를 설명해요 → sounds <b>hungry</b>.",
+   "id": "12-r25",
+   "c": "sound"
+  },
+  {
+   "s": "That story sounds ____.",
+   "o": [
+    "funny",
+    "funnily"
+   ],
+   "a": 0,
+   "w": "이야기가 재미있게 들려요 → sounds <b>funny</b>.",
+   "id": "12-r26",
+   "c": "sound"
+  },
+  {
+   "s": "You sound ____ today.",
+   "o": [
+    "tired",
+    "tiredly"
+   ],
+   "a": 0,
+   "w": "목소리로 알게 된 상태 → sound <b>tired</b>.",
+   "id": "12-r27",
+   "c": "sound"
+  },
+  {
+   "s": "The apple tastes ____.",
+   "o": [
+    "sweet",
+    "sweetly"
+   ],
+   "a": 0,
+   "w": "사과의 맛을 설명해요 → tastes <b>sweet</b>.",
+   "id": "12-r28",
+   "c": "taste"
+  },
+  {
+   "s": "This lemon tastes ____.",
+   "o": [
+    "sour",
+    "sourly"
+   ],
+   "a": 0,
+   "w": "레몬의 맛을 설명하는 형용사 <b>sour</b>가 와요.",
+   "id": "12-r29",
+   "c": "taste"
+  },
+  {
+   "s": "The soup tastes ____.",
+   "o": [
+    "salty",
+    "saltily"
+   ],
+   "a": 0,
+   "w": "수프의 맛을 설명해요 → tastes <b>salty</b>.",
+   "id": "12-r30",
+   "c": "taste"
+  },
+  {
+   "s": "The milk tastes ____.",
+   "o": [
+    "strange",
+    "strangely"
+   ],
+   "a": 0,
+   "w": "우유의 맛을 설명하는 형용사 <b>strange</b>가 와요.",
+   "id": "12-r31",
+   "c": "taste"
+  },
+  {
+   "s": "These grapes taste ____.",
+   "o": [
+    "good",
+    "well"
+   ],
+   "a": 0,
+   "w": "포도의 맛을 설명하는 형용사 <b>good</b>가 와요.",
+   "id": "12-r32",
+   "c": "taste"
+  },
+  {
+   "s": "The candy tastes ____.",
+   "o": [
+    "delicious",
+    "deliciously"
+   ],
+   "a": 0,
+   "w": "사탕의 맛을 설명해요 → tastes <b>delicious</b>.",
+   "id": "12-r33",
+   "c": "taste"
+  },
+  {
+   "s": "The bread smells fresh. — smells는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "fresh가 빵을 설명해요 → <b>Linking verb</b>.",
+   "id": "12-r34",
+   "c": "linking"
+  },
+  {
+   "s": "The ice feels cold. — feels는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "cold가 얼음을 설명해요 → <b>Linking verb</b>.",
+   "id": "12-r35",
+   "c": "linking"
+  },
+  {
+   "s": "The music sounds soft. — sounds는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "soft가 음악을 설명해요 → <b>Linking verb</b>.",
+   "id": "12-r36",
+   "c": "linking"
+  },
+  {
+   "s": "The lemon tastes sour. — tastes는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "sour가 레몬을 설명해요 → <b>Linking verb</b>.",
+   "id": "12-r37",
+   "c": "linking"
+  },
+  {
+   "s": "The boy looks sleepy. — looks는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 0,
+   "w": "sleepy가 소년의 상태를 설명해요 → <b>Linking verb</b>.",
+   "id": "12-r38",
+   "c": "linking"
+  },
+  {
+   "s": "Jina looked at the map. — looked는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 1,
+   "w": "지도를 바라본 <b>행동</b> → Action verb.",
+   "id": "12-r39",
+   "c": "action"
+  },
+  {
+   "s": "I smelled the flower. — smelled는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 1,
+   "w": "꽃 냄새를 맡은 <b>행동</b> → Action verb.",
+   "id": "12-r40",
+   "c": "action"
+  },
+  {
+   "s": "Ben tasted the soup. — tasted는?",
+   "o": [
+    "Linking verb",
+    "Action verb"
+   ],
+   "a": 1,
+   "w": "수프 맛을 본 <b>행동</b> → Action verb.",
+   "id": "12-r41",
+   "c": "action"
+  },
+  {
+   "s": "She sings ____.",
+   "o": [
+    "happy",
+    "happily"
+   ],
+   "a": 1,
+   "w": "sings는 행동이므로 어떻게 노래하는지 부사 <b>happily</b>가 설명해요.",
+   "id": "12-r42",
+   "c": "action"
+  },
+  {
+   "s": "The puppy ran ____.",
+   "o": [
+    "quick",
+    "quickly"
+   ],
+   "a": 1,
+   "w": "ran은 행동이므로 부사 <b>quickly</b>가 설명해요.",
+   "id": "12-r43",
+   "c": "action"
+  },
+  {
+   "s": "Momo opened ____.",
+   "o": [
+    "the box",
+    "excited"
+   ],
+   "a": 0,
+   "w": "opened는 행동이고, 무엇을 열었는지 목적어 <b>the box</b>가 와요.",
+   "id": "12-r44",
+   "c": "action"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · be, feel, look, smell, sound, taste 뒤의 형용사는 주어를 설명해요 · 연결동사 + 형용사 · 동작동사 + 목적어/부사 · 같은 feel, look, smell, taste도 문장에 따라 두 역할을 할 수 있어요"
+}

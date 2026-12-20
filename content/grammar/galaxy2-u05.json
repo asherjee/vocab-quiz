@@ -1,0 +1,837 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 5",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 5: Simple Present",
+ "concepts": {
+  "base": "I·you·we·they 뒤에는 동사원형",
+  "thirds": "he·she·it 뒤의 일반동사에는 -s",
+  "dont": "I·you·we·they 부정문은 don't + 동사원형",
+  "doesnt": "he·she·it 부정문은 doesn't + 동사원형",
+  "doq": "Do + I·you·we·they + 동사원형?",
+  "doesq": "Does + he·she·it + 동사원형?",
+  "es": "-s·-ch·-sh·-z·-x로 끝나면 -es",
+  "y": "자음 + y는 y를 i로 바꾸고 -es, 모음 + y는 -s",
+  "irregular": "do→does, go→goes, have→has"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 주어가 <b>\"I·you·we·they인지, he·she·it인지\"</b> 살펴보세요. 부정문과 질문에서는 don't·doesn't·Do·Does 뒤의 동사원형도 꼭 확인해요.",
+ "steps": [
+  {
+   "tag": "1단계 · 등교하는 아침",
+   "title": "누가 매일 할까?",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 핍과 모모가 학교에 가요</div><div class=\"panel\"><div class=\"pic\">🎒</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">walk</b> to school every day.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">We <b class=\"v\">walk</b> together!</span></div></div><div class=\"panel\"><div class=\"pic\">🚌</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Momo <b class=\"r\">takes</b> the bus on rainy days.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Yes, she <b class=\"r\">takes</b> it then.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! I와 We 뒤에는 walk, Momo와 she 뒤에는 takes. 무엇이 달라졌을까?</span></summary><div><b>한 명</b>을 가리키는 he, she, it 뒤에서는 동사 끝에 <b>-s</b>가 붙어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>I / You / We / They + 동사원형</b>: We walk.<br><b>He / She / It + 동사-s</b>: She walks.<br>현재시제는 사실, 습관, 반복하는 일을 말해요.</div>",
+   "qs": [
+    {
+     "s": "They ____ soccer after school.",
+     "o": [
+      "play",
+      "plays"
+     ],
+     "a": 0,
+     "w": "They 뒤에는 동사원형 <b>play</b>."
+    },
+    {
+     "s": "My brother ____ milk every morning.",
+     "o": [
+      "drink",
+      "drinks"
+     ],
+     "a": 1,
+     "w": "My brother는 he 한 명 → <b>drinks</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 간식 고르기",
+   "title": "하지 않아요",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍎 간식 시간이에요</div><div class=\"panel\"><div class=\"pic\">🍪</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">We <b class=\"v\">don't eat</b> cookies every day.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">We eat fruit!</span></div></div><div class=\"panel\"><div class=\"pic\">🥕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Pip <b class=\"r\">doesn't like</b> carrots.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">But I like apples!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! don't eat과 doesn't like에서 eat, like에 -s가 붙지 않은 까닭은?</span></summary><div>don't와 doesn't가 앞에서 주어를 알려 주기 때문에 뒤의 동사는 늘 <b>원래 모습</b>을 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>I / You / We / They don't + 동사원형</b><br><b>He / She / It doesn't + 동사원형</b><br>doesn't 뒤에는 likes가 아니라 <b>like</b>!</div>",
+   "qs": [
+    {
+     "s": "I ____ watch TV in the morning.",
+     "o": [
+      "don't",
+      "doesn't"
+     ],
+     "a": 0,
+     "w": "I 부정문 → <b>don't</b> watch."
+    },
+    {
+     "s": "She doesn't ____ computer games.",
+     "o": [
+      "play",
+      "plays"
+     ],
+     "a": 0,
+     "w": "doesn't 뒤에는 동사원형 <b>play</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 교실 질문",
+   "title": "Do? Does?",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧑‍🏫 곰 아저씨가 물어봐요</div><div class=\"panel\"><div class=\"pic\">📚</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">Do</b> you read every day?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes, I <b class=\"v\">do</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🎨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"r\">Does</b> Momo draw well?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, she <b class=\"r\">does</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! you에는 Do, Momo에는 Does를 썼어요. 짧게 대답할 때는 어떤 말을 썼을까?</span></summary><div>Do로 물으면 do / don't, Does로 물으면 does / doesn't로 짧게 대답해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>Do + I / you / we / they + 동사원형?</b><br><b>Does + he / she / it + 동사원형?</b><br>Does she <b>draw</b>? (draws ❌) → Yes, she <b>does</b>.</div>",
+   "qs": [
+    {
+     "s": "____ they live here?",
+     "o": [
+      "Do",
+      "Does"
+     ],
+     "a": 0,
+     "w": "they 질문 → <b>Do</b> they live?"
+    },
+    {
+     "s": "Does he ____ a bus?",
+     "o": [
+      "drive",
+      "drives"
+     ],
+     "a": 0,
+     "w": "Does 뒤에는 동사원형 <b>drive</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 동사 변신소",
+   "title": "-s · -es · -ies",
+   "html": "<div class=\"comic\"><div class=\"scene\">🛠️ 곰 아저씨의 동사 변신소</div><div class=\"panel\"><div class=\"pic\">📺</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">watch becomes <b class=\"v\">watches</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Add <b class=\"v\">-es</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">📖</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">study becomes <b class=\"r\">studies</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">But play becomes <b class=\"r\">plays</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">✨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">And have becomes <b class=\"v\">has</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! watches, studies, plays, has는 각각 어떻게 변했을까?</span></summary><div>끝 글자에 따라 -s, -es, -ies를 골라요. have처럼 특별히 변하는 말도 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>대부분 <b>-s</b>: make→makes<br><b>-s, -ch, -sh, -z, -x</b>로 끝나면 -es: wash→washes<br><b>자음 + y</b>: y→i + es: carry→carries · <b>모음 + y</b>: play→plays<br>특별한 말: do→<b>does</b>, go→<b>goes</b>, have→<b>has</b></div>",
+   "qs": [
+    {
+     "s": "She ____ TV after dinner.",
+     "o": [
+      "watchs",
+      "watches"
+     ],
+     "a": 1,
+     "w": "watch는 -ch로 끝나서 <b>watches</b>."
+    },
+    {
+     "s": "Tom ____ English every day.",
+     "o": [
+      "studys",
+      "studies"
+     ],
+     "a": 1,
+     "w": "study는 자음 + y → <b>studies</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "I ____ to school every day.",
+   "o": [
+    "walks",
+    "walk"
+   ],
+   "a": 1,
+   "w": "I 뒤에는 동사원형 <b>walk</b>.",
+   "id": "5-A1 walk",
+   "c": "base"
+  },
+  {
+   "s": "They ____ TV on Monday evenings.",
+   "o": [
+    "don't watch",
+    "doesn't watch"
+   ],
+   "a": 0,
+   "w": "They 부정문 → <b>don't watch</b>.",
+   "id": "5-A4 don't watch",
+   "c": "dont"
+  },
+  {
+   "s": "Tina ____ computer games.",
+   "o": [
+    "don't play",
+    "doesn't play"
+   ],
+   "a": 1,
+   "w": "Tina는 she 한 명 → <b>doesn't play</b>.",
+   "id": "5-A5 doesn't play",
+   "c": "doesnt"
+  },
+  {
+   "s": "Q: ____ she live here? A: Yes, she ____.",
+   "o": [
+    "Is; is",
+    "Does; does",
+    "Is; does",
+    "Does; is"
+   ],
+   "a": 1,
+   "w": "she의 일반동사 질문과 대답 → <b>Does; does</b>.",
+   "id": "5-A6 Does does",
+   "c": "doesq"
+  },
+  {
+   "s": "Q: Does he ____ a bus? A: No, he ____.",
+   "o": [
+    "drive; isn't",
+    "drive; doesn't",
+    "drives; isn't",
+    "drives; doesn't"
+   ],
+   "a": 1,
+   "w": "Does 뒤에는 drive, 짧은 부정 대답은 <b>drive; doesn't</b>.",
+   "id": "5-A7 drive doesn't",
+   "c": "doesq"
+  },
+  {
+   "s": "Q: ____ she teach math?",
+   "o": [
+    "Do",
+    "Does"
+   ],
+   "a": 1,
+   "w": "she 한 명의 일반동사 질문 → <b>Does</b> she teach?",
+   "id": "5-B1 teach math",
+   "c": "doesq"
+  },
+  {
+   "s": "Q: Does he ____ to work every day?",
+   "o": [
+    "drive",
+    "drives"
+   ],
+   "a": 0,
+   "w": "Does 뒤에는 동사원형 → Does he <b>drive</b>?",
+   "id": "5-B2 drive to work",
+   "c": "doesq"
+  },
+  {
+   "s": "Q: Does ____ vegetables?",
+   "o": [
+    "he like",
+    "like he"
+   ],
+   "a": 0,
+   "w": "Does + 주어 + 동사원형 → Does <b>he like</b>?",
+   "id": "5-B3 like vegetables",
+   "c": "doesq"
+  },
+  {
+   "s": "Q: Do they ____ going to the beach?",
+   "o": [
+    "enjoys",
+    "enjoy"
+   ],
+   "a": 1,
+   "w": "Do 뒤에는 동사원형 → Do they <b>enjoy</b>?",
+   "id": "5-B4 enjoy beach",
+   "c": "doq"
+  },
+  {
+   "s": "wash → ____",
+   "o": [
+    "washs",
+    "washes"
+   ],
+   "a": 1,
+   "w": "-sh로 끝나면 -es → <b>washes</b>.",
+   "id": "5-C2 washes",
+   "c": "es"
+  },
+  {
+   "s": "marry → ____",
+   "o": [
+    "marrys",
+    "marries"
+   ],
+   "a": 1,
+   "w": "자음 + y는 y를 i로 바꾸고 -es → <b>marries</b>.",
+   "id": "5-C3 marries",
+   "c": "y"
+  },
+  {
+   "s": "have → ____",
+   "o": [
+    "haves",
+    "has"
+   ],
+   "a": 1,
+   "w": "have의 3인칭 단수형은 <b>has</b>.",
+   "id": "5-C5 has",
+   "c": "irregular"
+  },
+  {
+   "s": "shout → ____",
+   "o": [
+    "shouts",
+    "shoutes"
+   ],
+   "a": 0,
+   "w": "대부분의 동사처럼 -s → <b>shouts</b>.",
+   "id": "5-C8 shouts",
+   "c": "thirds"
+  },
+  {
+   "s": "play → ____",
+   "o": [
+    "plaies",
+    "plays"
+   ],
+   "a": 1,
+   "w": "모음 + y는 그대로 -s → <b>plays</b>.",
+   "id": "5-C10 plays",
+   "c": "y"
+  },
+  {
+   "s": "My sister ____ my hair every morning.",
+   "o": [
+    "brush",
+    "brushes",
+    "brushs"
+   ],
+   "a": 1,
+   "w": "My sister는 she, brush는 -sh로 끝나요 → <b>brushes</b>.",
+   "id": "5-D1 brushes",
+   "c": "es"
+  },
+  {
+   "s": "James ____ to a different school now.",
+   "o": [
+    "go",
+    "gos",
+    "goes"
+   ],
+   "a": 2,
+   "w": "go의 3인칭 단수형은 <b>goes</b>.",
+   "id": "5-D2 goes",
+   "c": "irregular"
+  },
+  {
+   "s": "He ____ short black hair.",
+   "o": [
+    "have",
+    "haves",
+    "has"
+   ],
+   "a": 2,
+   "w": "have의 3인칭 단수형은 <b>has</b>.",
+   "id": "5-D3 has",
+   "c": "irregular"
+  },
+  {
+   "s": "Mom worries a lot. She never ____.",
+   "o": [
+    "relax",
+    "relaxs",
+    "relaxes"
+   ],
+   "a": 2,
+   "w": "relax는 -x로 끝나서 -es → <b>relaxes</b>.",
+   "id": "5-D4 relaxes",
+   "c": "es"
+  },
+  {
+   "s": "Helen is a cook. She ____ at a restaurant.",
+   "o": [
+    "work",
+    "works",
+    "workes"
+   ],
+   "a": 1,
+   "w": "She 뒤의 일반동사에는 -s → <b>works</b>.",
+   "id": "5-D5 works",
+   "c": "thirds"
+  },
+  {
+   "s": "I wash the dishes. Then Eric ____ them.",
+   "o": [
+    "dry",
+    "drys",
+    "dries"
+   ],
+   "a": 2,
+   "w": "dry는 자음 + y → <b>dries</b>.",
+   "id": "5-D6 dries",
+   "c": "y"
+  }
+ ],
+ "bank": [
+  {
+   "s": "We ____ lunch at school.",
+   "o": [
+    "eat",
+    "eats"
+   ],
+   "a": 0,
+   "w": "We 뒤에는 동사원형 <b>eat</b>.",
+   "id": "5-r01",
+   "c": "base"
+  },
+  {
+   "s": "I ____ books after dinner.",
+   "o": [
+    "read",
+    "reads"
+   ],
+   "a": 0,
+   "w": "I 뒤에는 동사원형 <b>read</b>.",
+   "id": "5-r02",
+   "c": "base"
+  },
+  {
+   "s": "You ____ very fast.",
+   "o": [
+    "runs",
+    "run"
+   ],
+   "a": 1,
+   "w": "You 뒤에는 동사원형 <b>run</b>.",
+   "id": "5-r03",
+   "c": "base"
+  },
+  {
+   "s": "They ____ home at 4:00.",
+   "o": [
+    "go",
+    "goes"
+   ],
+   "a": 0,
+   "w": "They 뒤에는 동사원형 <b>go</b>.",
+   "id": "5-r04",
+   "c": "base"
+  },
+  {
+   "s": "Pip and Momo ____ together.",
+   "o": [
+    "studies",
+    "study"
+   ],
+   "a": 1,
+   "w": "두 명은 they와 같아요 → <b>study</b>.",
+   "id": "5-r05",
+   "c": "base"
+  },
+  {
+   "s": "She ____ a book every night.",
+   "o": [
+    "read",
+    "reads"
+   ],
+   "a": 1,
+   "w": "She 뒤의 일반동사에는 -s → <b>reads</b>.",
+   "id": "5-r06",
+   "c": "thirds"
+  },
+  {
+   "s": "Tom ____ soccer after school.",
+   "o": [
+    "play",
+    "plays"
+   ],
+   "a": 1,
+   "w": "Tom은 he 한 명 → <b>plays</b>.",
+   "id": "5-r07",
+   "c": "thirds"
+  },
+  {
+   "s": "The bear ____ at the store.",
+   "o": [
+    "works",
+    "work"
+   ],
+   "a": 0,
+   "w": "The bear는 he 한 명 → <b>works</b>.",
+   "id": "5-r08",
+   "c": "thirds"
+  },
+  {
+   "s": "My dog ____ on the sofa.",
+   "o": [
+    "sleep",
+    "sleeps"
+   ],
+   "a": 1,
+   "w": "My dog는 it 하나 → <b>sleeps</b>.",
+   "id": "5-r09",
+   "c": "thirds"
+  },
+  {
+   "s": "Mom ____ breakfast every day.",
+   "o": [
+    "makes",
+    "make"
+   ],
+   "a": 0,
+   "w": "Mom은 she 한 명 → <b>makes</b>.",
+   "id": "5-r10",
+   "c": "thirds"
+  },
+  {
+   "s": "I ____ drink coffee.",
+   "o": [
+    "don't",
+    "doesn't"
+   ],
+   "a": 0,
+   "w": "I 부정문 → <b>don't</b> drink.",
+   "id": "5-r11",
+   "c": "dont"
+  },
+  {
+   "s": "We ____ walk to school on rainy days.",
+   "o": [
+    "doesn't",
+    "don't"
+   ],
+   "a": 1,
+   "w": "We 부정문 → <b>don't</b> walk.",
+   "id": "5-r12",
+   "c": "dont"
+  },
+  {
+   "s": "They ____ eat meat.",
+   "o": [
+    "don't",
+    "doesn't"
+   ],
+   "a": 0,
+   "w": "They 부정문 → <b>don't</b> eat.",
+   "id": "5-r13",
+   "c": "dont"
+  },
+  {
+   "s": "You ____ need a coat today.",
+   "o": [
+    "doesn't",
+    "don't"
+   ],
+   "a": 1,
+   "w": "You 부정문 → <b>don't</b> need.",
+   "id": "5-r14",
+   "c": "dont"
+  },
+  {
+   "s": "He ____ like milk.",
+   "o": [
+    "don't",
+    "doesn't"
+   ],
+   "a": 1,
+   "w": "He 부정문 → <b>doesn't</b> like.",
+   "id": "5-r15",
+   "c": "doesnt"
+  },
+  {
+   "s": "Mina doesn't ____ TV in the morning.",
+   "o": [
+    "watch",
+    "watches"
+   ],
+   "a": 0,
+   "w": "doesn't 뒤에는 동사원형 <b>watch</b>.",
+   "id": "5-r16",
+   "c": "doesnt"
+  },
+  {
+   "s": "My cat ____ sleep outside.",
+   "o": [
+    "doesn't",
+    "don't"
+   ],
+   "a": 0,
+   "w": "My cat은 it 하나 → <b>doesn't</b> sleep.",
+   "id": "5-r17",
+   "c": "doesnt"
+  },
+  {
+   "s": "Dad doesn't ____ computer games.",
+   "o": [
+    "plays",
+    "play"
+   ],
+   "a": 1,
+   "w": "doesn't 뒤에는 동사원형 <b>play</b>.",
+   "id": "5-r18",
+   "c": "doesnt"
+  },
+  {
+   "s": "She ____ live near school.",
+   "o": [
+    "doesn't",
+    "don't"
+   ],
+   "a": 0,
+   "w": "She 부정문 → <b>doesn't</b> live.",
+   "id": "5-r19",
+   "c": "doesnt"
+  },
+  {
+   "s": "____ you play the piano?",
+   "o": [
+    "Do",
+    "Does"
+   ],
+   "a": 0,
+   "w": "you 질문 → <b>Do</b> you play?",
+   "id": "5-r20",
+   "c": "doq"
+  },
+  {
+   "s": "____ they eat lunch here?",
+   "o": [
+    "Does",
+    "Do"
+   ],
+   "a": 1,
+   "w": "they 질문 → <b>Do</b> they eat?",
+   "id": "5-r21",
+   "c": "doq"
+  },
+  {
+   "s": "Q: Do we have math today? A: Yes, we ____.",
+   "o": [
+    "do",
+    "does"
+   ],
+   "a": 0,
+   "w": "Do로 물었으니 <b>do</b>로 대답해요.",
+   "id": "5-r22",
+   "c": "doq"
+  },
+  {
+   "s": "Q: Do you like carrots? A: No, I ____.",
+   "o": [
+    "doesn't",
+    "don't"
+   ],
+   "a": 1,
+   "w": "Do로 물은 부정 대답 → <b>don't</b>.",
+   "id": "5-r23",
+   "c": "doq"
+  },
+  {
+   "s": "____ she teach English?",
+   "o": [
+    "Do",
+    "Does"
+   ],
+   "a": 1,
+   "w": "she 질문 → <b>Does</b> she teach?",
+   "id": "5-r24",
+   "c": "doesq"
+  },
+  {
+   "s": "Does Ben ____ here?",
+   "o": [
+    "lives",
+    "live"
+   ],
+   "a": 1,
+   "w": "Does 뒤에는 동사원형 <b>live</b>.",
+   "id": "5-r25",
+   "c": "doesq"
+  },
+  {
+   "s": "Q: Does he walk to school? A: Yes, he ____.",
+   "o": [
+    "does",
+    "do"
+   ],
+   "a": 0,
+   "w": "Does로 물었으니 <b>does</b>로 대답해요.",
+   "id": "5-r26",
+   "c": "doesq"
+  },
+  {
+   "s": "Q: Does your dog swim? A: No, it ____.",
+   "o": [
+    "don't",
+    "doesn't"
+   ],
+   "a": 1,
+   "w": "Does로 물은 부정 대답 → <b>doesn't</b>.",
+   "id": "5-r27",
+   "c": "doesq"
+  },
+  {
+   "s": "Does Mom ____ dinner every day?",
+   "o": [
+    "cooks",
+    "cook"
+   ],
+   "a": 1,
+   "w": "Does 뒤에는 동사원형 <b>cook</b>.",
+   "id": "5-r28",
+   "c": "doesq"
+  },
+  {
+   "s": "He ____ TV after dinner.",
+   "o": [
+    "watchs",
+    "watches"
+   ],
+   "a": 1,
+   "w": "watch는 -ch로 끝나서 <b>watches</b>.",
+   "id": "5-r29",
+   "c": "es"
+  },
+  {
+   "s": "She ____ her hands before lunch.",
+   "o": [
+    "washes",
+    "washs"
+   ],
+   "a": 0,
+   "w": "wash는 -sh로 끝나서 <b>washes</b>.",
+   "id": "5-r30",
+   "c": "es"
+  },
+  {
+   "s": "Dad ____ my bike.",
+   "o": [
+    "fixs",
+    "fixes"
+   ],
+   "a": 1,
+   "w": "fix는 -x로 끝나서 <b>fixes</b>.",
+   "id": "5-r31",
+   "c": "es"
+  },
+  {
+   "s": "The bus ____ our school.",
+   "o": [
+    "passes",
+    "passs"
+   ],
+   "a": 0,
+   "w": "pass는 -s로 끝나서 <b>passes</b>.",
+   "id": "5-r32",
+   "c": "es"
+  },
+  {
+   "s": "Mr. Kim ____ math.",
+   "o": [
+    "teachs",
+    "teaches"
+   ],
+   "a": 1,
+   "w": "teach는 -ch로 끝나서 <b>teaches</b>.",
+   "id": "5-r33",
+   "c": "es"
+  },
+  {
+   "s": "Mom ____ the box.",
+   "o": [
+    "pushes",
+    "pushs"
+   ],
+   "a": 0,
+   "w": "push는 -sh로 끝나서 <b>pushes</b>.",
+   "id": "5-r34",
+   "c": "es"
+  },
+  {
+   "s": "My sister ____ a big bag.",
+   "o": [
+    "carrys",
+    "carries"
+   ],
+   "a": 1,
+   "w": "carry는 자음 + y → <b>carries</b>.",
+   "id": "5-r35",
+   "c": "y"
+  },
+  {
+   "s": "Jina ____ English every day.",
+   "o": [
+    "studies",
+    "studys"
+   ],
+   "a": 0,
+   "w": "study는 자음 + y → <b>studies</b>.",
+   "id": "5-r36",
+   "c": "y"
+  },
+  {
+   "s": "He ____ to open the door.",
+   "o": [
+    "trys",
+    "tries"
+   ],
+   "a": 1,
+   "w": "try는 자음 + y → <b>tries</b>.",
+   "id": "5-r37",
+   "c": "y"
+  },
+  {
+   "s": "Sam ____ baseball on Sundays.",
+   "o": [
+    "plays",
+    "plaies"
+   ],
+   "a": 0,
+   "w": "play는 모음 + y라서 -s만 붙여 <b>plays</b>.",
+   "id": "5-r38",
+   "c": "y"
+  },
+  {
+   "s": "She ____ the music.",
+   "o": [
+    "enjoies",
+    "enjoys"
+   ],
+   "a": 1,
+   "w": "enjoy는 모음 + y라서 <b>enjoys</b>.",
+   "id": "5-r39",
+   "c": "y"
+  },
+  {
+   "s": "He ____ two brothers.",
+   "o": [
+    "haves",
+    "has"
+   ],
+   "a": 1,
+   "w": "have의 3인칭 단수형은 <b>has</b>.",
+   "id": "5-r40",
+   "c": "irregular"
+  },
+  {
+   "s": "Mina ____ to bed at 9:00.",
+   "o": [
+    "goes",
+    "gos"
+   ],
+   "a": 0,
+   "w": "go의 3인칭 단수형은 <b>goes</b>.",
+   "id": "5-r41",
+   "c": "irregular"
+  },
+  {
+   "s": "Dad ____ the dishes after dinner.",
+   "o": [
+    "dos",
+    "does"
+   ],
+   "a": 1,
+   "w": "do의 3인칭 단수형은 <b>does</b>.",
+   "id": "5-r42",
+   "c": "irregular"
+  },
+  {
+   "s": "My dog ____ a long tail.",
+   "o": [
+    "has",
+    "haves"
+   ],
+   "a": 0,
+   "w": "have의 3인칭 단수형은 <b>has</b>.",
+   "id": "5-r43",
+   "c": "irregular"
+  },
+  {
+   "s": "She ____ home after school.",
+   "o": [
+    "gos",
+    "goes"
+   ],
+   "a": 1,
+   "w": "go의 3인칭 단수형은 <b>goes</b>.",
+   "id": "5-r44",
+   "c": "irregular"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · I·you·we·they + 동사원형 / he·she·it + 동사-s · don't/doesn't + 동사원형 · Do/Does + 주어 + 동사원형? · 끝이 -s·-ch·-sh·-z·-x면 -es · 자음+y는 -ies · do→does, go→goes, have→has"
+}

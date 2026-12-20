@@ -1,0 +1,827 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 14",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 14: Adverbs",
+ "concepts": {
+  "ly": "형용사 + -ly로 방법을 나타내는 부사 만들기 (happy → happily)",
+  "same": "fast·hard·high·far는 형용사와 부사 모양이 같음",
+  "well": "good의 부사형은 well",
+  "mannerplace": "동작이 어떻게 일어나는지 말하는 부사는 보통 동사 뒤에 씀",
+  "degree": "almost·nearly·so·very·really·too는 꾸미는 형용사·부사 앞에 씀",
+  "timechoice": "시제와 뜻에 맞는 시간 부사·표현 고르기",
+  "timeplace": "시간 부사는 보통 문장 맨 앞이나 맨 뒤에 씀",
+  "earlylate": "early·late는 문장 맨 뒤에 씀",
+  "just": "just는 일반동사 바로 앞에 씀"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 부사가 <b>\"어떻게? 얼마나? 언제?\"</b> 중 무엇을 말하는지 살펴보세요. 그다음 알맞은 모양과 자리를 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 미술 시간",
+   "title": "-ly · 같은 모양 · well",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎨 핍과 모모가 그림을 그려요</div><div class=\"panel\"><div class=\"pic\">🖌️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I paint <b class=\"v\">carefully</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I paint <b class=\"v\">fast</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">🖼️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">You both paint <b class=\"r\">well</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Good becomes well?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! careful은 carefully가 되는데 fast는 왜 fastly가 아닐까?</span></summary><div>보통 형용사에 <b>-ly</b>를 붙이지만, fast·hard·high·far는 <b>모양이 그대로</b>예요. good만 특별히 <b>well</b>이 돼요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>보통: careful → careful<b>ly</b>, quiet → quiet<b>ly</b><br>y로 끝나면: happy → happ<b>ily</b><br>모양이 같음: <b>fast, hard, high, far</b> · 특별한 모양: good → <b>well</b></div>",
+   "qs": [
+    {
+     "s": "The baby sleeps ____.",
+     "o": [
+      "quiet",
+      "quietly"
+     ],
+     "a": 1,
+     "w": "어떻게 자는지 꾸며 주므로 <b>quietly</b>."
+    },
+    {
+     "s": "Momo can run ____.",
+     "o": [
+      "fast",
+      "fastly"
+     ],
+     "a": 0,
+     "w": "fast는 부사도 모양이 같은 <b>fast</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 운동회 연습",
+   "title": "방법 부사와 정도 부사의 자리",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏃 운동회 달리기를 연습해요</div><div class=\"panel\"><div class=\"pic\">🏁</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Momo runs <b class=\"v\">quickly</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Pip jumps <b class=\"v\">high</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">😮</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">You are <b class=\"r\">really</b> fast!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Am I <b class=\"r\">too</b> fast?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! quickly와 high는 동사 뒤, really와 too는 fast 앞에 있어요. 무엇을 꾸밀까?</span></summary><div>quickly와 high는 <b>동작</b>을 꾸며요. really와 too는 fast가 <b>얼마나</b> 빠른지 알려 줘요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>동작을 꾸미는 부사 → 보통 <b>동사 뒤</b>: runs quickly, jumps high<br>정도를 나타내는 부사 → 꾸미는 말 <b>앞</b>: almost ready, very wide, really beautifully, too big</div>",
+   "qs": [
+    {
+     "s": "The bird is flying ____.",
+     "o": [
+      "high",
+      "highly"
+     ],
+     "a": 0,
+     "w": "새가 높이 나는 모습 → flying <b>high</b>."
+    },
+    {
+     "s": "Which is correct? ____",
+     "o": [
+      "The box is heavy very.",
+      "The box is very heavy."
+     ],
+     "a": 1,
+     "w": "정도 부사 very는 꾸미는 형용사 앞 → <b>very</b> heavy."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 소풍 달력",
+   "title": "시간을 나타내는 말",
+   "html": "<div class=\"comic\"><div class=\"scene\">🗓️ 핍과 모모가 소풍을 계획해요</div><div class=\"panel\"><div class=\"pic\">🌧️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Yesterday</b> it rained.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">It is sunny <b class=\"v\">now</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">🧺</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"r\">Tomorrow</b> we'll have a picnic.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I'll see you <b class=\"r\">tomorrow</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Yesterday와 Tomorrow는 문장 앞에도, 뒤에도 있어요. 가운데에는 왜 없을까?</span></summary><div>언제 일어나는지 말하는 시간 부사는 보통 <b>문장 맨 앞이나 맨 뒤</b>에 와요. 동사 시제와 뜻도 맞아야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>앞·뒤 모두 가능: <b>then, now, today, tonight, soon, later, yesterday, tomorrow</b><br>긴 표현도 같아요: <b>last year, next week, a week ago</b><br>과거: last·ago · 미래: next·later</div>",
+   "qs": [
+    {
+     "s": "____ we'll visit the zoo.",
+     "o": [
+      "Next week",
+      "A week ago"
+     ],
+     "a": 0,
+     "w": "will visit은 미래 → <b>Next week</b>."
+    },
+    {
+     "s": "I saw him two days ____.",
+     "o": [
+      "next",
+      "ago"
+     ],
+     "a": 1,
+     "w": "saw는 과거이고 '이틀 전' → two days <b>ago</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 아침 등교",
+   "title": "early · late · just",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 학교에 도착했어요</div><div class=\"panel\"><div class=\"pic\">⏰</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I came <b class=\"v\">early</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">I woke up <b class=\"v\">late</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">🔔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Did class start?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The bell <b class=\"r\">just</b> rang.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! early와 late는 어디에 있고, just는 어디에 있을까?</span></summary><div>early와 late는 <b>문장 맨 뒤</b>에 있어요. just는 방금 한 일을 나타내며 <b>일반동사 바로 앞</b>에 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>early·late</b> → 문장 맨 뒤: Please come early. / I woke up late.<br><b>just</b> → 일반동사 바로 앞: I just ate. / The bell just rang.</div>",
+   "qs": [
+    {
+     "s": "Which is correct? ____",
+     "o": [
+      "The bus came late.",
+      "The bus late came."
+     ],
+     "a": 0,
+     "w": "late는 문장 맨 뒤 → came <b>late</b>."
+    },
+    {
+     "s": "Which is correct? ____",
+     "o": [
+      "Mina just called me.",
+      "Mina called me just."
+     ],
+     "a": 0,
+     "w": "just는 일반동사 called 바로 앞 → Mina <b>just</b> called."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "I love riding my bike ____.",
+   "o": [
+    "fastly",
+    "fast"
+   ],
+   "a": 1,
+   "w": "fast는 형용사와 부사 모양이 같아요 → <b>fast</b>.",
+   "id": "14-A1 fast",
+   "c": "same"
+  },
+  {
+   "s": "He closed the door ____.",
+   "o": [
+    "angryly",
+    "angrily"
+   ],
+   "a": 1,
+   "w": "angry의 y를 i로 바꾸고 -ly → <b>angrily</b>.",
+   "id": "14-A2 angrily",
+   "c": "ly"
+  },
+  {
+   "s": "Please answer the question ____.",
+   "o": [
+    "honest",
+    "honestly"
+   ],
+   "a": 1,
+   "w": "어떻게 대답하는지 꾸며 주므로 <b>honestly</b>.",
+   "id": "14-A3 honestly",
+   "c": "ly"
+  },
+  {
+   "s": "You paint very ____.",
+   "o": [
+    "good",
+    "well"
+   ],
+   "a": 1,
+   "w": "paint를 꾸미는 good의 부사형은 <b>well</b>.",
+   "id": "14-A4 well",
+   "c": "well"
+  },
+  {
+   "s": "This math problem is ____ difficult.",
+   "o": [
+    "too",
+    "far"
+   ],
+   "a": 0,
+   "w": "'너무 어려운'은 <b>too</b> difficult.",
+   "id": "14-A5 too difficult",
+   "c": "degree"
+  },
+  {
+   "s": "You so are walking so slowly! → ____",
+   "o": [
+    "You are walking so slowly!",
+    "You so are walking slowly!"
+   ],
+   "a": 0,
+   "w": "so는 꾸미는 slowly 앞에 둬요 → walking <b>so slowly</b>.",
+   "id": "14-B1 so slowly",
+   "c": "degree"
+  },
+  {
+   "s": "That bird is high flying high. → ____",
+   "o": [
+    "That bird is high flying.",
+    "That bird is flying high."
+   ],
+   "a": 1,
+   "w": "동작을 꾸미는 high는 flying 뒤 → flying <b>high</b>.",
+   "id": "14-B2 flying high",
+   "c": "mannerplace"
+  },
+  {
+   "s": "He couldn't finish the hamburger. It was too big too. → ____",
+   "o": [
+    "It was too big.",
+    "It was big too."
+   ],
+   "a": 0,
+   "w": "too는 꾸미는 big 앞 → <b>too big</b>.",
+   "id": "14-B4 too big",
+   "c": "degree"
+  },
+  {
+   "s": "We live near a very wide very river. → ____",
+   "o": [
+    "We live near a very wide river.",
+    "We live near a wide very river."
+   ],
+   "a": 0,
+   "w": "very는 꾸미는 wide 앞 → <b>very wide</b> river.",
+   "id": "14-B5 very wide",
+   "c": "degree"
+  },
+  {
+   "s": "Michelle dances really beautifully really. → ____",
+   "o": [
+    "Michelle dances beautifully really.",
+    "Michelle dances really beautifully."
+   ],
+   "a": 1,
+   "w": "really는 꾸미는 beautifully 앞 → <b>really beautifully</b>.",
+   "id": "14-B6 really beautifully",
+   "c": "degree"
+  },
+  {
+   "s": "____ they'll start school.",
+   "o": [
+    "Next month",
+    "A month ago"
+   ],
+   "a": 0,
+   "w": "they'll start는 미래 → <b>Next month</b>.",
+   "id": "14-C1 next month",
+   "c": "timechoice"
+  },
+  {
+   "s": "What happened ____ Wednesday?",
+   "o": [
+    "last",
+    "next"
+   ],
+   "a": 0,
+   "w": "happened는 과거 → <b>last</b> Wednesday.",
+   "id": "14-C2 last Wednesday",
+   "c": "timechoice"
+  },
+  {
+   "s": "He left two hours ____.",
+   "o": [
+    "last",
+    "ago"
+   ],
+   "a": 1,
+   "w": "'두 시간 전'은 two hours <b>ago</b>.",
+   "id": "14-C4 two hours ago",
+   "c": "timechoice"
+  },
+  {
+   "s": "I ____ sent an email.",
+   "o": [
+    "just",
+    "now"
+   ],
+   "a": 0,
+   "w": "일반동사 sent 바로 앞에는 <b>just</b>.",
+   "id": "14-C5 just sent",
+   "c": "just"
+  },
+  {
+   "s": "____ we'll go to the party.",
+   "o": [
+    "Later",
+    "Late"
+   ],
+   "a": 0,
+   "w": "'나중에'는 <b>Later</b>. late는 문장 끝에 써요.",
+   "id": "14-C6 later",
+   "c": "earlylate"
+  },
+  {
+   "s": "Hector broke yesterday his arm yesterday. → ____",
+   "o": [
+    "Hector broke his arm yesterday.",
+    "Hector broke yesterday his arm."
+   ],
+   "a": 0,
+   "w": "yesterday는 문장 맨 뒤 → <b>Hector broke his arm yesterday.</b>",
+   "id": "14-D1 yesterday",
+   "c": "timeplace"
+  },
+  {
+   "s": "Our club meeting late began late. → ____",
+   "o": [
+    "Our club meeting late began.",
+    "Our club meeting began late."
+   ],
+   "a": 1,
+   "w": "late는 문장 맨 뒤 → began <b>late</b>.",
+   "id": "14-D2 began late",
+   "c": "earlylate"
+  },
+  {
+   "s": "Next week she'll next week have her birthday. → ____",
+   "o": [
+    "Next week she'll have her birthday.",
+    "She'll next week have her birthday."
+   ],
+   "a": 0,
+   "w": "next week는 문장 맨 앞 → <b>Next week</b> she'll have her birthday.",
+   "id": "14-D3 next week",
+   "c": "timeplace"
+  },
+  {
+   "s": "Tomorrow we have tomorrow art class. → ____",
+   "o": [
+    "Tomorrow we have art class.",
+    "We have tomorrow art class."
+   ],
+   "a": 0,
+   "w": "tomorrow는 문장 맨 앞 → <b>Tomorrow</b> we have art class.",
+   "id": "14-D5 tomorrow",
+   "c": "timeplace"
+  },
+  {
+   "s": "The girl early came back early. → ____",
+   "o": [
+    "The girl early came back.",
+    "The girl came back early."
+   ],
+   "a": 1,
+   "w": "early는 문장 맨 뒤 → came back <b>early</b>.",
+   "id": "14-D7 came back early",
+   "c": "earlylate"
+  }
+ ],
+ "bank": [
+  {
+   "s": "The baby smiled ____.",
+   "o": [
+    "happy",
+    "happily"
+   ],
+   "a": 1,
+   "w": "어떻게 웃었는지 꾸며 주므로 <b>happily</b>.",
+   "id": "14-r01",
+   "c": "ly"
+  },
+  {
+   "s": "Please speak ____.",
+   "o": [
+    "clear",
+    "clearly"
+   ],
+   "a": 1,
+   "w": "어떻게 말하는지 꾸며 주므로 <b>clearly</b>.",
+   "id": "14-r02",
+   "c": "ly"
+  },
+  {
+   "s": "Dad carried the glass ____.",
+   "o": [
+    "careful",
+    "carefully"
+   ],
+   "a": 1,
+   "w": "어떻게 옮겼는지 꾸며 주므로 <b>carefully</b>.",
+   "id": "14-r03",
+   "c": "ly"
+  },
+  {
+   "s": "The rain fell ____.",
+   "o": [
+    "heavy",
+    "heavily"
+   ],
+   "a": 1,
+   "w": "heavy의 y를 i로 바꾸고 -ly → <b>heavily</b>.",
+   "id": "14-r04",
+   "c": "ly"
+  },
+  {
+   "s": "The class listened ____.",
+   "o": [
+    "quiet",
+    "quietly"
+   ],
+   "a": 1,
+   "w": "어떻게 들었는지 꾸며 주므로 <b>quietly</b>.",
+   "id": "14-r05",
+   "c": "ly"
+  },
+  {
+   "s": "The horse runs ____.",
+   "o": [
+    "fastly",
+    "fast"
+   ],
+   "a": 1,
+   "w": "fast는 부사도 모양이 같은 <b>fast</b>.",
+   "id": "14-r06",
+   "c": "same"
+  },
+  {
+   "s": "The plane flew ____ in the sky.",
+   "o": [
+    "highly",
+    "high"
+   ],
+   "a": 1,
+   "w": "'높이' 날다 → flew <b>high</b>.",
+   "id": "14-r07",
+   "c": "same"
+  },
+  {
+   "s": "We walked ____ today.",
+   "o": [
+    "far",
+    "farly"
+   ],
+   "a": 0,
+   "w": "'멀리' 걸었다 → walked <b>far</b>.",
+   "id": "14-r08",
+   "c": "same"
+  },
+  {
+   "s": "The kids jumped ____.",
+   "o": [
+    "high",
+    "highly"
+   ],
+   "a": 0,
+   "w": "'높이' 뛰었다 → jumped <b>high</b>. (highly ❌)",
+   "id": "14-r09",
+   "c": "same"
+  },
+  {
+   "s": "Can your dog run ____?",
+   "o": [
+    "fast",
+    "fastly"
+   ],
+   "a": 0,
+   "w": "fast는 -ly를 붙이지 않아요 → <b>fast</b>.",
+   "id": "14-r10",
+   "c": "same"
+  },
+  {
+   "s": "Mina swims ____.",
+   "o": [
+    "good",
+    "well"
+   ],
+   "a": 1,
+   "w": "swims를 꾸미는 good의 부사형 → <b>well</b>.",
+   "id": "14-r11",
+   "c": "well"
+  },
+  {
+   "s": "Dad cooks ____.",
+   "o": [
+    "well",
+    "good"
+   ],
+   "a": 0,
+   "w": "cooks를 꾸미는 말 → <b>well</b>.",
+   "id": "14-r12",
+   "c": "well"
+  },
+  {
+   "s": "Our team played ____.",
+   "o": [
+    "good",
+    "well"
+   ],
+   "a": 1,
+   "w": "played를 꾸미는 good의 부사형 → <b>well</b>.",
+   "id": "14-r13",
+   "c": "well"
+  },
+  {
+   "s": "You did ____ on the test.",
+   "o": [
+    "well",
+    "good"
+   ],
+   "a": 0,
+   "w": "did를 꾸미는 말 → <b>well</b>.",
+   "id": "14-r14",
+   "c": "well"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "She closed quietly the window.",
+    "She closed the window quietly."
+   ],
+   "a": 1,
+   "w": "방법 부사는 동사와 목적어 뒤 → closed the window <b>quietly</b>.",
+   "id": "14-r15",
+   "c": "mannerplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "He answered the question honestly.",
+    "He answered honestly the question."
+   ],
+   "a": 0,
+   "w": "방법 부사는 동사와 목적어 뒤 → answered the question <b>honestly</b>.",
+   "id": "14-r16",
+   "c": "mannerplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "The boy kicked hard the ball.",
+    "The boy kicked the ball hard."
+   ],
+   "a": 1,
+   "w": "방법 부사는 동사와 목적어 뒤 → kicked the ball <b>hard</b>.",
+   "id": "14-r17",
+   "c": "mannerplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "Momo opened the box slowly.",
+    "Momo opened slowly the box."
+   ],
+   "a": 0,
+   "w": "방법 부사는 동사와 목적어 뒤 → opened the box <b>slowly</b>.",
+   "id": "14-r18",
+   "c": "mannerplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "Pip read loudly the story.",
+    "Pip read the story loudly."
+   ],
+   "a": 1,
+   "w": "방법 부사는 동사와 목적어 뒤 → read the story <b>loudly</b>.",
+   "id": "14-r19",
+   "c": "mannerplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "The soup is very hot.",
+    "The soup is hot very."
+   ],
+   "a": 0,
+   "w": "very는 꾸미는 hot 앞 → <b>very</b> hot.",
+   "id": "14-r20",
+   "c": "degree"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "I am ready almost.",
+    "I am almost ready."
+   ],
+   "a": 1,
+   "w": "almost는 꾸미는 ready 앞 → <b>almost</b> ready.",
+   "id": "14-r21",
+   "c": "degree"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "The test was really easy.",
+    "The test was easy really."
+   ],
+   "a": 0,
+   "w": "really는 꾸미는 easy 앞 → <b>really</b> easy.",
+   "id": "14-r22",
+   "c": "degree"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "The baby walks slowly so.",
+    "The baby walks so slowly."
+   ],
+   "a": 1,
+   "w": "so는 꾸미는 slowly 앞 → <b>so</b> slowly.",
+   "id": "14-r23",
+   "c": "degree"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "This bag is too heavy.",
+    "This too bag is heavy."
+   ],
+   "a": 0,
+   "w": "too는 꾸미는 heavy 앞 → <b>too</b> heavy.",
+   "id": "14-r24",
+   "c": "degree"
+  },
+  {
+   "s": "We saw Grandma ____.",
+   "o": [
+    "tomorrow",
+    "yesterday"
+   ],
+   "a": 1,
+   "w": "saw는 과거 → <b>yesterday</b>.",
+   "id": "14-r25",
+   "c": "timechoice"
+  },
+  {
+   "s": "The game will start ____.",
+   "o": [
+    "later",
+    "ago"
+   ],
+   "a": 0,
+   "w": "will start는 미래 → <b>later</b>.",
+   "id": "14-r26",
+   "c": "timechoice"
+  },
+  {
+   "s": "I am doing my homework ____.",
+   "o": [
+    "now",
+    "ago"
+   ],
+   "a": 0,
+   "w": "지금 하는 중 → <b>now</b>.",
+   "id": "14-r27",
+   "c": "timechoice"
+  },
+  {
+   "s": "____ we went to the beach.",
+   "o": [
+    "Next week",
+    "Last week"
+   ],
+   "a": 1,
+   "w": "went는 과거 → <b>Last week</b>.",
+   "id": "14-r28",
+   "c": "timechoice"
+  },
+  {
+   "s": "The movie will open ____.",
+   "o": [
+    "next month",
+    "a month ago"
+   ],
+   "a": 0,
+   "w": "will open은 미래 → <b>next month</b>.",
+   "id": "14-r29",
+   "c": "timechoice"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "Yesterday I cleaned my room.",
+    "I cleaned yesterday my room."
+   ],
+   "a": 0,
+   "w": "yesterday는 문장 맨 앞 → <b>Yesterday</b> I cleaned my room.",
+   "id": "14-r30",
+   "c": "timeplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "We will visit tomorrow the zoo.",
+    "We will visit the zoo tomorrow."
+   ],
+   "a": 1,
+   "w": "tomorrow는 문장 맨 뒤 → visit the zoo <b>tomorrow</b>.",
+   "id": "14-r31",
+   "c": "timeplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "Tonight we will watch a movie.",
+    "We will watch tonight a movie."
+   ],
+   "a": 0,
+   "w": "tonight은 문장 맨 앞 → <b>Tonight</b> we will watch a movie.",
+   "id": "14-r32",
+   "c": "timeplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "She learned last year English.",
+    "Last year she learned English."
+   ],
+   "a": 1,
+   "w": "last year는 문장 맨 앞 → <b>Last year</b> she learned English.",
+   "id": "14-r33",
+   "c": "timeplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "I will finish later my work.",
+    "I will finish my work later."
+   ],
+   "a": 1,
+   "w": "later는 문장 맨 뒤 → finish my work <b>later</b>.",
+   "id": "14-r34",
+   "c": "timeplace"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "Please early come.",
+    "Please come early."
+   ],
+   "a": 1,
+   "w": "early는 문장 맨 뒤 → come <b>early</b>.",
+   "id": "14-r35",
+   "c": "earlylate"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "The bus came late.",
+    "The bus late came."
+   ],
+   "a": 0,
+   "w": "late는 문장 맨 뒤 → came <b>late</b>.",
+   "id": "14-r36",
+   "c": "earlylate"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "He late woke up.",
+    "He woke up late."
+   ],
+   "a": 1,
+   "w": "late는 문장 맨 뒤 → woke up <b>late</b>.",
+   "id": "14-r37",
+   "c": "earlylate"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "We arrived early.",
+    "We early arrived."
+   ],
+   "a": 0,
+   "w": "early는 문장 맨 뒤 → arrived <b>early</b>.",
+   "id": "14-r38",
+   "c": "earlylate"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "She early came home.",
+    "She came home early."
+   ],
+   "a": 1,
+   "w": "early는 문장 맨 뒤 → came home <b>early</b>.",
+   "id": "14-r39",
+   "c": "earlylate"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "She just washed the dishes.",
+    "She washed the dishes just."
+   ],
+   "a": 0,
+   "w": "just는 일반동사 washed 바로 앞 → <b>just washed</b>.",
+   "id": "14-r40",
+   "c": "just"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "Mom left the house just.",
+    "Mom just left the house."
+   ],
+   "a": 1,
+   "w": "just는 일반동사 left 바로 앞 → <b>just left</b>.",
+   "id": "14-r41",
+   "c": "just"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "We just saw a rainbow.",
+    "We saw a rainbow just."
+   ],
+   "a": 0,
+   "w": "just는 일반동사 saw 바로 앞 → <b>just saw</b>.",
+   "id": "14-r42",
+   "c": "just"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "I found my key just.",
+    "I just found my key."
+   ],
+   "a": 1,
+   "w": "just는 일반동사 found 바로 앞 → <b>just found</b>.",
+   "id": "14-r43",
+   "c": "just"
+  },
+  {
+   "s": "Which is correct? ____",
+   "o": [
+    "The dog just ate its food.",
+    "The dog ate its food just."
+   ],
+   "a": 0,
+   "w": "just는 일반동사 ate 바로 앞 → <b>just ate</b>.",
+   "id": "14-r44",
+   "c": "just"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 보통 형용사 + -ly, fast·hard·high·far는 그대로, good → well · 방법 부사는 보통 동사 뒤 · almost·so·very·really·too는 꾸미는 말 앞 · 시간 부사는 문장 앞이나 뒤 · early·late는 뒤, just는 일반동사 앞"
+}

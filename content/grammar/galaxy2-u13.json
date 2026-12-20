@@ -1,0 +1,825 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 13",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 13: Comparatives and Superlatives",
+ "concepts": {
+  "compare": "비교급은 두 사람·사물을 비교하고 than을 붙여요",
+  "super": "최상급은 셋 이상에서 으뜸을 나타내고 the를 붙여요",
+  "short": "짧은 형용사에는 -er / -est를 붙여요",
+  "e": "-e로 끝나면 -r / -st만 붙여요",
+  "double": "모음 + 자음으로 끝나면 끝 자음을 한 번 더 써요",
+  "y": "-y로 끝나면 y를 i로 바꾸고 -er / -est를 붙여요",
+  "long": "긴 형용사는 more / the most를 앞에 붙여요"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"둘을 비교하는지, 셋 이상에서 으뜸을 찾는지\"</b> 생각하고, 형용사 끝모양도 살펴보세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 운동장 달리기",
+   "title": "둘을 비교해요",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏃 핍과 모모가 달리기 시합을 해요</div><div class=\"panel\"><div class=\"pic\">🏁</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I'm <b class=\"v\">faster than</b> Momo!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Just a little!</span></div></div><div class=\"panel\"><div class=\"pic\">🎨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">My kite is <b class=\"r\">more beautiful than</b> yours.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Wow, it is!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! faster 뒤와 more beautiful 뒤에 똑같이 나온 말은 무엇일까?</span></summary><div>두 사람이나 두 물건을 비교할 때는 비교급 뒤에 <b>than(~보다)</b>을 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>두 대상을 비교하면 <b>비교급 + than</b><br>짧은 말: fast → fast<b>er</b> · 긴 말: beautiful → <b>more</b> beautiful</div>",
+   "qs": [
+    {
+     "s": "A train is ____ than a bike.",
+     "o": [
+      "faster",
+      "the fastest"
+     ],
+     "a": 0,
+     "w": "기차와 자전거, 둘을 비교해요 → <b>faster</b> than."
+    },
+    {
+     "s": "This game is ____ difficult than that game.",
+     "o": [
+      "more",
+      "most"
+     ],
+     "a": 0,
+     "w": "둘을 비교하는 긴 형용사 → <b>more</b> difficult than."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 곰 아저씨 가게",
+   "title": "-er · -est 붙이기",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏪 곰 아저씨가 크기가 다른 상자를 보여 줘요</div><div class=\"panel\"><div class=\"pic\">📦📦</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">This box is <b class=\"v\">taller</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Tall plus -er!</span></div></div><div class=\"panel\"><div class=\"pic\">🧁</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">This is the <b class=\"r\">nicest</b> cake.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice plus -st!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! tall에는 -er를 붙였지만 nice에는 왜 -st만 붙였을까?</span></summary><div>보통 짧은 형용사는 -er/-est를 붙여요. 이미 <b>e로 끝나면</b> r/st만 붙여요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>보통 짧은 형용사: tall → tall<b>er</b> → the tall<b>est</b><br>e로 끝나는 말: nice → nice<b>r</b> → the nice<b>st</b></div>",
+   "qs": [
+    {
+     "s": "small → ____",
+     "o": [
+      "smaller",
+      "smallier"
+     ],
+     "a": 0,
+     "w": "짧은 형용사 small + -er → <b>smaller</b>."
+    },
+    {
+     "s": "large → ____",
+     "o": [
+      "the largest",
+      "the largeest"
+     ],
+     "a": 0,
+     "w": "e로 끝나므로 -st만 붙여 <b>the largest</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 비 오는 날",
+   "title": "자음 두 번 · y를 i로",
+   "html": "<div class=\"comic\"><div class=\"scene\">🌧️ 비 오는 날 옷을 골라요</div><div class=\"panel\"><div class=\"pic\">☔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Today is <b class=\"v\">wetter</b> than yesterday.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Wet has two t's!</span></div></div><div class=\"panel\"><div class=\"pic\">🎒</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">This bag is <b class=\"r\">heavier</b> than mine.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Heavy changes y to i!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! wet은 t가 두 개가 되고, heavy는 y가 사라졌어요. 각각 어떻게 바뀌었을까?</span></summary><div>짧은 말이 <b>모음 + 자음</b>으로 끝나면 끝 자음을 한 번 더 써요. <b>자음 + y</b>로 끝나면 y를 i로 바꿔요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>모음 + 자음: hot → hot<b>ter</b> → the hot<b>test</b><br>-y: happy → happ<b>ier</b> → the happ<b>iest</b></div>",
+   "qs": [
+    {
+     "s": "big → ____",
+     "o": [
+      "bigger",
+      "biger"
+     ],
+     "a": 0,
+     "w": "i(모음) + g(자음)로 끝나서 g를 한 번 더 써요 → <b>bigger</b>."
+    },
+    {
+     "s": "funny → ____",
+     "o": [
+      "the funniest",
+      "the funnyest"
+     ],
+     "a": 0,
+     "w": "y를 i로 바꾸고 -est → <b>the funniest</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 반려동물 대회",
+   "title": "셋 이상에서 으뜸",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏆 반려동물 세 마리가 대회에 나왔어요</div><div class=\"panel\"><div class=\"pic\">🐕🐈🐇</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The rabbit is <b class=\"v\">the smallest</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">It is number one in small!</span></div></div><div class=\"panel\"><div class=\"pic\">🎀</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">The cat is <b class=\"r\">the most beautiful</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Here is the prize!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 두 문장에 모두 맨 앞에 붙은 낱말은 무엇일까?</span></summary><div>셋 이상에서 가장 ~한 것을 말하는 최상급 앞에는 <b>the</b>를 붙여요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>셋 이상에서 으뜸 → <b>the + 최상급</b><br>짧은 말: the small<b>est</b> · 긴 말: <b>the most</b> beautiful</div>",
+   "qs": [
+    {
+     "s": "Of the three dogs, Max is ____.",
+     "o": [
+      "the strongest",
+      "stronger"
+     ],
+     "a": 0,
+     "w": "세 마리 중 가장 힘이 세요 → <b>the strongest</b>."
+    },
+    {
+     "s": "This is ____ exciting ride in the park.",
+     "o": [
+      "the most",
+      "more"
+     ],
+     "a": 0,
+     "w": "공원에서 가장 신나는 놀이기구 → <b>the most</b> exciting."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "Winter is ____ than summer.",
+   "o": [
+    "hotter",
+    "colder"
+   ],
+   "a": 1,
+   "w": "겨울은 여름보다 더 추워요 → <b>colder</b>.",
+   "id": "13-A1 colder",
+   "c": "compare"
+  },
+  {
+   "s": "Bikes are usually ____ than cars.",
+   "o": [
+    "cheaper",
+    "more expensive"
+   ],
+   "a": 0,
+   "w": "자전거는 보통 자동차보다 더 싸요 → <b>cheaper</b>.",
+   "id": "13-A2 cheaper",
+   "c": "compare"
+  },
+  {
+   "s": "An ocean is ____ than a lake.",
+   "o": [
+    "smaller",
+    "bigger"
+   ],
+   "a": 1,
+   "w": "바다는 호수보다 더 커요 → <b>bigger</b>.",
+   "id": "13-A3 bigger",
+   "c": "double"
+  },
+  {
+   "s": "Rabbits are ____ than spiders.",
+   "o": [
+    "cuter",
+    "uglier"
+   ],
+   "a": 0,
+   "w": "토끼는 거미보다 더 귀여워요 → <b>cuter</b>.",
+   "id": "13-A5 cuter",
+   "c": "e"
+  },
+  {
+   "s": "Lunch is ____ than dinner.",
+   "o": [
+    "later",
+    "earlier"
+   ],
+   "a": 1,
+   "w": "점심은 저녁보다 더 일러요 → <b>earlier</b>.",
+   "id": "13-A6 earlier",
+   "c": "y"
+  },
+  {
+   "s": "safe → ____",
+   "o": [
+    "safeer",
+    "safer"
+   ],
+   "a": 1,
+   "w": "e로 끝나므로 -r만 붙여 <b>safer</b>.",
+   "id": "13-B1 safer",
+   "c": "e"
+  },
+  {
+   "s": "clean → ____",
+   "o": [
+    "cleaner",
+    "more clean"
+   ],
+   "a": 0,
+   "w": "짧은 형용사 clean + -er → <b>cleaner</b>.",
+   "id": "13-B2 cleaner",
+   "c": "short"
+  },
+  {
+   "s": "funny → ____",
+   "o": [
+    "funnyer",
+    "funnier"
+   ],
+   "a": 1,
+   "w": "y를 i로 바꾸고 -er → <b>funnier</b>.",
+   "id": "13-B4 funnier",
+   "c": "y"
+  },
+  {
+   "s": "delicious → ____",
+   "o": [
+    "deliciouser",
+    "more delicious"
+   ],
+   "a": 1,
+   "w": "긴 형용사 앞에 more → <b>more delicious</b>.",
+   "id": "13-B5 more delicious",
+   "c": "long"
+  },
+  {
+   "s": "fat → ____",
+   "o": [
+    "fater",
+    "fatter"
+   ],
+   "a": 1,
+   "w": "끝 자음 t를 한 번 더 써서 <b>fatter</b>.",
+   "id": "13-B7 fatter",
+   "c": "double"
+  },
+  {
+   "s": "exciting → ____",
+   "o": [
+    "excitinger",
+    "more exciting"
+   ],
+   "a": 1,
+   "w": "긴 형용사 앞에 more → <b>more exciting</b>.",
+   "id": "13-B9 more exciting",
+   "c": "long"
+  },
+  {
+   "s": "dark → ____",
+   "o": [
+    "the darkest",
+    "the darkist"
+   ],
+   "a": 0,
+   "w": "짧은 형용사 dark + -est → <b>the darkest</b>.",
+   "id": "13-C1 darkest",
+   "c": "short"
+  },
+  {
+   "s": "delicious → ____",
+   "o": [
+    "the deliciousest",
+    "the most delicious"
+   ],
+   "a": 1,
+   "w": "긴 형용사 앞에 the most → <b>the most delicious</b>.",
+   "id": "13-C3 most delicious",
+   "c": "long"
+  },
+  {
+   "s": "pretty → ____",
+   "o": [
+    "the prettyest",
+    "the prettiest"
+   ],
+   "a": 1,
+   "w": "y를 i로 바꾸고 -est → <b>the prettiest</b>.",
+   "id": "13-C4 prettiest",
+   "c": "y"
+  },
+  {
+   "s": "fat → ____",
+   "o": [
+    "the fatest",
+    "the fattest"
+   ],
+   "a": 1,
+   "w": "끝 자음 t를 한 번 더 써서 <b>the fattest</b>.",
+   "id": "13-C5 fattest",
+   "c": "double"
+  },
+  {
+   "s": "rainy → ____",
+   "o": [
+    "the rainiest",
+    "the rainyest"
+   ],
+   "a": 0,
+   "w": "y를 i로 바꾸고 -est → <b>the rainiest</b>.",
+   "id": "13-C8 rainiest",
+   "c": "y"
+  },
+  {
+   "s": "afraid → ____",
+   "o": [
+    "the afraidest",
+    "the most afraid"
+   ],
+   "a": 1,
+   "w": "afraid 앞에 the most → <b>the most afraid</b>.",
+   "id": "13-C10 most afraid",
+   "c": "long"
+  },
+  {
+   "s": "Horses are ____ than people.",
+   "o": [
+    "faster",
+    "slower"
+   ],
+   "a": 0,
+   "w": "말이 사람보다 <b>빨라요</b> → <b>faster</b>.",
+   "id": "13-A4 faster",
+   "c": "compare"
+  },
+  {
+   "s": "thirsty → ____",
+   "o": [
+    "thirstyer",
+    "thirstier"
+   ],
+   "a": 1,
+   "w": "y를 i로 바꾸고 -er → <b>thirstier</b>.",
+   "id": "13-B12 thirstier",
+   "c": "y"
+  },
+  {
+   "s": "interesting → ____",
+   "o": [
+    "the interestingest",
+    "the most interesting"
+   ],
+   "a": 1,
+   "w": "긴 형용사 앞에 the most → <b>the most interesting</b>.",
+   "id": "13-C6 most interesting",
+   "c": "long"
+  }
+ ],
+ "bank": [
+  {
+   "s": "My brother is ____ than me.",
+   "o": [
+    "older",
+    "the oldest"
+   ],
+   "a": 0,
+   "w": "형과 나, 둘을 비교해요 → <b>older</b> than.",
+   "id": "13-r01",
+   "c": "compare"
+  },
+  {
+   "s": "A bus is ____ than a bike.",
+   "o": [
+    "bigger",
+    "the biggest"
+   ],
+   "a": 0,
+   "w": "버스와 자전거, 둘을 비교해요 → <b>bigger</b> than.",
+   "id": "13-r02",
+   "c": "compare"
+  },
+  {
+   "s": "This book is ____ than that book.",
+   "o": [
+    "more interesting",
+    "the most interesting"
+   ],
+   "a": 0,
+   "w": "두 책을 비교해요 → <b>more interesting</b> than.",
+   "id": "13-r03",
+   "c": "compare"
+  },
+  {
+   "s": "Today is ____ than yesterday.",
+   "o": [
+    "warmer",
+    "the warmest"
+   ],
+   "a": 0,
+   "w": "오늘과 어제, 둘을 비교해요 → <b>warmer</b> than.",
+   "id": "13-r04",
+   "c": "compare"
+  },
+  {
+   "s": "My pencil is longer ____ yours.",
+   "o": [
+    "than",
+    "the"
+   ],
+   "a": 0,
+   "w": "비교급 longer 뒤에는 <b>than</b>.",
+   "id": "13-r05",
+   "c": "compare"
+  },
+  {
+   "s": "The blue car is ____ expensive than the red car.",
+   "o": [
+    "more",
+    "most"
+   ],
+   "a": 0,
+   "w": "두 자동차를 비교하므로 <b>more</b> expensive than.",
+   "id": "13-r06",
+   "c": "compare"
+  },
+  {
+   "s": "Of the three boys, Tom is ____.",
+   "o": [
+    "the tallest",
+    "taller"
+   ],
+   "a": 0,
+   "w": "세 명 중 가장 키가 커요 → <b>the tallest</b>.",
+   "id": "13-r07",
+   "c": "super"
+  },
+  {
+   "s": "Mina is ____ runner in her class.",
+   "o": [
+    "the fastest",
+    "faster"
+   ],
+   "a": 0,
+   "w": "반 전체에서 가장 빨라요 → <b>the fastest</b>.",
+   "id": "13-r08",
+   "c": "super"
+  },
+  {
+   "s": "This is ____ room in the house.",
+   "o": [
+    "the largest",
+    "larger"
+   ],
+   "a": 0,
+   "w": "집의 여러 방 중 가장 커요 → <b>the largest</b>.",
+   "id": "13-r09",
+   "c": "super"
+  },
+  {
+   "s": "Which is ____ animal at the zoo?",
+   "o": [
+    "the biggest",
+    "bigger"
+   ],
+   "a": 0,
+   "w": "동물원 동물들 중 가장 큰 것 → <b>the biggest</b>.",
+   "id": "13-r10",
+   "c": "super"
+  },
+  {
+   "s": "June is ____ student in our group.",
+   "o": [
+    "the youngest",
+    "younger"
+   ],
+   "a": 0,
+   "w": "모둠에서 가장 어려요 → <b>the youngest</b>.",
+   "id": "13-r11",
+   "c": "super"
+  },
+  {
+   "s": "That is ____ tree in the park.",
+   "o": [
+    "the oldest",
+    "older"
+   ],
+   "a": 0,
+   "w": "공원의 나무들 중 가장 오래됐어요 → <b>the oldest</b>.",
+   "id": "13-r12",
+   "c": "super"
+  },
+  {
+   "s": "fast → comparative",
+   "o": [
+    "faster",
+    "more fast"
+   ],
+   "a": 0,
+   "w": "짧은 형용사 fast + -er → <b>faster</b>.",
+   "id": "13-r13",
+   "c": "short"
+  },
+  {
+   "s": "small → superlative",
+   "o": [
+    "the smallest",
+    "the most small"
+   ],
+   "a": 0,
+   "w": "짧은 형용사 small + -est → <b>the smallest</b>.",
+   "id": "13-r14",
+   "c": "short"
+  },
+  {
+   "s": "strong → comparative",
+   "o": [
+    "stronger",
+    "strongger"
+   ],
+   "a": 0,
+   "w": "strong + -er → <b>stronger</b>.",
+   "id": "13-r15",
+   "c": "short"
+  },
+  {
+   "s": "cold → superlative",
+   "o": [
+    "the coldest",
+    "the colder"
+   ],
+   "a": 0,
+   "w": "최상급은 the + cold + -est → <b>the coldest</b>.",
+   "id": "13-r16",
+   "c": "short"
+  },
+  {
+   "s": "rich → comparative",
+   "o": [
+    "richer",
+    "more rich"
+   ],
+   "a": 0,
+   "w": "짧은 형용사 rich + -er → <b>richer</b>.",
+   "id": "13-r17",
+   "c": "short"
+  },
+  {
+   "s": "slow → superlative",
+   "o": [
+    "the slowest",
+    "the most slow"
+   ],
+   "a": 0,
+   "w": "짧은 형용사 slow + -est → <b>the slowest</b>.",
+   "id": "13-r18",
+   "c": "short"
+  },
+  {
+   "s": "The yellow rope is ____ than the red rope.",
+   "o": [
+    "longer",
+    "more long"
+   ],
+   "a": 0,
+   "w": "짧은 형용사 long + -er → <b>longer</b>.",
+   "id": "13-r19",
+   "c": "short"
+  },
+  {
+   "s": "nice → comparative",
+   "o": [
+    "nicer",
+    "niceer"
+   ],
+   "a": 0,
+   "w": "e가 있으므로 -r만 붙여 <b>nicer</b>.",
+   "id": "13-r20",
+   "c": "e"
+  },
+  {
+   "s": "large → superlative",
+   "o": [
+    "the largest",
+    "the largeest"
+   ],
+   "a": 0,
+   "w": "e가 있으므로 -st만 붙여 <b>the largest</b>.",
+   "id": "13-r21",
+   "c": "e"
+  },
+  {
+   "s": "brave → comparative",
+   "o": [
+    "braver",
+    "braveer"
+   ],
+   "a": 0,
+   "w": "e가 있으므로 -r만 붙여 <b>braver</b>.",
+   "id": "13-r22",
+   "c": "e"
+  },
+  {
+   "s": "close → superlative",
+   "o": [
+    "the closest",
+    "the closeest"
+   ],
+   "a": 0,
+   "w": "e가 있으므로 -st만 붙여 <b>the closest</b>.",
+   "id": "13-r23",
+   "c": "e"
+  },
+  {
+   "s": "late → comparative",
+   "o": [
+    "later",
+    "lateer"
+   ],
+   "a": 0,
+   "w": "e가 있으므로 -r만 붙여 <b>later</b>.",
+   "id": "13-r24",
+   "c": "e"
+  },
+  {
+   "s": "cute → superlative",
+   "o": [
+    "the cutest",
+    "the cuteest"
+   ],
+   "a": 0,
+   "w": "e가 있으므로 -st만 붙여 <b>the cutest</b>.",
+   "id": "13-r25",
+   "c": "e"
+  },
+  {
+   "s": "big → comparative",
+   "o": [
+    "biger",
+    "bigger"
+   ],
+   "a": 1,
+   "w": "끝 자음 g를 한 번 더 써서 <b>bigger</b>.",
+   "id": "13-r26",
+   "c": "double"
+  },
+  {
+   "s": "hot → superlative",
+   "o": [
+    "the hottest",
+    "the hotest"
+   ],
+   "a": 0,
+   "w": "끝 자음 t를 한 번 더 써서 <b>the hottest</b>.",
+   "id": "13-r27",
+   "c": "double"
+  },
+  {
+   "s": "thin → comparative",
+   "o": [
+    "thinner",
+    "thiner"
+   ],
+   "a": 0,
+   "w": "끝 자음 n을 한 번 더 써서 <b>thinner</b>.",
+   "id": "13-r28",
+   "c": "double"
+  },
+  {
+   "s": "sad → superlative",
+   "o": [
+    "the sadest",
+    "the saddest"
+   ],
+   "a": 1,
+   "w": "끝 자음 d를 한 번 더 써서 <b>the saddest</b>.",
+   "id": "13-r29",
+   "c": "double"
+  },
+  {
+   "s": "wet → comparative",
+   "o": [
+    "wetter",
+    "weter"
+   ],
+   "a": 0,
+   "w": "끝 자음 t를 한 번 더 써서 <b>wetter</b>.",
+   "id": "13-r30",
+   "c": "double"
+  },
+  {
+   "s": "fat → superlative",
+   "o": [
+    "the fattest",
+    "the fatest"
+   ],
+   "a": 0,
+   "w": "끝 자음 t를 한 번 더 써서 <b>the fattest</b>.",
+   "id": "13-r31",
+   "c": "double"
+  },
+  {
+   "s": "happy → comparative",
+   "o": [
+    "happyer",
+    "happier"
+   ],
+   "a": 1,
+   "w": "y를 i로 바꾸고 -er → <b>happier</b>.",
+   "id": "13-r32",
+   "c": "y"
+  },
+  {
+   "s": "easy → superlative",
+   "o": [
+    "the easiest",
+    "the easyest"
+   ],
+   "a": 0,
+   "w": "y를 i로 바꾸고 -est → <b>the easiest</b>.",
+   "id": "13-r33",
+   "c": "y"
+  },
+  {
+   "s": "busy → comparative",
+   "o": [
+    "busier",
+    "busyer"
+   ],
+   "a": 0,
+   "w": "y를 i로 바꾸고 -er → <b>busier</b>.",
+   "id": "13-r34",
+   "c": "y"
+  },
+  {
+   "s": "heavy → superlative",
+   "o": [
+    "the heavyest",
+    "the heaviest"
+   ],
+   "a": 1,
+   "w": "y를 i로 바꾸고 -est → <b>the heaviest</b>.",
+   "id": "13-r35",
+   "c": "y"
+  },
+  {
+   "s": "dry → comparative",
+   "o": [
+    "drier",
+    "dryier"
+   ],
+   "a": 0,
+   "w": "형용사 dry는 y를 i로 바꾸고 -er → <b>drier</b>.",
+   "id": "13-r36",
+   "c": "y"
+  },
+  {
+   "s": "funny → superlative",
+   "o": [
+    "the funniest",
+    "the funnyest"
+   ],
+   "a": 0,
+   "w": "y를 i로 바꾸고 -est → <b>the funniest</b>.",
+   "id": "13-r37",
+   "c": "y"
+  },
+  {
+   "s": "beautiful → comparative",
+   "o": [
+    "more beautiful",
+    "beautifuler"
+   ],
+   "a": 0,
+   "w": "긴 형용사 앞에 more → <b>more beautiful</b>.",
+   "id": "13-r38",
+   "c": "long"
+  },
+  {
+   "s": "difficult → superlative",
+   "o": [
+    "the difficultest",
+    "the most difficult"
+   ],
+   "a": 1,
+   "w": "긴 형용사 앞에 the most → <b>the most difficult</b>.",
+   "id": "13-r39",
+   "c": "long"
+  },
+  {
+   "s": "exciting → comparative",
+   "o": [
+    "more exciting",
+    "excitinger"
+   ],
+   "a": 0,
+   "w": "긴 형용사 앞에 more → <b>more exciting</b>.",
+   "id": "13-r40",
+   "c": "long"
+  },
+  {
+   "s": "interesting → superlative",
+   "o": [
+    "the most interesting",
+    "the interestingest"
+   ],
+   "a": 0,
+   "w": "긴 형용사 앞에 the most → <b>the most interesting</b>.",
+   "id": "13-r41",
+   "c": "long"
+  },
+  {
+   "s": "This chair is ____ comfortable than that one.",
+   "o": [
+    "more",
+    "most"
+   ],
+   "a": 0,
+   "w": "둘을 비교하므로 <b>more</b> comfortable than.",
+   "id": "13-r42",
+   "c": "long"
+  },
+  {
+   "s": "It is ____ expensive toy in the shop.",
+   "o": [
+    "the most",
+    "more"
+   ],
+   "a": 0,
+   "w": "가게 장난감 중 가장 비싸요 → <b>the most</b> expensive.",
+   "id": "13-r43",
+   "c": "long"
+  },
+  {
+   "s": "afraid → superlative",
+   "o": [
+    "the most afraid",
+    "the afraidest"
+   ],
+   "a": 0,
+   "w": "afraid 앞에 the most → <b>the most afraid</b>.",
+   "id": "13-r44",
+   "c": "long"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 둘을 비교하면 비교급 + than, 셋 이상에서 으뜸이면 the + 최상급 · 짧은 말은 -er/-est · -e는 -r/-st · 모음+자음은 끝 자음 한 번 더 · -y는 i로 · 긴 말은 more/the most"
+}

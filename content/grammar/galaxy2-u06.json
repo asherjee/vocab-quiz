@@ -1,0 +1,836 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 6",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 6: I'm not going outside today.",
+ "concepts": {
+  "affirmative": "지금 하는 일: am/is/are + 동사-ing",
+  "negative": "현재진행 부정: am/is/are + not + 동사-ing",
+  "question": "현재진행 의문: Am/Is/Are + 주어 + 동사-ing?",
+  "shortanswer": "현재진행 짧은 답: Yes, 주어 + be. / No, 주어 + be not.",
+  "adding": "대부분의 동사: 그대로 + -ing",
+  "drope": "-e로 끝나는 동사: e를 빼고 + -ing",
+  "double": "모음+자음으로 끝나는 동사: 마지막 자음을 한 번 더 + -ing",
+  "iey": "-ie로 끝나는 동사: ie를 y로 바꾸고 + -ing"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"지금 하는 중? 하지 않는 중? 질문? -ing 철자?\"</b> 중 무엇을 묻는지 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 공원의 지금",
+   "title": "am · is · are + -ing",
+   "html": "<div class=\"comic\"><div class=\"scene\">🌳 핍과 모모가 공원을 둘러봐요</div><div class=\"panel\"><div class=\"pic\">🏃</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">am running</b> now!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">You are fast!</span></div></div><div class=\"panel\"><div class=\"pic\">🐕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">That dog <b class=\"v\">is playing</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">The children <b class=\"v\">are laughing</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 지금 하는 일을 말할 때 동사 앞과 뒤에 무엇이 붙었을까?</span></summary><div>앞에는 주어에 맞는 <b>am/is/are</b>, 뒤에는 <b>-ing</b>가 붙었어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>지금 하고 있는 일 → <b>am/is/are + 동사-ing</b><br>I <b>am</b> running. · He/She/It <b>is</b> running. · We/You/They <b>are</b> running.</div>",
+   "qs": [
+    {
+     "s": "Mina ____ reading now.",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 0,
+     "w": "Mina는 한 명 → <b>is reading</b>."
+    },
+    {
+     "s": "We are ____ lunch now.",
+     "o": [
+      "have",
+      "having"
+     ],
+     "a": 1,
+     "w": "am/is/are 뒤에는 동사-ing → <b>having</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 비 오는 날",
+   "title": "하지 않고 있어요",
+   "html": "<div class=\"comic\"><div class=\"scene\">🌧️ 비가 와서 소풍이 바뀌었어요</div><div class=\"panel\"><div class=\"pic\">☔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"r\">am not going</b> outside.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I'm not going, either.</span></div></div><div class=\"panel\"><div class=\"pic\">🏠</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The children <b class=\"r\">aren't playing</b> outside.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">We are reading inside!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! am/is/are 뒤에 not을 넣으면 뜻이 어떻게 바뀔까?</span></summary><div>지금 하고 있다에서 지금 <b>하고 있지 않다</b>로 바뀌어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>부정문 → <b>am/is/are + not + 동사-ing</b><br>is not = <b>isn't</b> · are not = <b>aren't</b> · I am not = <b>I'm not</b></div>",
+   "qs": [
+    {
+     "s": "He ____ sleeping now.",
+     "o": [
+      "isn't",
+      "doesn't"
+     ],
+     "a": 0,
+     "w": "현재진행 부정 → <b>isn't sleeping</b>."
+    },
+    {
+     "s": "They are not ____ TV.",
+     "o": [
+      "watch",
+      "watching"
+     ],
+     "a": 1,
+     "w": "are not 뒤에는 동사-ing → <b>watching</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 전화 속 질문",
+   "title": "지금 하고 있니?",
+   "html": "<div class=\"comic\"><div class=\"scene\">📞 핍이 모모에게 전화해요</div><div class=\"panel\"><div class=\"pic\">🎵</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Are you listening</b> to music?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes, I am.</span></div></div><div class=\"panel\"><div class=\"pic\">🎮</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Is Momo playing</b> a game?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No, she isn't.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 평서문 You are listening이 질문이 되면 어떤 두 말의 자리가 바뀔까?</span></summary><div><b>You</b>와 <b>are</b>의 자리가 바뀌어 Are you listening? 이 되었어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>질문 → <b>Am/Is/Are + 주어 + 동사-ing?</b><br>짧은 답 → Yes, I am. / No, I'm not. · Yes, he is. / No, he isn't. · Yes, they are. / No, they aren't.</div>",
+   "qs": [
+    {
+     "s": "____ she making a cake?",
+     "o": [
+      "Is",
+      "Does"
+     ],
+     "a": 0,
+     "w": "현재진행 질문은 be동사를 앞으로 → <b>Is</b> she making?"
+    },
+    {
+     "s": "A: Are you studying? B: Yes, ____.",
+     "o": [
+      "I am",
+      "you are"
+     ],
+     "a": 0,
+     "w": "you로 물어보면 나는 <b>Yes, I am.</b>으로 답해요."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · -ing 변신소",
+   "title": "-ing 철자 규칙",
+   "html": "<div class=\"comic\"><div class=\"scene\">✍️ 곰 아저씨와 동사를 변신시켜요</div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">look → <b class=\"v\">looking</b>, make → <b class=\"v\">making</b></span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">The e goes away!</span></div></div><div class=\"panel\"><div class=\"pic\">🏊</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">swim → <b class=\"r\">swimming</b>, tie → <b class=\"r\">tying</b></span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Four rules!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! making, swimming, tying은 그냥 ing만 붙이지 않았어요. 무엇이 바뀌었을까?</span></summary><div>making은 <b>e를 빼고</b>, swimming은 <b>m을 한 번 더</b>, tying은 <b>ie를 y로</b> 바꿔어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>대부분: look → look<b>ing</b><br>-e: make → mak<b>ing</b><br>모음+자음: swim → swi<b>mm</b>ing<br>-ie: tie → t<b>y</b>ing</div>",
+   "qs": [
+    {
+     "s": "run → ____",
+     "o": [
+      "runing",
+      "running"
+     ],
+     "a": 1,
+     "w": "마지막 n을 한 번 더 → <b>running</b>."
+    },
+    {
+     "s": "lie → ____",
+     "o": [
+      "lying",
+      "lieing"
+     ],
+     "a": 0,
+     "w": "ie를 y로 바꾸고 ing → <b>lying</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "____ are having lunch now.",
+   "o": [
+    "I",
+    "We"
+   ],
+   "a": 1,
+   "w": "are와 맞는 주어는 <b>We</b>예요.",
+   "id": "6-A1 We are",
+   "c": "affirmative"
+  },
+  {
+   "s": "The birds are ____.",
+   "o": [
+    "singing",
+    "sing"
+   ],
+   "a": 0,
+   "w": "are 뒤에는 동사-ing → <b>singing</b>.",
+   "id": "6-A2 singing",
+   "c": "affirmative"
+  },
+  {
+   "s": "You're not ____ your gloves.",
+   "o": [
+    "wear",
+    "wearing"
+   ],
+   "a": 1,
+   "w": "are not 뒤에는 동사-ing → <b>wearing</b>.",
+   "id": "6-A5 not wearing",
+   "c": "negative"
+  },
+  {
+   "s": "____ coming to our house?",
+   "o": [
+    "Are Tom and Liz",
+    "Tom and Liz are"
+   ],
+   "a": 0,
+   "w": "질문은 Are가 주어 앞에 와요 → <b>Are Tom and Liz</b>.",
+   "id": "6-A7 question order",
+   "c": "question"
+  },
+  {
+   "s": "____ talking about the new book?",
+   "o": [
+    "Is he",
+    "Does he"
+   ],
+   "a": 0,
+   "w": "현재진행 질문 → <b>Is he</b> talking?",
+   "id": "6-A8 Is he",
+   "c": "question"
+  },
+  {
+   "s": "Sandra is cooking some soup. → ____",
+   "o": [
+    "She isn't washing dishes.",
+    "I'm watching a soccer game.",
+    "Yes, he is. He has a test tomorrow."
+   ],
+   "a": 0,
+   "w": "산드라는 요리 중이므로 설거지 중이 아니에요 → <b>She isn't washing dishes.</b>",
+   "id": "6-B1 cooking",
+   "c": "negative"
+  },
+  {
+   "s": "I'm not watching a movie. → ____",
+   "o": [
+    "No, I'm not. I'm on the phone.",
+    "I'm watching a soccer game.",
+    "She isn't washing dishes."
+   ],
+   "a": 1,
+   "w": "영화가 아니라 축구 경기를 보고 있어요 → <b>I'm watching a soccer game.</b>",
+   "id": "6-B2 soccer game",
+   "c": "affirmative"
+  },
+  {
+   "s": "Are you listening to music? → ____",
+   "o": [
+    "No, I'm not. I'm on the phone.",
+    "Yes, you are. Slow down.",
+    "Yes, he is. He has a test tomorrow."
+   ],
+   "a": 0,
+   "w": "Are you ~? 부정 답은 <b>No, I'm not.</b>으로 시작해요.",
+   "id": "6-B3 No I'm not",
+   "c": "shortanswer"
+  },
+  {
+   "s": "Am I driving fast? → ____",
+   "o": [
+    "Yes, he is. He has a test tomorrow.",
+    "Yes, you are. Slow down.",
+    "No, I'm not. I'm on the phone."
+   ],
+   "a": 1,
+   "w": "Am I ~? 라고 물으면 상대방은 <b>Yes, you are.</b>로 답해요.",
+   "id": "6-B4 Yes you are",
+   "c": "shortanswer"
+  },
+  {
+   "s": "Is Nick studying? → ____",
+   "o": [
+    "Yes, he is. He has a test tomorrow.",
+    "I'm watching a soccer game.",
+    "Yes, you are. Slow down."
+   ],
+   "a": 0,
+   "w": "Nick은 he로 받아서 <b>Yes, he is.</b>",
+   "id": "6-B5 Yes he is",
+   "c": "shortanswer"
+  },
+  {
+   "s": "drink → ____",
+   "o": [
+    "drinkking",
+    "drinking"
+   ],
+   "a": 1,
+   "w": "대부분의 동사는 그대로 ing → <b>drinking</b>.",
+   "id": "6-C1 drinking",
+   "c": "adding"
+  },
+  {
+   "s": "leave → ____",
+   "o": [
+    "leaveing",
+    "leaving"
+   ],
+   "a": 1,
+   "w": "마지막 e를 빼고 ing → <b>leaving</b>.",
+   "id": "6-C2 leaving",
+   "c": "drope"
+  },
+  {
+   "s": "sit → ____",
+   "o": [
+    "siting",
+    "sitting"
+   ],
+   "a": 1,
+   "w": "마지막 t를 한 번 더 쓰고 ing → <b>sitting</b>.",
+   "id": "6-C5 sitting",
+   "c": "double"
+  },
+  {
+   "s": "tie → ____",
+   "o": [
+    "tying",
+    "tieing"
+   ],
+   "a": 0,
+   "w": "ie를 y로 바꾸고 ing → <b>tying</b>.",
+   "id": "6-C6 tying",
+   "c": "iey"
+  },
+  {
+   "s": "have → ____",
+   "o": [
+    "haveing",
+    "having"
+   ],
+   "a": 1,
+   "w": "마지막 e를 빼고 ing → <b>having</b>.",
+   "id": "6-C8 having",
+   "c": "drope"
+  },
+  {
+   "s": "Kim ____ the news on TV.",
+   "o": [
+    "watching",
+    "is watching",
+    "are watching"
+   ],
+   "a": 1,
+   "w": "Kim은 한 명이고 watch에 ing를 붙여 → <b>is watching</b>.",
+   "id": "6-D1 is watching",
+   "c": "affirmative"
+  },
+  {
+   "s": "The score is 2-0. Our team ____.",
+   "o": [
+    "is wining",
+    "are winning",
+    "is winning"
+   ],
+   "a": 2,
+   "w": "team은 하나로 보고 n을 한 번 더 쓰어 → <b>is winning</b>.",
+   "id": "6-D2 is winning",
+   "c": "double"
+  },
+  {
+   "s": "She ____ the violin right now.",
+   "o": [
+    "is practicing",
+    "is practiceing",
+    "are practicing"
+   ],
+   "a": 0,
+   "w": "She → is, practice의 e를 빼고 ing → <b>is practicing</b>.",
+   "id": "6-D4 is practicing",
+   "c": "drope"
+  },
+  {
+   "s": "Your clothes ____ on the floor. Pick them up!",
+   "o": [
+    "are lieing",
+    "is lying",
+    "are lying"
+   ],
+   "a": 2,
+   "w": "clothes는 여러 개이고 lie의 ie를 y로 바꿔 → <b>are lying</b>.",
+   "id": "6-D5 are lying",
+   "c": "iey"
+  },
+  {
+   "s": "I ____ chocolate cookies for everyone.",
+   "o": [
+    "am baking",
+    "am bakeing",
+    "is baking"
+   ],
+   "a": 0,
+   "w": "I → am, bake의 e를 빼고 ing → <b>am baking</b>.",
+   "id": "6-D6 am baking",
+   "c": "drope"
+  }
+ ],
+ "bank": [
+  {
+   "s": "I ____ drawing a cat now.",
+   "o": [
+    "am",
+    "is"
+   ],
+   "a": 0,
+   "w": "I와 함께 쓰는 be동사 → <b>am</b> drawing.",
+   "id": "6-r01",
+   "c": "affirmative"
+  },
+  {
+   "s": "The baby ____ sleeping.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "baby 한 명 → <b>is</b> sleeping.",
+   "id": "6-r02",
+   "c": "affirmative"
+  },
+  {
+   "s": "My friends ____ playing soccer now.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "friends는 여러 명 → <b>are</b> playing.",
+   "id": "6-r03",
+   "c": "affirmative"
+  },
+  {
+   "s": "Dad is ____ dinner right now.",
+   "o": [
+    "cook",
+    "cooking"
+   ],
+   "a": 1,
+   "w": "is 뒤에는 동사-ing → <b>cooking</b>.",
+   "id": "6-r04",
+   "c": "affirmative"
+  },
+  {
+   "s": "We ____ waiting for the bus.",
+   "o": [
+    "are",
+    "is"
+   ],
+   "a": 0,
+   "w": "We와 함께 쓰는 be동사 → <b>are</b>.",
+   "id": "6-r05",
+   "c": "affirmative"
+  },
+  {
+   "s": "It ____ raining now.",
+   "o": [
+    "am",
+    "is"
+   ],
+   "a": 1,
+   "w": "It과 함께 쓰는 be동사 → <b>is</b>.",
+   "id": "6-r06",
+   "c": "affirmative"
+  },
+  {
+   "s": "I ____ not wearing a hat.",
+   "o": [
+    "am",
+    "do"
+   ],
+   "a": 0,
+   "w": "현재진행 부정 → I <b>am not wearing</b>.",
+   "id": "6-r07",
+   "c": "negative"
+  },
+  {
+   "s": "She ____ reading now.",
+   "o": [
+    "isn't",
+    "doesn't"
+   ],
+   "a": 0,
+   "w": "현재진행 부정 → <b>isn't reading</b>.",
+   "id": "6-r08",
+   "c": "negative"
+  },
+  {
+   "s": "The boys ____ sleeping.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "boys는 여러 명 → <b>aren't</b> sleeping.",
+   "id": "6-r09",
+   "c": "negative"
+  },
+  {
+   "s": "We're not ____ outside today.",
+   "o": [
+    "play",
+    "playing"
+   ],
+   "a": 1,
+   "w": "are not 뒤에는 동사-ing → <b>playing</b>.",
+   "id": "6-r10",
+   "c": "negative"
+  },
+  {
+   "s": "Tom is not ____ to school now.",
+   "o": [
+    "walk",
+    "walking"
+   ],
+   "a": 1,
+   "w": "is not 뒤에는 동사-ing → <b>walking</b>.",
+   "id": "6-r11",
+   "c": "negative"
+  },
+  {
+   "s": "____ you doing your homework?",
+   "o": [
+    "Are",
+    "Do"
+   ],
+   "a": 0,
+   "w": "현재진행 질문 → <b>Are</b> you doing?",
+   "id": "6-r12",
+   "c": "question"
+  },
+  {
+   "s": "____ he swimming now?",
+   "o": [
+    "Is",
+    "Does"
+   ],
+   "a": 0,
+   "w": "현재진행 질문 → <b>Is</b> he swimming?",
+   "id": "6-r13",
+   "c": "question"
+  },
+  {
+   "s": "____ they coming with us?",
+   "o": [
+    "Are",
+    "Is"
+   ],
+   "a": 0,
+   "w": "they와 함께 쓰는 be동사 → <b>Are</b>.",
+   "id": "6-r14",
+   "c": "question"
+  },
+  {
+   "s": "____ I talking too loudly?",
+   "o": [
+    "Am",
+    "Are"
+   ],
+   "a": 0,
+   "w": "I의 질문은 <b>Am I</b> ~?",
+   "id": "6-r15",
+   "c": "question"
+  },
+  {
+   "s": "____ your mom making lunch?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 0,
+   "w": "your mom은 한 명 → <b>Is</b>.",
+   "id": "6-r16",
+   "c": "question"
+  },
+  {
+   "s": "Are the dogs ____ in the yard?",
+   "o": [
+    "run",
+    "running"
+   ],
+   "a": 1,
+   "w": "Are + 주어 뒤에는 동사-ing → <b>running</b>.",
+   "id": "6-r17",
+   "c": "question"
+  },
+  {
+   "s": "A: Is Jane singing? B: Yes, ____.",
+   "o": [
+    "she is",
+    "Jane does"
+   ],
+   "a": 0,
+   "w": "Is Jane ~? 긍정 답 → <b>Yes, she is.</b>",
+   "id": "6-r18",
+   "c": "shortanswer"
+  },
+  {
+   "s": "A: Are you reading now? B: No, ____.",
+   "o": [
+    "I'm not",
+    "you aren't"
+   ],
+   "a": 0,
+   "w": "Are you ~? 부정 답 → <b>No, I'm not.</b>",
+   "id": "6-r19",
+   "c": "shortanswer"
+  },
+  {
+   "s": "A: Are the children playing? B: Yes, ____.",
+   "o": [
+    "they are",
+    "we are"
+   ],
+   "a": 0,
+   "w": "the children은 they로 받아 → <b>Yes, they are.</b>",
+   "id": "6-r20",
+   "c": "shortanswer"
+  },
+  {
+   "s": "A: Is the cat eating? B: No, ____.",
+   "o": [
+    "it isn't",
+    "he doesn't"
+   ],
+   "a": 0,
+   "w": "the cat은 it으로 받아 → <b>No, it isn't.</b>",
+   "id": "6-r21",
+   "c": "shortanswer"
+  },
+  {
+   "s": "A: Am I sitting here? B: Yes, ____.",
+   "o": [
+    "I am",
+    "you are"
+   ],
+   "a": 1,
+   "w": "Am I ~? 라고 물으면 상대방은 → <b>Yes, you are.</b>",
+   "id": "6-r22",
+   "c": "shortanswer"
+  },
+  {
+   "s": "read → ____",
+   "o": [
+    "reading",
+    "readding"
+   ],
+   "a": 0,
+   "w": "read에 그대로 ing → <b>reading</b>.",
+   "id": "6-r23",
+   "c": "adding"
+  },
+  {
+   "s": "play → ____",
+   "o": [
+    "plaing",
+    "playing"
+   ],
+   "a": 1,
+   "w": "play에 그대로 ing → <b>playing</b>.",
+   "id": "6-r24",
+   "c": "adding"
+  },
+  {
+   "s": "cook → ____",
+   "o": [
+    "cooking",
+    "cookking"
+   ],
+   "a": 0,
+   "w": "cook에 그대로 ing → <b>cooking</b>.",
+   "id": "6-r25",
+   "c": "adding"
+  },
+  {
+   "s": "talk → ____",
+   "o": [
+    "talkking",
+    "talking"
+   ],
+   "a": 1,
+   "w": "talk에 그대로 ing → <b>talking</b>.",
+   "id": "6-r26",
+   "c": "adding"
+  },
+  {
+   "s": "wash → ____",
+   "o": [
+    "washing",
+    "washhing"
+   ],
+   "a": 0,
+   "w": "wash에 그대로 ing → <b>washing</b>.",
+   "id": "6-r27",
+   "c": "adding"
+  },
+  {
+   "s": "make → ____",
+   "o": [
+    "making",
+    "makeing"
+   ],
+   "a": 0,
+   "w": "마지막 e를 빼고 ing → <b>making</b>.",
+   "id": "6-r28",
+   "c": "drope"
+  },
+  {
+   "s": "write → ____",
+   "o": [
+    "writeing",
+    "writing"
+   ],
+   "a": 1,
+   "w": "마지막 e를 빼고 ing → <b>writing</b>.",
+   "id": "6-r29",
+   "c": "drope"
+  },
+  {
+   "s": "dance → ____",
+   "o": [
+    "dancing",
+    "danceing"
+   ],
+   "a": 0,
+   "w": "마지막 e를 빼고 ing → <b>dancing</b>.",
+   "id": "6-r30",
+   "c": "drope"
+  },
+  {
+   "s": "ride → ____",
+   "o": [
+    "rideing",
+    "riding"
+   ],
+   "a": 1,
+   "w": "마지막 e를 빼고 ing → <b>riding</b>.",
+   "id": "6-r31",
+   "c": "drope"
+  },
+  {
+   "s": "smile → ____",
+   "o": [
+    "smiling",
+    "smileing"
+   ],
+   "a": 0,
+   "w": "마지막 e를 빼고 ing → <b>smiling</b>.",
+   "id": "6-r32",
+   "c": "drope"
+  },
+  {
+   "s": "come → ____",
+   "o": [
+    "comeing",
+    "coming"
+   ],
+   "a": 1,
+   "w": "마지막 e를 빼고 ing → <b>coming</b>.",
+   "id": "6-r33",
+   "c": "drope"
+  },
+  {
+   "s": "swim → ____",
+   "o": [
+    "swiming",
+    "swimming"
+   ],
+   "a": 1,
+   "w": "마지막 m을 한 번 더 쓰고 ing → <b>swimming</b>.",
+   "id": "6-r34",
+   "c": "double"
+  },
+  {
+   "s": "run → ____",
+   "o": [
+    "running",
+    "runing"
+   ],
+   "a": 0,
+   "w": "마지막 n을 한 번 더 쓰고 ing → <b>running</b>.",
+   "id": "6-r35",
+   "c": "double"
+  },
+  {
+   "s": "get → ____",
+   "o": [
+    "geting",
+    "getting"
+   ],
+   "a": 1,
+   "w": "마지막 t를 한 번 더 쓰고 ing → <b>getting</b>.",
+   "id": "6-r36",
+   "c": "double"
+  },
+  {
+   "s": "cut → ____",
+   "o": [
+    "cutting",
+    "cuting"
+   ],
+   "a": 0,
+   "w": "마지막 t를 한 번 더 쓰고 ing → <b>cutting</b>.",
+   "id": "6-r37",
+   "c": "double"
+  },
+  {
+   "s": "hop → ____",
+   "o": [
+    "hoping",
+    "hopping"
+   ],
+   "a": 1,
+   "w": "마지막 p를 한 번 더 쓰고 ing → <b>hopping</b>.",
+   "id": "6-r38",
+   "c": "double"
+  },
+  {
+   "s": "stop → ____",
+   "o": [
+    "stopping",
+    "stoping"
+   ],
+   "a": 0,
+   "w": "마지막 p를 한 번 더 쓰고 ing → <b>stopping</b>.",
+   "id": "6-r39",
+   "c": "double"
+  },
+  {
+   "s": "die → ____",
+   "o": [
+    "dieing",
+    "dying"
+   ],
+   "a": 1,
+   "w": "ie를 y로 바꾸고 ing → <b>dying</b>.",
+   "id": "6-r40",
+   "c": "iey"
+  },
+  {
+   "s": "lie → ____",
+   "o": [
+    "lying",
+    "lieing"
+   ],
+   "a": 0,
+   "w": "ie를 y로 바꾸고 ing → <b>lying</b>.",
+   "id": "6-r41",
+   "c": "iey"
+  },
+  {
+   "s": "tie → ____",
+   "o": [
+    "tieing",
+    "tying"
+   ],
+   "a": 1,
+   "w": "ie를 y로 바꾸고 ing → <b>tying</b>.",
+   "id": "6-r42",
+   "c": "iey"
+  },
+  {
+   "s": "The dog is ____ under the table.",
+   "o": [
+    "lieing",
+    "lying"
+   ],
+   "a": 1,
+   "w": "lie의 ie를 y로 바꾸고 ing → <b>lying</b>.",
+   "id": "6-r43",
+   "c": "iey"
+  },
+  {
+   "s": "Mom is ____ my shoes.",
+   "o": [
+    "tying",
+    "tieing"
+   ],
+   "a": 0,
+   "w": "tie의 ie를 y로 바꾸고 ing → <b>tying</b>.",
+   "id": "6-r44",
+   "c": "iey"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 지금 하는 일은 am/is/are + 동사-ing · 부정은 be + not · 질문은 be를 주어 앞으로 · -ing는 그대로 붙이기 / e 빼기 / 마지막 자음 한 번 더 / ie를 y로 바꾸기"
+}
