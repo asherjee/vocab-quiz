@@ -357,6 +357,36 @@
       "topic": "The Verb Be (am · is · are · was · were)",
       "released": "2027-01-31",
       "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u03",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 3",
+      "shortLabel": "문법 3",
+      "topic": "Pronouns (I · me · my · mine · this · that)",
+      "released": "2027-02-04",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u02",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 2",
+      "shortLabel": "문법 2",
+      "topic": "Some · Any · Many · Much · A lot of",
+      "released": "2027-02-07",
+      "release_time": "00:00"
+    },
+    {
+      "slug": "galaxy2-u01",
+      "kid": "Ian",
+      "kind": "grammar",
+      "heading": "Grammar Unit 1",
+      "shortLabel": "문법 1",
+      "topic": "Nouns and Articles (a · an · the)",
+      "released": "2027-02-11",
+      "release_time": "00:00"
     }
   ],
   "boxes": {

@@ -1,6 +1,6 @@
 # 문법 단원 JSON 공통 도구 (Galaxy Grammar 2 단원 생성 스크립트가 같이 쓴다)
 # 만화식 설명: 장면(말풍선) → 🔍 찾아봐(규칙을 스스로 발견) → 🔑 비밀 규칙 → 바로 풀어 보기
-# 캐릭터 그림: content/grammar/chars/<이름>-<표정>.webp (Codex 이미지 생성, 2026-12-20). 페이지 기준 ../content/grammar/chars/
+# 캐릭터 그림: content/grammar/chars/<이름>-<표정>.webp (happy 는 사용자 제공 그림, 놀람·고민은 agy(Gemini) 생성, 2026-12-20). 페이지 기준 ../content/grammar/chars/
 import json
 
 CHAR_NAMES = {"pip": "핍", "momo": "모모", "bear": "곰 아저씨"}

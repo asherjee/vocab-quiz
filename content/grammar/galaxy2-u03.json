@@ -1,0 +1,830 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 3",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 3: Pronouns",
+ "concepts": {
+  "subject": "주어(누가?) 자리 → I · you · he · she · it · we · they",
+  "object": "동사 뒤(누구를?) 자리 → me · you · him · her · it · us · them",
+  "possadj": "my · your · his · her · its · our · their + 명사 (my ball)",
+  "posspron": "mine · yours · his · hers · ours · theirs = ~의 것 (혼자 씀)",
+  "name": "이름 + 's = 그 사람의 것 (Ryan's shirt → Ryan's)",
+  "one": "하나 → this · that (+ is)",
+  "many": "여러 개 → these · those (+ are)",
+  "nearfar": "가까이 this · these / 멀리 that · those"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"누가? 누구를? 누구 것? 하나? 여러 개? 가까이? 멀리?\"</b> 중 무엇인지 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 새 선생님",
+   "title": "I · me / she · her",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏫 교실에 새 선생님이 오셨어요</div><div class=\"panel\"><div class=\"pic\">👩‍🏫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Who is <b class=\"v\">she</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">She</b>'s our new teacher. We like <b class=\"r\">her</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">🤝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">I</b> like her too! Does she know <b class=\"r\">me</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes! She saw <b class=\"r\">us</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! She 는 문장 맨 앞, her 는 like 뒤에 있어요. 왜 다를까?</span></summary><div>문장의 <b>주인공(누가?)</b> 자리에는 she, I, we 를 써요. 동사 <b>뒤(누구를?)</b> 자리에는 her, me, us 를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>주어(누가?): <b>I · you · he · she · it · we · they</b><br>목적어(누구를?): <b>me · you · him · her · it · us · them</b><br>She knows me. / We know her.</div>",
+   "qs": [
+    {
+     "s": "Tom is my friend. ____ is kind.",
+     "o": [
+      "He",
+      "Him"
+     ],
+     "a": 0,
+     "w": "문장 맨 앞 주어 자리 → <b>He</b>."
+    },
+    {
+     "s": "Where's Mom? I can't see ____.",
+     "o": [
+      "she",
+      "her"
+     ],
+     "a": 1,
+     "w": "see 뒤(누구를?) 자리 → <b>her</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 놀이터 공",
+   "title": "my · mine · 이름's",
+   "html": "<div class=\"comic\"><div class=\"scene\">⚽ 놀이터에 공이 두 개 있어요</div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Is this <b class=\"v\">your</b> ball?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">No. <b class=\"v\">My</b> ball is red.</span></div></div><div class=\"panel\"><div class=\"pic\">🔴</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Look! This red ball is <b class=\"r\">mine</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">🔵</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The blue ball is <b class=\"r\">Momo's</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Yes! It's <b class=\"r\">mine</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! my ball 과 mine. mine 뒤에는 왜 ball 이 없을까?</span></summary><div>my 뒤에는 <b>물건 이름</b>이 꼭 와요(my ball). mine 은 '<b>내 것</b>'이라는 뜻이라 혼자 써요. 이름도 <b>'s</b> 를 붙이면 혼자 쓸 수 있어요(Momo's).</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>my · your · his · her · its · our · their</b> + 명사: my ball, their bags<br><b>mine · yours · his · hers · ours · theirs</b> = ~의 것 (혼자): It's mine.<br>이름 + <b>'s</b>: It's Ryan's shirt. → It's Ryan's.</div>",
+   "qs": [
+    {
+     "s": "This is ____ bag.",
+     "o": [
+      "my",
+      "mine"
+     ],
+     "a": 0,
+     "w": "뒤에 bag(물건 이름)이 있어요 → <b>my</b> bag."
+    },
+    {
+     "s": "The pencil is ____.",
+     "o": [
+      "her",
+      "hers"
+     ],
+     "a": 1,
+     "w": "뒤에 물건 이름이 없어요. 그녀의 것 → <b>hers</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 곰 아저씨 빵 가게",
+   "title": "this · these",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏪 곰 아저씨 빵 가게에 갔어요</div><div class=\"panel\"><div class=\"pic\">🍞</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">This</b> bread <b class=\"v\">is</b> fresh.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yum!</span></div></div><div class=\"panel\"><div class=\"pic\">🍪🍪🍪</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"r\">These</b> cookies <b class=\"r\">are</b> fresh too.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I want <b class=\"r\">these</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 빵은 this, 쿠키는 these. 무엇이 다를까?</span></summary><div>빵은 <b>하나</b>, 쿠키는 <b>여러 개</b>예요. 하나면 this + is, 여러 개면 these + are 를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>하나: <b>this · that</b> + is — This is my friend. / This boy is my friend.<br>여러 개: <b>these · those</b> + are — These are fresh. / These apples are fresh.</div>",
+   "qs": [
+    {
+     "s": "____ is my pencil.",
+     "o": [
+      "This",
+      "These"
+     ],
+     "a": 0,
+     "w": "연필 하나 + is → <b>This</b>."
+    },
+    {
+     "s": "____ shoes are new.",
+     "o": [
+      "This",
+      "These"
+     ],
+     "a": 1,
+     "w": "shoes(여러 개) + are → <b>These</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 공원 소풍",
+   "title": "this · that · these · those",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧺 공원으로 소풍을 갔어요</div><div class=\"panel\"><div class=\"pic\">🥪🍇</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">This</b> is my sandwich.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">These</b> are my grapes.</span></div></div><div class=\"panel\"><div class=\"pic\">🌈🐦🐦</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Look! <b class=\"r\">That</b> is a rainbow!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">And <b class=\"r\">those</b> are birds!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 샌드위치는 this, 무지개는 that. 무엇이 다를까?</span></summary><div>샌드위치는 내 손에 있어요(<b>가까이</b>). 무지개는 하늘에 있어요(<b>멀리</b>). 가까우면 this/these, 멀면 that/those 예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>가까이: <b>this</b>(하나) · <b>these</b>(여러 개)<br>멀리: <b>that</b>(하나) · <b>those</b>(여러 개)<br>That girl is my sister. / Those lights are stars.</div>",
+   "qs": [
+    {
+     "s": "Look at the moon up there! ____ is big.",
+     "o": [
+      "This",
+      "That"
+     ],
+     "a": 1,
+     "w": "달은 하늘 <b>멀리</b> 있어요 → <b>That</b>."
+    },
+    {
+     "s": "I have two apples in my hand. ____ are red.",
+     "o": [
+      "These",
+      "Those"
+     ],
+     "a": 0,
+     "w": "내 손에 있는(<b>가까이</b>) 여러 개 → <b>These</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "Julia isn't at home. ____ is at school.",
+   "o": [
+    "She",
+    "Her"
+   ],
+   "a": 0,
+   "w": "문장 맨 앞 주어(누가?) 자리 → <b>She</b>.",
+   "id": "3-A1 She",
+   "c": "subject"
+  },
+  {
+   "s": "The grapes are gone. Alan ate ____.",
+   "o": [
+    "they",
+    "them"
+   ],
+   "a": 1,
+   "w": "ate 뒤(무엇을?) 자리, 포도 여러 개 → <b>them</b>.",
+   "id": "3-A2 them",
+   "c": "object"
+  },
+  {
+   "s": "Let's ask the teacher. She'll help ____.",
+   "o": [
+    "us",
+    "we"
+   ],
+   "a": 0,
+   "w": "help 뒤(누구를?) 자리 → <b>us</b>.",
+   "id": "3-A3 us",
+   "c": "object"
+  },
+  {
+   "s": "I can't find my phone! I lost ____.",
+   "o": [
+    "it",
+    "them"
+   ],
+   "a": 0,
+   "w": "phone 은 하나, lost 뒤 → <b>it</b>.",
+   "id": "3-A4 it",
+   "c": "object"
+  },
+  {
+   "s": "My friend is having a party, but ____ am not going.",
+   "o": [
+    "I",
+    "me"
+   ],
+   "a": 0,
+   "w": "am 앞 주어(누가?) 자리 → <b>I</b>.",
+   "id": "3-A5 I",
+   "c": "subject"
+  },
+  {
+   "s": "Where's Dad in this picture? I don't see ____.",
+   "o": [
+    "her",
+    "him"
+   ],
+   "a": 1,
+   "w": "Dad 는 남자, see 뒤 → <b>him</b>.",
+   "id": "3-A6 him",
+   "c": "object"
+  },
+  {
+   "s": "Our classroom is loud. Their classroom is quiet. → ____ is quiet.",
+   "o": [
+    "Their",
+    "Theirs",
+    "They"
+   ],
+   "a": 1,
+   "w": "그들의 교실 = 그들의 것 → <b>Theirs</b>. (뒤에 classroom 이 없어요)",
+   "id": "3-B1 Theirs",
+   "c": "posspron"
+  },
+  {
+   "s": "His shoes are dirty. Her shoes are clean. → ____ are clean.",
+   "o": [
+    "Her",
+    "Hers",
+    "She"
+   ],
+   "a": 1,
+   "w": "그녀의 신발 = 그녀의 것 → <b>Hers</b>.",
+   "id": "3-B2 Hers",
+   "c": "posspron"
+  },
+  {
+   "s": "Your birthday is in May. My birthday is in April. → ____ is in April.",
+   "o": [
+    "My",
+    "Mine",
+    "Me"
+   ],
+   "a": 1,
+   "w": "내 생일 = 내 것 → <b>Mine</b>.",
+   "id": "3-B3 Mine",
+   "c": "posspron"
+  },
+  {
+   "s": "Julia's lunch is hot. Mario's lunch is cold. → ____ is cold.",
+   "o": [
+    "Mario",
+    "Mario's"
+   ],
+   "a": 1,
+   "w": "이름은 <b>'s</b> 만 붙이면 '그 사람의 것' → <b>Mario's</b>.",
+   "id": "3-B4 Mario's",
+   "c": "name"
+  },
+  {
+   "s": "Your class has ten people. Our class has fifteen. → ____ has fifteen.",
+   "o": [
+    "Our",
+    "Ours",
+    "Us"
+   ],
+   "a": 1,
+   "w": "우리 반 = 우리의 것 → <b>Ours</b>.",
+   "id": "3-B5 Ours",
+   "c": "posspron"
+  },
+  {
+   "s": "____ is Nora. She's a new student.",
+   "o": [
+    "This",
+    "These"
+   ],
+   "a": 0,
+   "w": "Nora 한 명 + is → <b>This</b>.",
+   "id": "3-C1 This",
+   "c": "one"
+  },
+  {
+   "s": "____ are cute jeans!",
+   "o": [
+    "Those",
+    "That"
+   ],
+   "a": 0,
+   "w": "jeans 는 여럿으로 써요 + are → <b>Those</b>.",
+   "id": "3-C2 Those",
+   "c": "many"
+  },
+  {
+   "s": "We need new scissors. ____ are broken.",
+   "o": [
+    "This",
+    "These"
+   ],
+   "a": 1,
+   "w": "scissors 는 여럿으로 써요 + are → <b>These</b>.",
+   "id": "3-C3 These",
+   "c": "many"
+  },
+  {
+   "s": "My parents aren't here. ____ are Jeffrey's parents.",
+   "o": [
+    "This",
+    "Those"
+   ],
+   "a": 1,
+   "w": "부모님 두 분(여러 명) + are → <b>Those</b>.",
+   "id": "3-C5 Those",
+   "c": "many"
+  },
+  {
+   "s": "(🛫 저 멀리 하늘의 비행기) ____ plane is landing.",
+   "o": [
+    "This",
+    "That"
+   ],
+   "a": 1,
+   "w": "비행기가 <b>멀리</b> 있어요 → <b>That</b> plane.",
+   "id": "3-D1 That plane",
+   "c": "nearfar"
+  },
+  {
+   "s": "(👓 내가 쓰고 있는 안경) Are ____ glasses too big for me?",
+   "o": [
+    "these",
+    "those"
+   ],
+   "a": 0,
+   "w": "내 얼굴에 있는(<b>가까이</b>) 안경 → <b>these</b> glasses.",
+   "id": "3-D2 these glasses",
+   "c": "nearfar"
+  },
+  {
+   "s": "(🍕 지금 앉아 있는 식당) We like ____ restaurant.",
+   "o": [
+    "this",
+    "that"
+   ],
+   "a": 0,
+   "w": "지금 <b>여기</b> 있는 식당 → <b>this</b> restaurant.",
+   "id": "3-D3 this restaurant",
+   "c": "nearfar"
+  },
+  {
+   "s": "(🏛️ 멀리 보이는 건물들) ____ buildings look pretty.",
+   "o": [
+    "These",
+    "Those"
+   ],
+   "a": 1,
+   "w": "건물들이 <b>멀리</b> 있어요 → <b>Those</b> buildings.",
+   "id": "3-D4 Those buildings",
+   "c": "nearfar"
+  },
+  {
+   "s": "(🎨 지금 내가 그리는 그림) I'm drawing. Do you like ____ picture?",
+   "o": [
+    "this",
+    "that"
+   ],
+   "a": 0,
+   "w": "내 앞에 있는(<b>가까이</b>) 그림 → <b>this</b> picture.",
+   "id": "3-D5 this picture",
+   "c": "nearfar"
+  }
+ ],
+ "bank": [
+  {
+   "s": "Tom is my brother. ____ is nice.",
+   "o": [
+    "He",
+    "Him"
+   ],
+   "a": 0,
+   "w": "문장 맨 앞 주어 자리 → <b>He</b>.",
+   "id": "3-r01",
+   "c": "subject"
+  },
+  {
+   "s": "Mina is my sister. ____ sings well.",
+   "o": [
+    "She",
+    "Her"
+   ],
+   "a": 0,
+   "w": "문장 맨 앞 주어 자리 → <b>She</b>.",
+   "id": "3-r02",
+   "c": "subject"
+  },
+  {
+   "s": "____ like pizza.",
+   "o": [
+    "I",
+    "Me"
+   ],
+   "a": 0,
+   "w": "주어(누가?) 자리 → <b>I</b>.",
+   "id": "3-r03",
+   "c": "subject"
+  },
+  {
+   "s": "Ann and Ben are here. ____ are happy.",
+   "o": [
+    "They",
+    "Them"
+   ],
+   "a": 0,
+   "w": "두 사람, 주어 자리 → <b>They</b>.",
+   "id": "3-r04",
+   "c": "subject"
+  },
+  {
+   "s": "Dad and I go to the park. ____ play soccer.",
+   "o": [
+    "We",
+    "Us"
+   ],
+   "a": 0,
+   "w": "아빠와 나 = 우리, 주어 자리 → <b>We</b>.",
+   "id": "3-r05",
+   "c": "subject"
+  },
+  {
+   "s": "My cat is black. ____ is cute.",
+   "o": [
+    "It",
+    "Them"
+   ],
+   "a": 0,
+   "w": "고양이 한 마리, 주어 자리 → <b>It</b>.",
+   "id": "3-r06",
+   "c": "subject"
+  },
+  {
+   "s": "I'm here! Can you see ____?",
+   "o": [
+    "me",
+    "I"
+   ],
+   "a": 0,
+   "w": "see 뒤(누구를?) 자리 → <b>me</b>.",
+   "id": "3-r07",
+   "c": "object"
+  },
+  {
+   "s": "Sam is sad. Let's help ____.",
+   "o": [
+    "him",
+    "he"
+   ],
+   "a": 0,
+   "w": "help 뒤(누구를?) 자리 → <b>him</b>.",
+   "id": "3-r08",
+   "c": "object"
+  },
+  {
+   "s": "Where is Grandma? I can't find ____.",
+   "o": [
+    "her",
+    "she"
+   ],
+   "a": 0,
+   "w": "find 뒤(누구를?) 자리 → <b>her</b>.",
+   "id": "3-r09",
+   "c": "object"
+  },
+  {
+   "s": "These cookies are good. I like ____.",
+   "o": [
+    "them",
+    "they"
+   ],
+   "a": 0,
+   "w": "like 뒤, 쿠키 여러 개 → <b>them</b>.",
+   "id": "3-r10",
+   "c": "object"
+  },
+  {
+   "s": "We are lost. Can you help ____?",
+   "o": [
+    "us",
+    "we"
+   ],
+   "a": 0,
+   "w": "help 뒤(누구를?) 자리 → <b>us</b>.",
+   "id": "3-r11",
+   "c": "object"
+  },
+  {
+   "s": "I have a new toy. I love ____.",
+   "o": [
+    "it",
+    "they"
+   ],
+   "a": 0,
+   "w": "장난감 하나, love 뒤 → <b>it</b>.",
+   "id": "3-r12",
+   "c": "object"
+  },
+  {
+   "s": "I have a bike. ____ bike is red.",
+   "o": [
+    "My",
+    "Mine"
+   ],
+   "a": 0,
+   "w": "뒤에 bike(물건 이름)가 있어요 → <b>My</b> bike.",
+   "id": "3-r13",
+   "c": "possadj"
+  },
+  {
+   "s": "Tom has a dog. ____ dog is big.",
+   "o": [
+    "His",
+    "He"
+   ],
+   "a": 0,
+   "w": "Tom 의 개 → <b>His</b> dog.",
+   "id": "3-r14",
+   "c": "possadj"
+  },
+  {
+   "s": "We love ____ teacher.",
+   "o": [
+    "our",
+    "ours"
+   ],
+   "a": 0,
+   "w": "뒤에 teacher 가 있어요 → <b>our</b> teacher.",
+   "id": "3-r15",
+   "c": "possadj"
+  },
+  {
+   "s": "The kids clean ____ room.",
+   "o": [
+    "their",
+    "theirs"
+   ],
+   "a": 0,
+   "w": "뒤에 room 이 있어요 → <b>their</b> room.",
+   "id": "3-r16",
+   "c": "possadj"
+  },
+  {
+   "s": "The bird is in ____ nest.",
+   "o": [
+    "its",
+    "it"
+   ],
+   "a": 0,
+   "w": "새의 둥지 → <b>its</b> nest.",
+   "id": "3-r17",
+   "c": "possadj"
+  },
+  {
+   "s": "This pencil is ____.",
+   "o": [
+    "mine",
+    "my"
+   ],
+   "a": 0,
+   "w": "뒤에 물건 이름이 없어요. 내 것 → <b>mine</b>.",
+   "id": "3-r18",
+   "c": "posspron"
+  },
+  {
+   "s": "Is this bag ____, Mina?",
+   "o": [
+    "yours",
+    "your"
+   ],
+   "a": 0,
+   "w": "뒤에 물건 이름이 없어요. 너의 것 → <b>yours</b>.",
+   "id": "3-r19",
+   "c": "posspron"
+  },
+  {
+   "s": "The red cap is Sam's. It's ____.",
+   "o": [
+    "his",
+    "him"
+   ],
+   "a": 0,
+   "w": "Sam(남자)의 것 → <b>his</b>.",
+   "id": "3-r20",
+   "c": "posspron"
+  },
+  {
+   "s": "That doll is Amy's. It's ____.",
+   "o": [
+    "hers",
+    "her"
+   ],
+   "a": 0,
+   "w": "Amy(여자)의 것 → <b>hers</b>.",
+   "id": "3-r21",
+   "c": "posspron"
+  },
+  {
+   "s": "We live here. This house is ____.",
+   "o": [
+    "ours",
+    "our"
+   ],
+   "a": 0,
+   "w": "우리의 것 → <b>ours</b>.",
+   "id": "3-r22",
+   "c": "posspron"
+  },
+  {
+   "s": "The kids have balls. The balls are ____.",
+   "o": [
+    "theirs",
+    "their"
+   ],
+   "a": 0,
+   "w": "그들의 것 → <b>theirs</b>.",
+   "id": "3-r23",
+   "c": "posspron"
+  },
+  {
+   "s": "It's Jake's bag. → It's ____.",
+   "o": [
+    "Jake's",
+    "Jake"
+   ],
+   "a": 0,
+   "w": "이름 + <b>'s</b> = 그 사람의 것 → <b>Jake's</b>.",
+   "id": "3-r24",
+   "c": "name"
+  },
+  {
+   "s": "Lily has a new hat. The hat is ____.",
+   "o": [
+    "Lily's",
+    "Lily"
+   ],
+   "a": 0,
+   "w": "Lily 의 것 → <b>Lily's</b>.",
+   "id": "3-r25",
+   "c": "name"
+  },
+  {
+   "s": "That is ____ cat.",
+   "o": [
+    "Mia's",
+    "Mia"
+   ],
+   "a": 0,
+   "w": "Mia 의 고양이 → <b>Mia's</b> cat.",
+   "id": "3-r26",
+   "c": "name"
+  },
+  {
+   "s": "Is this pen ____?",
+   "o": [
+    "Tom's",
+    "Tom"
+   ],
+   "a": 0,
+   "w": "Tom 의 것 → <b>Tom's</b>.",
+   "id": "3-r27",
+   "c": "name"
+  },
+  {
+   "s": "____ is my brother.",
+   "o": [
+    "This",
+    "These"
+   ],
+   "a": 0,
+   "w": "형(한 명) + is → <b>This</b>.",
+   "id": "3-r28",
+   "c": "one"
+  },
+  {
+   "s": "____ is a big tree.",
+   "o": [
+    "That",
+    "Those"
+   ],
+   "a": 0,
+   "w": "나무 하나 + is → <b>That</b>.",
+   "id": "3-r29",
+   "c": "one"
+  },
+  {
+   "s": "____ book is fun.",
+   "o": [
+    "This",
+    "These"
+   ],
+   "a": 0,
+   "w": "book(하나) → <b>This</b> book.",
+   "id": "3-r30",
+   "c": "one"
+  },
+  {
+   "s": "____ girl is my friend.",
+   "o": [
+    "That",
+    "Those"
+   ],
+   "a": 0,
+   "w": "girl(한 명) → <b>That</b> girl.",
+   "id": "3-r31",
+   "c": "one"
+  },
+  {
+   "s": "Is ____ your cup?",
+   "o": [
+    "this",
+    "these"
+   ],
+   "a": 0,
+   "w": "cup(하나) + is → <b>this</b>.",
+   "id": "3-r32",
+   "c": "one"
+  },
+  {
+   "s": "____ are my shoes.",
+   "o": [
+    "These",
+    "This"
+   ],
+   "a": 0,
+   "w": "shoes(여러 개) + are → <b>These</b>.",
+   "id": "3-r33",
+   "c": "many"
+  },
+  {
+   "s": "____ are birds.",
+   "o": [
+    "Those",
+    "That"
+   ],
+   "a": 0,
+   "w": "birds(여러 마리) + are → <b>Those</b>.",
+   "id": "3-r34",
+   "c": "many"
+  },
+  {
+   "s": "____ apples are sweet.",
+   "o": [
+    "These",
+    "This"
+   ],
+   "a": 0,
+   "w": "apples(여러 개) → <b>These</b> apples.",
+   "id": "3-r35",
+   "c": "many"
+  },
+  {
+   "s": "____ boys are my friends.",
+   "o": [
+    "Those",
+    "That"
+   ],
+   "a": 0,
+   "w": "boys(여러 명) → <b>Those</b> boys.",
+   "id": "3-r36",
+   "c": "many"
+  },
+  {
+   "s": "Are ____ your socks?",
+   "o": [
+    "these",
+    "this"
+   ],
+   "a": 0,
+   "w": "socks(여러 개) + are → <b>these</b>.",
+   "id": "3-r37",
+   "c": "many"
+  },
+  {
+   "s": "____ cookies are for you.",
+   "o": [
+    "These",
+    "This"
+   ],
+   "a": 0,
+   "w": "cookies(여러 개) → <b>These</b> cookies.",
+   "id": "3-r38",
+   "c": "many"
+  },
+  {
+   "s": "Look at the bird up there! ____ bird is pretty.",
+   "o": [
+    "That",
+    "This"
+   ],
+   "a": 0,
+   "w": "새가 저 위 <b>멀리</b> 있어요 → <b>That</b> bird.",
+   "id": "3-r39",
+   "c": "nearfar"
+  },
+  {
+   "s": "I'm holding a cup. ____ cup is hot.",
+   "o": [
+    "This",
+    "That"
+   ],
+   "a": 0,
+   "w": "내 손에 있는(<b>가까이</b>) 컵 → <b>This</b> cup.",
+   "id": "3-r40",
+   "c": "nearfar"
+  },
+  {
+   "s": "Look at the stars in the sky! ____ are pretty.",
+   "o": [
+    "Those",
+    "These"
+   ],
+   "a": 0,
+   "w": "하늘의 별들은 <b>멀리</b> 있어요 → <b>Those</b>.",
+   "id": "3-r41",
+   "c": "nearfar"
+  },
+  {
+   "s": "I'm wearing new shoes. ____ shoes are nice.",
+   "o": [
+    "These",
+    "Those"
+   ],
+   "a": 0,
+   "w": "내 발에 있는(<b>가까이</b>) 신발 → <b>These</b> shoes.",
+   "id": "3-r42",
+   "c": "nearfar"
+  },
+  {
+   "s": "Come in. ____ is my room.",
+   "o": [
+    "This",
+    "That"
+   ],
+   "a": 0,
+   "w": "지금 <b>여기</b> 있는 방 → <b>This</b>.",
+   "id": "3-r43",
+   "c": "nearfar"
+  },
+  {
+   "s": "Do you see the house over there? ____ is my house.",
+   "o": [
+    "That",
+    "This"
+   ],
+   "a": 0,
+   "w": "저기(<b>멀리</b>) 있는 집 → <b>That</b>.",
+   "id": "3-r44",
+   "c": "nearfar"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 주어 I·he·she·we·they / 목적어 me·him·her·us·them · my + 명사, mine 은 혼자 · 이름's = 그 사람 것 · 하나 this·that + is / 여러 개 these·those + are · 가까이 this·these, 멀리 that·those"
+}

@@ -1,0 +1,834 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 2",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 2: Is there any cheese?",
+ "concepts": {
+  "some": "some + 긍정문 (여러 개·셀 수 없는 것), 권할 때도 some",
+  "any": "any + 부정문·질문",
+  "thereis": "There is + 하나·셀 수 없는 것 / There are + 여러 개",
+  "many": "many + 셀 수 있는 것(여러 개)",
+  "much": "much + 셀 수 없는 것 (부정문·질문에서만)",
+  "alotof": "a lot of (= lots of) + 둘 다 OK, 긍정문에서도",
+  "short": "Is there ~? → there is/isn't · Are there ~? → there are/aren't"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"있다? 없다·있어? 하나? 여러 개? 셀 수 없는 것?\"</b> 중 무엇인지 생각하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 소풍 도시락",
+   "title": "some · any",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧺 핍과 모모가 소풍 도시락을 싸요</div><div class=\"panel\"><div class=\"pic\">🥪🍨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">There are <b class=\"v\">some</b> sandwiches!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And there is <b class=\"v\">some</b> ice cream!</span></div></div><div class=\"panel\"><div class=\"pic\">🍪❓</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Oh no! There aren't <b class=\"r\">any</b> cookies.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Is there <b class=\"r\">any</b> milk?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! some 은 언제, any 는 언제 썼을까?</span></summary><div>\"있다!\"고 말할 때(긍정문)는 <b>some</b>. \"없다\"(부정문)나 \"있어?\"(질문)일 때는 <b>any</b> 를 썼어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>some</b> + 긍정문: There are some sandwiches. · There is some ice cream.<br><b>any</b> + 부정문·질문: There aren't any sandwiches. · Is there any ice cream?<br>권할 때는 some: Please have some tea.<br>some·any 뒤에는 여러 개(sandwiches)나 셀 수 없는 것(ice cream)</div>",
+   "qs": [
+    {
+     "s": "There are ____ apples in the bag.",
+     "o": [
+      "some",
+      "any"
+     ],
+     "a": 0,
+     "w": "\"있다\"(긍정문) → <b>some</b>."
+    },
+    {
+     "s": "There isn't ____ milk.",
+     "o": [
+      "some",
+      "any"
+     ],
+     "a": 1,
+     "w": "isn't(부정문) → <b>any</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 곰 아저씨 가게",
+   "title": "There is / There are",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏪 곰 아저씨 가게에 장을 보러 갔어요</div><div class=\"panel\"><div class=\"pic\">🧀</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Is there</b> any cheese?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No, <b class=\"v\">there isn't</b>. Sorry!</span></div></div><div class=\"panel\"><div class=\"pic\">🍎🍎🍎</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"r\">Are there</b> any apples?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Yes, <b class=\"r\">there are</b>!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! cheese 는 Is there, apples 는 Are there. 왜 다를까? 대답은 어떻게 했지?</span></summary><div>치즈는 <b>셀 수 없는 것</b>, 사과는 <b>여러 개</b>예요. Is there 로 물으면 there is / there isn't, Are there 로 물으면 there are / there aren't 로 대답해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>하나·셀 수 없는 것 → <b>There is</b> (There's) · There isn't · Is there ~?<br>여러 개 → <b>There are</b> · There aren't · Are there ~?<br>대답: Yes, there is. / No, there isn't. · Yes, there are. / No, there aren't.</div>",
+   "qs": [
+    {
+     "s": "There ____ two dogs in the park.",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 1,
+     "w": "two dogs(여러 마리) → There <b>are</b>."
+    },
+    {
+     "s": "Q: Is there any milk? A: No, there ____.",
+     "o": [
+      "isn't",
+      "aren't"
+     ],
+     "a": 0,
+     "w": "Is there 로 물었으니 No, there <b>isn't</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 생일 파티 준비",
+   "title": "many · much",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎂 모모의 생일 파티를 준비해요</div><div class=\"panel\"><div class=\"pic\">🎈🎈🎈</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">There are <b class=\"v\">many</b> balloons!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Are there <b class=\"v\">many</b> cups?</span></div></div><div class=\"panel\"><div class=\"pic\">🧃</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\">Oh, there isn't <b class=\"r\">much</b> juice.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Don't worry! I have some juice.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 풍선·컵은 many, 주스는 much. 왜 다를까?</span></summary><div>풍선과 컵은 <b>하나, 둘 셀 수 있어요</b>. 주스는 <b>셀 수 없어요</b>. 그리고 much 는 \"없다\"(부정문)나 \"있어?\"(질문)에서만 썼어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>셀 수 있는 것(여러 개) → <b>many</b>: There are many balloons. · Are there many cups?<br>셀 수 없는 것 → <b>much</b>: There isn't much juice. · Is there much milk?<br>much 는 부정문·질문에서만! (There is much juice ❌)</div>",
+   "qs": [
+    {
+     "s": "There are ____ kids at the party.",
+     "o": [
+      "many",
+      "much"
+     ],
+     "a": 0,
+     "w": "kids(여러 명, 셀 수 있음) → <b>many</b>."
+    },
+    {
+     "s": "There isn't ____ cake.",
+     "o": [
+      "many",
+      "much"
+     ],
+     "a": 1,
+     "w": "cake(케이크 양)는 셀 수 없고 부정문 → <b>much</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 시장 구경",
+   "title": "a lot of",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍅 곰 아저씨와 시장에 갔어요</div><div class=\"panel\"><div class=\"pic\">🍅🍅🍅🍅</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Wow! There are <b class=\"v\">a lot of</b> tomatoes!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Yes! And there's <b class=\"v\">a lot of</b> cheese, too.</span></div></div><div class=\"panel\"><div class=\"pic\">🥛</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Is there <b class=\"r\">a lot of</b> milk?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No, there isn't. Sorry!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! tomatoes(여러 개)에도, cheese(셀 수 없는 것)에도 a lot of. many·much 와 뭐가 다를까?</span></summary><div>a lot of 는 <b>둘 다</b> 쓸 수 있어요! \"있다\"(긍정문)에도, \"없다\"·\"있어?\"에도 다 써요. <b>lots of</b> 도 같은 뜻이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>a lot of</b> (= lots of) + 여러 개·셀 수 없는 것 모두 OK<br>There are a lot of tomatoes. · There's a lot of cheese. · Is there a lot of milk?<br>긍정문에서 셀 수 없는 것이 많으면 much 대신 <b>a lot of</b>: There's a lot of cheese. (There's much cheese ❌)</div>",
+   "qs": [
+    {
+     "s": "There's ____ milk in the fridge.",
+     "o": [
+      "much",
+      "a lot of"
+     ],
+     "a": 1,
+     "w": "긍정문 + 셀 수 없는 milk → <b>a lot of</b>."
+    },
+    {
+     "s": "There are ____ birds in the tree.",
+     "o": [
+      "a lot of",
+      "much"
+     ],
+     "a": 0,
+     "w": "birds(여러 마리) → much ❌, <b>a lot of</b> ⭕"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "There ____ a blue chair in the room.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "a blue chair(의자 하나) → There <b>is</b>.",
+   "id": "2-A1 is a chair",
+   "c": "thereis"
+  },
+  {
+   "s": "There aren't ____ trees on the street.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 1,
+   "w": "aren't(부정문) → <b>any</b>.",
+   "id": "2-A2 any trees",
+   "c": "any"
+  },
+  {
+   "s": "There are ____ fish in the tank.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 0,
+   "w": "\"있다\"(긍정문) → <b>some</b>. (fish 는 여러 마리여도 fish)",
+   "id": "2-A3 some fish",
+   "c": "some"
+  },
+  {
+   "s": "There ____ any plates on the shelves.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "plates(접시 여러 개) + 부정 → There <b>aren't</b>.",
+   "id": "2-A4 aren't plates",
+   "c": "thereis"
+  },
+  {
+   "s": "____ students are talking.",
+   "o": [
+    "Some",
+    "Any",
+    "A"
+   ],
+   "a": 0,
+   "w": "students(여러 명) + 긍정문 → <b>Some</b>. (A 는 하나일 때만)",
+   "id": "2-B1 some students",
+   "c": "some"
+  },
+  {
+   "s": "Please have ____ tea.",
+   "o": [
+    "some",
+    "any",
+    "a"
+   ],
+   "a": 0,
+   "w": "권할 때는 <b>some</b>. tea 는 셀 수 없어서 a 는 안 돼요.",
+   "id": "2-B2 some tea",
+   "c": "some"
+  },
+  {
+   "s": "There isn't ____ meat.",
+   "o": [
+    "some",
+    "any",
+    "a"
+   ],
+   "a": 1,
+   "w": "isn't(부정문) → <b>any</b>. meat 는 셀 수 없어서 a 는 안 돼요.",
+   "id": "2-B3 any meat",
+   "c": "any"
+  },
+  {
+   "s": "Are there ____ red crayons?",
+   "o": [
+    "some",
+    "any",
+    "a"
+   ],
+   "a": 1,
+   "w": "질문 → <b>any</b>. crayons 는 여러 개라 a 는 안 돼요.",
+   "id": "2-B4 any crayons",
+   "c": "any"
+  },
+  {
+   "s": "There are ____ girls in my class.",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "girls(여러 명, 셀 수 있음) → <b>many</b>.",
+   "id": "2-C1 many girls",
+   "c": "many"
+  },
+  {
+   "s": "There's ____ money in the bank.",
+   "o": [
+    "many",
+    "a lot of"
+   ],
+   "a": 1,
+   "w": "money 는 셀 수 없어요 → many ❌, <b>a lot of</b> ⭕",
+   "id": "2-C2 a lot of money",
+   "c": "alotof"
+  },
+  {
+   "s": "There isn't ____ time.",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "time 은 셀 수 없고 부정문 → <b>much</b>.",
+   "id": "2-C3 much time",
+   "c": "much"
+  },
+  {
+   "s": "There aren't ____ supermarkets here.",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "supermarkets(여러 개, 셀 수 있음) → <b>many</b>.",
+   "id": "2-C4 many supermarkets",
+   "c": "many"
+  },
+  {
+   "s": "Is there ____ water in the glass?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "water 는 셀 수 없고 질문 → <b>much</b>.",
+   "id": "2-C6 much water",
+   "c": "much"
+  },
+  {
+   "s": "Q: Is there much soup? A: Yes, there ____.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "Is there 로 물었으니 Yes, there <b>is</b>.",
+   "id": "2-C7 there is",
+   "c": "short"
+  },
+  {
+   "s": "Q: Are there a lot of mistakes? A: No, there ____.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "Are there 로 물었으니 No, there <b>aren't</b>.",
+   "id": "2-C8 there aren't",
+   "c": "short"
+  },
+  {
+   "s": "There's ____",
+   "o": [
+    "a woman at the door.",
+    "many people in our family.",
+    "tall buildings?"
+   ],
+   "a": 0,
+   "w": "There's(There is) + 하나 → <b>a woman at the door.</b>",
+   "id": "2-D1 a woman",
+   "c": "thereis"
+  },
+  {
+   "s": "There isn't ____",
+   "o": [
+    "many people in our family.",
+    "much bread. We need to buy some.",
+    "tall buildings?"
+   ],
+   "a": 1,
+   "w": "There isn't + 셀 수 없는 bread → <b>much bread.</b>",
+   "id": "2-D3 much bread",
+   "c": "much"
+  },
+  {
+   "s": "I have lots of ____",
+   "o": [
+    "a woman at the door.",
+    "homework tonight. I can't watch TV.",
+    "much bread. We need to buy some."
+   ],
+   "a": 1,
+   "w": "lots of 는 셀 수 없는 homework 에도 OK → <b>homework tonight.</b>",
+   "id": "2-D4 lots of homework",
+   "c": "alotof"
+  },
+  {
+   "s": "Is there a lot of ____",
+   "o": [
+    "tall buildings?",
+    "many people in our family.",
+    "oil?"
+   ],
+   "a": 2,
+   "w": "Is there + 셀 수 없는 것 → a lot of <b>oil?</b> (buildings 는 Are there)",
+   "id": "2-D5 a lot of oil",
+   "c": "alotof"
+  },
+  {
+   "s": "Are there many ____",
+   "o": [
+    "oil?",
+    "tall buildings?",
+    "a woman at the door."
+   ],
+   "a": 1,
+   "w": "Are there many + 여러 개 → <b>tall buildings?</b>",
+   "id": "2-D6 many buildings",
+   "c": "many"
+  }
+ ],
+ "bank": [
+  {
+   "s": "There are ____ cookies on the plate.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 0,
+   "w": "\"있다\"(긍정문) → <b>some</b>.",
+   "id": "2-r01",
+   "c": "some"
+  },
+  {
+   "s": "There is ____ juice in the cup.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 0,
+   "w": "\"있다\"(긍정문) → <b>some</b>.",
+   "id": "2-r02",
+   "c": "some"
+  },
+  {
+   "s": "We need ____ eggs.",
+   "o": [
+    "any",
+    "some"
+   ],
+   "a": 1,
+   "w": "긍정문 → <b>some</b> eggs.",
+   "id": "2-r03",
+   "c": "some"
+  },
+  {
+   "s": "Please have ____ cake.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 0,
+   "w": "권할 때는 <b>some</b>.",
+   "id": "2-r04",
+   "c": "some"
+  },
+  {
+   "s": "____ birds are singing.",
+   "o": [
+    "Some",
+    "Any"
+   ],
+   "a": 0,
+   "w": "birds(여러 마리) + 긍정문 → <b>Some</b>.",
+   "id": "2-r05",
+   "c": "some"
+  },
+  {
+   "s": "There is ____ bread on the table.",
+   "o": [
+    "a",
+    "some"
+   ],
+   "a": 1,
+   "w": "bread 는 셀 수 없어서 a ❌ → <b>some</b> bread.",
+   "id": "2-r06",
+   "c": "some"
+  },
+  {
+   "s": "I have ____ milk in my bag.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 0,
+   "w": "\"있다\"(긍정문) → <b>some</b>.",
+   "id": "2-r07",
+   "c": "some"
+  },
+  {
+   "s": "There aren't ____ apples in the box.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 1,
+   "w": "aren't(부정문) → <b>any</b>.",
+   "id": "2-r08",
+   "c": "any"
+  },
+  {
+   "s": "There isn't ____ water in the bottle.",
+   "o": [
+    "any",
+    "some"
+   ],
+   "a": 0,
+   "w": "isn't(부정문) → <b>any</b>.",
+   "id": "2-r09",
+   "c": "any"
+  },
+  {
+   "s": "Is there ____ milk?",
+   "o": [
+    "any",
+    "a"
+   ],
+   "a": 0,
+   "w": "질문 + 셀 수 없는 milk → <b>any</b>. (a milk ❌)",
+   "id": "2-r10",
+   "c": "any"
+  },
+  {
+   "s": "Are there ____ dogs in the park?",
+   "o": [
+    "a",
+    "any"
+   ],
+   "a": 1,
+   "w": "질문 + 여러 마리 dogs → <b>any</b>. (a dogs ❌)",
+   "id": "2-r11",
+   "c": "any"
+  },
+  {
+   "s": "I don't have ____ money.",
+   "o": [
+    "some",
+    "any"
+   ],
+   "a": 1,
+   "w": "don't(부정문) → <b>any</b>.",
+   "id": "2-r12",
+   "c": "any"
+  },
+  {
+   "s": "There aren't ____ chairs in the room.",
+   "o": [
+    "any",
+    "some"
+   ],
+   "a": 0,
+   "w": "aren't(부정문) → <b>any</b>.",
+   "id": "2-r13",
+   "c": "any"
+  },
+  {
+   "s": "Is there ____ rice?",
+   "o": [
+    "a",
+    "any"
+   ],
+   "a": 1,
+   "w": "질문 + 셀 수 없는 rice → <b>any</b>. (a rice ❌)",
+   "id": "2-r14",
+   "c": "any"
+  },
+  {
+   "s": "There ____ a cat on the sofa.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "a cat(한 마리) → There <b>is</b>.",
+   "id": "2-r15",
+   "c": "thereis"
+  },
+  {
+   "s": "There ____ three pencils in my bag.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "three pencils(여러 개) → There <b>are</b>.",
+   "id": "2-r16",
+   "c": "thereis"
+  },
+  {
+   "s": "There ____ some milk in the glass.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "milk 는 셀 수 없어요 → There <b>is</b>.",
+   "id": "2-r17",
+   "c": "thereis"
+  },
+  {
+   "s": "There ____ any cookies in the jar.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "cookies(여러 개) + 부정 → There <b>aren't</b>.",
+   "id": "2-r18",
+   "c": "thereis"
+  },
+  {
+   "s": "____ there any cheese?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 0,
+   "w": "cheese 는 셀 수 없어요 → <b>Is</b> there ~?",
+   "id": "2-r19",
+   "c": "thereis"
+  },
+  {
+   "s": "____ there any birds in the tree?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 1,
+   "w": "birds(여러 마리) → <b>Are</b> there ~?",
+   "id": "2-r20",
+   "c": "thereis"
+  },
+  {
+   "s": "There are ____ toys in my room.",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "toys(여러 개, 셀 수 있음) → <b>many</b>.",
+   "id": "2-r21",
+   "c": "many"
+  },
+  {
+   "s": "There aren't ____ cars on the street.",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 1,
+   "w": "cars(여러 대, 셀 수 있음) → <b>many</b>.",
+   "id": "2-r22",
+   "c": "many"
+  },
+  {
+   "s": "Are there ____ kids in the park?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "kids(여러 명, 셀 수 있음) → <b>many</b>.",
+   "id": "2-r23",
+   "c": "many"
+  },
+  {
+   "s": "We don't have ____ eggs.",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 1,
+   "w": "eggs(달걀들, 셀 수 있음) → <b>many</b>.",
+   "id": "2-r24",
+   "c": "many"
+  },
+  {
+   "s": "There are many ____ in the zoo.",
+   "o": [
+    "animal",
+    "animals"
+   ],
+   "a": 1,
+   "w": "many 뒤에는 여러 개 → <b>animals</b>.",
+   "id": "2-r25",
+   "c": "many"
+  },
+  {
+   "s": "There aren't ____ books on the shelf.",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 0,
+   "w": "books(여러 권, 셀 수 있음) → <b>many</b>.",
+   "id": "2-r26",
+   "c": "many"
+  },
+  {
+   "s": "There isn't ____ milk in the fridge.",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "milk 는 셀 수 없고 부정문 → <b>much</b>.",
+   "id": "2-r27",
+   "c": "much"
+  },
+  {
+   "s": "Is there ____ juice in the bottle?",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "juice 는 셀 수 없고 질문 → <b>much</b>.",
+   "id": "2-r28",
+   "c": "much"
+  },
+  {
+   "s": "I don't have ____ time.",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "time 은 셀 수 없고 부정문 → <b>much</b>.",
+   "id": "2-r29",
+   "c": "much"
+  },
+  {
+   "s": "There isn't ____ snow today.",
+   "o": [
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "w": "snow(눈)는 셀 수 없고 부정문 → <b>much</b>.",
+   "id": "2-r30",
+   "c": "much"
+  },
+  {
+   "s": "Is there ____ soup in the pot?",
+   "o": [
+    "many",
+    "much"
+   ],
+   "a": 1,
+   "w": "soup 는 셀 수 없고 질문 → <b>much</b>.",
+   "id": "2-r31",
+   "c": "much"
+  },
+  {
+   "s": "There isn't much ____ in the cup.",
+   "o": [
+    "water",
+    "waters"
+   ],
+   "a": 0,
+   "w": "water 는 셀 수 없어서 -s 를 붙이지 않아요 → much <b>water</b>.",
+   "id": "2-r32",
+   "c": "much"
+  },
+  {
+   "s": "There is ____ cheese on the pizza.",
+   "o": [
+    "much",
+    "a lot of"
+   ],
+   "a": 1,
+   "w": "긍정문에는 much 를 안 써요 → <b>a lot of</b> cheese.",
+   "id": "2-r33",
+   "c": "alotof"
+  },
+  {
+   "s": "There are ____ flowers in the garden.",
+   "o": [
+    "a lot of",
+    "much"
+   ],
+   "a": 0,
+   "w": "flowers(여러 송이) → much ❌, <b>a lot of</b> ⭕",
+   "id": "2-r34",
+   "c": "alotof"
+  },
+  {
+   "s": "I have ____ homework today.",
+   "o": [
+    "a lot of",
+    "many"
+   ],
+   "a": 0,
+   "w": "homework 는 셀 수 없어요 → many ❌, <b>a lot of</b> ⭕",
+   "id": "2-r35",
+   "c": "alotof"
+  },
+  {
+   "s": "There's ____ water in the pool.",
+   "o": [
+    "many",
+    "a lot of"
+   ],
+   "a": 1,
+   "w": "water 는 셀 수 없어요 → many ❌, <b>a lot of</b> ⭕",
+   "id": "2-r36",
+   "c": "alotof"
+  },
+  {
+   "s": "She has ____ books.",
+   "o": [
+    "lots of",
+    "much"
+   ],
+   "a": 0,
+   "w": "books(여러 권) → much ❌, <b>lots of</b> ⭕",
+   "id": "2-r37",
+   "c": "alotof"
+  },
+  {
+   "s": "We have ____ snow this winter.",
+   "o": [
+    "many",
+    "a lot of"
+   ],
+   "a": 1,
+   "w": "snow 는 셀 수 없어요 → many ❌, <b>a lot of</b> ⭕",
+   "id": "2-r38",
+   "c": "alotof"
+  },
+  {
+   "s": "Q: Is there any milk? A: Yes, there ____.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "Is there 로 물었으니 Yes, there <b>is</b>.",
+   "id": "2-r39",
+   "c": "short"
+  },
+  {
+   "s": "Q: Are there any apples? A: No, there ____.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 1,
+   "w": "Are there 로 물었으니 No, there <b>aren't</b>.",
+   "id": "2-r40",
+   "c": "short"
+  },
+  {
+   "s": "Q: Are there many kids? A: Yes, there ____.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "Are there 로 물었으니 Yes, there <b>are</b>.",
+   "id": "2-r41",
+   "c": "short"
+  },
+  {
+   "s": "Q: Is there much juice? A: No, there ____.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "Is there 로 물었으니 No, there <b>isn't</b>.",
+   "id": "2-r42",
+   "c": "short"
+  },
+  {
+   "s": "Q: Is there a dog in the house? A: Yes, there ____.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 0,
+   "w": "Is there 로 물었으니 Yes, there <b>is</b>.",
+   "id": "2-r43",
+   "c": "short"
+  },
+  {
+   "s": "Q: Are there any eggs? A: ____, there aren't.",
+   "o": [
+    "Yes",
+    "No"
+   ],
+   "a": 1,
+   "w": "there aren't(없어요) → <b>No</b>, there aren't.",
+   "id": "2-r44",
+   "c": "short"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 긍정문 some, 부정문·질문 any (권할 때 some) · 하나·셀 수 없는 것 There is, 여러 개 There are · 여러 개 many, 셀 수 없는 것 much(부정문·질문만) · a lot of 는 둘 다, 긍정문에도 OK · Is there ~? → there is/isn't, Are there ~? → there are/aren't"
+}

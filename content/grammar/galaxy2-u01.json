@@ -1,0 +1,835 @@
+{
+ "title": "Galaxy Grammar 2 · Unit 1",
+ "source": "grammer galaxy2.pdf (Google Drive) Unit 1: Nouns and Articles",
+ "concepts": {
+  "count": "셀 수 있는 명사 (a desk, a boy) → 하나면 a/an",
+  "noncount": "셀 수 없는 명사 (milk, money, homework) → a/an 안 붙임",
+  "a": "a + 자음 소리로 시작하는 말 (a doctor, a good idea)",
+  "an": "an + 모음 소리(a·e·i·o·u)로 시작하는 말 (an idea, an interesting story)",
+  "new": "처음 말하는 아무거나 하나 → a/an",
+  "the": "앞에서 말한 바로 그것 → the",
+  "only": "하나뿐인 것 → the (the sun, the sky, the Internet)",
+  "name": "사람·도시·나라 이름 → 관사 없음 (Dave, New York)",
+  "subjmeal": "과목·식사 → 관사 없음 (science, dinner)"
+ },
+ "finalIntro": "이제 책 문제를 섞어서 풀어요. 먼저 <b>\"셀 수 있나? 처음 말하나, 아까 말한 그것인가? 이름·과목·식사인가?\"</b>를 생각하세요. 보기의 <b>X</b> 는 아무것도 안 붙인다는 뜻이에요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 피자 만들기",
+   "title": "셀 수 있는 것 · 셀 수 없는 것",
+   "html": "<div class=\"comic\"><div class=\"scene\">🍕 핍과 모모가 피자를 만들어요</div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I have <b class=\"v\">an</b> idea. Let's make <b class=\"v\">a</b> pizza!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes! We need <b class=\"v\">a</b> tomato.</span></div></div><div class=\"panel\"><div class=\"pic\">🧀🥛</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Do we need <b class=\"r\">a</b> cheese?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">No! We need <b class=\"r\">cheese</b> and <b class=\"r\">milk</b>.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! tomato 앞에는 a 가 있는데, cheese 랑 milk 앞에는 왜 없을까?</span></summary><div>토마토는 <b>하나, 둘</b> 셀 수 있어요. 치즈·우유는 덩어리나 물이라 <b>세지 않아요</b>. 셀 수 없는 것에는 a/an 을 안 붙여요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>a/an</b> = 하나. 셀 수 있는 것 <b>하나</b> 앞에만: a pizza, a teacher, an egg<br>셀 수 없는 것 → a/an ❌: homework, rice, money, milk, cool music, blond hair</div>",
+   "qs": [
+    {
+     "s": "I want ____ cookie.",
+     "o": [
+      "a",
+      "X"
+     ],
+     "a": 0,
+     "w": "쿠키는 하나, 둘 셀 수 있어요 → <b>a</b> cookie."
+    },
+    {
+     "s": "Let's buy ____ milk.",
+     "o": [
+      "a",
+      "X"
+     ],
+     "a": 1,
+     "w": "milk(우유)는 셀 수 없어요 → 아무것도 안 붙여요(<b>X</b>)."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 곰 아저씨 가게",
+   "title": "a 일까? an 일까?",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏪 곰 아저씨 가게에서 물건을 사요</div><div class=\"panel\"><div class=\"pic\">🍌🍎</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">A</b> banana and <b class=\"r\">an</b> apple, please.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Here you are!</span></div></div><div class=\"panel\"><div class=\"pic\">👜</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I want <b class=\"r\">an</b> orange bag.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Here's <b class=\"v\">a</b> big orange bag!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! banana 는 a, apple 은 an. 그런데 orange bag 은 an, big orange bag 은 a. 왜 그럴까?</span></summary><div>바로 뒤 단어의 <b>첫소리</b>를 들어 봐요. apple, orange 는 <b>애·오</b> 같은 모음 소리 → an. banana, big 은 <b>ㅂ</b> 소리 → a. 명사가 아니라 <b>바로 뒤 단어</b>를 봐요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>an</b> + 모음 소리(a·e·i·o·u)로 시작: an idea, an egg, an airport, an interesting book<br><b>a</b> + 그 밖의 소리로 시작: a pizza, a teacher, a mountain, a funny movie, a good idea</div>",
+   "qs": [
+    {
+     "s": "I want ____ egg.",
+     "o": [
+      "a",
+      "an"
+     ],
+     "a": 1,
+     "w": "egg 는 모음 소리(e)로 시작 → <b>an</b> egg."
+    },
+    {
+     "s": "He is ____ teacher.",
+     "o": [
+      "a",
+      "an"
+     ],
+     "a": 0,
+     "w": "teacher 는 t 소리로 시작 → <b>a</b> teacher."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 소풍 가는 날",
+   "title": "the = 바로 그것",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧺 핍과 모모가 소풍을 가요</div><div class=\"panel\"><div class=\"pic\">🥪🍪</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I have <b class=\"v\">a</b> sandwich and <b class=\"v\">a</b> cookie.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Wow! Can I have <b class=\"r\">the</b> cookie?</span></div></div><div class=\"panel\"><div class=\"pic\">☀️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Look at <b class=\"r\">the</b> sky! <b class=\"r\">The</b> sun is bright.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">It's hot!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 모모는 a cookie 라고 했는데, 핍은 왜 the cookie 라고 했을까? sun 앞에는 왜 the 일까?</span></summary><div>모모가 <b>방금 말한 바로 그</b> 쿠키라서 the. 해는 하늘에 <b>하나뿐</b>이라서 the sun 이에요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>a/an</b> = 처음 말하는 아무거나 하나: I need a pen.<br><b>the</b> = 앞에서 말한 바로 그것: There are books in my bag. The books are heavy.<br><b>the</b> = 하나뿐인 것: the moon, the sun, the sky, the earth, the Internet</div>",
+   "qs": [
+    {
+     "s": "I have a pen and a book. ____ book is red.",
+     "o": [
+      "A",
+      "The"
+     ],
+     "a": 1,
+     "w": "앞에서 말한 <b>바로 그</b> 책 → <b>The</b> book."
+    },
+    {
+     "s": "Look at ____ moon!",
+     "o": [
+      "a",
+      "the"
+     ],
+     "a": 1,
+     "w": "달은 <b>하나뿐</b> → <b>the</b> moon."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 모모네 집",
+   "title": "아무것도 안 붙여요",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏠 모모네 집에 친구가 놀러 왔어요</div><div class=\"panel\"><div class=\"pic\">👋</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">This is <b class=\"v\">Melissa</b>. She's from <b class=\"v\">Japan</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Hi, Melissa!</span></div></div><div class=\"panel\"><div class=\"pic\">📚</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Do you like <b class=\"v\">English</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Yes! My mom teaches <b class=\"v\">English</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🍳</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Let's eat <b class=\"r\">breakfast</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Yummy!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Melissa, Japan, English, breakfast 앞에는 a 도 the 도 없어요. 공통점이 뭘까?</span></summary><div>사람·나라 <b>이름</b>, <b>과목</b>, <b>식사</b>예요. 이런 말 앞에는 <b>아무것도 안 붙여요</b>.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>관사 없음 (a/an/the ❌)<br>사람·도시·나라 이름: This is Melissa. Where is London? She's from Japan.<br>과목: He teaches English. · 식사: Let's eat breakfast.</div>",
+   "qs": [
+    {
+     "s": "Let's eat ____.",
+     "o": [
+      "a lunch",
+      "lunch"
+     ],
+     "a": 1,
+     "w": "식사 이름은 관사 없이 → <b>lunch</b>."
+    },
+    {
+     "s": "My friend is from ____.",
+     "o": [
+      "the Korea",
+      "Korea"
+     ],
+     "a": 1,
+     "w": "나라 이름은 관사 없이 → <b>Korea</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "a leaf → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 0,
+   "w": "나뭇잎은 한 장, 두 장 셀 수 있어요 → <b>Count Nouns</b>.",
+   "id": "1-A3 a leaf",
+   "c": "count"
+  },
+  {
+   "s": "hair → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 1,
+   "w": "머리카락 전체(hair)는 하나, 둘 세지 않아요. a 도 없죠 → <b>Noncount Nouns</b>.",
+   "id": "1-A5 hair",
+   "c": "noncount"
+  },
+  {
+   "s": "a potato → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 0,
+   "w": "감자는 한 개, 두 개 셀 수 있어요 → <b>Count Nouns</b>.",
+   "id": "1-A6 a potato",
+   "c": "count"
+  },
+  {
+   "s": "an airport → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 0,
+   "w": "공항은 하나, 둘 셀 수 있어요. 앞에 an 이 붙었죠 → <b>Count Nouns</b>.",
+   "id": "1-A7 an airport",
+   "c": "count"
+  },
+  {
+   "s": "money → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 1,
+   "w": "'돈' 자체는 하나, 둘 세지 않아요 → <b>Noncount Nouns</b>.",
+   "id": "1-A11 money",
+   "c": "noncount"
+  },
+  {
+   "s": "Karen's mom is ____ doctor.",
+   "o": [
+    "a",
+    "an",
+    "X"
+   ],
+   "a": 0,
+   "w": "doctor 는 d 소리로 시작 → <b>a</b> doctor.",
+   "id": "1-B1 a doctor",
+   "c": "a"
+  },
+  {
+   "s": "Let's find ____ interesting story to read.",
+   "o": [
+    "a",
+    "an",
+    "X"
+   ],
+   "a": 1,
+   "w": "바로 뒤 interesting 이 모음 소리(i)로 시작 → <b>an</b>.",
+   "id": "1-B2 an interesting",
+   "c": "an"
+  },
+  {
+   "s": "Do you live in a house or ____ apartment?",
+   "o": [
+    "a",
+    "an",
+    "X"
+   ],
+   "a": 1,
+   "w": "apartment 는 모음 소리(a)로 시작 → <b>an</b> apartment.",
+   "id": "1-B3 an apartment",
+   "c": "an"
+  },
+  {
+   "s": "Victoria is doing ____ homework in her room.",
+   "o": [
+    "a",
+    "an",
+    "X"
+   ],
+   "a": 2,
+   "w": "homework(숙제)는 셀 수 없어요 → 아무것도 안 붙여요(<b>X</b>).",
+   "id": "1-B4 homework",
+   "c": "noncount"
+  },
+  {
+   "s": "I don't listen to ____ rock music.",
+   "o": [
+    "a",
+    "an",
+    "X"
+   ],
+   "a": 2,
+   "w": "music(음악)은 셀 수 없어요 → <b>X</b>.",
+   "id": "1-B6 rock music",
+   "c": "noncount"
+  },
+  {
+   "s": "Samantha has ____ big brother. His name is André.",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 0,
+   "w": "오빠 이야기를 <b>처음</b> 꺼내요 → <b>a</b> big brother.",
+   "id": "1-C1 a big brother",
+   "c": "new"
+  },
+  {
+   "s": "You can take a bus or a train. ____ train is faster.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "앞에서 말한 <b>바로 그</b> 기차 → <b>The</b> train.",
+   "id": "1-C2 the train",
+   "c": "the"
+  },
+  {
+   "s": "We saw some kids today. ____ kids were playing a game.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "앞에서 말한 그 아이들. kids 는 여러 명이라 A 는 못 써요 → <b>The</b>.",
+   "id": "1-C3 the kids",
+   "c": "the"
+  },
+  {
+   "s": "I need ____ pen. Can I use yours?",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 0,
+   "w": "아무 펜이나 <b>하나</b> 필요해요 → <b>a</b> pen.",
+   "id": "1-C4 a pen",
+   "c": "new"
+  },
+  {
+   "s": "There are clouds in ____ sky.",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 1,
+   "w": "하늘은 <b>하나뿐</b> → <b>the</b> sky.",
+   "id": "1-C6 the sky",
+   "c": "only"
+  },
+  {
+   "s": "Can we have ____ now?",
+   "o": [
+    "a dinner",
+    "the dinner",
+    "dinner"
+   ],
+   "a": 2,
+   "w": "식사 이름은 관사 없이 → <b>dinner</b>.",
+   "id": "1-D2 dinner",
+   "c": "subjmeal"
+  },
+  {
+   "s": "Mr. Green teaches ____.",
+   "o": [
+    "a science",
+    "the science",
+    "science"
+   ],
+   "a": 2,
+   "w": "과목 이름은 관사 없이 → <b>science</b>.",
+   "id": "1-D3 science",
+   "c": "subjmeal"
+  },
+  {
+   "s": "I'm ____.",
+   "o": [
+    "a Dave",
+    "Dave"
+   ],
+   "a": 1,
+   "w": "사람 이름은 관사 없이 → <b>Dave</b>.",
+   "id": "1-D4 Dave",
+   "c": "name"
+  },
+  {
+   "s": "He buys his clothes on ____.",
+   "o": [
+    "an Internet",
+    "the Internet",
+    "Internet"
+   ],
+   "a": 1,
+   "w": "인터넷은 <b>하나뿐</b> → <b>the Internet</b>.",
+   "id": "1-D5 the Internet",
+   "c": "only"
+  },
+  {
+   "s": "My dad is in ____ now.",
+   "o": [
+    "the New York",
+    "New York"
+   ],
+   "a": 1,
+   "w": "도시 이름은 관사 없이 → <b>New York</b>.",
+   "id": "1-D6 New York",
+   "c": "name"
+  }
+ ],
+ "bank": [
+  {
+   "s": "a chair → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 0,
+   "w": "의자는 한 개, 두 개 셀 수 있어요 → <b>Count Nouns</b>.",
+   "id": "1-r01",
+   "c": "count"
+  },
+  {
+   "s": "an apple → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 0,
+   "w": "사과는 한 개, 두 개 셀 수 있어요 → <b>Count Nouns</b>.",
+   "id": "1-r02",
+   "c": "count"
+  },
+  {
+   "s": "There is ____ cat on the bed.",
+   "o": [
+    "a",
+    "X"
+   ],
+   "a": 0,
+   "w": "고양이는 한 마리, 두 마리 셀 수 있어요 → <b>a</b> cat.",
+   "id": "1-r03",
+   "c": "count"
+  },
+  {
+   "s": "I have ____ new bike.",
+   "o": [
+    "a",
+    "X"
+   ],
+   "a": 0,
+   "w": "자전거는 한 대, 두 대 셀 수 있어요 → <b>a</b> new bike.",
+   "id": "1-r04",
+   "c": "count"
+  },
+  {
+   "s": "Tom is eating ____ banana.",
+   "o": [
+    "a",
+    "X"
+   ],
+   "a": 0,
+   "w": "바나나는 하나, 둘 셀 수 있어요 → <b>a</b> banana.",
+   "id": "1-r05",
+   "c": "count"
+  },
+  {
+   "s": "bread → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 1,
+   "w": "빵(bread)은 하나, 둘 세지 않아요 → <b>Noncount Nouns</b>.",
+   "id": "1-r06",
+   "c": "noncount"
+  },
+  {
+   "s": "sugar → ____",
+   "o": [
+    "Count Nouns",
+    "Noncount Nouns"
+   ],
+   "a": 1,
+   "w": "설탕은 가루라 세지 않아요 → <b>Noncount Nouns</b>.",
+   "id": "1-r07",
+   "c": "noncount"
+  },
+  {
+   "s": "I drink ____ water every day.",
+   "o": [
+    "a",
+    "X"
+   ],
+   "a": 1,
+   "w": "water(물)는 셀 수 없어요 → <b>X</b>.",
+   "id": "1-r08",
+   "c": "noncount"
+  },
+  {
+   "s": "We need ____ rice for dinner.",
+   "o": [
+    "a",
+    "X"
+   ],
+   "a": 1,
+   "w": "rice(쌀·밥)는 셀 수 없어요 → <b>X</b>.",
+   "id": "1-r09",
+   "c": "noncount"
+  },
+  {
+   "s": "Dad doesn't have ____ money.",
+   "o": [
+    "a",
+    "X"
+   ],
+   "a": 1,
+   "w": "money(돈)는 셀 수 없어요 → <b>X</b>.",
+   "id": "1-r10",
+   "c": "noncount"
+  },
+  {
+   "s": "My dad is ____ cook.",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 0,
+   "w": "cook 은 k 소리로 시작 → <b>a</b> cook.",
+   "id": "1-r11",
+   "c": "a"
+  },
+  {
+   "s": "I read ____ good book.",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 0,
+   "w": "good 은 g 소리로 시작 → <b>a</b> good book.",
+   "id": "1-r12",
+   "c": "a"
+  },
+  {
+   "s": "There is ____ bird in the tree.",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 0,
+   "w": "bird 는 b 소리로 시작 → <b>a</b> bird.",
+   "id": "1-r13",
+   "c": "a"
+  },
+  {
+   "s": "She has ____ big umbrella.",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 0,
+   "w": "바로 뒤 big 이 b 소리로 시작 → <b>a</b> big umbrella.",
+   "id": "1-r14",
+   "c": "a"
+  },
+  {
+   "s": "Is that ____ lemon?",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 0,
+   "w": "lemon 은 l 소리로 시작 → <b>a</b> lemon.",
+   "id": "1-r15",
+   "c": "a"
+  },
+  {
+   "s": "I ate ____ apple.",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 1,
+   "w": "apple 은 모음 소리(a)로 시작 → <b>an</b> apple.",
+   "id": "1-r16",
+   "c": "an"
+  },
+  {
+   "s": "Look! ____ elephant!",
+   "o": [
+    "A",
+    "An"
+   ],
+   "a": 1,
+   "w": "elephant 는 모음 소리(e)로 시작 → <b>An</b> elephant.",
+   "id": "1-r17",
+   "c": "an"
+  },
+  {
+   "s": "Can I have ____ orange?",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 1,
+   "w": "orange 는 모음 소리(o)로 시작 → <b>an</b> orange.",
+   "id": "1-r18",
+   "c": "an"
+  },
+  {
+   "s": "It's ____ old house.",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 1,
+   "w": "바로 뒤 old 가 모음 소리(o)로 시작 → <b>an</b> old house.",
+   "id": "1-r19",
+   "c": "an"
+  },
+  {
+   "s": "I need ____ umbrella.",
+   "o": [
+    "a",
+    "an"
+   ],
+   "a": 1,
+   "w": "umbrella 는 모음 소리(u)로 시작 → <b>an</b> umbrella.",
+   "id": "1-r20",
+   "c": "an"
+  },
+  {
+   "s": "Can I borrow ____ pencil? I don't have one.",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 0,
+   "w": "아무 연필이나 <b>하나</b> → <b>a</b> pencil.",
+   "id": "1-r21",
+   "c": "new"
+  },
+  {
+   "s": "There is ____ bird on the roof.",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 0,
+   "w": "새 이야기를 <b>처음</b> 꺼내요 → <b>a</b> bird.",
+   "id": "1-r22",
+   "c": "new"
+  },
+  {
+   "s": "Jenny has ____ little sister. Her name is Amy.",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 0,
+   "w": "여동생 이야기를 <b>처음</b> 꺼내요 → <b>a</b> little sister.",
+   "id": "1-r23",
+   "c": "new"
+  },
+  {
+   "s": "I have ____ idea! Let's play tag.",
+   "o": [
+    "an",
+    "the"
+   ],
+   "a": 0,
+   "w": "<b>처음</b> 떠오른 생각 하나 → <b>an</b> idea.",
+   "id": "1-r24",
+   "c": "new"
+  },
+  {
+   "s": "We have ____ new student. His name is Ben.",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 0,
+   "w": "새 친구 이야기를 <b>처음</b> 꺼내요 → <b>a</b> new student.",
+   "id": "1-r25",
+   "c": "new"
+  },
+  {
+   "s": "I have a dog and a cat. ____ cat is black.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "앞에서 말한 <b>바로 그</b> 고양이 → <b>The</b> cat.",
+   "id": "1-r26",
+   "c": "the"
+  },
+  {
+   "s": "Mom bought a cake. ____ cake was sweet.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "앞에서 말한 <b>바로 그</b> 케이크 → <b>The</b> cake.",
+   "id": "1-r27",
+   "c": "the"
+  },
+  {
+   "s": "There is a box on the desk. What's in ____ box?",
+   "o": [
+    "a",
+    "the"
+   ],
+   "a": 1,
+   "w": "앞에서 말한 <b>바로 그</b> 상자 → <b>the</b> box.",
+   "id": "1-r28",
+   "c": "the"
+  },
+  {
+   "s": "I saw a movie yesterday. ____ movie was funny.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "앞에서 말한 <b>바로 그</b> 영화 → <b>The</b> movie.",
+   "id": "1-r29",
+   "c": "the"
+  },
+  {
+   "s": "We have a red ball and a blue ball. ____ blue ball is mine.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "앞에서 말한 두 공 중 <b>바로 그</b> 파란 공 → <b>The</b>.",
+   "id": "1-r30",
+   "c": "the"
+  },
+  {
+   "s": "____ moon is round tonight.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "달은 <b>하나뿐</b> → <b>The</b> moon.",
+   "id": "1-r31",
+   "c": "only"
+  },
+  {
+   "s": "____ sky is blue today.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "하늘은 <b>하나뿐</b> → <b>The</b> sky.",
+   "id": "1-r32",
+   "c": "only"
+  },
+  {
+   "s": "____ earth is round.",
+   "o": [
+    "An",
+    "The"
+   ],
+   "a": 1,
+   "w": "지구는 <b>하나뿐</b> → <b>The</b> earth.",
+   "id": "1-r33",
+   "c": "only"
+  },
+  {
+   "s": "I found a game on ____ Internet.",
+   "o": [
+    "an",
+    "the"
+   ],
+   "a": 1,
+   "w": "인터넷은 <b>하나뿐</b> → <b>the</b> Internet.",
+   "id": "1-r34",
+   "c": "only"
+  },
+  {
+   "s": "____ sun is very hot.",
+   "o": [
+    "A",
+    "The"
+   ],
+   "a": 1,
+   "w": "해는 <b>하나뿐</b> → <b>The</b> sun.",
+   "id": "1-r35",
+   "c": "only"
+  },
+  {
+   "s": "Hi! I'm ____.",
+   "o": [
+    "a Mina",
+    "Mina"
+   ],
+   "a": 1,
+   "w": "사람 이름은 관사 없이 → <b>Mina</b>.",
+   "id": "1-r36",
+   "c": "name"
+  },
+  {
+   "s": "My uncle lives in ____.",
+   "o": [
+    "the Seoul",
+    "Seoul"
+   ],
+   "a": 1,
+   "w": "도시 이름은 관사 없이 → <b>Seoul</b>.",
+   "id": "1-r37",
+   "c": "name"
+  },
+  {
+   "s": "Tom is from ____.",
+   "o": [
+    "the Canada",
+    "Canada"
+   ],
+   "a": 1,
+   "w": "나라 이름은 관사 없이 → <b>Canada</b>.",
+   "id": "1-r38",
+   "c": "name"
+  },
+  {
+   "s": "This is ____. She is my friend.",
+   "o": [
+    "Jenny",
+    "the Jenny"
+   ],
+   "a": 0,
+   "w": "사람 이름은 관사 없이 → <b>Jenny</b>.",
+   "id": "1-r39",
+   "c": "name"
+  },
+  {
+   "s": "Where is ____?",
+   "o": [
+    "the Paris",
+    "Paris"
+   ],
+   "a": 1,
+   "w": "도시 이름은 관사 없이 → <b>Paris</b>.",
+   "id": "1-r40",
+   "c": "name"
+  },
+  {
+   "s": "I like ____.",
+   "o": [
+    "the math",
+    "math"
+   ],
+   "a": 1,
+   "w": "과목 이름은 관사 없이 → <b>math</b>.",
+   "id": "1-r41",
+   "c": "subjmeal"
+  },
+  {
+   "s": "Let's eat ____ now.",
+   "o": [
+    "lunch",
+    "a lunch"
+   ],
+   "a": 0,
+   "w": "식사 이름은 관사 없이 → <b>lunch</b>.",
+   "id": "1-r42",
+   "c": "subjmeal"
+  },
+  {
+   "s": "Ms. Kim teaches ____.",
+   "o": [
+    "English",
+    "an English"
+   ],
+   "a": 0,
+   "w": "과목 이름은 관사 없이 → <b>English</b>.",
+   "id": "1-r43",
+   "c": "subjmeal"
+  },
+  {
+   "s": "What did you have for ____?",
+   "o": [
+    "breakfast",
+    "the breakfast"
+   ],
+   "a": 0,
+   "w": "식사 이름은 관사 없이 → <b>breakfast</b>.",
+   "id": "1-r44",
+   "c": "subjmeal"
+  }
+ ],
+ "summary": "⭐ <b>정리</b> · 셀 수 있는 것 하나 → a/an · 셀 수 없는 것(milk, money, homework) → a/an ❌ · 모음 소리 앞 an (an idea), 나머지 a (a good idea) · 처음 말할 땐 a, 다시 말할 땐 the · 하나뿐인 것 the sun, the sky, the Internet · 이름·도시·나라·과목·식사엔 관사 없음"
+}
