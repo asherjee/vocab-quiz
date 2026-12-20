@@ -26,6 +26,7 @@ export const RULES = Object.freeze({
   // 문법 구역 (2026-12-20): 단어와 따로 하루 2번(새 문법 + 오늘의 문법 복습) 크레딧
   grammarCap: 2,
   grammarReviewSize: 15,
+  grammarReviewSizeBig: 20, grammarReviewBigUnits: 3, // 복습 단원이 3개(16·15·14) 이상이면 20문제. 사용자 결정 2026-12-20
   grammarBookShare: 0.3, // 오늘의 문법 복습 중 책 문제 비율 (나머지는 새 예문). 사용자 결정 2026-12-20   // 오늘의 문법 복습 문제 수
   grammarWrongDays: 14,    // 최근 며칠 동안 틀린 개념을 먼저
 });
@@ -36,7 +37,7 @@ export const REWARDS = Object.freeze({
   new: { base: 5, near: 2, perfect: 3, pct: 80 },
   review: { base: 4, near: 1, perfect: 2, pct: 90 },
   challenge: { base: 4, near: 1, perfect: 2, pct: 80 },
-  grammar_review: { base: 4, near: 1, perfect: 2, pct: 90 }, // 오늘의 문법 복습 = 단어 오늘의 복습과 같은 점수
+  grammar_review: { base: 4, near: 1, perfect: 2, pct: 80 }, // 오늘의 문법 복습: 점수는 단어 오늘의 복습과 같고 통과는 80% (2026-12-20)
 });
 // 오늘의 문법 복습: 단어의 오늘의 복습 + 도전 복습을 하나로 합친 문법 복습 (틀린 개념 먼저 + 최근 단원 + 예전 단원)
 export const GRAMMAR_REVIEW_LABEL = "오늘의 문법 복습";
@@ -436,7 +437,7 @@ export function grammarReviewPart(config, entries, name, day, bank) {
   const units = kidRounds(config, name).filter((r) => isGrammar(r) && (r.released == null || r.released < day) &&
     reviewable(config, entries, name, r, day) && (bank[r.slug] || []).some((q) => q.b));
   if (!units.length) return null;
-  const size = RULES.grammarReviewSize;
+  const size = units.length >= RULES.grammarReviewBigUnits ? RULES.grammarReviewSizeBig : RULES.grammarReviewSize;
   const owner = new Map(); // id → {slug, c}
   for (const r of kidRounds(config, name).filter(isGrammar)) for (const q of bank[r.slug] || []) owner.set(q.id, { slug: r.slug, c: q.c });
   const useSlugs = new Set(units.map((r) => r.slug));

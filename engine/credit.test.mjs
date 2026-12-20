@@ -625,9 +625,10 @@ test("문법 구역: 새 문법·문법 복습은 단어 하루 2개와 따로 2
   assert.equal(r.result.kind, "grammar_review");
   assert.equal(r.result.totalAwarded, 5); // 4 + 하나 틀림 1
   assert.deepEqual(C.reviewDays(r.entries, "Ian", "2026-12-21"), []);
-  // 90% 기준: 15문제면 13개
-  const low = grec([], { round: "오늘의 문법 복습", firstScore: 12, total: 15, day: "2026-12-21" });
-  assert.equal(low.result.totalAwarded, 0);
+  // 80% 기준: 15문제면 12개 통과, 11개는 0
+  assert.equal(grec([], { round: "오늘의 문법 복습", firstScore: 12, total: 15, day: "2026-12-21" }).result.totalAwarded, 4);
+  assert.equal(grec([], { round: "오늘의 문법 복습", firstScore: 11, total: 15, day: "2026-12-21" }).result.totalAwarded, 0);
+  assert.equal(grec([], { round: "오늘의 문법 복습", firstScore: 16, total: 20, day: "2026-12-21" }).result.totalAwarded, 4);
 });
 
 test("오늘의 문법 복습: 어제까지 본 단원, 틀린 개념 먼저, 하루 동안 같은 문제", () => {
