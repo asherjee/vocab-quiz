@@ -65,7 +65,7 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
 - 순서: Galaxy Grammar 2 Unit 16 → 15 → 14 … (학원에서 최근 배운 것부터). 목·일요일에 한 단원씩.
 - 단원 JSON: `steps`(만화 장면 → 🔍 찾아봐 → 🔑 비밀 규칙 → 확인 문제), `final`(**책 연습문제**, 각 `id`·개념 `c`), `bank`(**복습용 새 예문**, 책 예문 수준, `id`·`c`), `concepts`, `finalIntro`. 생성 스크립트 예: `tools/grammar_galaxy2_u16.py`.
 - 만화 캐릭터: 핍(여우)·모모(판다)·곰 아저씨, 표정 happy/surprised/thinking → `content/grammar/chars/<이름>-<표정>.webp` (Codex CLI 이미지 생성, 3칸 그림을 잘라 256px).
-- 오늘의 문법 복습(`grammarReviewPart`, 라벨 "오늘의 문법 복습", kind `grammar_review`, 90% 4/5/6): 어제까지 본 단원의 bank 에서 하루 15문제. 최근 14일 틀린 개념 먼저(개념당 2, 절반까지) → 최근 단원 → 예전 단원 5문제. 페이지 `<kid>/grammar-review.html`(같은 `web/grammar.html` 템플릿, `review: true`). 서버가 그날 문제 id·수를 검증(`GBANK`).
+- 오늘의 문법 복습(`grammarReviewPart`, 라벨 "오늘의 문법 복습", kind `grammar_review`, 90% 4/5/6): 어제까지 본 단원에서 하루 15문제 = 책 문제(final) 30%(5) + 새 예문(bank) 70%(10) (`RULES.grammarBookShare`, 2026-12-20). 최근 14일 틀린 개념 먼저(개념당 2, 절반까지) → 최근 단원 → 예전 단원 5문제. 페이지 `<kid>/grammar-review.html`(같은 `web/grammar.html` 템플릿, `review: true`). 서버가 그날 문제 id·수를 검증(`GBANK`).
 - PDF 에서 단원 내용 뽑기는 Codex CLI 에 맡기고(`codex_slot` 락) 결과를 확인해서 쓴다.
 
 ## 크레딧 규칙

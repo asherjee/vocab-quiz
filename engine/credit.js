@@ -25,7 +25,8 @@ export const RULES = Object.freeze({
   retakeFrom: "2026-12-10", // 이 날부터 처음 본 새 시험은 다음 날 한 번 더 볼 수 있다 (둘 중 높은 점수로)
   // 문법 구역 (2026-12-20): 단어와 따로 하루 2번(새 문법 + 오늘의 문법 복습) 크레딧
   grammarCap: 2,
-  grammarReviewSize: 15,   // 오늘의 문법 복습 문제 수
+  grammarReviewSize: 15,
+  grammarBookShare: 0.3, // 오늘의 문법 복습 중 책 문제 비율 (나머지는 새 예문). 사용자 결정 2026-12-20   // 오늘의 문법 복습 문제 수
   grammarWrongDays: 14,    // 최근 며칠 동안 틀린 개념을 먼저
 });
 
@@ -453,14 +454,21 @@ export function grammarReviewPart(config, entries, name, day, bank) {
   }
   const weak = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || (last.get(b) < last.get(a) ? -1 : last.get(b) > last.get(a) ? 1 : 0) || (a < b ? -1 : 1));
   const out = [], have = new Set();
+  // 책 문제(b 없음) 30%, 새 예문(b:1) 70%. 한쪽이 모자라면 마지막에 다른 쪽으로 채운다.
+  const bookMax = Math.round(size * RULES.grammarBookShare);
+  const quota = { book: bookMax, fresh: size - bookMax };
+  let strict = true;
   const take = (slug, qs, n) => {
     for (const q of qs) {
       if (n <= 0 || out.length >= size) break;
       if (have.has(q.id)) continue;
+      const kind = q.b ? "fresh" : "book";
+      if (strict && quota[kind] <= 0) continue;
+      quota[kind]--;
       have.add(q.id); out.push({ slug, id: q.id }); n--;
     }
   };
-  const pool = (slug) => seededShuffle((bank[slug] || []).filter((q) => q.b), `${name}|${day}|${slug}`);
+  const pool = (slug) => seededShuffle((bank[slug] || []).filter((q) => q.c || q.b), `${name}|${day}|${slug}`);
   for (const key of weak) {
     if (out.length >= Math.ceil(size / 2)) break;
     const [slug, c] = key.split("|");
@@ -483,6 +491,8 @@ export function grammarReviewPart(config, entries, name, day, bank) {
     }
   }
   for (const r of [...units].reverse()) take(r.slug, pool(r.slug), size - out.length); // 그래도 모자라면
+  strict = false;
+  for (const r of [...units].reverse()) take(r.slug, pool(r.slug), size - out.length); // 비율을 못 맞추면
   if (!out.length) return null;
   const order = units.map((r) => r.slug).filter((s) => used.has(s)).reverse();
   return { label: GRAMMAR_REVIEW_LABEL, items: seededShuffle(out, `${name}|${day}|grammar-order`), fromWrong, rounds: order };

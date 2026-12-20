@@ -285,7 +285,8 @@ async function reviewItems(part, day) {
     units[slug] = await res.json();
   }));
   return part.items.map((x) => {
-    const q = ((units[x.slug] || {}).bank || []).find((b) => b.id === x.id);
+    const u = units[x.slug] || {};
+    const q = [...(u.bank || []), ...(u.final || [])].find((b) => b.id === x.id); // 새 예문 + 책 문제
     return q ? shuffleOpts(q, `${DATA.kid}|${day}|${q.id}`) : null;
   }).filter(Boolean);
 }

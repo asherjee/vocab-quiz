@@ -602,8 +602,8 @@ const gcfg = {
   ],
 };
 const gbank = {
-  g16: [{ id: "16-Q1", c: "many" }, ...Array.from({ length: 20 }, (_, i) => ({ id: `16-b${i}`, c: i < 5 ? "many" : i < 10 ? "much" : "whose", b: 1 }))],
-  g15: [{ id: "15-Q1", c: "on" }, ...Array.from({ length: 20 }, (_, i) => ({ id: `15-b${i}`, c: i < 10 ? "on" : "at", b: 1 }))],
+  g16: [{ id: "16-Q1", c: "many" }, ...Array.from({ length: 9 }, (_, i) => ({ id: `16-Q${i + 2}`, c: i < 3 ? "many" : i < 6 ? "much" : "whose" })), ...Array.from({ length: 20 }, (_, i) => ({ id: `16-b${i}`, c: i < 5 ? "many" : i < 10 ? "much" : "whose", b: 1 }))],
+  g15: [{ id: "15-Q1", c: "on" }, ...Array.from({ length: 9 }, (_, i) => ({ id: `15-Q${i + 2}`, c: i < 5 ? "on" : "at" })), ...Array.from({ length: 20 }, (_, i) => ({ id: `15-b${i}`, c: i < 10 ? "on" : "at", b: 1 }))],
 };
 const grec = (entries, o) => {
   const { result, add } = C.recordResult(entries, gcfg, { name: "Ian", attempts: 1, sessionId: "s" + Math.random(), time: "18:00", ...o });
@@ -643,10 +643,13 @@ test("오늘의 문법 복습: 어제까지 본 단원, 틀린 개념 먼저, �
   const p = C.grammarReviewPart(gcfg, r.entries, "Ian", "2026-12-22", gbank);
   assert.equal(p.items.length, 15);
   assert.equal(p.fromWrong, 2);
-  assert.ok(p.items.every((x) => x.slug === "g16" && x.id.startsWith("16-b")));
+  assert.ok(p.items.every((x) => x.slug === "g16"));
   assert.equal(new Set(p.items.map((x) => x.id)).size, 15);
-  const whose = p.items.filter((x) => Number(x.id.slice(4)) >= 10).length;
-  assert.ok(whose >= 2);
+  // 책 문제 30%(15문제 중 5) + 새 예문 10
+  assert.equal(p.items.filter((x) => x.id.startsWith("16-Q")).length, 5);
+  assert.equal(p.items.filter((x) => x.id.startsWith("16-b")).length, 10);
+  const whose = p.items.filter((x) => x.id.startsWith("16-b") && Number(x.id.slice(4)) >= 10).length;
+  assert.ok(whose >= 1);
   assert.deepEqual(C.grammarReviewPart(gcfg, r.entries, "Ian", "2026-12-22", gbank), p);
   // 단원이 둘이 되면 최근 단원 + 예전 단원 5문제
   r = grec(r.entries, { round: "문법 15", firstScore: 23, total: 23, day: "2026-12-24" });
