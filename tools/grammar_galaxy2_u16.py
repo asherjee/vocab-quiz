@@ -93,7 +93,6 @@ final = [
  # D 고르기
  q("How many ____ did they catch?", ["fish", "fishes"], 0, "fish는 여러 마리여도 <b>fish</b> 그대로예요.", "16-D1 fish", "howmany"),
  q("How much ____ a box of pencils?", ["does", "is"], 1, "값을 물을 때: How much <b>is</b> + 물건 하나?", "16-D2 is", "price"),
- q("How ____ legs does a spider have?", ["much", "many"], 1, "legs(다리들)는 셀 수 있어요 → How <b>many</b>.", "16-D3 legs", "howmany"),
  q("How ____ are these bags?", ["much", "many"], 0, "가방 <b>값</b>을 묻는 말 → How <b>much</b> are these bags?", "16-D4 bags", "price"),
  q("How ____ is a candy bar?", ["much", "many"], 0, "사탕 <b>값</b>을 묻는 말 → How <b>much</b> is a candy bar?", "16-D5 candy", "price"),
  q("How many chairs ____ there?", ["do", "are"], 1, "There are chairs → How many chairs <b>are</b> there?", "16-D6 are", "verb"),
@@ -101,11 +100,9 @@ final = [
  q("What color is their car? → ____", ["It's gray.", "They're Angela's.", "At 7:15."], 0, "무슨 <b>색</b>이냐고 물었어요 → It's gray.", "16-A1 color", "what"),
  q("Whose are these? → ____", ["Strawberry.", "They're Angela's.", "The right one."], 1, "누구 <b>거</b>냐고 물었어요 → They're Angela's.", "16-A2 whose", "whose"),
  q("What time will she get home? → ____", ["At 7:15.", "It's yours.", "It's gray."], 0, "<b>몇 시</b>냐고 물었어요 → At 7:15.", "16-A3 time", "what"),
- q("What kind of ice cream do you want? → ____", ["The right one.", "Strawberry.", "They're Angela's."], 1, "무슨 <b>종류</b>냐고 물었어요 → Strawberry.", "16-A4 kind", "what"),
  q("Whose lunch is this? → ____", ["It's yours.", "At 7:15.", "Strawberry."], 0, "누구 <b>거</b>냐고 물었어요 → It's yours.", "16-A5 lunch", "whose"),
  q("Which hand did you hurt? → ____", ["It's gray.", "It's yours.", "The right one."], 2, "두 손 중 <b>어느 쪽</b>? → The right one.", "16-A6 hand", "which"),
  # B 고르기
- q("____ computer is this?", ["Who's", "Whose"], 1, "컴퓨터의 <b>주인</b>을 묻는 말 → <b>Whose</b>.", "16-B1 whose", "whose"),
  q("____ time do you get up?", ["What", "Which"], 0, "몇 시인지 그냥 묻는 말 → <b>What</b> time.", "16-B2 what time", "what"),
  q("____ kinds of movies do you like?", ["Whose", "What"], 1, "무슨 <b>종류</b>의 영화? → <b>What</b> kinds.", "16-B3 what kinds", "what"),
  q("____ parents are the oldest?", ["Whose", "What"], 0, "<b>누구의</b> 부모님이 가장 나이가 많아? → <b>Whose</b>.", "16-B4 whose parents", "whose"),

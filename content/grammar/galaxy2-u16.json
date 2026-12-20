@@ -196,17 +196,6 @@
    "c": "price"
   },
   {
-   "s": "How ____ legs does a spider have?",
-   "o": [
-    "much",
-    "many"
-   ],
-   "a": 1,
-   "w": "legs(다리들)는 셀 수 있어요 → How <b>many</b>.",
-   "id": "16-D3 legs",
-   "c": "howmany"
-  },
-  {
    "s": "How ____ are these bags?",
    "o": [
     "much",
@@ -276,18 +265,6 @@
    "c": "what"
   },
   {
-   "s": "What kind of ice cream do you want? → ____",
-   "o": [
-    "The right one.",
-    "Strawberry.",
-    "They're Angela's."
-   ],
-   "a": 1,
-   "w": "무슨 <b>종류</b>냐고 물었어요 → Strawberry.",
-   "id": "16-A4 kind",
-   "c": "what"
-  },
-  {
    "s": "Whose lunch is this? → ____",
    "o": [
     "It's yours.",
@@ -310,17 +287,6 @@
    "w": "두 손 중 <b>어느 쪽</b>? → The right one.",
    "id": "16-A6 hand",
    "c": "which"
-  },
-  {
-   "s": "____ computer is this?",
-   "o": [
-    "Who's",
-    "Whose"
-   ],
-   "a": 1,
-   "w": "컴퓨터의 <b>주인</b>을 묻는 말 → <b>Whose</b>.",
-   "id": "16-B1 whose",
-   "c": "whose"
   },
   {
    "s": "____ time do you get up?",
