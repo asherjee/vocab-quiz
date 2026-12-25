@@ -239,13 +239,13 @@ function applyLife(entries, r) {
 const DAY = "2026-12-10";
 const rich = (n) => Array.from({ length: n }, (_, i) => ({ id: 1000 + i, name: "Joy", type: "earn", credits: 5, date: "2026-12-01", round: "R" + i }));
 
-test("생활 크레딧: 항목별 계산과 수학 쪽당 2, 하루 최대 12", () => {
+test("생활 크레딧: 항목별 계산과 수학 쪽당 2, 하루 최대 20(10쪽)", () => {
   const r = C.setLife(rich(4), config, { name: "Ian", day: DAY, today: DAY, values: {
-    christina: "done", homework: "done", math: 9, water: true, water_parents: true, laundry: "done", lens: true, brace_good: true } });
+    christina: "done", homework: "done", math: 11, water: true, water_parents: true, laundry: "done", lens: true, brace_good: true } });
   assert.equal(r.ok, true);
-  // 3 + 3 + 12(9쪽×2=18이지만 최대 12) + 1 + 1 + 1 + 1 + 1
-  assert.equal(r.total, 23);
-  assert.equal(r.add.filter((e) => e.type === "life").find((e) => e.item === "math").credits, 12);
+  // 3 + 3 + 20(11쪽×2=22지만 최대 20) + 1 + 1 + 1 + 1 + 1
+  assert.equal(r.total, 31);
+  assert.equal(r.add.filter((e) => e.type === "life").find((e) => e.item === "math").credits, 20);
 });
 
 test("생활 크레딧: 하루 차감 한도 8, 잔액 0 바닥", () => {
