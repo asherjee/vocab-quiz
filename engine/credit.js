@@ -22,7 +22,7 @@ export const RULES = Object.freeze({
   saveGoal: 30000,         // 저금통 목표 (채우면 실제 통장으로)
   challengeSize: 20,       // 도전 복습 문제 수
   challengeWrongDays: 14,  // 최근 며칠 동안 틀린 단어를 먼저
-  retakeFrom: "2026-12-10", // 이 날부터 처음 본 새 시험은 다음 날 한 번 더 볼 수 있다 (둘 중 높은 점수로)
+  retakeFrom: "2026-12-10", // 이 날부터 처음 본 새 시험은 다음 날 한 번 더 볼 수 있다
   // 문법 구역 (2026-12-20): 단어와 따로 하루 2번(새 문법 + 오늘의 문법 복습) 크레딧
   grammarCap: 2,
   grammarReviewSize: 15,
@@ -222,15 +222,12 @@ export function rewardedRoundsToday(entries, name, day, track = "vocab") {
 }
 
 // ---------- 새 시험 두 번째 기회 ----------
-// 새 시험은 처음 본 다음 날 한 번 더 볼 수 있고, 두 번 중 높은 점수로 크레딧을 준다.
-// 두 번째에 점수가 오르면 (높은 점수의 보상 - 1차에 받은 보상) 만큼 더 준다. 만점이면 두 번째 기회 없음.
+// 새 시험은 처음 본 다음 날 한 번 더 볼 수 있다. 1차 점수와 상관없이 그 구역의 복습과 똑같이 4/5/6 을 준다
+// (단어는 90%, 문법은 80% 기준. 하루 한도 1칸을 쓴다. 사용자 결정 2026-12-25, 그 전에는 1차와의 차액만 줬다).
+// 1차가 만점이면 두 번째 기회 없음.
 // 다음 날에 새 회차가 나와 있으면(공개일 <= 그날) 두 번째 기회 없이 바로 복습으로 간다.
 // 두 번째 기회 날에는 그 회차를 오늘의 복습·도전 복습에 넣지 않는다(그날은 하루 종일 같은 화면).
-function scoreReward(kind, score, total) {
-  const R = REWARDS[kind];
-  if (!(total > 0 && score >= Math.floor((total * R.pct) / 100))) return 0;
-  return R.base + (score === total ? R.perfect : score === total - 1 ? R.near : 0);
-}
+const retakeRewardKind = (track) => (track === "grammar" ? "grammar_review" : "review");
 
 function addDays(day, n) {
   return new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -254,16 +251,14 @@ function retakeFirst(config, entries, name, label, day) {
   return first;
 }
 
-// 두 번째 기회가 남았으면 {firstScore, total, got(1차에 받은 크레딧)}, 아니면 null
+// 두 번째 기회가 남았으면 {firstScore, total}, 아니면 null
 export function retakeInfo(entries, name, label, day, config) {
   const first = retakeFirst(config, entries, name, label, day);
   if (!first) return null;
   const mine = live(entries).filter((e) => e.name === name && e.round === label);
   if (mine.some((e) => e.kind === "retake")) return null;
   const [s, t] = String(first.first_score).split("/").map(Number);
-  const got = mine.filter((e) => (e.type === "earn" || e.type === "bonus") && e.kind === "new")
-    .reduce((a, e) => a + Math.max(0, Number(e.credits) || 0), 0);
-  return { firstScore: s, total: t, got };
+  return { firstScore: s, total: t };
 }
 
 // ---------- 오늘의 복습 ----------
@@ -611,30 +606,38 @@ export function recordResult(entries, config, input) {
   const wrongs = parseWrongWords(input.wrongWords);
   const earn = (credits, kind, note) => ({ ...base, type: "earn", kind, credits, wrong_words: wrongs, note });
 
-  // 새 시험 두 번째 기회: 둘 중 높은 점수로
+  // 새 시험 두 번째 기회: 복습과 같은 보상
   if (!isChallengeLabel(round) && !isReviewLabel(round) && !isGrammarReviewLabel(round)) {
     const rt = retakeInfo(entries, name, round, day, config);
     if (rt) {
-      const best = Math.max(score, rt.firstScore);
-      const delta = Math.max(0, scoreReward("new", best, rt.total) - rt.got);
+      const R = REWARDS[retakeRewardKind(track)];
+      const need = Math.floor((total * R.pct) / 100);
       const firstLabel = `${rt.firstScore}/${rt.total}`;
-      // 1차에 크레딧을 못 받았으면 이번이 그 회차의 첫 보상이라 하루 한도를 센다
-      if (delta > 0 && rt.got === 0 && rewardedRoundsToday(entries, name, day, track).length >= dailyCap(entries, name, day, track)) {
+      const cap = dailyCap(entries, name, day, track);
+      const note = `${round} 두 번째 ${scoreLabel} (1차 ${firstLabel})`;
+      if (!(total > 0 && score >= need)) {
+        result.kind = "retake";
+        result.reason = `두 번째 시험 ${scoreLabel}는 ${R.pct}% 기준(${need}개) 미만이라 크레딧이 없어요. 1차에 받은 크레딧은 그대로예요.`;
+        return finish([earn(0, "retake", `${note} (${R.pct}% 미만)`)]);
+      }
+      if (rewardedRoundsToday(entries, name, day, track).length >= cap) {
         result.kind = "practice";
-        result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${dailyCap(entries, name, day, track)}번 받았어요.`;
+        result.reason = `기준은 넘었지만 오늘 크레딧은 이미 ${cap}번 받았어요.`;
         return finish([earn(0, "practice", `${round} 두 번째 ${scoreLabel} (하루 보상 한도)`)]);
       }
+      const extra = score === total ? R.perfect : score === total - 1 ? R.near : 0;
+      const add = [{ ...earn(R.base, "retake", note), slot: true }];
+      if (extra) {
+        add.push({ ...base, type: "bonus", kind: "retake", credits: extra,
+          note: score === total ? `${round} 두 번째 만점 보너스` : `${round} 두 번째 하나만 틀린 보너스` });
+      }
       result.kind = "retake";
-      result.awarded = delta;
-      result.totalAwarded = delta;
-      result.reason = delta > 0
-        ? `두 번째 기회 ${scoreLabel}! 더 높은 점수로 계산해서 ${delta} 크레딧을 더 받았어요.`
-        : score > rt.firstScore
-          ? `두 번째 기회 ${scoreLabel}. 점수는 올랐지만 받는 크레딧은 1차(${firstLabel})와 같아요.`
-          : `두 번째 기회 ${scoreLabel}. 1차 점수(${firstLabel})가 더 높아서 크레딧은 그대로예요.`;
-      const e = earn(delta, "retake", `${round} 두 번째 ${scoreLabel} (1차 ${firstLabel})`);
-      if (rt.got === 0 && delta > 0) e.slot = true;
-      return finish([e]);
+      result.awarded = R.base;
+      result.bonus = extra;
+      result.totalAwarded = R.base + extra;
+      result.reason = `두 번째 시험 ${scoreLabel}! ${result.totalAwarded} 크레딧을 받았어요!`
+        + (score === total ? " (만점 보너스 포함)" : extra ? " (하나만 틀린 보너스 포함)" : "");
+      return finish(add);
     }
   }
 
@@ -668,7 +671,7 @@ export function recordResult(entries, config, input) {
   }
   result.kind = kind;
   const again = kind === "new" && day >= RULES.retakeFrom && score < total
-    ? " 내일 한 번 더 볼 수 있어요(내일 새 단어가 나오면 복습으로 가요). 둘 중 높은 점수로 크레딧을 줘요." : "";
+    ? " 내일 한 번 더 볼 수 있어요(내일 새 단어가 나오면 복습으로 가요). 통과하면 복습처럼 4~6 크레딧을 줘요." : "";
 
   const R = REWARDS[kind];
   const need = Math.floor((total * R.pct) / 100);
@@ -841,8 +844,8 @@ export function kidStatus(entries, config, name, day, time = "23:59") {
     const rt = retakeInfo(entries, name, label, day, config);
     const left = isGrammar(r) ? grammarSlotsLeft : slotsLeft;
     rounds[label] = rt
-      // 두 번째 기회가 남은 새 시험: 다시 볼 수 있음 (1차에 받았으면 하루 한도와 상관없음)
-      ? { submittedToday: false, canEarn: rt.got > 0 || left > 0, practiceOnly: false,
+      // 두 번째 기회가 남은 새 시험: 다시 볼 수 있음 (복습처럼 하루 한도 1칸)
+      ? { submittedToday: false, canEarn: left > 0, practiceOnly: false,
           retake: true, firstScore: `${rt.firstScore}/${rt.total}` }
       : { submittedToday: submitted && !reopened.has(label), canEarn: !submitted && !taken && left > 0, practiceOnly: taken };
     if (isGrammar(r)) rounds[label].grammar = true;

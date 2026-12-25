@@ -321,7 +321,7 @@ async function start() {
   if (!status) { st.official = true; setMode("설명을 읽고 문제를 풀어 보세요. 마지막 실전 문제가 시험이에요. (크레딧은 제출 뒤에 알려 줘요)"); return; }
   if (!info) { setMode("아직 공개 전이라 연습만 할 수 있어요."); return; }
   if (info.submittedToday) { setMode("오늘은 이미 제출했어요. 연습으로 다시 풀 수 있어요(크레딧 없음)."); return; }
-  if (info.retake) { st.official = true; setMode(`🔁 두 번째 기회예요! 1차 ${info.firstScore}보다 잘 보면 더 높은 점수로 크레딧을 줘요. 마지막 실전 문제가 시험이에요.`); return; }
+  if (info.retake) { st.official = true; setMode(`🔁 두 번째 기회예요! (1차 ${info.firstScore}) 80% 넘으면 4, 하나만 틀리면 5, 다 맞히면 6 크레딧이에요. 마지막 실전 문제가 시험이에요.${info.canEarn ? "" : " (오늘은 한도가 차서 크레딧은 없어요)"}`); return; }
   if (info.practiceOnly) { setMode("이미 본 시험이라 연습이에요. 크레딧은 없어요."); return; }
   st.official = true;
   setMode(info.canEarn

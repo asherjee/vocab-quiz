@@ -38,7 +38,7 @@ test("오늘의 복습은 90% 기준(내림)", () => {
   assert.equal(r.result.awarded, 0);
 });
 
-test("새 시험 두 번째 기회: 다음 날 한 번, 둘 중 높은 점수로", () => {
+test("새 시험 두 번째 기회: 다음 날 한 번, 복습과 같은 4/5/6", () => {
   // Joy DAY 36(12-09 공개) — 다음 회차 DAY 37 은 12-14 공개
   const j = (o) => ({ round: "DAY 36", ...o });
   // 같은 날 다시 보면 두 번째 기회가 아니라 반복(0)
@@ -46,12 +46,12 @@ test("새 시험 두 번째 기회: 다음 날 한 번, 둘 중 높은 점수로
   assert.equal(C.retakeInfo(entries, "Joy", "DAY 36", "2026-12-10", config), null);
   assert.equal(rec(entries, j({ firstScore: 30 })).result.kind, "repeat");
   assert.match(rec([], j({ firstScore: 10 })).result.reason, /내일 한 번 더/);
-  // 다음 날: 1차 미달(10/30) → 30/30 이면 만점 보상 8, 이때 하루 한도 1칸 사용
+  // 다음 날: 30/30 이면 6, 하루 한도 1칸 사용
   const d2 = "2026-12-11";
   assert.equal(C.kidStatus(entries, config, "Joy", d2).rounds["DAY 36"].retake, true);
   let r = rec(entries, j({ firstScore: 30, day: d2 }));
   assert.equal(r.result.kind, "retake");
-  assert.equal(r.result.totalAwarded, 8);
+  assert.equal(r.result.totalAwarded, 6);
   assert.equal(C.rewardedRoundsToday(r.entries, "Joy", d2).length, 1);
   // 세 번째는 같은 날 반복
   assert.equal(rec(r.entries, j({ firstScore: 30, day: d2 })).result.kind, "repeat");
@@ -59,17 +59,19 @@ test("새 시험 두 번째 기회: 다음 날 한 번, 둘 중 높은 점수로
   assert.equal(C.retakeInfo(entries, "Joy", "DAY 36", "2026-12-12", config), null);
   assert.equal(rec(entries, j({ firstScore: 30, day: "2026-12-12" })).result.kind, "practice");
 
-  // 1차 24/30(5) → 다음 날 29/30(7): 차이 2 만 더, 한도 칸은 안 씀
+  // 1차 24/30(5) → 다음 날은 1차와 상관없이 29/30 → 5, 27/30(90%) → 4, 26/30 → 0
   ({ entries } = rec([], j({ firstScore: 24 })));
-  r = rec(entries, j({ firstScore: 29, day: d2 }));
-  assert.equal(r.result.totalAwarded, 2);
-  assert.equal(C.balance(r.entries, "Joy"), 7);
-  assert.equal(C.rewardedRoundsToday(r.entries, "Joy", d2).length, 0);
-  // 두 번째가 더 낮으면 그대로
-  r = rec(entries, j({ firstScore: 20, day: d2 }));
-  assert.equal(r.result.totalAwarded, 0);
-  assert.equal(C.balance(r.entries, "Joy"), 5);
-  assert.equal(C.retakeInfo(r.entries, "Joy", "DAY 36", d2, config), null);
+  for (const [score, want] of [[29, 5], [27, 4], [26, 0]]) {
+    r = rec(entries, j({ firstScore: score, day: d2 }));
+    assert.equal(r.result.totalAwarded, want);
+    assert.equal(C.balance(r.entries, "Joy"), 5 + want);
+    assert.equal(C.rewardedRoundsToday(r.entries, "Joy", d2).length, want ? 1 : 0);
+    assert.equal(C.retakeInfo(r.entries, "Joy", "DAY 36", d2, config), null);
+  }
+  // 같은 날 오늘의 복습도 받을 수 있다 (두 번째 기회 + 복습 = 2칸)
+  r = rec(entries, j({ firstScore: 30, day: d2 }));
+  const rv = rec(r.entries, { round: "오늘의 복습", firstScore: 30, day: d2 });
+  assert.equal(rv.result.totalAwarded, 6);
 
   // 다음 날 새 회차가 나와 있으면 기회 없이 복습으로: DAY 35(12-10) → 12-11 엔 DAY 36 이 이미 공개
   ({ entries } = rec([], { round: "DAY 35", firstScore: 20 }));
@@ -583,6 +585,9 @@ test("문법 회차(가정법): 신규 시험 보상, 오늘의 복습·도전 �
   // 다음 날: 두 번째 기회는 있고, 복습·도전 복습 회차에는 가정법이 없다
   const day = "2026-12-19";
   assert.equal(C.retakeInfo(r.entries, "Joy", "가정법", day, config).firstScore, 13);
+  // 문법 두 번째는 문법 복습 기준(80%): 12/16 → 4, 15/16 → 5
+  assert.equal(rec(r.entries, { round: "가정법", firstScore: 12, total: 16, day }).result.totalAwarded, 4);
+  assert.equal(rec(r.entries, { round: "가정법", firstScore: 15, total: 16, day }).result.totalAwarded, 5);
   for (let d = 19; d <= 31; d++) {
     const dd = `2026-12-${d}`;
     assert.ok(C.reviewRounds(config, "Joy", dd, r.entries).every((x) => x.kind !== "grammar"), dd);
