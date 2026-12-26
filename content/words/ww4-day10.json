@@ -1,0 +1,629 @@
+{
+ "day": 10,
+ "title": "숙어와 연어",
+ "book": "Word Wise 4",
+ "book_range": [
+  58,
+  61
+ ],
+ "shuffle_seed": 410,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "bring down",
+   "korean": "(가격·수치를) 떨어뜨리다; 쓰러뜨리다; 몰락시키다; 우울하게 하다",
+   "test_korean": "(가격·수치를) 떨어뜨리다; 쓰러뜨리다; 몰락시키다; 우울하게 하다",
+   "pos": "phr.",
+   "no": 23
+  },
+  {
+   "number": 2,
+   "english": "bring about",
+   "korean": "(변화·결과를) 일으키다, 초래하다",
+   "test_korean": "(변화·결과를) 일으키다, 초래하다",
+   "pos": "phr.",
+   "no": 21
+  },
+  {
+   "number": 3,
+   "english": "meet the deadline",
+   "korean": "마감 기한을 맞추다",
+   "test_korean": "마감 기한을 맞추다",
+   "pos": "phr.",
+   "no": 14
+  },
+  {
+   "number": 4,
+   "english": "turn out",
+   "korean": "결국 ~로 드러나다[밝혀지다], 알고 보니~이었다",
+   "test_korean": "결국 ~로 드러나다[밝혀지다], 알고 보니~이었다",
+   "pos": "phr.",
+   "no": 12
+  },
+  {
+   "number": 5,
+   "english": "point out",
+   "korean": "지적하다, (알아차리지 못한 점을) 짚어주다",
+   "test_korean": "지적하다, (알아차리지 못한 점을) 짚어주다",
+   "pos": "phr.",
+   "no": 9
+  },
+  {
+   "number": 6,
+   "english": "work out",
+   "korean": "(일이) 잘 풀리다, 잘 되다; (열심히 궁리해서) 알아내다, (답을) 도출해내다; 운동하다",
+   "test_korean": "(일이) 잘 풀리다, 잘 되다; (열심히 궁리해서) 알아내다, (답을) 도출해내다; 운동하다",
+   "pos": "phr.",
+   "no": 13
+  },
+  {
+   "number": 7,
+   "english": "bring ~ to an end",
+   "korean": "~을 종결 짓다",
+   "test_korean": "~을 종결 짓다",
+   "pos": "phr.",
+   "no": 30
+  },
+  {
+   "number": 8,
+   "english": "bring in",
+   "korean": "(새로운 물건·사람을) 도입하다, 초빙하다; (소득·투자를) 가져오다",
+   "test_korean": "(새로운 물건·사람을) 도입하다, 초빙하다; (소득·투자를) 가져오다",
+   "pos": "phr.",
+   "no": 24
+  },
+  {
+   "number": 9,
+   "english": "use up",
+   "korean": "다 써버리다, 소모하다",
+   "test_korean": "다 써버리다, 소모하다",
+   "pos": "phr.",
+   "no": 2
+  },
+  {
+   "number": 10,
+   "english": "figure out",
+   "korean": "이해하다, 알아내다",
+   "test_korean": "이해하다, 알아내다",
+   "pos": "phr.",
+   "no": 8
+  },
+  {
+   "number": 11,
+   "english": "bring out",
+   "korean": "(특징·성질을) 끄집어내다; 돋보이게 하다",
+   "test_korean": "(특징·성질을) 끄집어내다; 돋보이게 하다",
+   "pos": "phr.",
+   "no": 25
+  },
+  {
+   "number": 12,
+   "english": "meet one's eyes",
+   "korean": "눈을 마주치다, 똑바로 응시하다",
+   "test_korean": "눈을 마주치다, 똑바로 응시하다",
+   "pos": "phr.",
+   "no": 19
+  },
+  {
+   "number": 13,
+   "english": "eat up",
+   "korean": "(남기지 않고) 다 먹다",
+   "test_korean": "(남기지 않고) 다 먹다",
+   "pos": "phr.",
+   "no": 4
+  },
+  {
+   "number": 14,
+   "english": "meet with someone",
+   "korean": "(공적으로·업무상) 만나다, 회의를 갖다",
+   "test_korean": "(공적으로·업무상) 만나다, 회의를 갖다",
+   "pos": "phr.",
+   "no": 17
+  },
+  {
+   "number": 15,
+   "english": "bring ~ to life",
+   "korean": "생명을[생기를] 불어넣다",
+   "test_korean": "생명을[생기를] 불어넣다",
+   "pos": "phr.",
+   "no": 27
+  },
+  {
+   "number": 16,
+   "english": "meet the challenge",
+   "korean": "도전에 맞서다, 잘 해내다",
+   "test_korean": "도전에 맞서다, 잘 해내다",
+   "pos": "phr.",
+   "no": 16
+  },
+  {
+   "number": 17,
+   "english": "meet halfway",
+   "korean": "(의견차를) 타협하다, 절충하다",
+   "test_korean": "(의견차를) 타협하다, 절충하다",
+   "pos": "phr.",
+   "no": 18
+  },
+  {
+   "number": 18,
+   "english": "pick up",
+   "korean": "집어 들다; 데리러 가다, 데려오다; 습득하다; 회복하다, 좋아지다",
+   "test_korean": "집어 들다; 데리러 가다, 데려오다; 습득하다; 회복하다, 좋아지다",
+   "pos": "phr.",
+   "no": 6
+  },
+  {
+   "number": 19,
+   "english": "bring up",
+   "korean": "(화제를) 꺼내다",
+   "test_korean": "(화제를) 꺼내다",
+   "pos": "phr.",
+   "no": 20
+  },
+  {
+   "number": 20,
+   "english": "make up",
+   "korean": "구성하다, 이루다; 지어내다, 꾸며내다; 화해하다",
+   "test_korean": "구성하다, 이루다; 지어내다, 꾸며내다; 화해하다",
+   "pos": "phr.",
+   "no": 7
+  },
+  {
+   "number": 21,
+   "english": "meet the needs",
+   "korean": "필요를/요건을 충족시키다",
+   "test_korean": "필요를/요건을 충족시키다",
+   "pos": "phr.",
+   "no": 15
+  },
+  {
+   "number": 22,
+   "english": "bring together",
+   "korean": "한자리에 모으다, 하나로 결합시키다",
+   "test_korean": "한자리에 모으다, 하나로 결합시키다",
+   "pos": "phr.",
+   "no": 26
+  },
+  {
+   "number": 23,
+   "english": "bring to mind",
+   "korean": "~을 생각나게 하다, 떠오르게 하다",
+   "test_korean": "~을 생각나게 하다, 떠오르게 하다",
+   "pos": "phr.",
+   "no": 28
+  },
+  {
+   "number": 24,
+   "english": "clean up",
+   "korean": "깨끗이 치우다, 청소하다",
+   "test_korean": "깨끗이 치우다, 청소하다",
+   "pos": "phr.",
+   "no": 3
+  },
+  {
+   "number": 25,
+   "english": "carry out",
+   "korean": "실행하다, 실시하다; 수행하다",
+   "test_korean": "실행하다, 실시하다; 수행하다",
+   "pos": "phr.",
+   "no": 11
+  },
+  {
+   "number": 26,
+   "english": "bring ~ under control",
+   "korean": "~을 진정시키다, 통제하다, 진압하다",
+   "test_korean": "~을 진정시키다, 통제하다, 진압하다",
+   "pos": "phr.",
+   "no": 29
+  },
+  {
+   "number": 27,
+   "english": "give up",
+   "korean": "(시도·노력 등을) 포기하다; 양보하다",
+   "test_korean": "(시도·노력 등을) 포기하다; 양보하다",
+   "pos": "phr.",
+   "no": 1
+  },
+  {
+   "number": 28,
+   "english": "break out",
+   "korean": "(전쟁·질병·사건이) 갑자기 발생하다; (감옥에서) 탈출하다",
+   "test_korean": "(전쟁·질병·사건이) 갑자기 발생하다; (감옥에서) 탈출하다",
+   "pos": "phr.",
+   "no": 10
+  },
+  {
+   "number": 29,
+   "english": "bring back",
+   "korean": "(추억·과거 등을) 되살리다, 회상시키다",
+   "test_korean": "(추억·과거 등을) 되살리다, 회상시키다",
+   "pos": "phr.",
+   "no": 22
+  },
+  {
+   "number": 30,
+   "english": "turn up",
+   "korean": "(눈앞에) 나타나다; (소리·온도 등을) 높이다",
+   "test_korean": "(눈앞에) 나타나다; (소리·온도 등을) 높이다",
+   "pos": "phr.",
+   "no": 5
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "give up",
+   "korean": "(시도·노력 등을) 포기하다; 양보하다",
+   "card_korean": "(시도·노력 등을) 포기하다; 양보하다",
+   "part-of-speech": "phr.",
+   "emoji": "🏳️",
+   "example": {
+    "en": "She never gave up even when things got hard.",
+    "ko": "상황이 힘들어져도 그녀는 결코 포기하지 않았다.",
+    "answer": "gave up"
+   }
+  },
+  {
+   "no": 2,
+   "english": "use up",
+   "korean": "다 써버리다, 소모하다",
+   "card_korean": "다 써버리다, 소모하다",
+   "part-of-speech": "phr.",
+   "emoji": "🫙",
+   "example": {
+    "en": "We used up all the milk this morning.",
+    "ko": "오늘 아침에 우유를 다 써버렸다.",
+    "answer": "used up"
+   }
+  },
+  {
+   "no": 3,
+   "english": "clean up",
+   "korean": "깨끗이 치우다, 청소하다",
+   "card_korean": "깨끗이 치우다, 청소하다",
+   "part-of-speech": "phr.",
+   "emoji": "✨",
+   "example": {
+    "en": "We need to clean up the kitchen after cooking dinner.",
+    "ko": "저녁 먹고 나서 부엌을 치워야 해.",
+    "answer": "clean up"
+   }
+  },
+  {
+   "no": 4,
+   "english": "eat up",
+   "korean": "(남기지 않고) 다 먹다",
+   "card_korean": "(남기지 않고) 다 먹다",
+   "part-of-speech": "phr.",
+   "emoji": "🍽️",
+   "example": {
+    "en": "The kids ate up all the cookies in five minutes.",
+    "ko": "아이들이 5분 만에 쿠키를 전부 다 먹어 치웠다.",
+    "answer": "ate up"
+   }
+  },
+  {
+   "no": 5,
+   "english": "turn up",
+   "korean": "(눈앞에) 나타나다; (소리·온도 등을) 높이다",
+   "card_korean": "(눈앞에) 나타나다; (소리·온도 등을) 높이다",
+   "part-of-speech": "phr.",
+   "emoji": "🔊",
+   "example": {
+    "en": "She finally turned up at the meeting.",
+    "ko": "그녀가 마침내 회의에 나타났다.",
+    "answer": "turned up"
+   }
+  },
+  {
+   "no": 6,
+   "english": "pick up",
+   "korean": "집어 들다; 데리러 가다, 데려오다; 습득하다; 회복하다, 좋아지다",
+   "card_korean": "집어 들다; 데리러 가다, 데려오다; 습득하다; 회복하다, 좋아지다",
+   "part-of-speech": "phr.",
+   "emoji": "🚗",
+   "example": {
+    "en": "She picked up her bag and left.",
+    "ko": "그녀는 가방을 집어 들고 떠났다.",
+    "answer": "picked up"
+   }
+  },
+  {
+   "no": 7,
+   "english": "make up",
+   "korean": "구성하다, 이루다; 지어내다, 꾸며내다; 화해하다",
+   "card_korean": "구성하다, 이루다; 지어내다, 꾸며내다; 화해하다",
+   "part-of-speech": "phr.",
+   "emoji": "🧩",
+   "example": {
+    "en": "Women make up half of the population.",
+    "ko": "여자들은 인구의 절반을 이룬다.",
+    "answer": "make up"
+   }
+  },
+  {
+   "no": 8,
+   "english": "figure out",
+   "korean": "이해하다, 알아내다",
+   "card_korean": "이해하다, 알아내다",
+   "part-of-speech": "phr.",
+   "emoji": "💡",
+   "example": {
+    "en": "It took me a while to figure out what he was trying to say.",
+    "ko": "그가 무슨 말을 하려는 건지 이해하는 데 시간이 좀 걸렸다.",
+    "answer": "figure out"
+   }
+  },
+  {
+   "no": 9,
+   "english": "point out",
+   "korean": "지적하다, (알아차리지 못한 점을) 짚어주다",
+   "card_korean": "지적하다, (알아차리지 못한 점을) 짚어주다",
+   "part-of-speech": "phr.",
+   "emoji": "👆",
+   "example": {
+    "en": "She pointed out several mistakes in my report.",
+    "ko": "그녀는 내 보고서의 몇 가지 오류를 지적했다.",
+    "answer": "pointed out"
+   }
+  },
+  {
+   "no": 10,
+   "english": "break out",
+   "korean": "(전쟁·질병·사건이) 갑자기 발생하다; (감옥에서) 탈출하다",
+   "card_korean": "(전쟁·질병·사건이) 갑자기 발생하다; (감옥에서) 탈출하다",
+   "part-of-speech": "phr.",
+   "emoji": "💥",
+   "example": {
+    "en": "The Korean War broke out on June 25, 1950.",
+    "ko": "한국전쟁은 1950년 6월에 발발했다.",
+    "answer": "broke out"
+   }
+  },
+  {
+   "no": 11,
+   "english": "carry out",
+   "korean": "실행하다, 실시하다; 수행하다",
+   "card_korean": "실행하다, 실시하다; 수행하다",
+   "part-of-speech": "phr.",
+   "emoji": "🛠️",
+   "example": {
+    "en": "The team carried out the experiment successfully.",
+    "ko": "그 팀은 실험을 성공적으로 수행했다.",
+    "answer": "carried out"
+   }
+  },
+  {
+   "no": 12,
+   "english": "turn out",
+   "korean": "결국 ~로 드러나다[밝혀지다], 알고 보니~이었다",
+   "card_korean": "결국 ~로 드러나다[밝혀지다], 알고 보니~이었다",
+   "part-of-speech": "phr.",
+   "emoji": "😲",
+   "example": {
+    "en": "It turned out that the rumor was true.",
+    "ko": "그 소문은 결국 사실이었다.",
+    "answer": "turned out"
+   }
+  },
+  {
+   "no": 13,
+   "english": "work out",
+   "korean": "(일이) 잘 풀리다, 잘 되다; (열심히 궁리해서) 알아내다, (답을) 도출해내다; 운동하다",
+   "card_korean": "(일이) 잘 풀리다, 잘 되다; (열심히 궁리해서) 알아내다, (답을) 도출해내다; 운동하다",
+   "part-of-speech": "phr.",
+   "emoji": "💡",
+   "example": {
+    "en": "Everything worked out in the end.",
+    "ko": "결국 모든 게 잘됐어.",
+    "answer": "worked out"
+   }
+  },
+  {
+   "no": 14,
+   "english": "meet the deadline",
+   "korean": "마감 기한을 맞추다",
+   "card_korean": "마감 기한을 맞추다",
+   "part-of-speech": "phr.",
+   "emoji": "⏱️",
+   "example": {
+    "en": "We worked all night to meet the deadline for the project.",
+    "ko": "우리는 프로젝트 마감일을 맞추기 위해 밤새 일했다.",
+    "answer": "meet the deadline"
+   }
+  },
+  {
+   "no": 15,
+   "english": "meet the needs",
+   "korean": "필요를/요건을 충족시키다",
+   "card_korean": "필요를/요건을 충족시키다",
+   "part-of-speech": "phr.",
+   "emoji": "✅",
+   "example": {
+    "en": "The new program will meet the needs of younger users.",
+    "ko": "새로운 프로그램은 젊은층 사용자들이 필요로 하는 것들을 충족시켜줄 것이다.",
+    "answer": "meet the needs"
+   }
+  },
+  {
+   "no": 16,
+   "english": "meet the challenge",
+   "korean": "도전에 맞서다, 잘 해내다",
+   "card_korean": "도전에 맞서다, 잘 해내다",
+   "part-of-speech": "phr.",
+   "emoji": "🧗",
+   "example": {
+    "en": "Teachers must meet the challenge of engaging digital-age students.",
+    "ko": "교사들은 디지털 시대의 학생들을 수업에 집중시키는 도전에 맞서야만 한다.",
+    "answer": "meet the challenge"
+   }
+  },
+  {
+   "no": 17,
+   "english": "meet with someone",
+   "korean": "(공적으로·업무상) 만나다, 회의를 갖다",
+   "card_korean": "(공적으로·업무상) 만나다, 회의를 갖다",
+   "part-of-speech": "phr.",
+   "emoji": "🤝",
+   "example": {
+    "en": "The manager met with his team to discuss next month's goals.",
+    "ko": "매니저는 다음 달 목표치를 논의하기 위해 팀원들과 회의를 가졌다.",
+    "answer": "met with"
+   }
+  },
+  {
+   "no": 18,
+   "english": "meet halfway",
+   "korean": "(의견차를) 타협하다, 절충하다",
+   "card_korean": "(의견차를) 타협하다, 절충하다",
+   "part-of-speech": "phr.",
+   "emoji": "⚖️",
+   "example": {
+    "en": "We both wanted different things, so we decided to meet halfway.",
+    "ko": "우리 둘 다 원하는 것이 달랐기에 절충하기로 했다.",
+    "answer": "meet halfway"
+   }
+  },
+  {
+   "no": 19,
+   "english": "meet one's eyes",
+   "korean": "눈을 마주치다, 똑바로 응시하다",
+   "card_korean": "눈을 마주치다, 똑바로 응시하다",
+   "part-of-speech": "phr.",
+   "emoji": "👀",
+   "example": {
+    "en": "When our teacher met my eyes, I knew I was in trouble.",
+    "ko": "선생님이 내 눈을 똑바로 쳐다봤을 때 난 큰일이 났음을 알았다.",
+    "answer": "met my eyes"
+   }
+  },
+  {
+   "no": 20,
+   "english": "bring up",
+   "korean": "(화제를) 꺼내다",
+   "card_korean": "(화제를) 꺼내다",
+   "part-of-speech": "phr.",
+   "emoji": "💬",
+   "example": {
+    "en": "I didn't want to bring up the argument again at dinner.",
+    "ko": "나는 저녁 식사 때 그 다툼 얘기를 다시 꺼내고 싶지 않았다.",
+    "answer": "bring up"
+   }
+  },
+  {
+   "no": 21,
+   "english": "bring about",
+   "korean": "(변화·결과를) 일으키다, 초래하다",
+   "card_korean": "(변화·결과를) 일으키다, 초래하다",
+   "part-of-speech": "phr.",
+   "emoji": "⚡",
+   "example": {
+    "en": "The new law brought about major improvements in public safety.",
+    "ko": "새 법이 공공 안전에 큰 개선을 가져왔다.",
+    "answer": "brought about"
+   }
+  },
+  {
+   "no": 22,
+   "english": "bring back",
+   "korean": "(추억·과거 등을) 되살리다, 회상시키다",
+   "card_korean": "(추억·과거 등을) 되살리다, 회상시키다",
+   "part-of-speech": "phr.",
+   "emoji": "🔙",
+   "example": {
+    "en": "This old photo brings back so many memories.",
+    "ko": "이 오래된 사진이 추억을 되살려 준다.",
+    "answer": "brings back"
+   }
+  },
+  {
+   "no": 23,
+   "english": "bring down",
+   "korean": "(가격·수치를) 떨어뜨리다; 쓰러뜨리다; 몰락시키다; 우울하게 하다",
+   "card_korean": "(가격·수치를) 떨어뜨리다; 쓰러뜨리다; 몰락시키다; 우울하게 하다",
+   "part-of-speech": "phr.",
+   "emoji": "📉",
+   "example": {
+    "en": "The government plans to bring down housing prices.",
+    "ko": "정부는 집값을 낮추려 한다.",
+    "answer": "bring down"
+   }
+  },
+  {
+   "no": 24,
+   "english": "bring in",
+   "korean": "(새로운 물건·사람을) 도입하다, 초빙하다; (소득·투자를) 가져오다",
+   "card_korean": "(새로운 물건·사람을) 도입하다, 초빙하다; (소득·투자를) 가져오다",
+   "part-of-speech": "phr.",
+   "emoji": "📥",
+   "example": {
+    "en": "The company brought in an expert to improve the system.",
+    "ko": "회사가 시스템 개선을 위해 전문가를 초빙했다.",
+    "answer": "brought in"
+   }
+  },
+  {
+   "no": 25,
+   "english": "bring out",
+   "korean": "(특징·성질을) 끄집어내다; 돋보이게 하다",
+   "card_korean": "(특징·성질을) 끄집어내다; 돋보이게 하다",
+   "part-of-speech": "phr.",
+   "emoji": "🌟",
+   "example": {
+    "en": "The festival brought out the community's joyful spirit.",
+    "ko": "축제가 지역사회의 즐거운 분위기를 이끌어냈다.",
+    "answer": "brought out"
+   }
+  },
+  {
+   "no": 26,
+   "english": "bring together",
+   "korean": "한자리에 모으다, 하나로 결합시키다",
+   "card_korean": "한자리에 모으다, 하나로 결합시키다",
+   "part-of-speech": "phr.",
+   "emoji": "🧑‍🤝‍🧑",
+   "example": {
+    "en": "The event brought together artists from all over the world.",
+    "ko": "그 행사는 전 세계 예술가들을 한자리에 모았다.",
+    "answer": "brought together"
+   }
+  },
+  {
+   "no": 27,
+   "english": "bring ~ to life",
+   "korean": "생명을[생기를] 불어넣다",
+   "card_korean": "생명을[생기를] 불어넣다",
+   "part-of-speech": "phr.",
+   "emoji": "🌱"
+  },
+  {
+   "no": 28,
+   "english": "bring to mind",
+   "korean": "~을 생각나게 하다, 떠오르게 하다",
+   "card_korean": "~을 생각나게 하다, 떠오르게 하다",
+   "part-of-speech": "phr.",
+   "emoji": "💭",
+   "example": {
+    "en": "This song brings to mind the summer we spent together.",
+    "ko": "이 노래는 우리가 함께 보낸 그 여름을 생각나게 한다.",
+    "answer": "brings to mind"
+   }
+  },
+  {
+   "no": 29,
+   "english": "bring ~ under control",
+   "korean": "~을 진정시키다, 통제하다, 진압하다",
+   "card_korean": "~을 진정시키다, 통제하다, 진압하다",
+   "part-of-speech": "phr.",
+   "emoji": "✋"
+  },
+  {
+   "no": 30,
+   "english": "bring ~ to an end",
+   "korean": "~을 종결 짓다",
+   "card_korean": "~을 종결 짓다",
+   "part-of-speech": "phr.",
+   "emoji": "🏁"
+  }
+ ]
+}

@@ -1,0 +1,539 @@
+{
+ "day": 17,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  99,
+  101
+ ],
+ "shuffle_seed": 417,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "beware",
+   "korean": "조심하다, 주의[경계]하다",
+   "test_korean": "조심하다, 주의[경계]하다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 2,
+   "english": "scream",
+   "korean": "비명을 지르다; 외치다 / 외침; 비명",
+   "test_korean": "비명을 지르다; 외치다; 외침; 비명",
+   "pos": "v./n.",
+   "no": 18
+  },
+  {
+   "number": 3,
+   "english": "dairy",
+   "korean": "유제품의, 낙농의 / 유제품",
+   "test_korean": "유제품의, 낙농의; 유제품",
+   "pos": "adj./n.",
+   "no": 25
+  },
+  {
+   "number": 4,
+   "english": "trap",
+   "korean": "덫, 함정 / 갇히게 하다, 고립시키다",
+   "test_korean": "덫, 함정; 갇히게 하다, 고립시키다",
+   "pos": "n./v.",
+   "no": 5
+  },
+  {
+   "number": 5,
+   "english": "convince",
+   "korean": "납득시키다, 확신시키다",
+   "test_korean": "납득시키다, 확신시키다",
+   "pos": "v.",
+   "no": 9
+  },
+  {
+   "number": 6,
+   "english": "drain",
+   "korean": "물을 빼다; 물이 빠지다; 기운 빠지게 하다 / 배수구; 유출, 소모시키는 것, 축내는 것",
+   "test_korean": "물을 빼다; 물이 빠지다; 기운 빠지게 하다; 배수구; 유출, 소모시키는 것, 축내는 것",
+   "pos": "v./n.",
+   "no": 8
+  },
+  {
+   "number": 7,
+   "english": "epidemic",
+   "korean": "전염병, 유행병; 급속히 퍼지는 현상 / 유행성의, (확산 양상이) 전염병 같은",
+   "test_korean": "전염병, 유행병; 급속히 퍼지는 현상; 유행성의, (확산 양상이) 전염병 같은",
+   "pos": "n./adj.",
+   "no": 23
+  },
+  {
+   "number": 8,
+   "english": "devote",
+   "korean": "(시간·노력 등을) 쏟다; 헌신하다",
+   "test_korean": "(시간·노력 등을) 쏟다; 헌신하다",
+   "pos": "v.",
+   "no": 11
+  },
+  {
+   "number": 9,
+   "english": "apply",
+   "korean": "(+for) (~을) 신청하다, (+to) (~기관에) 지원하다; (+to) (~에) 적용하다; 적용되다; 바르다, 칠하다",
+   "test_korean": "(+for) (~을) 신청하다, (+to) (~기관에) 지원하다; (+to) (~에) 적용하다; 적용되다; 바르다, 칠하다",
+   "pos": "v.",
+   "no": 14
+  },
+  {
+   "number": 10,
+   "english": "estimate",
+   "korean": "어림잡다, 추정하다 / 추정치, 견적",
+   "test_korean": "어림잡다, 추정하다; 추정치, 견적",
+   "pos": "v./n.",
+   "no": 6
+  },
+  {
+   "number": 11,
+   "english": "military",
+   "korean": "군대의, 군사적인 / 군대, 군인 전체",
+   "test_korean": "군대의, 군사적인; 군대, 군인 전체",
+   "pos": "adj./n.",
+   "no": 16
+  },
+  {
+   "number": 12,
+   "english": "mercy",
+   "korean": "자비, 관용",
+   "test_korean": "자비, 관용",
+   "pos": "n.",
+   "no": 19
+  },
+  {
+   "number": 13,
+   "english": "scratch",
+   "korean": "긁다, 긁어서 상처 내다 / 긁힌 자국, 상처",
+   "test_korean": "긁다, 긁어서 상처 내다; 긁힌 자국, 상처",
+   "pos": "v./n.",
+   "no": 7
+  },
+  {
+   "number": 14,
+   "english": "cargo",
+   "korean": "화물",
+   "test_korean": "화물",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 15,
+   "english": "beforehand",
+   "korean": "사전에, 미리",
+   "test_korean": "사전에, 미리",
+   "pos": "adv.",
+   "no": 17
+  },
+  {
+   "number": 16,
+   "english": "slide",
+   "korean": "미끄러지다; 매끄럽게[티 안 나게] 움직이다",
+   "test_korean": "미끄러지다; 매끄럽게[티 안 나게] 움직이다",
+   "pos": "v.",
+   "no": 15
+  },
+  {
+   "number": 17,
+   "english": "unit",
+   "korean": "(수·길이·무게 등) 단위; (하나로 움직이거나 취급되는) 하나의 조직",
+   "test_korean": "(수·길이·무게 등) 단위; (하나로 움직이거나 취급되는) 하나의 조직",
+   "pos": "n.",
+   "no": 1
+  },
+  {
+   "number": 18,
+   "english": "humidity",
+   "korean": "습기, 습도",
+   "test_korean": "습기, 습도",
+   "pos": "n.",
+   "no": 12
+  },
+  {
+   "number": 19,
+   "english": "widespread",
+   "korean": "광범위한, 널리 퍼진",
+   "test_korean": "광범위한, 널리 퍼진",
+   "pos": "adj.",
+   "no": 22
+  },
+  {
+   "number": 20,
+   "english": "ironic",
+   "korean": "아이러니한, 모순적인",
+   "test_korean": "아이러니한, 모순적인",
+   "pos": "adj.",
+   "no": 10
+  },
+  {
+   "number": 21,
+   "english": "progress",
+   "korean": "진전; 진행 / 진행되다; 진전되다",
+   "test_korean": "진전; 진행; 진행되다; 진전되다",
+   "pos": "n./v.",
+   "no": 13
+  },
+  {
+   "number": 22,
+   "english": "fragrant",
+   "korean": "향기로운, 향긋한",
+   "test_korean": "향기로운, 향긋한",
+   "pos": "adj.",
+   "no": 2
+  },
+  {
+   "number": 23,
+   "english": "physical",
+   "korean": "신체의, 몸과 관련된; 물리적인, 보거나 만질 수 있는",
+   "test_korean": "신체의, 몸과 관련된; 물리적인, 보거나 만질 수 있는",
+   "pos": "adj.",
+   "no": 3
+  },
+  {
+   "number": 24,
+   "english": "overlook",
+   "korean": "놓치다, 간과하다; (위에서) 내려다보다",
+   "test_korean": "놓치다, 간과하다; (위에서) 내려다보다",
+   "pos": "v.",
+   "no": 24
+  },
+  {
+   "number": 25,
+   "english": "transport",
+   "korean": "운송하다, 옮기다 / 운송, 운송수단",
+   "test_korean": "운송하다, 옮기다; 운송, 운송수단",
+   "pos": "v./n.",
+   "no": 20
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "unit",
+   "korean": "(수·길이·무게 등) 단위; (하나로 움직이거나 취급되는) 하나의 조직",
+   "card_korean": "(수·길이·무게 등) 단위; (하나로 움직이거나 취급되는) 하나의 조직",
+   "part-of-speech": "n.",
+   "emoji": "📏",
+   "example": {
+    "en": "The kilogram is a unit of weight.",
+    "ko": "킬로그램은 무게의 단위이다.",
+    "answer": "unit"
+   }
+  },
+  {
+   "no": 2,
+   "english": "fragrant",
+   "korean": "향기로운, 향긋한",
+   "card_korean": "향기로운, 향긋한",
+   "part-of-speech": "adj.",
+   "emoji": "🌸",
+   "example": {
+    "en": "Fragrant flowers like roses make wonderful gifts for any occasion.",
+    "ko": "장미와 같은 향기로운 꽃은 어느 때나 멋진 선물이 된다.",
+    "answer": "Fragrant"
+   }
+  },
+  {
+   "no": 3,
+   "english": "physical",
+   "korean": "신체의, 몸과 관련된; 물리적인, 보거나 만질 수 있는",
+   "card_korean": "신체의, 몸과 관련된; 물리적인, 보거나 만질 수 있는",
+   "part-of-speech": "adj.",
+   "emoji": "💪",
+   "example": {
+    "en": "Exercise is helpful for both physical and mental health.",
+    "ko": "운동은 신체적, 정신적 건강 모두에 도움이 된다.",
+    "answer": "physical"
+   }
+  },
+  {
+   "no": 4,
+   "english": "beware",
+   "korean": "조심하다, 주의[경계]하다",
+   "card_korean": "조심하다, 주의[경계]하다",
+   "part-of-speech": "v.",
+   "emoji": "⚠️",
+   "example": {
+    "en": "Beware that the weather can change suddenly!",
+    "ko": "날씨가 갑자기 바뀔 수 있으니 조심하세요!",
+    "answer": "Beware"
+   }
+  },
+  {
+   "no": 5,
+   "english": "trap",
+   "korean": "덫, 함정 / 갇히게 하다, 고립시키다",
+   "card_korean": "덫, 함정 / 갇히게 하다, 고립시키다",
+   "part-of-speech": "n./v.",
+   "emoji": "🔒",
+   "example": {
+    "en": "Poverty can be a trap that is hard to escape from.",
+    "ko": "가난은 벗어나기 힘든 덫이 될 수 있다.",
+    "answer": "trap"
+   }
+  },
+  {
+   "no": 6,
+   "english": "estimate",
+   "korean": "어림잡다, 추정하다 / 추정치, 견적",
+   "card_korean": "어림잡다, 추정하다 / 추정치, 견적",
+   "part-of-speech": "v./n.",
+   "emoji": "🧮",
+   "example": {
+    "en": "Scientists estimate that the animal lived 10 million years ago.",
+    "ko": "과학자들은 그 동물이 1,000만 년 전에 살았다고 추정한다.",
+    "answer": "estimate"
+   }
+  },
+  {
+   "no": 7,
+   "english": "scratch",
+   "korean": "긁다, 긁어서 상처 내다 / 긁힌 자국, 상처",
+   "card_korean": "긁다, 긁어서 상처 내다 / 긁힌 자국, 상처",
+   "part-of-speech": "v./n.",
+   "emoji": "🩹",
+   "example": {
+    "en": "The cat scratched the sofa with its claws.",
+    "ko": "고양이가 발톱으로 소파를 긁었다.",
+    "answer": "scratched"
+   }
+  },
+  {
+   "no": 8,
+   "english": "drain",
+   "korean": "물을 빼다; 물이 빠지다; 기운 빠지게 하다 / 배수구; 유출, 소모시키는 것, 축내는 것",
+   "card_korean": "물을 빼다; 물이 빠지다; 기운 빠지게 하다 / 배수구; 유출, 소모시키는 것, 축내는 것",
+   "part-of-speech": "v./n.",
+   "emoji": "🚰",
+   "example": {
+    "en": "Please drain the water from the bathtub.",
+    "ko": "욕조에서 물을 빼 주세요.",
+    "answer": "drain"
+   }
+  },
+  {
+   "no": 9,
+   "english": "convince",
+   "korean": "납득시키다, 확신시키다",
+   "card_korean": "납득시키다, 확신시키다",
+   "part-of-speech": "v.",
+   "emoji": "👍",
+   "example": {
+    "en": "He convinced me of his innocence.",
+    "ko": "그는 나에게 자신의 무죄를 납득하게 했다.",
+    "answer": "convinced"
+   }
+  },
+  {
+   "no": 10,
+   "english": "ironic",
+   "korean": "아이러니한, 모순적인",
+   "card_korean": "아이러니한, 모순적인",
+   "part-of-speech": "adj.",
+   "emoji": "🙃",
+   "example": {
+    "en": "It's ironic that the library is the loudest place in school.",
+    "ko": "학교에서 도서관이 가장 시끄럽다는 게 아이러니하다.",
+    "answer": "ironic"
+   }
+  },
+  {
+   "no": 11,
+   "english": "devote",
+   "korean": "(시간·노력 등을) 쏟다; 헌신하다",
+   "card_korean": "(시간·노력 등을) 쏟다; 헌신하다",
+   "part-of-speech": "v.",
+   "emoji": "❤️",
+   "example": {
+    "en": "We devote two hours a week to cleaning the beach.",
+    "ko": "우리는 해변을 청소하는 데 매주 2시간을 쏟는다.",
+    "answer": "devote"
+   }
+  },
+  {
+   "no": 12,
+   "english": "humidity",
+   "korean": "습기, 습도",
+   "card_korean": "습기, 습도",
+   "part-of-speech": "n.",
+   "emoji": "💦",
+   "example": {
+    "en": "The humidity is very high today, so the air feels sticky.",
+    "ko": "오늘 습도가 매우 높아서 공기가 끈적하게 느껴진다.",
+    "answer": "humidity"
+   }
+  },
+  {
+   "no": 13,
+   "english": "progress",
+   "korean": "진전; 진행 / 진행되다; 진전되다",
+   "card_korean": "진전; 진행 / 진행되다; 진전되다",
+   "part-of-speech": "n./v.",
+   "emoji": "📈",
+   "example": {
+    "en": "The world has made great progress in reducing poverty.",
+    "ko": "세계는 빈곤을 해소하는 데 커다란 진전을 이루었다.",
+    "answer": "progress"
+   }
+  },
+  {
+   "no": 14,
+   "english": "apply",
+   "korean": "(+for) (~을) 신청하다, (+to) (~기관에) 지원하다; (+to) (~에) 적용하다; 적용되다; 바르다, 칠하다",
+   "card_korean": "(+for) (~을) 신청하다, (+to) (~기관에) 지원하다; (+to) (~에) 적용하다; 적용되다; 바르다, 칠하다",
+   "part-of-speech": "v.",
+   "emoji": "📝",
+   "example": {
+    "en": "I applied for the program, but I haven't heard back yet.",
+    "ko": "난 그 프로그램을 신청했는데, 아직 답을 못 들었어.",
+    "answer": "applied"
+   }
+  },
+  {
+   "no": 15,
+   "english": "slide",
+   "korean": "미끄러지다; 매끄럽게[티 안 나게] 움직이다",
+   "card_korean": "미끄러지다; 매끄럽게[티 안 나게] 움직이다",
+   "part-of-speech": "v.",
+   "emoji": "⛷️",
+   "example": {
+    "en": "The cars slid on the ice and crashed into each other.",
+    "ko": "차들이 빙판에서 미끄러져 서로 충돌했다.",
+    "answer": "slid"
+   }
+  },
+  {
+   "no": 16,
+   "english": "military",
+   "korean": "군대의, 군사적인 / 군대, 군인 전체",
+   "card_korean": "군대의, 군사적인 / 군대, 군인 전체",
+   "part-of-speech": "adj./n.",
+   "emoji": "🪖",
+   "example": {
+    "en": "He served in the military for two years.",
+    "ko": "그는 군대에서 2년간 복무했다.",
+    "answer": "military"
+   }
+  },
+  {
+   "no": 17,
+   "english": "beforehand",
+   "korean": "사전에, 미리",
+   "card_korean": "사전에, 미리",
+   "part-of-speech": "adv.",
+   "emoji": "📅",
+   "example": {
+    "en": "Please inform us beforehand if you cannot attend the event.",
+    "ko": "행사에 참석할 수 없으면 미리 알려 주세요.",
+    "answer": "beforehand"
+   }
+  },
+  {
+   "no": 18,
+   "english": "scream",
+   "korean": "비명을 지르다; 외치다 / 외침; 비명",
+   "card_korean": "비명을 지르다; 외치다 / 외침; 비명",
+   "part-of-speech": "v./n.",
+   "emoji": "😱",
+   "example": {
+    "en": "The crowd screamed with excitement when the singer appeared on stage.",
+    "ko": "가수가 무대에 등장하자 관중들은 흥분해 함성을 질렀다.",
+    "answer": "screamed"
+   }
+  },
+  {
+   "no": 19,
+   "english": "mercy",
+   "korean": "자비, 관용",
+   "card_korean": "자비, 관용",
+   "part-of-speech": "n.",
+   "emoji": "🕊️",
+   "example": {
+    "en": "Have mercy on me!",
+    "ko": "(혼날 때) 한번만 봐주세요! / (악당에게) 제발 목숨만 살려주세요!",
+    "answer": "mercy"
+   }
+  },
+  {
+   "no": 20,
+   "english": "transport",
+   "korean": "운송하다, 옮기다 / 운송, 운송수단",
+   "card_korean": "운송하다, 옮기다 / 운송, 운송수단",
+   "part-of-speech": "v./n.",
+   "emoji": "🚌",
+   "example": {
+    "en": "It's cheaper to transport goods by ship than by plane.",
+    "ko": "물건을 비행기보다 배로 운반하는 게 더 저렴하다.",
+    "answer": "transport"
+   }
+  },
+  {
+   "no": 21,
+   "english": "cargo",
+   "korean": "화물",
+   "card_korean": "화물",
+   "part-of-speech": "n.",
+   "emoji": "🧳",
+   "example": {
+    "en": "Trucks moved the cargo from the port to the warehouse.",
+    "ko": "트럭들이 화물을 항구에서 창고까지 옮겼다.",
+    "answer": "cargo"
+   }
+  },
+  {
+   "no": 22,
+   "english": "widespread",
+   "korean": "광범위한, 널리 퍼진",
+   "card_korean": "광범위한, 널리 퍼진",
+   "part-of-speech": "adj.",
+   "emoji": "🌐",
+   "example": {
+    "en": "The rumor became widespread very quickly.",
+    "ko": "그 소문은 매우 빠르게 퍼졌다.",
+    "answer": "widespread"
+   }
+  },
+  {
+   "no": 23,
+   "english": "epidemic",
+   "korean": "전염병, 유행병; 급속히 퍼지는 현상 / 유행성의, (확산 양상이) 전염병 같은",
+   "card_korean": "전염병, 유행병; 급속히 퍼지는 현상 / 유행성의, (확산 양상이) 전염병 같은",
+   "part-of-speech": "n./adj.",
+   "emoji": "🤒",
+   "example": {
+    "en": "The government worked to stop the epidemic from spreading.",
+    "ko": "정부는 그 전염병의 확산을 막기 위해 노력했다.",
+    "answer": "epidemic"
+   }
+  },
+  {
+   "no": 24,
+   "english": "overlook",
+   "korean": "놓치다, 간과하다; (위에서) 내려다보다",
+   "card_korean": "놓치다, 간과하다; (위에서) 내려다보다",
+   "part-of-speech": "v.",
+   "emoji": "🙈",
+   "example": {
+    "en": "I overlooked an error in the report.",
+    "ko": "나는 보고서에서 오류 하나를 놓쳤다.",
+    "answer": "overlooked"
+   }
+  },
+  {
+   "no": 25,
+   "english": "dairy",
+   "korean": "유제품의, 낙농의 / 유제품",
+   "card_korean": "유제품의, 낙농의 / 유제품",
+   "part-of-speech": "adj./n.",
+   "emoji": "🍦",
+   "example": {
+    "en": "The region is famous for its dairy industry, which produces high-quality cheese.",
+    "ko": "그 지역은 고품질 치즈를 생산하는 낙농 산업으로 유명하다.",
+    "answer": "dairy"
+   }
+  }
+ ]
+}

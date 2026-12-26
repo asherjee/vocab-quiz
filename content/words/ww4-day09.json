@@ -1,0 +1,539 @@
+{
+ "day": 9,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  53,
+  55
+ ],
+ "shuffle_seed": 409,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "substance",
+   "korean": "물질; 재료; 실질적 내용, 알맹이",
+   "test_korean": "물질; 재료; 실질적 내용, 알맹이",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 2,
+   "english": "erupt",
+   "korean": "(화산이) 폭발하다, 분출하다; (감정을) 터트리다; (전쟁·사건이) 돌연 발생하다",
+   "test_korean": "(화산이) 폭발하다, 분출하다; (감정을) 터트리다; (전쟁·사건이) 돌연 발생하다",
+   "pos": "v.",
+   "no": 8
+  },
+  {
+   "number": 3,
+   "english": "combine",
+   "korean": "결합하다, 합치다; 결합되다, 하나가 되다",
+   "test_korean": "결합하다, 합치다; 결합되다, 하나가 되다",
+   "pos": "v.",
+   "no": 6
+  },
+  {
+   "number": 4,
+   "english": "operate",
+   "korean": "(기계·장비 등이) 작동하다; 작동시키다; (사업·조직을) 운영하다; (+on) 수술하다",
+   "test_korean": "(기계·장비 등이) 작동하다; 작동시키다; (사업·조직을) 운영하다; (+on) 수술하다",
+   "pos": "v.",
+   "no": 1
+  },
+  {
+   "number": 5,
+   "english": "secondhand",
+   "korean": "중고의, 헌",
+   "test_korean": "중고의, 헌",
+   "pos": "adj.",
+   "no": 12
+  },
+  {
+   "number": 6,
+   "english": "artificial",
+   "korean": "인공의, 인조의",
+   "test_korean": "인공의, 인조의",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 7,
+   "english": "yearn",
+   "korean": "간절히 바라다, 갈망하다",
+   "test_korean": "간절히 바라다, 갈망하다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 8,
+   "english": "preview",
+   "korean": "시사(회); 예고편 / 미리 보다; 미리 공개하다",
+   "test_korean": "시사(회); 예고편; 미리 보다; 미리 공개하다",
+   "pos": "n./v.",
+   "no": 10
+  },
+  {
+   "number": 9,
+   "english": "sophisticated",
+   "korean": "세련된, 안목 있는, 수준 높은; (제도·구조가) 복잡하고 정교한, 고도로 발전된",
+   "test_korean": "세련된, 안목 있는, 수준 높은; (제도·구조가) 복잡하고 정교한, 고도로 발전된",
+   "pos": "adj.",
+   "no": 15
+  },
+  {
+   "number": 10,
+   "english": "authority",
+   "korean": "권한; (pl.) (정부의) 당국, 기관; (전문 분야의) 권위자",
+   "test_korean": "권한; (pl.) (정부의) 당국, 기관; (전문 분야의) 권위자",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 11,
+   "english": "pole",
+   "korean": "장대, 기둥; 극지(북극, 남극)",
+   "test_korean": "장대, 기둥; 극지(북극, 남극)",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 12,
+   "english": "bound",
+   "korean": "~할 것이 틀림없는[뻔한]; (+for) (기차·비행기 등이) ~로 향하는",
+   "test_korean": "~할 것이 틀림없는[뻔한]; (+for) (기차·비행기 등이) ~로 향하는",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 13,
+   "english": "range",
+   "korean": "범위, 폭, 영역 / ~에 이르다, 걸쳐 있다",
+   "test_korean": "범위, 폭, 영역; ~에 이르다, 걸쳐 있다",
+   "pos": "n./v.",
+   "no": 19
+  },
+  {
+   "number": 14,
+   "english": "access",
+   "korean": "접근, 이용, 출입 / 접근하다, 이용하다",
+   "test_korean": "접근, 이용, 출입; 접근하다, 이용하다",
+   "pos": "n./v.",
+   "no": 25
+  },
+  {
+   "number": 15,
+   "english": "immigrate",
+   "korean": "이민 오다, 이주하다",
+   "test_korean": "이민 오다, 이주하다",
+   "pos": "v.",
+   "no": 9
+  },
+  {
+   "number": 16,
+   "english": "sneeze",
+   "korean": "재채기하다 / 재채기",
+   "test_korean": "재채기하다; 재채기",
+   "pos": "v./n.",
+   "no": 3
+  },
+  {
+   "number": 17,
+   "english": "govern",
+   "korean": "통치하다, 다스리다; 지배하다, 통제하다",
+   "test_korean": "통치하다, 다스리다; 지배하다, 통제하다",
+   "pos": "v.",
+   "no": 7
+  },
+  {
+   "number": 18,
+   "english": "fancy",
+   "korean": "(영국영어) 좋아하다, 원하다 / 화려한, 고급의",
+   "test_korean": "(영국영어) 좋아하다, 원하다; 화려한, 고급의",
+   "pos": "v./adj.",
+   "no": 20
+  },
+  {
+   "number": 19,
+   "english": "decay",
+   "korean": "썩다, 부패하다 / 썩음; 타락, 쇠퇴",
+   "test_korean": "썩다, 부패하다; 썩음; 타락, 쇠퇴",
+   "pos": "v./n.",
+   "no": 4
+  },
+  {
+   "number": 20,
+   "english": "rural",
+   "korean": "시골의, 농촌의",
+   "test_korean": "시골의, 농촌의",
+   "pos": "adj.",
+   "no": 14
+  },
+  {
+   "number": 21,
+   "english": "infant",
+   "korean": "영아, 갓난아기 / 영아의; (발달) 초기의",
+   "test_korean": "영아, 갓난아기; 영아의; (발달) 초기의",
+   "pos": "n./adj.",
+   "no": 24
+  },
+  {
+   "number": 22,
+   "english": "inspire",
+   "korean": "(~하고 싶은) 동기를 부여하다; 아이디어를 [영감을] 주다",
+   "test_korean": "(~하고 싶은) 동기를 부여하다; 아이디어를 [영감을] 주다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 23,
+   "english": "uneasy",
+   "korean": "마음이 편치 않은, 걱정되는",
+   "test_korean": "마음이 편치 않은, 걱정되는",
+   "pos": "adj.",
+   "no": 16
+  },
+  {
+   "number": 24,
+   "english": "penalty",
+   "korean": "(위반에 대한) 처벌, 징계; 벌금",
+   "test_korean": "(위반에 대한) 처벌, 징계; 벌금",
+   "pos": "n.",
+   "no": 18
+  },
+  {
+   "number": 25,
+   "english": "companion",
+   "korean": "동반자, 반려 동물[식물]",
+   "test_korean": "동반자, 반려 동물[식물]",
+   "pos": "n.",
+   "no": 17
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "operate",
+   "korean": "(기계·장비 등이) 작동하다; 작동시키다; (사업·조직을) 운영하다; (+on) 수술하다",
+   "card_korean": "(기계·장비 등이) 작동하다; 작동시키다; (사업·조직을) 운영하다; (+on) 수술하다",
+   "part-of-speech": "v.",
+   "emoji": "⚙️",
+   "example": {
+    "en": "The machine is operated by remote control.",
+    "ko": "그 기계는 원격 조종으로 작동된다.",
+    "answer": "operated"
+   }
+  },
+  {
+   "no": 2,
+   "english": "yearn",
+   "korean": "간절히 바라다, 갈망하다",
+   "card_korean": "간절히 바라다, 갈망하다",
+   "part-of-speech": "v.",
+   "emoji": "🙏",
+   "example": {
+    "en": "They yearned to see their children again.",
+    "ko": "그들은 아이들을 다시 만나기를 간절히 바랐다.",
+    "answer": "yearned"
+   }
+  },
+  {
+   "no": 3,
+   "english": "sneeze",
+   "korean": "재채기하다 / 재채기",
+   "card_korean": "재채기하다 / 재채기",
+   "part-of-speech": "v./n.",
+   "emoji": "🤒",
+   "example": {
+    "en": "He couldn't stop sneezing because of his allergies.",
+    "ko": "그는 알레르기 때문에 재채기를 멈출 수 없었다.",
+    "answer": "sneezing"
+   }
+  },
+  {
+   "no": 4,
+   "english": "decay",
+   "korean": "썩다, 부패하다 / 썩음; 타락, 쇠퇴",
+   "card_korean": "썩다, 부패하다 / 썩음; 타락, 쇠퇴",
+   "part-of-speech": "v./n.",
+   "emoji": "🏚️",
+   "example": {
+    "en": "The dead leaves decayed into the soil.",
+    "ko": "낙엽이 썩어서 흙이 되었다.",
+    "answer": "decayed"
+   }
+  },
+  {
+   "no": 5,
+   "english": "inspire",
+   "korean": "(~하고 싶은) 동기를 부여하다; 아이디어를 [영감을] 주다",
+   "card_korean": "(~하고 싶은) 동기를 부여하다; 아이디어를 [영감을] 주다",
+   "part-of-speech": "v.",
+   "emoji": "💡",
+   "example": {
+    "en": "The movie inspired me to travel the world.",
+    "ko": "그 영화를 보고 나도 세계여행을 하고 싶어졌다.",
+    "answer": "inspired"
+   }
+  },
+  {
+   "no": 6,
+   "english": "combine",
+   "korean": "결합하다, 합치다; 결합되다, 하나가 되다",
+   "card_korean": "결합하다, 합치다; 결합되다, 하나가 되다",
+   "part-of-speech": "v.",
+   "emoji": "🧩",
+   "example": {
+    "en": "His music combines traditional and modern elements.",
+    "ko": "그의 음악은 전통적인 요소와 현대적인 요소를 결합한다.",
+    "answer": "combines"
+   }
+  },
+  {
+   "no": 7,
+   "english": "govern",
+   "korean": "통치하다, 다스리다; 지배하다, 통제하다",
+   "card_korean": "통치하다, 다스리다; 지배하다, 통제하다",
+   "part-of-speech": "v.",
+   "emoji": "🏛️",
+   "example": {
+    "en": "Each president governs for five years.",
+    "ko": "모든 대통령은 5년간 통치한다.",
+    "answer": "governs"
+   }
+  },
+  {
+   "no": 8,
+   "english": "erupt",
+   "korean": "(화산이) 폭발하다, 분출하다; (감정을) 터트리다; (전쟁·사건이) 돌연 발생하다",
+   "card_korean": "(화산이) 폭발하다, 분출하다; (감정을) 터트리다; (전쟁·사건이) 돌연 발생하다",
+   "part-of-speech": "v.",
+   "emoji": "💥",
+   "example": {
+    "en": "The volcano erupted without warning last night.",
+    "ko": "화산이 어젯밤 예고 없이 폭발했다.",
+    "answer": "erupted"
+   }
+  },
+  {
+   "no": 9,
+   "english": "immigrate",
+   "korean": "이민 오다, 이주하다",
+   "card_korean": "이민 오다, 이주하다",
+   "part-of-speech": "v.",
+   "emoji": "🛬",
+   "example": {
+    "en": "My parents immigrated to Canada from Mexico.",
+    "ko": "나의 부모님은 멕시코에서 캐나다로 이민 오셨다.",
+    "answer": "immigrated"
+   }
+  },
+  {
+   "no": 10,
+   "english": "preview",
+   "korean": "시사(회); 예고편 / 미리 보다; 미리 공개하다",
+   "card_korean": "시사(회); 예고편 / 미리 보다; 미리 공개하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🎬",
+   "example": {
+    "en": "I was invited to a preview of the new movie.",
+    "ko": "나는 그 신작 영화의 시사회에 초대받았다.",
+    "answer": "preview"
+   }
+  },
+  {
+   "no": 11,
+   "english": "artificial",
+   "korean": "인공의, 인조의",
+   "card_korean": "인공의, 인조의",
+   "part-of-speech": "adj.",
+   "emoji": "🧪",
+   "example": {
+    "en": "Our school playground is covered with artificial grass.",
+    "ko": "우리 학교 운동장은 인조 잔디가 깔려 있다.",
+    "answer": "artificial"
+   }
+  },
+  {
+   "no": 12,
+   "english": "secondhand",
+   "korean": "중고의, 헌",
+   "card_korean": "중고의, 헌",
+   "part-of-speech": "adj.",
+   "emoji": "♻️",
+   "example": {
+    "en": "I bought a secondhand car to save money.",
+    "ko": "나는 돈을 절약하려고 중고차를 샀다.",
+    "answer": "secondhand"
+   }
+  },
+  {
+   "no": 13,
+   "english": "bound",
+   "korean": "~할 것이 틀림없는[뻔한]; (+for) (기차·비행기 등이) ~로 향하는",
+   "card_korean": "~할 것이 틀림없는[뻔한]; (+for) (기차·비행기 등이) ~로 향하는",
+   "part-of-speech": "adj.",
+   "emoji": "➡️",
+   "example": {
+    "en": "The team is bound to win after so much practice.",
+    "ko": "그 팀은 그렇게나 연습했으니 이길 게 뻔하다.",
+    "answer": "bound"
+   }
+  },
+  {
+   "no": 14,
+   "english": "rural",
+   "korean": "시골의, 농촌의",
+   "card_korean": "시골의, 농촌의",
+   "part-of-speech": "adj.",
+   "emoji": "🌽",
+   "example": {
+    "en": "I grew up in a small rural village surrounded by mountains.",
+    "ko": "나는 산에 에워싸인 작은 시골 마을에서 자랐다.",
+    "answer": "rural"
+   }
+  },
+  {
+   "no": 15,
+   "english": "sophisticated",
+   "korean": "세련된, 안목 있는, 수준 높은; (제도·구조가) 복잡하고 정교한, 고도로 발전된",
+   "card_korean": "세련된, 안목 있는, 수준 높은; (제도·구조가) 복잡하고 정교한, 고도로 발전된",
+   "part-of-speech": "adj.",
+   "emoji": "🎩",
+   "example": {
+    "en": "Living in several countries made her a sophisticated traveler.",
+    "ko": "여러 나라에서 살아본 경험이 그녀를 안목 있는 여행가로 만들었다.",
+    "answer": "sophisticated"
+   }
+  },
+  {
+   "no": 16,
+   "english": "uneasy",
+   "korean": "마음이 편치 않은, 걱정되는",
+   "card_korean": "마음이 편치 않은, 걱정되는",
+   "part-of-speech": "adj.",
+   "emoji": "😖",
+   "example": {
+    "en": "She felt uneasy about walking home alone at night.",
+    "ko": "그녀는 밤에 혼자 집에 걸어가는 것이 불안했다.",
+    "answer": "uneasy"
+   }
+  },
+  {
+   "no": 17,
+   "english": "companion",
+   "korean": "동반자, 반려 동물[식물]",
+   "card_korean": "동반자, 반려 동물[식물]",
+   "part-of-speech": "n.",
+   "emoji": "🐕",
+   "example": {
+    "en": "She was his lifelong companion and support.",
+    "ko": "그녀는 그의 평생의 동반자이자 버팀목이었다.",
+    "answer": "companion"
+   }
+  },
+  {
+   "no": 18,
+   "english": "penalty",
+   "korean": "(위반에 대한) 처벌, 징계; 벌금",
+   "card_korean": "(위반에 대한) 처벌, 징계; 벌금",
+   "part-of-speech": "n.",
+   "emoji": "🟨",
+   "example": {
+    "en": "Anyone who cheats on the exam will face a penalty.",
+    "ko": "시험에서 부정행위를 하면 징계에 처해진다.",
+    "answer": "penalty"
+   }
+  },
+  {
+   "no": 19,
+   "english": "range",
+   "korean": "범위, 폭, 영역 / ~에 이르다, 걸쳐 있다",
+   "card_korean": "범위, 폭, 영역 / ~에 이르다, 걸쳐 있다",
+   "part-of-speech": "n./v.",
+   "emoji": "📏",
+   "example": {
+    "en": "This course covers a broad range of topics, including science and history.",
+    "ko": "이 강좌는 과학과 역사를 비롯해 폭넓은 주제를 다룬다.",
+    "answer": "range"
+   }
+  },
+  {
+   "no": 20,
+   "english": "fancy",
+   "korean": "(영국영어) 좋아하다, 원하다 / 화려한, 고급의",
+   "card_korean": "(영국영어) 좋아하다, 원하다 / 화려한, 고급의",
+   "part-of-speech": "v./adj.",
+   "emoji": "💎",
+   "example": {
+    "en": "I don't fancy going out tonight.",
+    "ko": "오늘 밤에 밖에 나가고 싶지 않아.",
+    "answer": "fancy"
+   }
+  },
+  {
+   "no": 21,
+   "english": "substance",
+   "korean": "물질; 재료; 실질적 내용, 알맹이",
+   "card_korean": "물질; 재료; 실질적 내용, 알맹이",
+   "part-of-speech": "n.",
+   "emoji": "🧱",
+   "example": {
+    "en": "Ice and water are the same substance.",
+    "ko": "얼음과 물은 똑같은 물질이다.",
+    "answer": "substance"
+   }
+  },
+  {
+   "no": 22,
+   "english": "pole",
+   "korean": "장대, 기둥; 극지(북극, 남극)",
+   "card_korean": "장대, 기둥; 극지(북극, 남극)",
+   "part-of-speech": "n.",
+   "emoji": "❄️",
+   "example": {
+    "en": "The tent was supported by several poles.",
+    "ko": "텐트는 여러 개의 장대가 지탱했다.",
+    "answer": "poles"
+   }
+  },
+  {
+   "no": 23,
+   "english": "authority",
+   "korean": "권한; (pl.) (정부의) 당국, 기관; (전문 분야의) 권위자",
+   "card_korean": "권한; (pl.) (정부의) 당국, 기관; (전문 분야의) 권위자",
+   "part-of-speech": "n.",
+   "emoji": "🧑‍⚖️",
+   "example": {
+    "en": "Teachers have the authority to manage their classrooms.",
+    "ko": "교사는 교실을 통제할 권한을 가진다.",
+    "answer": "authority"
+   }
+  },
+  {
+   "no": 24,
+   "english": "infant",
+   "korean": "영아, 갓난아기 / 영아의; (발달) 초기의",
+   "card_korean": "영아, 갓난아기 / 영아의; (발달) 초기의",
+   "part-of-speech": "n./adj.",
+   "emoji": "👶",
+   "example": {
+    "en": "Vaccines help protect infants from serious diseases.",
+    "ko": "백신은 영아들을 심각한 질병으로부터 보호하는 데 도움을 준다.",
+    "answer": "infants"
+   }
+  },
+  {
+   "no": 25,
+   "english": "access",
+   "korean": "접근, 이용, 출입 / 접근하다, 이용하다",
+   "card_korean": "접근, 이용, 출입 / 접근하다, 이용하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🔑",
+   "example": {
+    "en": "Only staff have access to this area.",
+    "ko": "직원만이 이 구역에 출입할 수 있다.",
+    "answer": "access"
+   }
+  }
+ ]
+}

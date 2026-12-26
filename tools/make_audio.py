@@ -37,7 +37,7 @@ def all_words():
         for w in data if isinstance(data, list) else data.get("words", []):
             text = str(w.get("english", "")).strip()
             if text and audio_key(text):
-                seen.setdefault(audio_key(text), text)
+                seen.setdefault(audio_key(text), re.sub(r"\s*~\s*", " ", text))  # call ~ names → call names
     return seen
 
 

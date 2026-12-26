@@ -1,0 +1,539 @@
+{
+ "day": 12,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  71,
+  73
+ ],
+ "shuffle_seed": 412,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "infamous",
+   "korean": "악명 높은, 평판이 나쁜",
+   "test_korean": "악명 높은, 평판이 나쁜",
+   "pos": "adj.",
+   "no": 14
+  },
+  {
+   "number": 2,
+   "english": "fluent",
+   "korean": "유창한, 막힘없이 자연스러운",
+   "test_korean": "유창한, 막힘없이 자연스러운",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 3,
+   "english": "tribute",
+   "korean": "(공로·희생·영향력에 대한) 경의, 헌사",
+   "test_korean": "(공로·희생·영향력에 대한) 경의, 헌사",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 4,
+   "english": "curriculum",
+   "korean": "교과과정, 교육과정",
+   "test_korean": "교과과정, 교육과정",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 5,
+   "english": "rely",
+   "korean": "(+on) ~에 의지하다, ~을 믿다; 의존하다",
+   "test_korean": "(+on) ~에 의지하다, ~을 믿다; 의존하다",
+   "pos": "v.",
+   "no": 17
+  },
+  {
+   "number": 6,
+   "english": "rational",
+   "korean": "합리적인, 이성적인",
+   "test_korean": "합리적인, 이성적인",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 7,
+   "english": "pure",
+   "korean": "순수한, 이물질이 섞이지 않은; 진짜의, 진심 어린",
+   "test_korean": "순수한, 이물질이 섞이지 않은; 진짜의, 진심 어린",
+   "pos": "adj.",
+   "no": 12
+  },
+  {
+   "number": 8,
+   "english": "possess",
+   "korean": "(물건을) 소유하다; (재능·능력·성격 등을) 지니다",
+   "test_korean": "(물건을) 소유하다; (재능·능력·성격 등을) 지니다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 9,
+   "english": "absolute",
+   "korean": "(통제력·권력이) 절대적인; (강조) 완전한, 확실한",
+   "test_korean": "(통제력·권력이) 절대적인; (강조) 완전한, 확실한",
+   "pos": "adj.",
+   "no": 9
+  },
+  {
+   "number": 10,
+   "english": "heal",
+   "korean": "낫다, 회복하다; 고치다, 치유하다",
+   "test_korean": "낫다, 회복하다; 고치다, 치유하다",
+   "pos": "v.",
+   "no": 6
+  },
+  {
+   "number": 11,
+   "english": "utilize",
+   "korean": "(주어진 자원을) 활용하다, 효과적으로 이용하다",
+   "test_korean": "(주어진 자원을) 활용하다, 효과적으로 이용하다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 12,
+   "english": "comment",
+   "korean": "논평하다, 의견을 말하다 / 논평, 의견",
+   "test_korean": "논평하다, 의견을 말하다; 논평, 의견",
+   "pos": "v./n.",
+   "no": 19
+  },
+  {
+   "number": 13,
+   "english": "prose",
+   "korean": "산문 *시와 달리 일반적인 문장 형태의 글",
+   "test_korean": "산문 *시와 달리 일반적인 문장 형태의 글",
+   "pos": "n.",
+   "no": 24
+  },
+  {
+   "number": 14,
+   "english": "discount",
+   "korean": "(가격을) 할인하다 / 할인, 가격 인하",
+   "test_korean": "(가격을) 할인하다; 할인, 가격 인하",
+   "pos": "v./n.",
+   "no": 1
+  },
+  {
+   "number": 15,
+   "english": "depressed",
+   "korean": "우울한, 의기소침한; (경제 상황이) 불황인, 침체된",
+   "test_korean": "우울한, 의기소침한; (경제 상황이) 불황인, 침체된",
+   "pos": "adj.",
+   "no": 8
+  },
+  {
+   "number": 16,
+   "english": "suicide",
+   "korean": "자살",
+   "test_korean": "자살",
+   "pos": "n.",
+   "no": 15
+  },
+  {
+   "number": 17,
+   "english": "pedestrian",
+   "korean": "(교통) 보행자 / 보행자의",
+   "test_korean": "(교통) 보행자; 보행자의",
+   "pos": "n./adj.",
+   "no": 18
+  },
+  {
+   "number": 18,
+   "english": "suburb",
+   "korean": "도시 외곽의 주거지역, 교외지역",
+   "test_korean": "도시 외곽의 주거지역, 교외지역",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 19,
+   "english": "whereas",
+   "korean": "(두 사실의 비교, 대조) ~인 반면에, 그러나",
+   "test_korean": "(두 사실의 비교, 대조) ~인 반면에, 그러나",
+   "pos": "conj.",
+   "no": 25
+  },
+  {
+   "number": 20,
+   "english": "spouse",
+   "korean": "배우자 (남편 또는 아내)",
+   "test_korean": "배우자 (남편 또는 아내)",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 21,
+   "english": "acknowledge",
+   "korean": "시인하다, 인정하다; ~에 감사를 표시하다",
+   "test_korean": "시인하다, 인정하다; ~에 감사를 표시하다",
+   "pos": "v.",
+   "no": 7
+  },
+  {
+   "number": 22,
+   "english": "ache",
+   "korean": "(신체 부위가) 아프다, 쑤시다 / 아픔, 통증",
+   "test_korean": "(신체 부위가) 아프다, 쑤시다; 아픔, 통증",
+   "pos": "v./n.",
+   "no": 4
+  },
+  {
+   "number": 23,
+   "english": "commute",
+   "korean": "통근하다, 통학하다 / 통근(길), 통학",
+   "test_korean": "통근하다, 통학하다; 통근(길), 통학",
+   "pos": "v./n.",
+   "no": 2
+  },
+  {
+   "number": 24,
+   "english": "viewpoint",
+   "korean": "관점, 시각, 견해",
+   "test_korean": "관점, 시각, 견해",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 25,
+   "english": "confident",
+   "korean": "자신감 있는; 확신하는, 굳게 믿는",
+   "test_korean": "자신감 있는; 확신하는, 굳게 믿는",
+   "pos": "adj.",
+   "no": 10
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "discount",
+   "korean": "(가격을) 할인하다 / 할인, 가격 인하",
+   "card_korean": "(가격을) 할인하다 / 할인, 가격 인하",
+   "part-of-speech": "v./n.",
+   "emoji": "🏷️",
+   "example": {
+    "en": "The store discounted the used toys at 50 percent.",
+    "ko": "그 가게는 중고 장난감들을 50% 할인해서 팔았다.",
+    "answer": "discounted"
+   }
+  },
+  {
+   "no": 2,
+   "english": "commute",
+   "korean": "통근하다, 통학하다 / 통근(길), 통학",
+   "card_korean": "통근하다, 통학하다 / 통근(길), 통학",
+   "part-of-speech": "v./n.",
+   "emoji": "🚌",
+   "example": {
+    "en": "I commute to school by bus for 30 minutes.",
+    "ko": "나는 학교까지 통학하는 데 버스로 30분 걸린다.",
+    "answer": "commute"
+   }
+  },
+  {
+   "no": 3,
+   "english": "utilize",
+   "korean": "(주어진 자원을) 활용하다, 효과적으로 이용하다",
+   "card_korean": "(주어진 자원을) 활용하다, 효과적으로 이용하다",
+   "part-of-speech": "v.",
+   "emoji": "🛠️",
+   "example": {
+    "en": "Solar panels utilize sunlight to produce electricity.",
+    "ko": "태양광 패널은 햇빛을 이용해 전기를 만든다.",
+    "answer": "utilize"
+   }
+  },
+  {
+   "no": 4,
+   "english": "ache",
+   "korean": "(신체 부위가) 아프다, 쑤시다 / 아픔, 통증",
+   "card_korean": "(신체 부위가) 아프다, 쑤시다 / 아픔, 통증",
+   "part-of-speech": "v./n.",
+   "emoji": "🤕",
+   "example": {
+    "en": "My back aches after sitting for a long time.",
+    "ko": "오래 앉아 있었더니 허리가 아파.",
+    "answer": "aches"
+   }
+  },
+  {
+   "no": 5,
+   "english": "possess",
+   "korean": "(물건을) 소유하다; (재능·능력·성격 등을) 지니다",
+   "card_korean": "(물건을) 소유하다; (재능·능력·성격 등을) 지니다",
+   "part-of-speech": "v.",
+   "emoji": "💎",
+   "example": {
+    "en": "He possesses a collection of rare books.",
+    "ko": "그는 희귀 도서 컬렉션을 소유하고 있다.",
+    "answer": "possesses"
+   }
+  },
+  {
+   "no": 6,
+   "english": "heal",
+   "korean": "낫다, 회복하다; 고치다, 치유하다",
+   "card_korean": "낫다, 회복하다; 고치다, 치유하다",
+   "part-of-speech": "v.",
+   "emoji": "🩹",
+   "example": {
+    "en": "The cut has healed, and the bruises are gone.",
+    "ko": "상처가 이젠 나았고, 멍도 사라졌다.",
+    "answer": "healed"
+   }
+  },
+  {
+   "no": 7,
+   "english": "acknowledge",
+   "korean": "시인하다, 인정하다; ~에 감사를 표시하다",
+   "card_korean": "시인하다, 인정하다; ~에 감사를 표시하다",
+   "part-of-speech": "v.",
+   "emoji": "✅",
+   "example": {
+    "en": "He would not acknowledge his fault.",
+    "ko": "그는 자신의 잘못을 인정하려 하지 않았다.",
+    "answer": "acknowledge"
+   }
+  },
+  {
+   "no": 8,
+   "english": "depressed",
+   "korean": "우울한, 의기소침한; (경제 상황이) 불황인, 침체된",
+   "card_korean": "우울한, 의기소침한; (경제 상황이) 불황인, 침체된",
+   "part-of-speech": "adj.",
+   "emoji": "😢",
+   "example": {
+    "en": "She felt depressed after failing the exam.",
+    "ko": "그녀는 시험에 떨어진 뒤 우울했다.",
+    "answer": "depressed"
+   }
+  },
+  {
+   "no": 9,
+   "english": "absolute",
+   "korean": "(통제력·권력이) 절대적인; (강조) 완전한, 확실한",
+   "card_korean": "(통제력·권력이) 절대적인; (강조) 완전한, 확실한",
+   "part-of-speech": "adj.",
+   "emoji": "👑",
+   "example": {
+    "en": "The king of ancient Egypt called \"Pharaoh\" had absolute power.",
+    "ko": "'파라오'로 불리는 고대 이집트 왕은 절대 권력을 가졌다.",
+    "answer": "absolute"
+   }
+  },
+  {
+   "no": 10,
+   "english": "confident",
+   "korean": "자신감 있는; 확신하는, 굳게 믿는",
+   "card_korean": "자신감 있는; 확신하는, 굳게 믿는",
+   "part-of-speech": "adj.",
+   "emoji": "😎",
+   "example": {
+    "en": "Be confident and speak clearly in front of the class.",
+    "ko": "자신감을 가지고 반 친구들 앞에서 또박또박 말해라.",
+    "answer": "confident"
+   }
+  },
+  {
+   "no": 11,
+   "english": "rational",
+   "korean": "합리적인, 이성적인",
+   "card_korean": "합리적인, 이성적인",
+   "part-of-speech": "adj.",
+   "emoji": "🧠",
+   "example": {
+    "en": "Try to make a rational choice rather than an emotional one.",
+    "ko": "감정적인 선택보다 이성적인 선택을 하도록 노력하라.",
+    "answer": "rational"
+   }
+  },
+  {
+   "no": 12,
+   "english": "pure",
+   "korean": "순수한, 이물질이 섞이지 않은; 진짜의, 진심 어린",
+   "card_korean": "순수한, 이물질이 섞이지 않은; 진짜의, 진심 어린",
+   "part-of-speech": "adj.",
+   "emoji": "❄️",
+   "example": {
+    "en": "This ring is made of pure gold.",
+    "ko": "이 반지는 순금으로 만들어졌다.",
+    "answer": "pure"
+   }
+  },
+  {
+   "no": 13,
+   "english": "fluent",
+   "korean": "유창한, 막힘없이 자연스러운",
+   "card_korean": "유창한, 막힘없이 자연스러운",
+   "part-of-speech": "adj.",
+   "emoji": "🌊",
+   "example": {
+    "en": "She is fluent in several languages.",
+    "ko": "그녀는 몇 개 국어를 유창하다.",
+    "answer": "fluent"
+   }
+  },
+  {
+   "no": 14,
+   "english": "infamous",
+   "korean": "악명 높은, 평판이 나쁜",
+   "card_korean": "악명 높은, 평판이 나쁜",
+   "part-of-speech": "adj.",
+   "emoji": "😈",
+   "example": {
+    "en": "The city is infamous for its high crime rate.",
+    "ko": "그 도시는 높은 범죄율로 악명이 높다.",
+    "answer": "infamous"
+   }
+  },
+  {
+   "no": 15,
+   "english": "suicide",
+   "korean": "자살",
+   "card_korean": "자살",
+   "part-of-speech": "n.",
+   "emoji": "🪦",
+   "example": {
+    "en": "The report shows a decrease in the suicide rate this year.",
+    "ko": "보고서에 따르면 올해 자살률이 감소했다.",
+    "answer": "suicide"
+   }
+  },
+  {
+   "no": 16,
+   "english": "curriculum",
+   "korean": "교과과정, 교육과정",
+   "card_korean": "교과과정, 교육과정",
+   "part-of-speech": "n.",
+   "emoji": "📚",
+   "example": {
+    "en": "Teachers and education experts participate in curriculum development to make it more practical.",
+    "ko": "교사와 교육 전문가들이 보다 실용적인 교육과정을 만들기 위해 개발에 참여한다.",
+    "answer": "curriculum"
+   }
+  },
+  {
+   "no": 17,
+   "english": "rely",
+   "korean": "(+on) ~에 의지하다, ~을 믿다; 의존하다",
+   "card_korean": "(+on) ~에 의지하다, ~을 믿다; 의존하다",
+   "part-of-speech": "v.",
+   "emoji": "🤝",
+   "example": {
+    "en": "You shouldn't rely on your parents for every decision.",
+    "ko": "모든 결정을 부모님께 의지해선 안 된다.",
+    "answer": "rely on"
+   }
+  },
+  {
+   "no": 18,
+   "english": "pedestrian",
+   "korean": "(교통) 보행자 / 보행자의",
+   "card_korean": "(교통) 보행자 / 보행자의",
+   "part-of-speech": "n./adj.",
+   "emoji": "🚶",
+   "example": {
+    "en": "Drivers have to stop for pedestrians at crosswalks.",
+    "ko": "운전자들은 횡단보도에서 보행자들을 위해 멈춰야 한다.",
+    "answer": "pedestrians"
+   }
+  },
+  {
+   "no": 19,
+   "english": "comment",
+   "korean": "논평하다, 의견을 말하다 / 논평, 의견",
+   "card_korean": "논평하다, 의견을 말하다 / 논평, 의견",
+   "part-of-speech": "v./n.",
+   "emoji": "💬",
+   "example": {
+    "en": "The teacher refused to comment on the exam results.",
+    "ko": "선생님은 시험 결과에 대해 말하지 않으셨다.",
+    "answer": "comment"
+   }
+  },
+  {
+   "no": 20,
+   "english": "tribute",
+   "korean": "(공로·희생·영향력에 대한) 경의, 헌사",
+   "card_korean": "(공로·희생·영향력에 대한) 경의, 헌사",
+   "part-of-speech": "n.",
+   "emoji": "🎖️",
+   "example": {
+    "en": "People paid tribute to the firefighter who lost his life saving others.",
+    "ko": "사람들은 다른 이들을 구하려다 순직한 그 소방관을 기렸다.",
+    "answer": "tribute"
+   }
+  },
+  {
+   "no": 21,
+   "english": "suburb",
+   "korean": "도시 외곽의 주거지역, 교외지역",
+   "card_korean": "도시 외곽의 주거지역, 교외지역",
+   "part-of-speech": "n.",
+   "emoji": "🏡",
+   "example": {
+    "en": "Most people who live in the suburbs commute to work by train.",
+    "ko": "교외지역에 사는 대부분 사람들이 기차로 통근한다.",
+    "answer": "suburbs"
+   }
+  },
+  {
+   "no": 22,
+   "english": "spouse",
+   "korean": "배우자 (남편 또는 아내)",
+   "card_korean": "배우자 (남편 또는 아내)",
+   "part-of-speech": "n.",
+   "emoji": "💍",
+   "example": {
+    "en": "Each spouse should share responsibilities at home.",
+    "ko": "각 배우자는 집안일의 책임을 함께 져야 한다.",
+    "answer": "spouse"
+   }
+  },
+  {
+   "no": 23,
+   "english": "viewpoint",
+   "korean": "관점, 시각, 견해",
+   "card_korean": "관점, 시각, 견해",
+   "part-of-speech": "n.",
+   "emoji": "👁️",
+   "example": {
+    "en": "This book presents different viewpoints on climate change.",
+    "ko": "이 책은 기후변화를 바라보는 다양한 관점들을 보여준다.",
+    "answer": "viewpoints"
+   }
+  },
+  {
+   "no": 24,
+   "english": "prose",
+   "korean": "산문 *시와 달리 일반적인 문장 형태의 글",
+   "card_korean": "산문 *시와 달리 일반적인 문장 형태의 글",
+   "part-of-speech": "n.",
+   "emoji": "📖",
+   "example": {
+    "en": "Most novels and essays are written in prose, not in poetry.",
+    "ko": "대부분 소설과 에세이는 운문이 아닌 산문으로 쓰여진다.",
+    "answer": "prose"
+   }
+  },
+  {
+   "no": 25,
+   "english": "whereas",
+   "korean": "(두 사실의 비교, 대조) ~인 반면에, 그러나",
+   "card_korean": "(두 사실의 비교, 대조) ~인 반면에, 그러나",
+   "part-of-speech": "conj.",
+   "emoji": "⚖️",
+   "example": {
+    "en": "Whereas his younger brother is talkative, he is quiet.",
+    "ko": "그의 남동생은 말이 많은 반면, 그는 조용하다.",
+    "answer": "Whereas"
+   }
+  }
+ ]
+}

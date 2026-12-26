@@ -1,0 +1,539 @@
+{
+ "day": 2,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  15,
+  17
+ ],
+ "shuffle_seed": 402,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "approach",
+   "korean": "가까이 다가가다, 접근하다; (문제·과제 등에) 접근하다, 다루다 / (문제 해결을 위한) 접근법, 방식",
+   "test_korean": "가까이 다가가다, 접근하다; (문제·과제 등에) 접근하다, 다루다; (문제 해결을 위한) 접근법, 방식",
+   "pos": "v./n.",
+   "no": 9
+  },
+  {
+   "number": 2,
+   "english": "regard",
+   "korean": "여기다, 간주하다 / 존경; 관심, 고려",
+   "test_korean": "여기다, 간주하다; 존경; 관심, 고려",
+   "pos": "v./n.",
+   "no": 6
+  },
+  {
+   "number": 3,
+   "english": "impact",
+   "korean": "(강력한) 영향, 효과; 물리적 충격, 타격 / 영향을 미치다",
+   "test_korean": "(강력한) 영향, 효과; 물리적 충격, 타격; 영향을 미치다",
+   "pos": "n./v.",
+   "no": 17
+  },
+  {
+   "number": 4,
+   "english": "welfare",
+   "korean": "안녕, 행복; (정부의) 복지 혜택[지원]",
+   "test_korean": "안녕, 행복; (정부의) 복지 혜택[지원]",
+   "pos": "n.",
+   "no": 25
+  },
+  {
+   "number": 5,
+   "english": "exhaust",
+   "korean": "지치게 하다; (자원 등을) 다 써버리다, 고갈시키다",
+   "test_korean": "지치게 하다; (자원 등을) 다 써버리다, 고갈시키다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 6,
+   "english": "pill",
+   "korean": "알약, 정제",
+   "test_korean": "알약, 정제",
+   "pos": "n.",
+   "no": 24
+  },
+  {
+   "number": 7,
+   "english": "confirm",
+   "korean": "(사실임을) 확인하다; (확신을) 굳게 하다, 강화시키다",
+   "test_korean": "(사실임을) 확인하다; (확신을) 굳게 하다, 강화시키다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 8,
+   "english": "myth",
+   "korean": "(신·초자연적 존재를 다룬) 신화; 잘못된 믿음, 속설",
+   "test_korean": "(신·초자연적 존재를 다룬) 신화; 잘못된 믿음, 속설",
+   "pos": "n.",
+   "no": 8
+  },
+  {
+   "number": 9,
+   "english": "bother",
+   "korean": "귀찮게[성가시게] 하다; 일부러 신경 쓰다, 굳이 애쓰다 / 성가신 것, 귀찮은 일",
+   "test_korean": "귀찮게[성가시게] 하다; 일부러 신경 쓰다, 굳이 애쓰다; 성가신 것, 귀찮은 일",
+   "pos": "v./n.",
+   "no": 1
+  },
+  {
+   "number": 10,
+   "english": "crush",
+   "korean": "으깨다, 찌그러뜨리다 / 짝사랑",
+   "test_korean": "으깨다, 찌그러뜨리다; 짝사랑",
+   "pos": "v./n.",
+   "no": 3
+  },
+  {
+   "number": 11,
+   "english": "accurate",
+   "korean": "정확한; 정밀한",
+   "test_korean": "정확한; 정밀한",
+   "pos": "adj.",
+   "no": 12
+  },
+  {
+   "number": 12,
+   "english": "factor",
+   "korean": "(영향을 주는) 요인, 요소",
+   "test_korean": "(영향을 주는) 요인, 요소",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 13,
+   "english": "gloomy",
+   "korean": "(날씨·장소 등이) 어두운, 음울한; (기분이) 우울한; (전망이) 암울한",
+   "test_korean": "(날씨·장소 등이) 어두운, 음울한; (기분이) 우울한; (전망이) 암울한",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 14,
+   "english": "injure",
+   "korean": "다치게 하다, 부상을 입히다",
+   "test_korean": "다치게 하다, 부상을 입히다",
+   "pos": "v.",
+   "no": 7
+  },
+  {
+   "number": 15,
+   "english": "philosophy",
+   "korean": "철학, 사상, 이념체계; (개인의) 신조, 인생관",
+   "test_korean": "철학, 사상, 이념체계; (개인의) 신조, 인생관",
+   "pos": "n.",
+   "no": 19
+  },
+  {
+   "number": 16,
+   "english": "sorrow",
+   "korean": "(깊은) 슬픔, 비애",
+   "test_korean": "(깊은) 슬픔, 비애",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 17,
+   "english": "ripe",
+   "korean": "(과일 등이) 잘 익은; (시기·상황 등이) 무르익은, 시기 적절한",
+   "test_korean": "(과일 등이) 잘 익은; (시기·상황 등이) 무르익은, 시기 적절한",
+   "pos": "adj.",
+   "no": 15
+  },
+  {
+   "number": 18,
+   "english": "vary",
+   "korean": "(~에 따라) 다르다, 다양하다; 다양하게 변화를 주다",
+   "test_korean": "(~에 따라) 다르다, 다양하다; 다양하게 변화를 주다",
+   "pos": "v.",
+   "no": 18
+  },
+  {
+   "number": 19,
+   "english": "hostile",
+   "korean": "적대적인, 적의를 품은; 강하게 반대하는; 적의, 적군의",
+   "test_korean": "적대적인, 적의를 품은; 강하게 반대하는; 적의, 적군의",
+   "pos": "adj.",
+   "no": 10
+  },
+  {
+   "number": 20,
+   "english": "shallow",
+   "korean": "깊이가 얕은; (생각이) 단순하고 깊이가 없는",
+   "test_korean": "깊이가 얕은; (생각이) 단순하고 깊이가 없는",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 21,
+   "english": "dynamic",
+   "korean": "역동적인, 변화무쌍한; 원기 왕성한",
+   "test_korean": "역동적인, 변화무쌍한; 원기 왕성한",
+   "pos": "adj.",
+   "no": 14
+  },
+  {
+   "number": 22,
+   "english": "destruction",
+   "korean": "파괴; 파멸, 파탄",
+   "test_korean": "파괴; 파멸, 파탄",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 23,
+   "english": "organ",
+   "korean": "(신체의) 장기, 기관",
+   "test_korean": "(신체의) 장기, 기관",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 24,
+   "english": "underline",
+   "korean": "밑줄을 긋다; 강조하다, 부각시키다",
+   "test_korean": "밑줄을 긋다; 강조하다, 부각시키다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 25,
+   "english": "miserable",
+   "korean": "아주 불행한, 비참한; (수준이) 형편없는, 처참한",
+   "test_korean": "아주 불행한, 비참한; (수준이) 형편없는, 처참한",
+   "pos": "adj.",
+   "no": 16
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "bother",
+   "korean": "귀찮게[성가시게] 하다; 일부러 신경 쓰다, 굳이 애쓰다 / 성가신 것, 귀찮은 일",
+   "card_korean": "귀찮게[성가시게] 하다; 일부러 신경 쓰다, 굳이 애쓰다 / 성가신 것, 귀찮은 일",
+   "part-of-speech": "v./n.",
+   "emoji": "😠",
+   "example": {
+    "en": "I'm sorry to bother you while you're working, but can I ask a question?",
+    "ko": "일하는 중에 방해해서 미안하지만, 질문 하나 해도 될까요?",
+    "answer": "bother"
+   }
+  },
+  {
+   "no": 2,
+   "english": "exhaust",
+   "korean": "지치게 하다; (자원 등을) 다 써버리다, 고갈시키다",
+   "card_korean": "지치게 하다; (자원 등을) 다 써버리다, 고갈시키다",
+   "part-of-speech": "v.",
+   "emoji": "😩",
+   "example": {
+    "en": "You look exhausted. Get some rest.",
+    "ko": "너 완전히 지쳐 보여. 좀 쉬도록 해.",
+    "answer": "exhausted"
+   }
+  },
+  {
+   "no": 3,
+   "english": "crush",
+   "korean": "으깨다, 찌그러뜨리다 / 짝사랑",
+   "card_korean": "으깨다, 찌그러뜨리다 / 짝사랑",
+   "part-of-speech": "v./n.",
+   "emoji": "🔨",
+   "example": {
+    "en": "I crushed a soda can.",
+    "ko": "나는 음료수 캔을 찌그러뜨렸다.",
+    "answer": "crushed"
+   }
+  },
+  {
+   "no": 4,
+   "english": "underline",
+   "korean": "밑줄을 긋다; 강조하다, 부각시키다",
+   "card_korean": "밑줄을 긋다; 강조하다, 부각시키다",
+   "part-of-speech": "v.",
+   "emoji": "✍️",
+   "example": {
+    "en": "Please underline the key words in the sentence.",
+    "ko": "문장에서 핵심 단어에 밑줄을 그으세요.",
+    "answer": "underline"
+   }
+  },
+  {
+   "no": 5,
+   "english": "confirm",
+   "korean": "(사실임을) 확인하다; (확신을) 굳게 하다, 강화시키다",
+   "card_korean": "(사실임을) 확인하다; (확신을) 굳게 하다, 강화시키다",
+   "part-of-speech": "v.",
+   "emoji": "✅",
+   "example": {
+    "en": "I'd like to confirm my hotel reservation for this weekend.",
+    "ko": "저의 이번 주말 호텔 예약을 확인하고 싶습니다.",
+    "answer": "confirm"
+   }
+  },
+  {
+   "no": 6,
+   "english": "regard",
+   "korean": "여기다, 간주하다 / 존경; 관심, 고려",
+   "card_korean": "여기다, 간주하다 / 존경; 관심, 고려",
+   "part-of-speech": "v./n.",
+   "emoji": "👀",
+   "example": {
+    "en": "Many people regard him as a hero.",
+    "ko": "많은 이들이 그를 영웅이라고 여긴다.",
+    "answer": "regard"
+   }
+  },
+  {
+   "no": 7,
+   "english": "injure",
+   "korean": "다치게 하다, 부상을 입히다",
+   "card_korean": "다치게 하다, 부상을 입히다",
+   "part-of-speech": "v.",
+   "emoji": "🤕",
+   "example": {
+    "en": "He injured his leg while playing soccer.",
+    "ko": "그는 축구를 하다 다리 부상을 입었다.",
+    "answer": "injured"
+   }
+  },
+  {
+   "no": 8,
+   "english": "myth",
+   "korean": "(신·초자연적 존재를 다룬) 신화; 잘못된 믿음, 속설",
+   "card_korean": "(신·초자연적 존재를 다룬) 신화; 잘못된 믿음, 속설",
+   "part-of-speech": "n.",
+   "emoji": "🦄",
+   "example": {
+    "en": "The idea that money brings happiness is just a myth.",
+    "ko": "돈이 행복을 가져온다는 생각은 단지 잘못된 믿음이다.",
+    "answer": "myth"
+   }
+  },
+  {
+   "no": 9,
+   "english": "approach",
+   "korean": "가까이 다가가다, 접근하다; (문제·과제 등에) 접근하다, 다루다 / (문제 해결을 위한) 접근법, 방식",
+   "card_korean": "가까이 다가가다, 접근하다; (문제·과제 등에) 접근하다, 다루다 / (문제 해결을 위한) 접근법, 방식",
+   "part-of-speech": "v./n.",
+   "emoji": "🚶",
+   "example": {
+    "en": "A small group of boys approached the animal slowly.",
+    "ko": "남자아이들이 천천히 그 동물에게 다가갔다.",
+    "answer": "approached"
+   }
+  },
+  {
+   "no": 10,
+   "english": "hostile",
+   "korean": "적대적인, 적의를 품은; 강하게 반대하는; 적의, 적군의",
+   "card_korean": "적대적인, 적의를 품은; 강하게 반대하는; 적의, 적군의",
+   "part-of-speech": "adj.",
+   "emoji": "⚔️",
+   "example": {
+    "en": "North Korea is hostile to the United States.",
+    "ko": "북한은 미국에게 적대적이다.",
+    "answer": "hostile"
+   }
+  },
+  {
+   "no": 11,
+   "english": "gloomy",
+   "korean": "(날씨·장소 등이) 어두운, 음울한; (기분이) 우울한; (전망이) 암울한",
+   "card_korean": "(날씨·장소 등이) 어두운, 음울한; (기분이) 우울한; (전망이) 암울한",
+   "part-of-speech": "adj.",
+   "emoji": "🌧️",
+   "example": {
+    "en": "The sky looked gloomy before the storm.",
+    "ko": "폭풍이 몰아치기 전 하늘은 어두웠다.",
+    "answer": "gloomy"
+   }
+  },
+  {
+   "no": 12,
+   "english": "accurate",
+   "korean": "정확한; 정밀한",
+   "card_korean": "정확한; 정밀한",
+   "part-of-speech": "adj.",
+   "emoji": "🎯",
+   "example": {
+    "en": "The data in this report is accurate and reliable.",
+    "ko": "이 보고서의 데이터는 정확하고 신뢰할 수 있다.",
+    "answer": "accurate"
+   }
+  },
+  {
+   "no": 13,
+   "english": "shallow",
+   "korean": "깊이가 얕은; (생각이) 단순하고 깊이가 없는",
+   "card_korean": "깊이가 얕은; (생각이) 단순하고 깊이가 없는",
+   "part-of-speech": "adj.",
+   "emoji": "",
+   "example": {
+    "en": "We crossed where the river was shallow.",
+    "ko": "우리는 강의 얕은 곳으로 건넜다.",
+    "answer": "shallow"
+   }
+  },
+  {
+   "no": 14,
+   "english": "dynamic",
+   "korean": "역동적인, 변화무쌍한; 원기 왕성한",
+   "card_korean": "역동적인, 변화무쌍한; 원기 왕성한",
+   "part-of-speech": "adj.",
+   "emoji": "⚡",
+   "example": {
+    "en": "The market is dynamic and constantly evolving.",
+    "ko": "시장은 끊임없이 변화하고 진화하고 있다.",
+    "answer": "dynamic"
+   }
+  },
+  {
+   "no": 15,
+   "english": "ripe",
+   "korean": "(과일 등이) 잘 익은; (시기·상황 등이) 무르익은, 시기 적절한",
+   "card_korean": "(과일 등이) 잘 익은; (시기·상황 등이) 무르익은, 시기 적절한",
+   "part-of-speech": "adj.",
+   "emoji": "🍎",
+   "example": {
+    "en": "The bananas are ripe and ready to eat.",
+    "ko": "바나나가 잘 익어서 먹기 좋다.",
+    "answer": "ripe"
+   }
+  },
+  {
+   "no": 16,
+   "english": "miserable",
+   "korean": "아주 불행한, 비참한; (수준이) 형편없는, 처참한",
+   "card_korean": "아주 불행한, 비참한; (수준이) 형편없는, 처참한",
+   "part-of-speech": "adj.",
+   "emoji": "😖",
+   "example": {
+    "en": "Our choices make our lives happy or miserable.",
+    "ko": "우리가 한 선택들이 우리의 삶을 행복하게도 비참하게도 만든다.",
+    "answer": "miserable"
+   }
+  },
+  {
+   "no": 17,
+   "english": "impact",
+   "korean": "(강력한) 영향, 효과; 물리적 충격, 타격 / 영향을 미치다",
+   "card_korean": "(강력한) 영향, 효과; 물리적 충격, 타격 / 영향을 미치다",
+   "part-of-speech": "n./v.",
+   "emoji": "💥",
+   "example": {
+    "en": "The new policy had a huge impact on small businesses.",
+    "ko": "그 새로운 정책은 소상공인들에게 커다란 영향을 미쳤다.",
+    "answer": "impact"
+   }
+  },
+  {
+   "no": 18,
+   "english": "vary",
+   "korean": "(~에 따라) 다르다, 다양하다; 다양하게 변화를 주다",
+   "card_korean": "(~에 따라) 다르다, 다양하다; 다양하게 변화를 주다",
+   "part-of-speech": "v.",
+   "emoji": "🌈",
+   "example": {
+    "en": "The weather in this region varies greatly from season to season.",
+    "ko": "이 지역의 날씨는 계절마다 크게 달라진다.",
+    "answer": "varies"
+   }
+  },
+  {
+   "no": 19,
+   "english": "philosophy",
+   "korean": "철학, 사상, 이념체계; (개인의) 신조, 인생관",
+   "card_korean": "철학, 사상, 이념체계; (개인의) 신조, 인생관",
+   "part-of-speech": "n.",
+   "emoji": "🤔",
+   "example": {
+    "en": "Aristotle's philosophy influenced Western thought for centuries.",
+    "ko": "아리스토텔레스의 철학은 수세기 동안 서양 사상에 영향을 미쳤다.",
+    "answer": "philosophy"
+   }
+  },
+  {
+   "no": 20,
+   "english": "factor",
+   "korean": "(영향을 주는) 요인, 요소",
+   "card_korean": "(영향을 주는) 요인, 요소",
+   "part-of-speech": "n.",
+   "emoji": "🧩",
+   "example": {
+    "en": "Price is an important factor in consumer choice.",
+    "ko": "가격은 소비자 선택에서 중요한 요소이다.",
+    "answer": "factor"
+   }
+  },
+  {
+   "no": 21,
+   "english": "destruction",
+   "korean": "파괴; 파멸, 파탄",
+   "card_korean": "파괴; 파멸, 파탄",
+   "part-of-speech": "n.",
+   "emoji": "💣",
+   "example": {
+    "en": "Destruction of nature is the greatest environmental problem.",
+    "ko": "자연 파괴는 가장 큰 환경 문제이다.",
+    "answer": "Destruction"
+   }
+  },
+  {
+   "no": 22,
+   "english": "sorrow",
+   "korean": "(깊은) 슬픔, 비애",
+   "card_korean": "(깊은) 슬픔, 비애",
+   "part-of-speech": "n.",
+   "emoji": "😢",
+   "example": {
+    "en": "He felt a lot of sorrow when his mother passed away.",
+    "ko": "그는 어머니가 돌아가셨을 때 큰 슬픔을 느꼈다.",
+    "answer": "sorrow"
+   }
+  },
+  {
+   "no": 23,
+   "english": "organ",
+   "korean": "(신체의) 장기, 기관",
+   "card_korean": "(신체의) 장기, 기관",
+   "part-of-speech": "n.",
+   "emoji": "🫀",
+   "example": {
+    "en": "The heart is a vital organ.",
+    "ko": "심장은 생명에 필수적인 장기이다.",
+    "answer": "organ"
+   }
+  },
+  {
+   "no": 24,
+   "english": "pill",
+   "korean": "알약, 정제",
+   "card_korean": "알약, 정제",
+   "part-of-speech": "n.",
+   "emoji": "💊",
+   "example": {
+    "en": "Take one pill every morning after breakfast.",
+    "ko": "아침 식사 후 매일 아침 알약 하나를 복용하세요.",
+    "answer": "pill"
+   }
+  },
+  {
+   "no": 25,
+   "english": "welfare",
+   "korean": "안녕, 행복; (정부의) 복지 혜택[지원]",
+   "card_korean": "안녕, 행복; (정부의) 복지 혜택[지원]",
+   "part-of-speech": "n.",
+   "emoji": "🤗",
+   "example": {
+    "en": "Many families depend on welfare to meet their basic needs.",
+    "ko": "많은 가구가 정부의 복지 혜택에 의존해 기본적인 생계를 잇고 있다.",
+    "answer": "welfare"
+   }
+  }
+ ]
+}

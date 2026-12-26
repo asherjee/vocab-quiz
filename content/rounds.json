@@ -677,6 +677,190 @@
       "topic": "Nouns and Articles (a · an · the)",
       "released": "2027-02-07",
       "release_time": "00:00"
+    },
+    {
+      "slug": "ww4-day01",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 1",
+      "shortLabel": "DAY 1",
+      "topic": "Word Wise 4",
+      "released": "2026-12-28"
+    },
+    {
+      "slug": "ww4-day02",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 2",
+      "shortLabel": "DAY 2",
+      "topic": "Word Wise 4",
+      "released": "2026-12-30"
+    },
+    {
+      "slug": "ww4-day03",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 3",
+      "shortLabel": "DAY 3",
+      "topic": "Word Wise 4",
+      "released": "2027-01-04"
+    },
+    {
+      "slug": "ww4-day04",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 4",
+      "shortLabel": "DAY 4",
+      "topic": "Word Wise 4",
+      "released": "2027-01-06"
+    },
+    {
+      "slug": "ww4-day05",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 5",
+      "shortLabel": "DAY 5",
+      "topic": "숙어와 연어",
+      "released": "2027-01-11"
+    },
+    {
+      "slug": "ww4-day06",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 6",
+      "shortLabel": "DAY 6",
+      "topic": "Word Wise 4",
+      "released": "2027-01-13"
+    },
+    {
+      "slug": "ww4-day07",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 7",
+      "shortLabel": "DAY 7",
+      "topic": "Word Wise 4",
+      "released": "2027-01-18"
+    },
+    {
+      "slug": "ww4-day08",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 8",
+      "shortLabel": "DAY 8",
+      "topic": "Word Wise 4",
+      "released": "2027-01-20"
+    },
+    {
+      "slug": "ww4-day09",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 9",
+      "shortLabel": "DAY 9",
+      "topic": "Word Wise 4",
+      "released": "2027-01-25"
+    },
+    {
+      "slug": "ww4-day10",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 10",
+      "shortLabel": "DAY 10",
+      "topic": "숙어와 연어",
+      "released": "2027-01-27"
+    },
+    {
+      "slug": "ww4-day11",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 11",
+      "shortLabel": "DAY 11",
+      "topic": "Word Wise 4",
+      "released": "2027-02-01"
+    },
+    {
+      "slug": "ww4-day12",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 12",
+      "shortLabel": "DAY 12",
+      "topic": "Word Wise 4",
+      "released": "2027-02-03"
+    },
+    {
+      "slug": "ww4-day13",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 13",
+      "shortLabel": "DAY 13",
+      "topic": "Word Wise 4",
+      "released": "2027-02-08"
+    },
+    {
+      "slug": "ww4-day14",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 14",
+      "shortLabel": "DAY 14",
+      "topic": "Word Wise 4",
+      "released": "2027-02-10"
+    },
+    {
+      "slug": "ww4-day15",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 15",
+      "shortLabel": "DAY 15",
+      "topic": "숙어와 연어",
+      "released": "2027-02-15"
+    },
+    {
+      "slug": "ww4-day16",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 16",
+      "shortLabel": "DAY 16",
+      "topic": "Word Wise 4",
+      "released": "2027-02-17"
+    },
+    {
+      "slug": "ww4-day17",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 17",
+      "shortLabel": "DAY 17",
+      "topic": "Word Wise 4",
+      "released": "2027-02-22"
+    },
+    {
+      "slug": "ww4-day19",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 19",
+      "shortLabel": "DAY 19",
+      "topic": "Word Wise 4",
+      "released": "2027-03-01"
+    },
+    {
+      "slug": "ww4-day20",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 20",
+      "shortLabel": "DAY 20",
+      "topic": "숙어와 연어",
+      "released": "2027-03-03"
+    },
+    {
+      "slug": "ww4-day21",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 21",
+      "shortLabel": "DAY 21",
+      "topic": "Word Wise 4",
+      "released": "2027-03-08"
+    },
+    {
+      "slug": "ww4-day22",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 22",
+      "shortLabel": "DAY 22",
+      "topic": "Word Wise 4",
+      "released": "2027-03-10"
+    },
+    {
+      "slug": "ww4-day24",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 24",
+      "shortLabel": "DAY 24",
+      "topic": "Word Wise 4",
+      "released": "2027-03-17"
+    },
+    {
+      "slug": "ww4-day25",
+      "kid": "Joy",
+      "heading": "Word Wise 4 · DAY 25",
+      "shortLabel": "DAY 25",
+      "topic": "숙어와 연어",
+      "released": "2027-03-22"
     }
   ],
   "boxes": {
@@ -812,9 +996,21 @@
       "label": "엄마 심부름",
       "kind": "choice",
       "options": [
-        {"value": "1", "label": "1번", "credits": 1},
-        {"value": "2", "label": "2번", "credits": 2},
-        {"value": "3", "label": "3번", "credits": 3}
+        {
+          "value": "1",
+          "label": "1번",
+          "credits": 1
+        },
+        {
+          "value": "2",
+          "label": "2번",
+          "credits": 2
+        },
+        {
+          "value": "3",
+          "label": "3번",
+          "credits": 3
+        }
       ]
     },
     {

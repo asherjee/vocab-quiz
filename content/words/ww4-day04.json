@@ -1,0 +1,539 @@
+{
+ "day": 4,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  25,
+  27
+ ],
+ "shuffle_seed": 404,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "panic",
+   "korean": "공황상태 / 공황에 빠지다, 공포에 질리다",
+   "test_korean": "공황상태; 공황에 빠지다, 공포에 질리다",
+   "pos": "n./v.",
+   "no": 19
+  },
+  {
+   "number": 2,
+   "english": "surface",
+   "korean": "표면; 외관, 겉보기 / 수면 위로 떠오르다, 드러나다",
+   "test_korean": "표면; 외관, 겉보기; 수면 위로 떠오르다, 드러나다",
+   "pos": "n./v.",
+   "no": 21
+  },
+  {
+   "number": 3,
+   "english": "extreme",
+   "korean": "극도의, 정도가 아주 심한; 극단적인",
+   "test_korean": "극도의, 정도가 아주 심한; 극단적인",
+   "pos": "adj.",
+   "no": 12
+  },
+  {
+   "number": 4,
+   "english": "hire",
+   "korean": "고용하다, 채용하다",
+   "test_korean": "고용하다, 채용하다",
+   "pos": "v.",
+   "no": 7
+  },
+  {
+   "number": 5,
+   "english": "damp",
+   "korean": "눅눅한, 살짝 축축한",
+   "test_korean": "눅눅한, 살짝 축축한",
+   "pos": "adj.",
+   "no": 22
+  },
+  {
+   "number": 6,
+   "english": "extensive",
+   "korean": "넓은, 광범위한, 폭넓은",
+   "test_korean": "넓은, 광범위한, 폭넓은",
+   "pos": "adj.",
+   "no": 6
+  },
+  {
+   "number": 7,
+   "english": "annoy",
+   "korean": "짜증나게 하다",
+   "test_korean": "짜증나게 하다",
+   "pos": "v.",
+   "no": 10
+  },
+  {
+   "number": 8,
+   "english": "persistent",
+   "korean": "끈덕진, 끈기 있는; (문제가) 지속되는",
+   "test_korean": "끈덕진, 끈기 있는; (문제가) 지속되는",
+   "pos": "adj.",
+   "no": 14
+  },
+  {
+   "number": 9,
+   "english": "concentrate",
+   "korean": "(주의를) 집중하다; 집중시키다, 한곳으로 모으다",
+   "test_korean": "(주의를) 집중하다; 집중시키다, 한곳으로 모으다",
+   "pos": "v.",
+   "no": 9
+  },
+  {
+   "number": 10,
+   "english": "prey",
+   "korean": "(포식자의) 먹잇감; 희생양, 피해자 / (+on) ~을 잡아먹다, (희생양으로) 노리다",
+   "test_korean": "(포식자의) 먹잇감; 희생양, 피해자; (+on) ~을 잡아먹다, (희생양으로) 노리다",
+   "pos": "n./v.",
+   "no": 15
+  },
+  {
+   "number": 11,
+   "english": "twilight",
+   "korean": "(해가 뜨거나 지기 전의) 희미한 빛, 어스름; 황혼기, 쇠퇴기",
+   "test_korean": "(해가 뜨거나 지기 전의) 희미한 빛, 어스름; 황혼기, 쇠퇴기",
+   "pos": "n.",
+   "no": 8
+  },
+  {
+   "number": 12,
+   "english": "curve",
+   "korean": "곡선, 굽은 길 / (모양이) 휘다, 곡선을 이루다",
+   "test_korean": "곡선, 굽은 길; (모양이) 휘다, 곡선을 이루다",
+   "pos": "n./v.",
+   "no": 16
+  },
+  {
+   "number": 13,
+   "english": "persuade",
+   "korean": "설득하다, 설득해서 ~하게 하다",
+   "test_korean": "설득하다, 설득해서 ~하게 하다",
+   "pos": "v.",
+   "no": 18
+  },
+  {
+   "number": 14,
+   "english": "ritual",
+   "korean": "(종교적) 의식, 의례; 일상의 습관적 행위 / 의식에 따른, 의례의",
+   "test_korean": "(종교적) 의식, 의례; 일상의 습관적 행위; 의식에 따른, 의례의",
+   "pos": "n./adj.",
+   "no": 23
+  },
+  {
+   "number": 15,
+   "english": "overcome",
+   "korean": "이겨내다, 극복하다",
+   "test_korean": "이겨내다, 극복하다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 16,
+   "english": "barely",
+   "korean": "간신히, 겨우; 거의 ~하지 않아",
+   "test_korean": "간신히, 겨우; 거의 ~하지 않아",
+   "pos": "adv.",
+   "no": 24
+  },
+  {
+   "number": 17,
+   "english": "protest",
+   "korean": "항의, 반대 시위, 반대 의사 표현 / 항의하다, 반대를 표현하다",
+   "test_korean": "항의, 반대 시위, 반대 의사 표현; 항의하다, 반대를 표현하다",
+   "pos": "n./v.",
+   "no": 5
+  },
+  {
+   "number": 18,
+   "english": "murder",
+   "korean": "(고의적) 살인, 살해 / 살해하다",
+   "test_korean": "(고의적) 살인, 살해; 살해하다",
+   "pos": "n./v.",
+   "no": 11
+  },
+  {
+   "number": 19,
+   "english": "unite",
+   "korean": "통합하다, 하나로 합치다; 단합하다, 하나로 뭉치다",
+   "test_korean": "통합하다, 하나로 합치다; 단합하다, 하나로 뭉치다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 20,
+   "english": "rate",
+   "korean": "비율; 속도; 요금, 급여",
+   "test_korean": "비율; 속도; 요금, 급여",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 21,
+   "english": "rarely",
+   "korean": "드물게; (~하는 경우가) 거의 없어",
+   "test_korean": "드물게; (~하는 경우가) 거의 없어",
+   "pos": "adv.",
+   "no": 25
+  },
+  {
+   "number": 22,
+   "english": "dump",
+   "korean": "버리다, 내던지다 / 쓰레기장, 폐기장",
+   "test_korean": "버리다, 내던지다; 쓰레기장, 폐기장",
+   "pos": "v./n.",
+   "no": 17
+  },
+  {
+   "number": 23,
+   "english": "adapt",
+   "korean": "적응하다; 맞게 바꾸다",
+   "test_korean": "적응하다; 맞게 바꾸다",
+   "pos": "v.",
+   "no": 1
+  },
+  {
+   "number": 24,
+   "english": "stubborn",
+   "korean": "고집 센, 완고한",
+   "test_korean": "고집 센, 완고한",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 25,
+   "english": "interrupt",
+   "korean": "(말 도중에) 끼어들다, 방해하다, 중단시키다",
+   "test_korean": "(말 도중에) 끼어들다, 방해하다, 중단시키다",
+   "pos": "v.",
+   "no": 3
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "adapt",
+   "korean": "적응하다; 맞게 바꾸다",
+   "card_korean": "적응하다; 맞게 바꾸다",
+   "part-of-speech": "v.",
+   "emoji": "🔄",
+   "example": {
+    "en": "It takes time to adapt to a new environment.",
+    "ko": "새로운 환경에 적응하려면 시간이 걸린다.",
+    "answer": "adapt"
+   }
+  },
+  {
+   "no": 2,
+   "english": "overcome",
+   "korean": "이겨내다, 극복하다",
+   "card_korean": "이겨내다, 극복하다",
+   "part-of-speech": "v.",
+   "emoji": "🧗",
+   "example": {
+    "en": "The team overcame many obstacles to win the championship.",
+    "ko": "그 팀은 많은 장애를 이겨내고 최종우승팀이 되었다.",
+    "answer": "overcame"
+   }
+  },
+  {
+   "no": 3,
+   "english": "interrupt",
+   "korean": "(말 도중에) 끼어들다, 방해하다, 중단시키다",
+   "card_korean": "(말 도중에) 끼어들다, 방해하다, 중단시키다",
+   "part-of-speech": "v.",
+   "emoji": "✋",
+   "example": {
+    "en": "Please don't interrupt me while I'm speaking.",
+    "ko": "제가 말하는 동안에는 끼어들지 말아주세요.",
+    "answer": "interrupt"
+   }
+  },
+  {
+   "no": 4,
+   "english": "unite",
+   "korean": "통합하다, 하나로 합치다; 단합하다, 하나로 뭉치다",
+   "card_korean": "통합하다, 하나로 합치다; 단합하다, 하나로 뭉치다",
+   "part-of-speech": "v.",
+   "emoji": "🤝",
+   "example": {
+    "en": "The goal of the leader was to unite the divided country.",
+    "ko": "그 지도자의 목표는 분열된 나라를 통합하는 것이었다.",
+    "answer": "unite"
+   }
+  },
+  {
+   "no": 5,
+   "english": "protest",
+   "korean": "항의, 반대 시위, 반대 의사 표현 / 항의하다, 반대를 표현하다",
+   "card_korean": "항의, 반대 시위, 반대 의사 표현 / 항의하다, 반대를 표현하다",
+   "part-of-speech": "n./v.",
+   "emoji": "✊",
+   "example": {
+    "en": "Thousands joined the protest against the new law.",
+    "ko": "수천 명이 그 새 법에 반대하는 시위에 참여했다.",
+    "answer": "protest"
+   }
+  },
+  {
+   "no": 6,
+   "english": "extensive",
+   "korean": "넓은, 광범위한, 폭넓은",
+   "card_korean": "넓은, 광범위한, 폭넓은",
+   "part-of-speech": "adj.",
+   "emoji": "🗺️",
+   "example": {
+    "en": "The fire caused extensive damage to the forest.",
+    "ko": "그 화재는 숲에 광범위한 피해를 입혔다.",
+    "answer": "extensive"
+   }
+  },
+  {
+   "no": 7,
+   "english": "hire",
+   "korean": "고용하다, 채용하다",
+   "card_korean": "고용하다, 채용하다",
+   "part-of-speech": "v.",
+   "emoji": "👔",
+   "example": {
+    "en": "The company hired her as a designer.",
+    "ko": "그 회사는 그녀를 디자이너로 고용했다.",
+    "answer": "hired"
+   }
+  },
+  {
+   "no": 8,
+   "english": "twilight",
+   "korean": "(해가 뜨거나 지기 전의) 희미한 빛, 어스름; 황혼기, 쇠퇴기",
+   "card_korean": "(해가 뜨거나 지기 전의) 희미한 빛, 어스름; 황혼기, 쇠퇴기",
+   "part-of-speech": "n.",
+   "emoji": "🌇",
+   "example": {
+    "en": "The village looked peaceful in the soft twilight.",
+    "ko": "그 마을은 부드러운 어스름 속에서 평화로워 보였다.",
+    "answer": "twilight"
+   }
+  },
+  {
+   "no": 9,
+   "english": "concentrate",
+   "korean": "(주의를) 집중하다; 집중시키다, 한곳으로 모으다",
+   "card_korean": "(주의를) 집중하다; 집중시키다, 한곳으로 모으다",
+   "part-of-speech": "v.",
+   "emoji": "🧘",
+   "example": {
+    "en": "Concentrate on what I'm saying!",
+    "ko": "내 말에 집중해!",
+    "answer": "Concentrate"
+   }
+  },
+  {
+   "no": 10,
+   "english": "annoy",
+   "korean": "짜증나게 하다",
+   "card_korean": "짜증나게 하다",
+   "part-of-speech": "v.",
+   "emoji": "😠",
+   "example": {
+    "en": "Loud cries from cats annoyed the neighbors.",
+    "ko": "시끄러운 고양이 울음소리가 이웃사람들을 짜증나게 했다.",
+    "answer": "annoyed"
+   }
+  },
+  {
+   "no": 11,
+   "english": "murder",
+   "korean": "(고의적) 살인, 살해 / 살해하다",
+   "card_korean": "(고의적) 살인, 살해 / 살해하다",
+   "part-of-speech": "n./v.",
+   "emoji": "💀",
+   "example": {
+    "en": "He was found guilty of murder and sentenced to life in prison.",
+    "ko": "그는 살인죄로 유죄 판결을 받고 종신형을 선고받았다.",
+    "answer": "murder"
+   }
+  },
+  {
+   "no": 12,
+   "english": "extreme",
+   "korean": "극도의, 정도가 아주 심한; 극단적인",
+   "card_korean": "극도의, 정도가 아주 심한; 극단적인",
+   "part-of-speech": "adj.",
+   "emoji": "⚡",
+   "example": {
+    "en": "She was in extreme pain and was rushed to the ER.",
+    "ko": "그녀는 극심한 통증을 느껴 응급실로 급히 이송되었다.",
+    "answer": "extreme"
+   }
+  },
+  {
+   "no": 13,
+   "english": "stubborn",
+   "korean": "고집 센, 완고한",
+   "card_korean": "고집 센, 완고한",
+   "part-of-speech": "adj.",
+   "emoji": "🪨",
+   "example": {
+    "en": "My little sister is very stubborn; she never does what she's told.",
+    "ko": "내 여동생은 정말 고집이 세서 시키는 대로 절대 안 한다.",
+    "answer": "stubborn"
+   }
+  },
+  {
+   "no": 14,
+   "english": "persistent",
+   "korean": "끈덕진, 끈기 있는; (문제가) 지속되는",
+   "card_korean": "끈덕진, 끈기 있는; (문제가) 지속되는",
+   "part-of-speech": "adj.",
+   "emoji": "💪",
+   "example": {
+    "en": "She's a persistent learner who never gives up easily.",
+    "ko": "그녀는 쉽게 포기하지 않는 끈기 있는 학습자다.",
+    "answer": "persistent"
+   }
+  },
+  {
+   "no": 15,
+   "english": "prey",
+   "korean": "(포식자의) 먹잇감; 희생양, 피해자 / (+on) ~을 잡아먹다, (희생양으로) 노리다",
+   "card_korean": "(포식자의) 먹잇감; 희생양, 피해자 / (+on) ~을 잡아먹다, (희생양으로) 노리다",
+   "part-of-speech": "n./v.",
+   "emoji": "🏹",
+   "example": {
+    "en": "Lions hunt their prey at night.",
+    "ko": "사자들은 밤에 먹잇감을 사냥한다.",
+    "answer": "prey"
+   }
+  },
+  {
+   "no": 16,
+   "english": "curve",
+   "korean": "곡선, 굽은 길 / (모양이) 휘다, 곡선을 이루다",
+   "card_korean": "곡선, 굽은 길 / (모양이) 휘다, 곡선을 이루다",
+   "part-of-speech": "n./v.",
+   "emoji": "",
+   "example": {
+    "en": "Drive slowly and carefully around the curve.",
+    "ko": "커브 길에서는 천천히 조심해서 운전해라.",
+    "answer": "curve"
+   }
+  },
+  {
+   "no": 17,
+   "english": "dump",
+   "korean": "버리다, 내던지다 / 쓰레기장, 폐기장",
+   "card_korean": "버리다, 내던지다 / 쓰레기장, 폐기장",
+   "part-of-speech": "v./n.",
+   "emoji": "🗑",
+   "example": {
+    "en": "Don't dump your trash here.",
+    "ko": "여기에 쓰레기 버리지 마세요.",
+    "answer": "dump"
+   }
+  },
+  {
+   "no": 18,
+   "english": "persuade",
+   "korean": "설득하다, 설득해서 ~하게 하다",
+   "card_korean": "설득하다, 설득해서 ~하게 하다",
+   "part-of-speech": "v.",
+   "emoji": "🗣️",
+   "example": {
+    "en": "Nothing could persuade him to change his mind.",
+    "ko": "어떤 것도 그의 마음을 바꾸게 할 수 없었다.",
+    "answer": "persuade"
+   }
+  },
+  {
+   "no": 19,
+   "english": "panic",
+   "korean": "공황상태 / 공황에 빠지다, 공포에 질리다",
+   "card_korean": "공황상태 / 공황에 빠지다, 공포에 질리다",
+   "part-of-speech": "n./v.",
+   "emoji": "😱",
+   "example": {
+    "en": "The people ran out in a panic when the fire broke out in the building.",
+    "ko": "사람들은 건물에 불이 나자 공포에 질려 뛰쳐나왔다.",
+    "answer": "panic"
+   }
+  },
+  {
+   "no": 20,
+   "english": "rate",
+   "korean": "비율; 속도; 요금, 급여",
+   "card_korean": "비율; 속도; 요금, 급여",
+   "part-of-speech": "n.",
+   "emoji": "📊",
+   "example": {
+    "en": "The country's birth rate has dropped sharply.",
+    "ko": "그 나라의 출생률이 급격히 떨어졌다.",
+    "answer": "rate"
+   }
+  },
+  {
+   "no": 21,
+   "english": "surface",
+   "korean": "표면; 외관, 겉보기 / 수면 위로 떠오르다, 드러나다",
+   "card_korean": "표면; 외관, 겉보기 / 수면 위로 떠오르다, 드러나다",
+   "part-of-speech": "n./v.",
+   "emoji": "🌊",
+   "example": {
+    "en": "The Earth's surface is mostly covered by water.",
+    "ko": "지구 표면의 대부분은 물로 덮여 있다.",
+    "answer": "surface"
+   }
+  },
+  {
+   "no": 22,
+   "english": "damp",
+   "korean": "눅눅한, 살짝 축축한",
+   "card_korean": "눅눅한, 살짝 축축한",
+   "part-of-speech": "adj.",
+   "emoji": "💦",
+   "example": {
+    "en": "The towel is still damp.",
+    "ko": "수건이 아직도 눅눅하다.",
+    "answer": "damp"
+   }
+  },
+  {
+   "no": 23,
+   "english": "ritual",
+   "korean": "(종교적) 의식, 의례; 일상의 습관적 행위 / 의식에 따른, 의례의",
+   "card_korean": "(종교적) 의식, 의례; 일상의 습관적 행위 / 의식에 따른, 의례의",
+   "part-of-speech": "n./adj.",
+   "emoji": "🕯️",
+   "example": {
+    "en": "A wedding is one of the most important rituals in many cultures.",
+    "ko": "결혼식은 많은 문화에서 가장 중요한 의례 중 하나다.",
+    "answer": "rituals"
+   }
+  },
+  {
+   "no": 24,
+   "english": "barely",
+   "korean": "간신히, 겨우; 거의 ~하지 않아",
+   "card_korean": "간신히, 겨우; 거의 ~하지 않아",
+   "part-of-speech": "adv.",
+   "emoji": "⏳",
+   "example": {
+    "en": "We barely caught the last train.",
+    "ko": "우리는 겨우 마지막 기차를 탔다.",
+    "answer": "barely"
+   }
+  },
+  {
+   "no": 25,
+   "english": "rarely",
+   "korean": "드물게; (~하는 경우가) 거의 없어",
+   "card_korean": "드물게; (~하는 경우가) 거의 없어",
+   "part-of-speech": "adv.",
+   "emoji": "🦄",
+   "example": {
+    "en": "Accidents like this rarely happen.",
+    "ko": "이런 사고는 드물게 일어난다.",
+    "answer": "rarely"
+   }
+  }
+ ]
+}

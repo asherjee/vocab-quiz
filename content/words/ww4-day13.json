@@ -1,0 +1,539 @@
+{
+ "day": 13,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  76,
+  78
+ ],
+ "shuffle_seed": 413,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "mission",
+   "korean": "(완수해야 할) 임무, 사명; 우주 탐사 임무",
+   "test_korean": "(완수해야 할) 임무, 사명; 우주 탐사 임무",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 2,
+   "english": "straightforward",
+   "korean": "(설명·과정 등이) 간단한, 명쾌한; (말·행동이) 솔직한, 숨김없는",
+   "test_korean": "(설명·과정 등이) 간단한, 명쾌한; (말·행동이) 솔직한, 숨김없는",
+   "pos": "adj.",
+   "no": 4
+  },
+  {
+   "number": 3,
+   "english": "appeal",
+   "korean": "(+to) ~의 마음을 끌다, ~에 어필하다; ~에게 호소하다; 강하게 요청하다 / 매력; 간청, 호소",
+   "test_korean": "(+to) ~의 마음을 끌다, ~에 어필하다; ~에게 호소하다; 강하게 요청하다; 매력; 간청, 호소",
+   "pos": "v./n.",
+   "no": 12
+  },
+  {
+   "number": 4,
+   "english": "atmosphere",
+   "korean": "대기, 공기층; (장소·상황의) 분위기",
+   "test_korean": "대기, 공기층; (장소·상황의) 분위기",
+   "pos": "n.",
+   "no": 1
+  },
+  {
+   "number": 5,
+   "english": "sort",
+   "korean": "종류, 부류 / 분류하다, 정리하다",
+   "test_korean": "종류, 부류; 분류하다, 정리하다",
+   "pos": "n./v.",
+   "no": 19
+  },
+  {
+   "number": 6,
+   "english": "policy",
+   "korean": "(정부·조직의) 정책; 방침, 원칙",
+   "test_korean": "(정부·조직의) 정책; 방침, 원칙",
+   "pos": "n.",
+   "no": 24
+  },
+  {
+   "number": 7,
+   "english": "tide",
+   "korean": "조수, 밀물과 썰물; 흐름, 경향",
+   "test_korean": "조수, 밀물과 썰물; 흐름, 경향",
+   "pos": "n.",
+   "no": 7
+  },
+  {
+   "number": 8,
+   "english": "passion",
+   "korean": "열정, 강한 흥미, 몰입",
+   "test_korean": "열정, 강한 흥미, 몰입",
+   "pos": "n.",
+   "no": 11
+  },
+  {
+   "number": 9,
+   "english": "bright",
+   "korean": "빛나는, 밝은; (인재가) 똑똑한; 희망찬, 낙관적인",
+   "test_korean": "빛나는, 밝은; (인재가) 똑똑한; 희망찬, 낙관적인",
+   "pos": "adj.",
+   "no": 23
+  },
+  {
+   "number": 10,
+   "english": "institute",
+   "korean": "(특정 분야의) 연구기관, 협회 / (제도·정책 등을) 정식 도입하다, 시행하다",
+   "test_korean": "(특정 분야의) 연구기관, 협회; (제도·정책 등을) 정식 도입하다, 시행하다",
+   "pos": "n./v.",
+   "no": 14
+  },
+  {
+   "number": 11,
+   "english": "generalize",
+   "korean": "일반화하다; 단정짓다",
+   "test_korean": "일반화하다; 단정짓다",
+   "pos": "v.",
+   "no": 16
+  },
+  {
+   "number": 12,
+   "english": "noble",
+   "korean": "(성품이) 고귀한, 고결한; 귀족의, 신분이 높은 / 귀족",
+   "test_korean": "(성품이) 고귀한, 고결한; 귀족의, 신분이 높은; 귀족",
+   "pos": "adj./n.",
+   "no": 2
+  },
+  {
+   "number": 13,
+   "english": "disagree",
+   "korean": "의견이 다르다, 동의하지 않다",
+   "test_korean": "의견이 다르다, 동의하지 않다",
+   "pos": "v.",
+   "no": 17
+  },
+  {
+   "number": 14,
+   "english": "academic",
+   "korean": "학문의, 학업의; 학구적인, 이론적인",
+   "test_korean": "학문의, 학업의; 학구적인, 이론적인",
+   "pos": "adj.",
+   "no": 8
+  },
+  {
+   "number": 15,
+   "english": "union",
+   "korean": "결합, 연합; 통합체; 노동조합",
+   "test_korean": "결합, 연합; 통합체; 노동조합",
+   "pos": "n.",
+   "no": 13
+  },
+  {
+   "number": 16,
+   "english": "remind",
+   "korean": "생각나게 하다; 상기시키다",
+   "test_korean": "생각나게 하다; 상기시키다",
+   "pos": "v.",
+   "no": 9
+  },
+  {
+   "number": 17,
+   "english": "specialize",
+   "korean": "(+in) ~을 전문적으로 다루다, ~에 주력하다",
+   "test_korean": "(+in) ~을 전문적으로 다루다, ~에 주력하다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 18,
+   "english": "employment",
+   "korean": "고용; 취업 상태",
+   "test_korean": "고용; 취업 상태",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 19,
+   "english": "link",
+   "korean": "연관시키다, 관련 짓다 / 연결, 관계, 관련성",
+   "test_korean": "연관시키다, 관련 짓다; 연결, 관계, 관련성",
+   "pos": "v./n.",
+   "no": 10
+  },
+  {
+   "number": 20,
+   "english": "repeatedly",
+   "korean": "반복적으로, 거듭",
+   "test_korean": "반복적으로, 거듭",
+   "pos": "adv.",
+   "no": 18
+  },
+  {
+   "number": 21,
+   "english": "identify",
+   "korean": "(~의 신원·정체를) 확인하다; (뭔가를) 찾아내다, 밝혀내다",
+   "test_korean": "(~의 신원·정체를) 확인하다; (뭔가를) 찾아내다, 밝혀내다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 22,
+   "english": "occasion",
+   "korean": "(어떤 일이 일어나는) 때, 경우; (특별한) 행사, 기념일",
+   "test_korean": "(어떤 일이 일어나는) 때, 경우; (특별한) 행사, 기념일",
+   "pos": "n.",
+   "no": 6
+  },
+  {
+   "number": 23,
+   "english": "supply",
+   "korean": "공급하다, 제공하다 / 공급; 비축량, 물자",
+   "test_korean": "공급하다, 제공하다; 공급; 비축량, 물자",
+   "pos": "v./n.",
+   "no": 15
+  },
+  {
+   "number": 24,
+   "english": "occur",
+   "korean": "(사건이) 일어나다; (생각이) 문득 떠오르다",
+   "test_korean": "(사건이) 일어나다; (생각이) 문득 떠오르다",
+   "pos": "v.",
+   "no": 21
+  },
+  {
+   "number": 25,
+   "english": "revenge",
+   "korean": "복수; 보복 / 복수하다; 보복하다",
+   "test_korean": "복수; 보복; 복수하다; 보복하다",
+   "pos": "n./v.",
+   "no": 25
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "atmosphere",
+   "korean": "대기, 공기층; (장소·상황의) 분위기",
+   "card_korean": "대기, 공기층; (장소·상황의) 분위기",
+   "part-of-speech": "n.",
+   "emoji": "🌍",
+   "example": {
+    "en": "The Earth's atmosphere protects us from harmful radiation.",
+    "ko": "지구의 대기는 유해한 방사선으로부터 우리를 보호한다.",
+    "answer": "atmosphere"
+   }
+  },
+  {
+   "no": 2,
+   "english": "noble",
+   "korean": "(성품이) 고귀한, 고결한; 귀족의, 신분이 높은 / 귀족",
+   "card_korean": "(성품이) 고귀한, 고결한; 귀족의, 신분이 높은 / 귀족",
+   "part-of-speech": "adj./n.",
+   "emoji": "👑",
+   "example": {
+    "en": "Donating anonymously is considered a noble act.",
+    "ko": "이름을 밝히지 않고 기부하는 것은 고결한 행동으로 여겨진다.",
+    "answer": "noble"
+   }
+  },
+  {
+   "no": 3,
+   "english": "identify",
+   "korean": "(~의 신원·정체를) 확인하다; (뭔가를) 찾아내다, 밝혀내다",
+   "card_korean": "(~의 신원·정체를) 확인하다; (뭔가를) 찾아내다, 밝혀내다",
+   "part-of-speech": "v.",
+   "emoji": "🔍",
+   "example": {
+    "en": "The police identified the suspect from the CCTV footage.",
+    "ko": "경찰은 CCTV 영상을 통해 용의자의 신원을 확인했다.",
+    "answer": "identified"
+   }
+  },
+  {
+   "no": 4,
+   "english": "straightforward",
+   "korean": "(설명·과정 등이) 간단한, 명쾌한; (말·행동이) 솔직한, 숨김없는",
+   "card_korean": "(설명·과정 등이) 간단한, 명쾌한; (말·행동이) 솔직한, 숨김없는",
+   "part-of-speech": "adj.",
+   "emoji": "➡️",
+   "example": {
+    "en": "The instructions are straightforward and easy to follow.",
+    "ko": "이 설명서는 간단하고 따라 하기 쉽다.",
+    "answer": "straightforward"
+   }
+  },
+  {
+   "no": 5,
+   "english": "specialize",
+   "korean": "(+in) ~을 전문적으로 다루다, ~에 주력하다",
+   "card_korean": "(+in) ~을 전문적으로 다루다, ~에 주력하다",
+   "part-of-speech": "v.",
+   "emoji": "🔬",
+   "example": {
+    "en": "The clinic specializes in heart surgery.",
+    "ko": "그 병원은 심장 수술 전문이다.",
+    "answer": "specializes"
+   }
+  },
+  {
+   "no": 6,
+   "english": "occasion",
+   "korean": "(어떤 일이 일어나는) 때, 경우; (특별한) 행사, 기념일",
+   "card_korean": "(어떤 일이 일어나는) 때, 경우; (특별한) 행사, 기념일",
+   "part-of-speech": "n.",
+   "emoji": "🎉",
+   "example": {
+    "en": "On one occasion, he forgot his passport at home.",
+    "ko": "한 번은 그가 여권을 집에 두고 왔다.",
+    "answer": "occasion"
+   }
+  },
+  {
+   "no": 7,
+   "english": "tide",
+   "korean": "조수, 밀물과 썰물; 흐름, 경향",
+   "card_korean": "조수, 밀물과 썰물; 흐름, 경향",
+   "part-of-speech": "n.",
+   "emoji": "🌊",
+   "example": {
+    "en": "The beach disappears at high tide but reappears when the water goes out.",
+    "ko": "해변은 만조 때 사라지지만, 물이 빠져나가면 다시 드러난다.",
+    "answer": "tide"
+   }
+  },
+  {
+   "no": 8,
+   "english": "academic",
+   "korean": "학문의, 학업의; 학구적인, 이론적인",
+   "card_korean": "학문의, 학업의; 학구적인, 이론적인",
+   "part-of-speech": "adj.",
+   "emoji": "🎓",
+   "example": {
+    "en": "Parents often worry about their children's academic success.",
+    "ko": "부모는 자녀의 학업 성취를 걱정하는 경우가 많다.",
+    "answer": "academic"
+   }
+  },
+  {
+   "no": 9,
+   "english": "remind",
+   "korean": "생각나게 하다; 상기시키다",
+   "card_korean": "생각나게 하다; 상기시키다",
+   "part-of-speech": "v.",
+   "emoji": "📌",
+   "example": {
+    "en": "This song reminds me of my friend.",
+    "ko": "이 노래를 들으면 내 친구가 생각난다.",
+    "answer": "reminds"
+   }
+  },
+  {
+   "no": 10,
+   "english": "link",
+   "korean": "연관시키다, 관련 짓다 / 연결, 관계, 관련성",
+   "card_korean": "연관시키다, 관련 짓다 / 연결, 관계, 관련성",
+   "part-of-speech": "v./n.",
+   "emoji": "🔗",
+   "example": {
+    "en": "Many people link happiness with success.",
+    "ko": "많은 사람들이 행복을 성공과 연관시킨다.",
+    "answer": "link"
+   }
+  },
+  {
+   "no": 11,
+   "english": "passion",
+   "korean": "열정, 강한 흥미, 몰입",
+   "card_korean": "열정, 강한 흥미, 몰입",
+   "part-of-speech": "n.",
+   "emoji": "🔥",
+   "example": {
+    "en": "His passion for music began when he was a child.",
+    "ko": "그의 음악에 대한 열정은 어릴 때 시작되었다.",
+    "answer": "passion"
+   }
+  },
+  {
+   "no": 12,
+   "english": "appeal",
+   "korean": "(+to) ~의 마음을 끌다, ~에 어필하다; ~에게 호소하다; 강하게 요청하다 / 매력; 간청, 호소",
+   "card_korean": "(+to) ~의 마음을 끌다, ~에 어필하다; ~에게 호소하다; 강하게 요청하다 / 매력; 간청, 호소",
+   "part-of-speech": "v./n.",
+   "emoji": "🙏",
+   "example": {
+    "en": "This book doesn't appeal to me.",
+    "ko": "이 책은 나에게 끌리지 않는다.",
+    "answer": "appeal"
+   }
+  },
+  {
+   "no": 13,
+   "english": "union",
+   "korean": "결합, 연합; 통합체; 노동조합",
+   "card_korean": "결합, 연합; 통합체; 노동조합",
+   "part-of-speech": "n.",
+   "emoji": "🤝",
+   "example": {
+    "en": "The union of the two countries created a powerful alliance.",
+    "ko": "두 나라의 연합은 강력한 동맹을 만들었다.",
+    "answer": "union"
+   }
+  },
+  {
+   "no": 14,
+   "english": "institute",
+   "korean": "(특정 분야의) 연구기관, 협회 / (제도·정책 등을) 정식 도입하다, 시행하다",
+   "card_korean": "(특정 분야의) 연구기관, 협회 / (제도·정책 등을) 정식 도입하다, 시행하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🏛️",
+   "example": {
+    "en": "The institute conducts research on renewable energy.",
+    "ko": "그 연구소는 재생 에너지 연구를 수행한다.",
+    "answer": "institute"
+   }
+  },
+  {
+   "no": 15,
+   "english": "supply",
+   "korean": "공급하다, 제공하다 / 공급; 비축량, 물자",
+   "card_korean": "공급하다, 제공하다 / 공급; 비축량, 물자",
+   "part-of-speech": "v./n.",
+   "emoji": "📤",
+   "example": {
+    "en": "The company supplies factories with raw materials.",
+    "ko": "그 회사는 공장에 원자재를 공급한다.",
+    "answer": "supplies"
+   }
+  },
+  {
+   "no": 16,
+   "english": "generalize",
+   "korean": "일반화하다; 단정짓다",
+   "card_korean": "일반화하다; 단정짓다",
+   "part-of-speech": "v.",
+   "emoji": "🌐",
+   "example": {
+    "en": "It's hard to generalize from a small number of cases.",
+    "ko": "소수의 사례를 가지고 일반화하기는 어렵다.",
+    "answer": "generalize"
+   }
+  },
+  {
+   "no": 17,
+   "english": "disagree",
+   "korean": "의견이 다르다, 동의하지 않다",
+   "card_korean": "의견이 다르다, 동의하지 않다",
+   "part-of-speech": "v.",
+   "emoji": "🙅",
+   "example": {
+    "en": "I disagree with her about the new policy.",
+    "ko": "나는 새 정책에 대해 그녀와 의견이 다르다.",
+    "answer": "disagree"
+   }
+  },
+  {
+   "no": 18,
+   "english": "repeatedly",
+   "korean": "반복적으로, 거듭",
+   "card_korean": "반복적으로, 거듭",
+   "part-of-speech": "adv.",
+   "emoji": "🔁",
+   "example": {
+    "en": "He repeatedly asked the same question.",
+    "ko": "그는 거듭 같은 질문을 했다.",
+    "answer": "repeatedly"
+   }
+  },
+  {
+   "no": 19,
+   "english": "sort",
+   "korean": "종류, 부류 / 분류하다, 정리하다",
+   "card_korean": "종류, 부류 / 분류하다, 정리하다",
+   "part-of-speech": "n./v.",
+   "emoji": "📑",
+   "example": {
+    "en": "There are many sorts of flowers in the garden.",
+    "ko": "정원에는 많은 종류의 꽃이 있다.",
+    "answer": "sorts"
+   }
+  },
+  {
+   "no": 20,
+   "english": "mission",
+   "korean": "(완수해야 할) 임무, 사명; 우주 탐사 임무",
+   "card_korean": "(완수해야 할) 임무, 사명; 우주 탐사 임무",
+   "part-of-speech": "n.",
+   "emoji": "🎯",
+   "example": {
+    "en": "She was sent on a mission to deliver important documents.",
+    "ko": "그녀는 중요한 문서를 전달하는 임무를 띠고 파견되었다.",
+    "answer": "mission"
+   }
+  },
+  {
+   "no": 21,
+   "english": "occur",
+   "korean": "(사건이) 일어나다; (생각이) 문득 떠오르다",
+   "card_korean": "(사건이) 일어나다; (생각이) 문득 떠오르다",
+   "part-of-speech": "v.",
+   "emoji": "💡",
+   "example": {
+    "en": "When did the accident occur?",
+    "ko": "그 사고는 언제 일어났나요?",
+    "answer": "occur"
+   }
+  },
+  {
+   "no": 22,
+   "english": "employment",
+   "korean": "고용; 취업 상태",
+   "card_korean": "고용; 취업 상태",
+   "part-of-speech": "n.",
+   "emoji": "👔",
+   "example": {
+    "en": "Employment in the tech industry is growing rapidly.",
+    "ko": "기술 산업 분야의 고용이 빠르게 증가하고 있다.",
+    "answer": "Employment"
+   }
+  },
+  {
+   "no": 23,
+   "english": "bright",
+   "korean": "빛나는, 밝은; (인재가) 똑똑한; 희망찬, 낙관적인",
+   "card_korean": "빛나는, 밝은; (인재가) 똑똑한; 희망찬, 낙관적인",
+   "part-of-speech": "adj.",
+   "emoji": "☀️",
+   "example": {
+    "en": "She's one of the brightest students in her class.",
+    "ko": "그녀는 반에서 가장 똑똑한 학생 중 한 명이다.",
+    "answer": "brightest"
+   }
+  },
+  {
+   "no": 24,
+   "english": "policy",
+   "korean": "(정부·조직의) 정책; 방침, 원칙",
+   "card_korean": "(정부·조직의) 정책; 방침, 원칙",
+   "part-of-speech": "n.",
+   "emoji": "📜",
+   "example": {
+    "en": "The government announced a new education policy.",
+    "ko": "정부는 새로운 교육 정책을 발표했다.",
+    "answer": "policy"
+   }
+  },
+  {
+   "no": 25,
+   "english": "revenge",
+   "korean": "복수; 보복 / 복수하다; 보복하다",
+   "card_korean": "복수; 보복 / 복수하다; 보복하다",
+   "part-of-speech": "n./v.",
+   "emoji": "⚔️",
+   "example": {
+    "en": "She took revenge on him by spreading rumors about him.",
+    "ko": "그녀는 그에 대한 소문을 퍼트림으로써 그에게 복수했다.",
+    "answer": "revenge"
+   }
+  }
+ ]
+}

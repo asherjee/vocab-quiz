@@ -1,0 +1,539 @@
+{
+ "day": 21,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  122,
+  124
+ ],
+ "shuffle_seed": 421,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "craft",
+   "korean": "공예(품); 기예, (오래 갈고 닦는) 기술 / 공들여 정교하게 만들어내다",
+   "test_korean": "공예(품); 기예, (오래 갈고 닦는) 기술; 공들여 정교하게 만들어내다",
+   "pos": "n./v.",
+   "no": 8
+  },
+  {
+   "number": 2,
+   "english": "verbal",
+   "korean": "말로 하는, 구두상의; 언어적인",
+   "test_korean": "말로 하는, 구두상의; 언어적인",
+   "pos": "adj.",
+   "no": 18
+  },
+  {
+   "number": 3,
+   "english": "ordinary",
+   "korean": "평범한, 특별할 것 없는, 보통의",
+   "test_korean": "평범한, 특별할 것 없는, 보통의",
+   "pos": "adj.",
+   "no": 12
+  },
+  {
+   "number": 4,
+   "english": "tender",
+   "korean": "연한, 쉽게 잘리는[부서지는]; 여린, 민감한; 상냥한, 다정한",
+   "test_korean": "연한, 쉽게 잘리는[부서지는]; 여린, 민감한; 상냥한, 다정한",
+   "pos": "adj.",
+   "no": 6
+  },
+  {
+   "number": 5,
+   "english": "daydream",
+   "korean": "공상, 몽상 / 멍하니 공상하다",
+   "test_korean": "공상, 몽상; 멍하니 공상하다",
+   "pos": "n./v.",
+   "no": 14
+  },
+  {
+   "number": 6,
+   "english": "fuel",
+   "korean": "(석탄·석유·가스 등의) 연료; 동력 / 부추기다, 부채질하다, 증폭시키다",
+   "test_korean": "(석탄·석유·가스 등의) 연료; 동력; 부추기다, 부채질하다, 증폭시키다",
+   "pos": "n./v.",
+   "no": 13
+  },
+  {
+   "number": 7,
+   "english": "seldom",
+   "korean": "거의 ~하지 않는",
+   "test_korean": "거의 ~하지 않는",
+   "pos": "adv.",
+   "no": 3
+  },
+  {
+   "number": 8,
+   "english": "despite",
+   "korean": "~에도 불구하고",
+   "test_korean": "~에도 불구하고",
+   "pos": "prep.",
+   "no": 1
+  },
+  {
+   "number": 9,
+   "english": "column",
+   "korean": "(건물의) 거대한 기둥; (신문·잡지의) 칼럼; (표의) 세로줄, 열",
+   "test_korean": "(건물의) 거대한 기둥; (신문·잡지의) 칼럼; (표의) 세로줄, 열",
+   "pos": "n.",
+   "no": 5
+  },
+  {
+   "number": 10,
+   "english": "quantity",
+   "korean": "양, 수량",
+   "test_korean": "양, 수량",
+   "pos": "n.",
+   "no": 2
+  },
+  {
+   "number": 11,
+   "english": "stick",
+   "korean": "달라붙다; (안 가고) 머무르다; (마음에) 오래 남다; 붙이다",
+   "test_korean": "달라붙다; (안 가고) 머무르다; (마음에) 오래 남다; 붙이다",
+   "pos": "v.",
+   "no": 19
+  },
+  {
+   "number": 12,
+   "english": "superior",
+   "korean": "(+to) (~보다) 우월한, 뛰어난 / (조직 내의) 상사, 윗사람",
+   "test_korean": "(+to) (~보다) 우월한, 뛰어난; (조직 내의) 상사, 윗사람",
+   "pos": "adj./n.",
+   "no": 23
+  },
+  {
+   "number": 13,
+   "english": "plant",
+   "korean": "식물; 공장, 생산시설 / 식물을 심다",
+   "test_korean": "식물; 공장, 생산시설; 식물을 심다",
+   "pos": "n./v.",
+   "no": 4
+  },
+  {
+   "number": 14,
+   "english": "escape",
+   "korean": "탈출하다, 빠져나오다; (위험을) 면하다 / 탈출구, 도피처",
+   "test_korean": "탈출하다, 빠져나오다; (위험을) 면하다; 탈출구, 도피처",
+   "pos": "v./n.",
+   "no": 10
+  },
+  {
+   "number": 15,
+   "english": "biology",
+   "korean": "생물학",
+   "test_korean": "생물학",
+   "pos": "n.",
+   "no": 7
+  },
+  {
+   "number": 16,
+   "english": "utility",
+   "korean": "(전기·가스·수도 등의) 공과금; 유용성, 효용",
+   "test_korean": "(전기·가스·수도 등의) 공과금; 유용성, 효용",
+   "pos": "n.",
+   "no": 15
+  },
+  {
+   "number": 17,
+   "english": "liable",
+   "korean": "(+to 부정사) ~할 것 같은, ~하기 쉬운; (for+명사) 법적 책임이 있는",
+   "test_korean": "(+to 부정사) ~할 것 같은, ~하기 쉬운; (for+명사) 법적 책임이 있는",
+   "pos": "adj.",
+   "no": 17
+  },
+  {
+   "number": 18,
+   "english": "limit",
+   "korean": "제한, 한도 / 제한하다, 한정하다",
+   "test_korean": "제한, 한도; 제한하다, 한정하다",
+   "pos": "n./v.",
+   "no": 11
+  },
+  {
+   "number": 19,
+   "english": "thoughtful",
+   "korean": "사려 깊은, 배려심 있는",
+   "test_korean": "사려 깊은, 배려심 있는",
+   "pos": "adj.",
+   "no": 22
+  },
+  {
+   "number": 20,
+   "english": "aptitude",
+   "korean": "타고난 재능, 적성",
+   "test_korean": "타고난 재능, 적성",
+   "pos": "n.",
+   "no": 25
+  },
+  {
+   "number": 21,
+   "english": "courage",
+   "korean": "용기, 배짱",
+   "test_korean": "용기, 배짱",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 22,
+   "english": "product",
+   "korean": "제품, 판매품",
+   "test_korean": "제품, 판매품",
+   "pos": "n.",
+   "no": 9
+  },
+  {
+   "number": 23,
+   "english": "exotic",
+   "korean": "이국적인; 특이한, 색다른",
+   "test_korean": "이국적인; 특이한, 색다른",
+   "pos": "adj.",
+   "no": 24
+  },
+  {
+   "number": 24,
+   "english": "meantime",
+   "korean": "그 사이, 그 시간",
+   "test_korean": "그 사이, 그 시간",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 25,
+   "english": "duration",
+   "korean": "(어떤 일의) 지속 시간[기간]",
+   "test_korean": "(어떤 일의) 지속 시간[기간]",
+   "pos": "n.",
+   "no": 21
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "despite",
+   "korean": "~에도 불구하고",
+   "card_korean": "~에도 불구하고",
+   "part-of-speech": "prep.",
+   "emoji": "🚧",
+   "example": {
+    "en": "Despite the rain, we went for a walk.",
+    "ko": "비가 왔지만 우리는 산책을 갔다.",
+    "answer": "Despite"
+   }
+  },
+  {
+   "no": 2,
+   "english": "quantity",
+   "korean": "양, 수량",
+   "card_korean": "양, 수량",
+   "part-of-speech": "n.",
+   "emoji": "📊",
+   "example": {
+    "en": "The quantity of water we need depends on our activity level.",
+    "ko": "우리에게 필요한 물의 양은 우리의 활동량에 달려 있다.",
+    "answer": "quantity"
+   }
+  },
+  {
+   "no": 3,
+   "english": "seldom",
+   "korean": "거의 ~하지 않는",
+   "card_korean": "거의 ~하지 않는",
+   "part-of-speech": "adv.",
+   "emoji": "📉",
+   "example": {
+    "en": "Opportunity seldom knocks twice.",
+    "ko": "기회는 자주 오는 것이 아니다.",
+    "answer": "seldom"
+   }
+  },
+  {
+   "no": 4,
+   "english": "plant",
+   "korean": "식물; 공장, 생산시설 / 식물을 심다",
+   "card_korean": "식물; 공장, 생산시설 / 식물을 심다",
+   "part-of-speech": "n./v.",
+   "emoji": "🌱",
+   "example": {
+    "en": "How many times a week should I water this plant?",
+    "ko": "이 식물은 일주일에 몇 번 물을 줘야 하나요?",
+    "answer": "plant"
+   }
+  },
+  {
+   "no": 5,
+   "english": "column",
+   "korean": "(건물의) 거대한 기둥; (신문·잡지의) 칼럼; (표의) 세로줄, 열",
+   "card_korean": "(건물의) 거대한 기둥; (신문·잡지의) 칼럼; (표의) 세로줄, 열",
+   "part-of-speech": "n.",
+   "emoji": "🏛️",
+   "example": {
+    "en": "The ancient temple is supported by large stone columns.",
+    "ko": "그 고대 신전은 커다란 돌 기둥들이 떠받치고 있다.",
+    "answer": "columns"
+   }
+  },
+  {
+   "no": 6,
+   "english": "tender",
+   "korean": "연한, 쉽게 잘리는[부서지는]; 여린, 민감한; 상냥한, 다정한",
+   "card_korean": "연한, 쉽게 잘리는[부서지는]; 여린, 민감한; 상냥한, 다정한",
+   "part-of-speech": "adj.",
+   "emoji": "🌸",
+   "example": {
+    "en": "The steak was so tender that I could cut it with a fork.",
+    "ko": "그 스테이크는 너무 부드러워서 포크로 자를 수 있었다.",
+    "answer": "tender"
+   }
+  },
+  {
+   "no": 7,
+   "english": "biology",
+   "korean": "생물학",
+   "card_korean": "생물학",
+   "part-of-speech": "n.",
+   "emoji": "🔬",
+   "example": {
+    "en": "Biology helps us understand how living things grow and survive.",
+    "ko": "생물학은 생명체들이 어떻게 성장하고 생존하는가를 이해하도록 도와준다.",
+    "answer": "Biology"
+   }
+  },
+  {
+   "no": 8,
+   "english": "craft",
+   "korean": "공예(품); 기예, (오래 갈고 닦는) 기술 / 공들여 정교하게 만들어내다",
+   "card_korean": "공예(품); 기예, (오래 갈고 닦는) 기술 / 공들여 정교하게 만들어내다",
+   "part-of-speech": "n./v.",
+   "emoji": "🏺",
+   "example": {
+    "en": "The artist spent decades improving her craft.",
+    "ko": "그 예술가는 자신의 기술을 발전시키는 데 수십 년을 보냈다.",
+    "answer": "craft"
+   }
+  },
+  {
+   "no": 9,
+   "english": "product",
+   "korean": "제품, 판매품",
+   "card_korean": "제품, 판매품",
+   "part-of-speech": "n.",
+   "emoji": "🛍️",
+   "example": {
+    "en": "The store offers a wide range of eco-friendly products.",
+    "ko": "그 가게는 다양한 친환경 제품을 판매한다.",
+    "answer": "products"
+   }
+  },
+  {
+   "no": 10,
+   "english": "escape",
+   "korean": "탈출하다, 빠져나오다; (위험을) 면하다 / 탈출구, 도피처",
+   "card_korean": "탈출하다, 빠져나오다; (위험을) 면하다 / 탈출구, 도피처",
+   "part-of-speech": "v./n.",
+   "emoji": "🏃",
+   "example": {
+    "en": "Two prisoners escaped from the prison last night.",
+    "ko": "죄수 두 명이 간밤에 감옥에서 탈출했다.",
+    "answer": "escaped"
+   }
+  },
+  {
+   "no": 11,
+   "english": "limit",
+   "korean": "제한, 한도 / 제한하다, 한정하다",
+   "card_korean": "제한, 한도 / 제한하다, 한정하다",
+   "part-of-speech": "n./v.",
+   "emoji": "⛔",
+   "example": {
+    "en": "The government set a limit on CO₂ emissions.",
+    "ko": "정부는 이산화탄소 배출량에 제한을 두었다.",
+    "answer": "limit"
+   }
+  },
+  {
+   "no": 12,
+   "english": "ordinary",
+   "korean": "평범한, 특별할 것 없는, 보통의",
+   "card_korean": "평범한, 특별할 것 없는, 보통의",
+   "part-of-speech": "adj.",
+   "emoji": "🙂",
+   "example": {
+    "en": "The writer wrote extraordinary stories about ordinary people.",
+    "ko": "그 작가는 평범한 사람들에 관한 아주 특별한 이야기들을 썼다.",
+    "answer": "ordinary"
+   }
+  },
+  {
+   "no": 13,
+   "english": "fuel",
+   "korean": "(석탄·석유·가스 등의) 연료; 동력 / 부추기다, 부채질하다, 증폭시키다",
+   "card_korean": "(석탄·석유·가스 등의) 연료; 동력 / 부추기다, 부채질하다, 증폭시키다",
+   "part-of-speech": "n./v.",
+   "emoji": "🔥",
+   "example": {
+    "en": "Gasoline is the most common fuel for cars.",
+    "ko": "휘발유는 가장 일반적인 자동차 연료이다.",
+    "answer": "fuel"
+   }
+  },
+  {
+   "no": 14,
+   "english": "daydream",
+   "korean": "공상, 몽상 / 멍하니 공상하다",
+   "card_korean": "공상, 몽상 / 멍하니 공상하다",
+   "part-of-speech": "n./v.",
+   "emoji": "💭",
+   "example": {
+    "en": "He was lost in a daydream and missed his stop.",
+    "ko": "그는 멍하니 공상에 빠져서 내릴 역을 놓쳤다.",
+    "answer": "daydream"
+   }
+  },
+  {
+   "no": 15,
+   "english": "utility",
+   "korean": "(전기·가스·수도 등의) 공과금; 유용성, 효용",
+   "card_korean": "(전기·가스·수도 등의) 공과금; 유용성, 효용",
+   "part-of-speech": "n.",
+   "emoji": "💡",
+   "example": {
+    "en": "Many households struggle to pay their utility bills during winter.",
+    "ko": "많은 가정이 겨울이면 공과금 납부에 어려움을 겪는다.",
+    "answer": "utility"
+   }
+  },
+  {
+   "no": 16,
+   "english": "courage",
+   "korean": "용기, 배짱",
+   "card_korean": "용기, 배짱",
+   "part-of-speech": "n.",
+   "emoji": "🦁",
+   "example": {
+    "en": "She finally gathered the courage to speak in front of the class.",
+    "ko": "그녀는 마침내 반 친구들 앞에서 말할 용기를 냈다.",
+    "answer": "courage"
+   }
+  },
+  {
+   "no": 17,
+   "english": "liable",
+   "korean": "(+to 부정사) ~할 것 같은, ~하기 쉬운; (for+명사) 법적 책임이 있는",
+   "card_korean": "(+to 부정사) ~할 것 같은, ~하기 쉬운; (for+명사) 법적 책임이 있는",
+   "part-of-speech": "adj.",
+   "emoji": "⚖️",
+   "example": {
+    "en": "Prices are liable to rise next month.",
+    "ko": "다음 달에 물가가 오를 가능성이 있다.",
+    "answer": "liable"
+   }
+  },
+  {
+   "no": 18,
+   "english": "verbal",
+   "korean": "말로 하는, 구두상의; 언어적인",
+   "card_korean": "말로 하는, 구두상의; 언어적인",
+   "part-of-speech": "adj.",
+   "emoji": "🗣️",
+   "example": {
+    "en": "He gave a verbal warning instead of a written one.",
+    "ko": "그는 서면 경고 대신 말로 경고했다.",
+    "answer": "verbal"
+   }
+  },
+  {
+   "no": 19,
+   "english": "stick",
+   "korean": "달라붙다; (안 가고) 머무르다; (마음에) 오래 남다; 붙이다",
+   "card_korean": "달라붙다; (안 가고) 머무르다; (마음에) 오래 남다; 붙이다",
+   "part-of-speech": "v.",
+   "emoji": "📌",
+   "example": {
+    "en": "The label won't stick to the bottle.",
+    "ko": "라벨이 병에 잘 붙지 않는다.",
+    "answer": "stick"
+   }
+  },
+  {
+   "no": 20,
+   "english": "meantime",
+   "korean": "그 사이, 그 시간",
+   "card_korean": "그 사이, 그 시간",
+   "part-of-speech": "n.",
+   "emoji": "⏳",
+   "example": {
+    "en": "I'll cook lunch, and in the meantime, you can set the table.",
+    "ko": "내가 점심을 준비할게. 그 동안 너는 식탁을 차려줘.",
+    "answer": "meantime"
+   }
+  },
+  {
+   "no": 21,
+   "english": "duration",
+   "korean": "(어떤 일의) 지속 시간[기간]",
+   "card_korean": "(어떤 일의) 지속 시간[기간]",
+   "part-of-speech": "n.",
+   "emoji": "⏱️",
+   "example": {
+    "en": "The duration of the flight is approximately three hours.",
+    "ko": "비행 시간은 약 3시간이다.",
+    "answer": "duration"
+   }
+  },
+  {
+   "no": 22,
+   "english": "thoughtful",
+   "korean": "사려 깊은, 배려심 있는",
+   "card_korean": "사려 깊은, 배려심 있는",
+   "part-of-speech": "adj.",
+   "emoji": "🤔",
+   "example": {
+    "en": "Thank you in advance for your thoughtful consideration.",
+    "ko": "사려 깊은 배려에 미리 감사 드립니다.",
+    "answer": "thoughtful"
+   }
+  },
+  {
+   "no": 23,
+   "english": "superior",
+   "korean": "(+to) (~보다) 우월한, 뛰어난 / (조직 내의) 상사, 윗사람",
+   "card_korean": "(+to) (~보다) 우월한, 뛰어난 / (조직 내의) 상사, 윗사람",
+   "part-of-speech": "adj./n.",
+   "emoji": "👑",
+   "example": {
+    "en": "They believe their culture is superior to all others.",
+    "ko": "그들은 자신의 문화가 다른 모든 문화보다 우월하다고 믿는다.",
+    "answer": "superior"
+   }
+  },
+  {
+   "no": 24,
+   "english": "exotic",
+   "korean": "이국적인; 특이한, 색다른",
+   "card_korean": "이국적인; 특이한, 색다른",
+   "part-of-speech": "adj.",
+   "emoji": "🌴",
+   "example": {
+    "en": "The restaurant serves exotic dishes from Thailand.",
+    "ko": "그 식당은 태국의 이국적인 요리를 제공한다.",
+    "answer": "exotic"
+   }
+  },
+  {
+   "no": 25,
+   "english": "aptitude",
+   "korean": "타고난 재능, 적성",
+   "card_korean": "타고난 재능, 적성",
+   "part-of-speech": "n.",
+   "emoji": "🌟",
+   "example": {
+    "en": "She has an aptitude for drawing.",
+    "ko": "그녀는 그림에 재능이 있다.",
+    "answer": "aptitude"
+   }
+  }
+ ]
+}

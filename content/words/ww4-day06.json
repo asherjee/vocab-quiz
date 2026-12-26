@@ -1,0 +1,539 @@
+{
+ "day": 6,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  38,
+  40
+ ],
+ "shuffle_seed": 406,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "recognize",
+   "korean": "(무엇인지) 알아보다, 알아차리다; 공식 인정하다, 승인하다",
+   "test_korean": "(무엇인지) 알아보다, 알아차리다; 공식 인정하다, 승인하다",
+   "pos": "v.",
+   "no": 8
+  },
+  {
+   "number": 2,
+   "english": "gratitude",
+   "korean": "감사한 마음, 고마움",
+   "test_korean": "감사한 마음, 고마움",
+   "pos": "n.",
+   "no": 17
+  },
+  {
+   "number": 3,
+   "english": "yawn",
+   "korean": "하품하다 / 하품",
+   "test_korean": "하품하다; 하품",
+   "pos": "v./n.",
+   "no": 6
+  },
+  {
+   "number": 4,
+   "english": "currency",
+   "korean": "통화, 화폐단위",
+   "test_korean": "통화, 화폐단위",
+   "pos": "n.",
+   "no": 24
+  },
+  {
+   "number": 5,
+   "english": "scarce",
+   "korean": "(자원이) 희소한, (양이 부족해) 구하기 어려운",
+   "test_korean": "(자원이) 희소한, (양이 부족해) 구하기 어려운",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 6,
+   "english": "define",
+   "korean": "(뜻을) 정의하다; 명확히 하다, 규정하다",
+   "test_korean": "(뜻을) 정의하다; 명확히 하다, 규정하다",
+   "pos": "v.",
+   "no": 1
+  },
+  {
+   "number": 7,
+   "english": "extinct",
+   "korean": "멸종한, 더 이상 존재하지 않는; 더 이상 활동하지 않는",
+   "test_korean": "멸종한, 더 이상 존재하지 않는; 더 이상 활동하지 않는",
+   "pos": "adj.",
+   "no": 9
+  },
+  {
+   "number": 8,
+   "english": "pension",
+   "korean": "(퇴직) 연금",
+   "test_korean": "(퇴직) 연금",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 9,
+   "english": "circumstance",
+   "korean": "상황, 환경; (pl.) (개인의) 형편, 처지",
+   "test_korean": "상황, 환경; (pl.) (개인의) 형편, 처지",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 10,
+   "english": "permit",
+   "korean": "허락[허가]하다; 묵인하다 / 허가증, 면허증, 승인서",
+   "test_korean": "허락[허가]하다; 묵인하다; 허가증, 면허증, 승인서",
+   "pos": "v./n.",
+   "no": 7
+  },
+  {
+   "number": 11,
+   "english": "clue",
+   "korean": "(문제 해결의) 실마리, 단서",
+   "test_korean": "(문제 해결의) 실마리, 단서",
+   "pos": "n.",
+   "no": 12
+  },
+  {
+   "number": 12,
+   "english": "instruction",
+   "korean": "지시, 명령; 설명서, 사용법 안내",
+   "test_korean": "지시, 명령; 설명서, 사용법 안내",
+   "pos": "n.",
+   "no": 18
+  },
+  {
+   "number": 13,
+   "english": "plague",
+   "korean": "전염병, 역병; 재앙, 심각한 골칫거리 / (오래 끈질기게) 괴롭히다; 고통을 주다",
+   "test_korean": "전염병, 역병; 재앙, 심각한 골칫거리; (오래 끈질기게) 괴롭히다; 고통을 주다",
+   "pos": "n./v.",
+   "no": 16
+  },
+  {
+   "number": 14,
+   "english": "maximum",
+   "korean": "최대치, 최고치 / 최대의, 최고의",
+   "test_korean": "최대치, 최고치; 최대의, 최고의",
+   "pos": "n./adj.",
+   "no": 23
+  },
+  {
+   "number": 15,
+   "english": "revolution",
+   "korean": "혁명, 큰 변화",
+   "test_korean": "혁명, 큰 변화",
+   "pos": "n.",
+   "no": 15
+  },
+  {
+   "number": 16,
+   "english": "expert",
+   "korean": "전문가",
+   "test_korean": "전문가",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 17,
+   "english": "generate",
+   "korean": "만들어내다, 창출하다; 불러 일으키다, 유발하다",
+   "test_korean": "만들어내다, 창출하다; 불러 일으키다, 유발하다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 18,
+   "english": "swear",
+   "korean": "욕설을 하다; 맹세하다, 굳게 약속하다",
+   "test_korean": "욕설을 하다; 맹세하다, 굳게 약속하다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 19,
+   "english": "donate",
+   "korean": "(돈·장기·혈액 등을) 기부하다, 기증하다",
+   "test_korean": "(돈·장기·혈액 등을) 기부하다, 기증하다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 20,
+   "english": "accompany",
+   "korean": "함께 가주다, 동행하다; 동시에 일어나다, 수반되다",
+   "test_korean": "함께 가주다, 동행하다; 동시에 일어나다, 수반되다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 21,
+   "english": "tense",
+   "korean": "긴장한, 불안한; 팽팽히 당겨진",
+   "test_korean": "긴장한, 불안한; 팽팽히 당겨진",
+   "pos": "adj.",
+   "no": 10
+  },
+  {
+   "number": 22,
+   "english": "outfit",
+   "korean": "한 벌의 옷, 옷차림",
+   "test_korean": "한 벌의 옷, 옷차림",
+   "pos": "n.",
+   "no": 19
+  },
+  {
+   "number": 23,
+   "english": "lack",
+   "korean": "부족, 결핍 / ~이 부족하다, 없다",
+   "test_korean": "부족, 결핍; ~이 부족하다, 없다",
+   "pos": "n./v.",
+   "no": 13
+  },
+  {
+   "number": 24,
+   "english": "abroad",
+   "korean": "해외에, 해외로",
+   "test_korean": "해외에, 해외로",
+   "pos": "adv.",
+   "no": 25
+  },
+  {
+   "number": 25,
+   "english": "disposal",
+   "korean": "처리, 폐기; 처분 권한",
+   "test_korean": "처리, 폐기; 처분 권한",
+   "pos": "n.",
+   "no": 14
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "define",
+   "korean": "(뜻을) 정의하다; 명확히 하다, 규정하다",
+   "card_korean": "(뜻을) 정의하다; 명확히 하다, 규정하다",
+   "part-of-speech": "v.",
+   "emoji": "📖",
+   "example": {
+    "en": "Can you define what you mean by \"freedom\"?",
+    "ko": "네가 말하는 ‘자유’가 어떤 의미인지 설명해줄 수 있어?",
+    "answer": "define"
+   }
+  },
+  {
+   "no": 2,
+   "english": "swear",
+   "korean": "욕설을 하다; 맹세하다, 굳게 약속하다",
+   "card_korean": "욕설을 하다; 맹세하다, 굳게 약속하다",
+   "part-of-speech": "v.",
+   "emoji": "🗯️",
+   "example": {
+    "en": "He swore when he dropped his phone in the water.",
+    "ko": "그는 휴대폰을 물에 빠뜨렸을 때 욕을 했다.",
+    "answer": "swore"
+   }
+  },
+  {
+   "no": 3,
+   "english": "generate",
+   "korean": "만들어내다, 창출하다; 불러 일으키다, 유발하다",
+   "card_korean": "만들어내다, 창출하다; 불러 일으키다, 유발하다",
+   "part-of-speech": "v.",
+   "emoji": "⚡",
+   "example": {
+    "en": "Solar panels generate electricity from sunlight.",
+    "ko": "태양광 패널은 햇빛으로 전기를 만들어 낸다.",
+    "answer": "generate"
+   }
+  },
+  {
+   "no": 4,
+   "english": "accompany",
+   "korean": "함께 가주다, 동행하다; 동시에 일어나다, 수반되다",
+   "card_korean": "함께 가주다, 동행하다; 동시에 일어나다, 수반되다",
+   "part-of-speech": "v.",
+   "emoji": "👫",
+   "example": {
+    "en": "She will accompany us to the museum.",
+    "ko": "그녀가 우리와 같이 박물관에 가줄 것이다.",
+    "answer": "accompany"
+   }
+  },
+  {
+   "no": 5,
+   "english": "donate",
+   "korean": "(돈·장기·혈액 등을) 기부하다, 기증하다",
+   "card_korean": "(돈·장기·혈액 등을) 기부하다, 기증하다",
+   "part-of-speech": "v.",
+   "emoji": "🎁",
+   "example": {
+    "en": "She donated her old clothes to a charity shop.",
+    "ko": "그녀는 헌 옷을 자선 가게에 기부했다.",
+    "answer": "donated"
+   }
+  },
+  {
+   "no": 6,
+   "english": "yawn",
+   "korean": "하품하다 / 하품",
+   "card_korean": "하품하다 / 하품",
+   "part-of-speech": "v./n.",
+   "emoji": "🥱",
+   "example": {
+    "en": "I couldn't stop yawning because I stayed up too late last night.",
+    "ko": "나는 어젯밤 너무 늦게 자서 하품이 멈추질 않았다.",
+    "answer": "yawning"
+   }
+  },
+  {
+   "no": 7,
+   "english": "permit",
+   "korean": "허락[허가]하다; 묵인하다 / 허가증, 면허증, 승인서",
+   "card_korean": "허락[허가]하다; 묵인하다 / 허가증, 면허증, 승인서",
+   "part-of-speech": "v./n.",
+   "emoji": "✅",
+   "example": {
+    "en": "No one is permitted to enter the lab without safety gear.",
+    "ko": "누구도 안전장비 없이 실험실에 출입하는 것이 허용되지 않는다.",
+    "answer": "permitted"
+   }
+  },
+  {
+   "no": 8,
+   "english": "recognize",
+   "korean": "(무엇인지) 알아보다, 알아차리다; 공식 인정하다, 승인하다",
+   "card_korean": "(무엇인지) 알아보다, 알아차리다; 공식 인정하다, 승인하다",
+   "part-of-speech": "v.",
+   "emoji": "👀",
+   "example": {
+    "en": "She recognized the song as soon as it started playing.",
+    "ko": "그녀는 음악이 시작되자마자 그 노래가 뭔지 알아차렸다.",
+    "answer": "recognized"
+   }
+  },
+  {
+   "no": 9,
+   "english": "extinct",
+   "korean": "멸종한, 더 이상 존재하지 않는; 더 이상 활동하지 않는",
+   "card_korean": "멸종한, 더 이상 존재하지 않는; 더 이상 활동하지 않는",
+   "part-of-speech": "adj.",
+   "emoji": "🦤",
+   "example": {
+    "en": "Dinosaurs became extinct about 65 million years ago.",
+    "ko": "공룡은 약 6천 5백만 년 전에 멸종했다.",
+    "answer": "extinct"
+   }
+  },
+  {
+   "no": 10,
+   "english": "tense",
+   "korean": "긴장한, 불안한; 팽팽히 당겨진",
+   "card_korean": "긴장한, 불안한; 팽팽히 당겨진",
+   "part-of-speech": "adj.",
+   "emoji": "😖",
+   "example": {
+    "en": "He looked tense while waiting for the results.",
+    "ko": "그는 결과를 기다리는 동안 긴장한 듯 보였다.",
+    "answer": "tense"
+   }
+  },
+  {
+   "no": 11,
+   "english": "scarce",
+   "korean": "(자원이) 희소한, (양이 부족해) 구하기 어려운",
+   "card_korean": "(자원이) 희소한, (양이 부족해) 구하기 어려운",
+   "part-of-speech": "adj.",
+   "emoji": "🌵",
+   "example": {
+    "en": "Clean water is running scarce in the village.",
+    "ko": "그 마을에서는 식수가 점점 부족해지고 있다.",
+    "answer": "scarce"
+   }
+  },
+  {
+   "no": 12,
+   "english": "clue",
+   "korean": "(문제 해결의) 실마리, 단서",
+   "card_korean": "(문제 해결의) 실마리, 단서",
+   "part-of-speech": "n.",
+   "emoji": "🔍",
+   "example": {
+    "en": "The police found a clue at the crime scene.",
+    "ko": "경찰은 범죄 현장에서 단서를 찾았다.",
+    "answer": "clue"
+   }
+  },
+  {
+   "no": 13,
+   "english": "lack",
+   "korean": "부족, 결핍 / ~이 부족하다, 없다",
+   "card_korean": "부족, 결핍 / ~이 부족하다, 없다",
+   "part-of-speech": "n./v.",
+   "emoji": "🫙",
+   "example": {
+    "en": "His project failed due to a lack of planning.",
+    "ko": "그의 프로젝트는 계획 부족으로 실패했다.",
+    "answer": "lack"
+   }
+  },
+  {
+   "no": 14,
+   "english": "disposal",
+   "korean": "처리, 폐기; 처분 권한",
+   "card_korean": "처리, 폐기; 처분 권한",
+   "part-of-speech": "n.",
+   "emoji": "🗑",
+   "example": {
+    "en": "The city provides garbage disposal services twice a week.",
+    "ko": "그 도시는 주 2회 쓰레기 처리 서비스를 제공한다.",
+    "answer": "disposal"
+   }
+  },
+  {
+   "no": 15,
+   "english": "revolution",
+   "korean": "혁명, 큰 변화",
+   "card_korean": "혁명, 큰 변화",
+   "part-of-speech": "n.",
+   "emoji": "✊",
+   "example": {
+    "en": "The Internet started a revolution in the way we communicate.",
+    "ko": "인터넷은 우리가 소통하는 방식을 완전히 바꿔 놓았다.",
+    "answer": "revolution"
+   }
+  },
+  {
+   "no": 16,
+   "english": "plague",
+   "korean": "전염병, 역병; 재앙, 심각한 골칫거리 / (오래 끈질기게) 괴롭히다; 고통을 주다",
+   "card_korean": "전염병, 역병; 재앙, 심각한 골칫거리 / (오래 끈질기게) 괴롭히다; 고통을 주다",
+   "part-of-speech": "n./v.",
+   "emoji": "☠️",
+   "example": {
+    "en": "The plague is spreading rapidly across the world.",
+    "ko": "역병이 급속도로 전 세계로 퍼져 나가고 있다.",
+    "answer": "plague"
+   }
+  },
+  {
+   "no": 17,
+   "english": "gratitude",
+   "korean": "감사한 마음, 고마움",
+   "card_korean": "감사한 마음, 고마움",
+   "part-of-speech": "n.",
+   "emoji": "🙏",
+   "example": {
+    "en": "I have no words to express my gratitude.",
+    "ko": "무슨 말로 감사를 드려야 할지 모르겠네요.",
+    "answer": "gratitude"
+   }
+  },
+  {
+   "no": 18,
+   "english": "instruction",
+   "korean": "지시, 명령; 설명서, 사용법 안내",
+   "card_korean": "지시, 명령; 설명서, 사용법 안내",
+   "part-of-speech": "n.",
+   "emoji": "📋",
+   "example": {
+    "en": "He gave me clear instructions on what to do.",
+    "ko": "그는 내가 무엇을 해야 하는지 명확한 지침을 내렸다.",
+    "answer": "instructions"
+   }
+  },
+  {
+   "no": 19,
+   "english": "outfit",
+   "korean": "한 벌의 옷, 옷차림",
+   "card_korean": "한 벌의 옷, 옷차림",
+   "part-of-speech": "n.",
+   "emoji": "👕",
+   "example": {
+    "en": "I can't decide which outfit to wear today.",
+    "ko": "오늘 어떤 옷을 입을지 못 정하겠어.",
+    "answer": "outfit"
+   }
+  },
+  {
+   "no": 20,
+   "english": "circumstance",
+   "korean": "상황, 환경; (pl.) (개인의) 형편, 처지",
+   "card_korean": "상황, 환경; (pl.) (개인의) 형편, 처지",
+   "part-of-speech": "n.",
+   "emoji": "",
+   "example": {
+    "en": "Due to financial circumstances, she had to leave college.",
+    "ko": "경제적인 형편 때문에 그녀는 대학을 그만두어야 했다.",
+    "answer": "circumstances"
+   }
+  },
+  {
+   "no": 21,
+   "english": "pension",
+   "korean": "(퇴직) 연금",
+   "card_korean": "(퇴직) 연금",
+   "part-of-speech": "n.",
+   "emoji": "💰",
+   "example": {
+    "en": "Many elderly people depend on their pensions to live.",
+    "ko": "많은 노인들이 연금에 의존해 생활하고 있다.",
+    "answer": "pensions"
+   }
+  },
+  {
+   "no": 22,
+   "english": "expert",
+   "korean": "전문가",
+   "card_korean": "전문가",
+   "part-of-speech": "n.",
+   "emoji": "🎓",
+   "example": {
+    "en": "He is an expert in East Asian history.",
+    "ko": "그는 동아시아사 전문가이다.",
+    "answer": "expert"
+   }
+  },
+  {
+   "no": 23,
+   "english": "maximum",
+   "korean": "최대치, 최고치 / 최대의, 최고의",
+   "card_korean": "최대치, 최고치 / 최대의, 최고의",
+   "part-of-speech": "n./adj.",
+   "emoji": "📈",
+   "example": {
+    "en": "What is the maximum weight this lift can hold?",
+    "ko": "이 승강기가 견딜 수 있는 최대 무게는 얼마입니까?",
+    "answer": "maximum"
+   }
+  },
+  {
+   "no": 24,
+   "english": "currency",
+   "korean": "통화, 화폐단위",
+   "card_korean": "통화, 화폐단위",
+   "part-of-speech": "n.",
+   "emoji": "💵",
+   "example": {
+    "en": "The won is the Korean currency.",
+    "ko": "원은 한국 통화이다.",
+    "answer": "currency"
+   }
+  },
+  {
+   "no": 25,
+   "english": "abroad",
+   "korean": "해외에, 해외로",
+   "card_korean": "해외에, 해외로",
+   "part-of-speech": "adv.",
+   "emoji": "🛫",
+   "example": {
+    "en": "He dreams of working abroad after college.",
+    "ko": "그는 대학 졸업 후 해외에서 일하는 것이 꿈이다.",
+    "answer": "abroad"
+   }
+  }
+ ]
+}

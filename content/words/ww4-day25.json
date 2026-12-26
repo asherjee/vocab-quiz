@@ -1,0 +1,550 @@
+{
+ "day": 25,
+ "title": "숙어와 연어",
+ "book": "Word Wise 4",
+ "book_range": [
+  142,
+  145
+ ],
+ "shuffle_seed": 425,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "hand over",
+   "korean": "넘겨주다, 인계하다",
+   "test_korean": "넘겨주다, 인계하다",
+   "pos": "phr.",
+   "no": 10
+  },
+  {
+   "number": 2,
+   "english": "for a start",
+   "korean": "우선, 먼저",
+   "test_korean": "우선, 먼저",
+   "pos": "phr.",
+   "no": 22
+  },
+  {
+   "number": 3,
+   "english": "start a new life",
+   "korean": "(과거에서 벗어나) 새출발하다, 새 삶을 시작하다",
+   "test_korean": "(과거에서 벗어나) 새출발하다, 새 삶을 시작하다",
+   "pos": "phr.",
+   "no": 25
+  },
+  {
+   "number": 4,
+   "english": "work for",
+   "korean": "~에서 일하다, ~에서 근무하다",
+   "test_korean": "~에서 일하다, ~에서 근무하다",
+   "pos": "phr.",
+   "no": 16
+  },
+  {
+   "number": 5,
+   "english": "work on",
+   "korean": "~에 노력을 기울이다, ~을 열심히 하다",
+   "test_korean": "~에 노력을 기울이다, ~을 열심히 하다",
+   "pos": "phr.",
+   "no": 15
+  },
+  {
+   "number": 6,
+   "english": "give in",
+   "korean": "마침내 항복하다, 굴복하다; 제출하다",
+   "test_korean": "마침내 항복하다, 굴복하다; 제출하다",
+   "pos": "phr.",
+   "no": 5
+  },
+  {
+   "number": 7,
+   "english": "take over",
+   "korean": "넘겨받다, 인수하다",
+   "test_korean": "넘겨받다, 인수하다",
+   "pos": "phr.",
+   "no": 11
+  },
+  {
+   "number": 8,
+   "english": "at work",
+   "korean": "일하는 중인; 출근해 있는",
+   "test_korean": "일하는 중인; 출근해 있는",
+   "pos": "phr.",
+   "no": 17
+  },
+  {
+   "number": 9,
+   "english": "start from scratch",
+   "korean": "아무것도 없는 상태에서 시작하다, 맨바닥에서 시작하다",
+   "test_korean": "아무것도 없는 상태에서 시작하다, 맨바닥에서 시작하다",
+   "pos": "phr.",
+   "no": 24
+  },
+  {
+   "number": 10,
+   "english": "count ~ in",
+   "korean": "포함시키다, 끼워주다",
+   "test_korean": "포함시키다, 끼워주다",
+   "pos": "phr.",
+   "no": 4
+  },
+  {
+   "number": 11,
+   "english": "believe in",
+   "korean": "~이 존재한다고 믿다; ~의 가치를 믿다",
+   "test_korean": "~이 존재한다고 믿다; ~의 가치를 믿다",
+   "pos": "phr.",
+   "no": 1
+  },
+  {
+   "number": 12,
+   "english": "pull over",
+   "korean": "차를 세우다",
+   "test_korean": "차를 세우다",
+   "pos": "phr.",
+   "no": 13
+  },
+  {
+   "number": 13,
+   "english": "look over",
+   "korean": "훑어보다, 검토하다",
+   "test_korean": "훑어보다, 검토하다",
+   "pos": "phr.",
+   "no": 9
+  },
+  {
+   "number": 14,
+   "english": "get started",
+   "korean": "시작하다",
+   "test_korean": "시작하다",
+   "pos": "phr.",
+   "no": 26
+  },
+  {
+   "number": 15,
+   "english": "let ~ in",
+   "korean": "들여보내다",
+   "test_korean": "들여보내다",
+   "pos": "phr.",
+   "no": 7
+  },
+  {
+   "number": 16,
+   "english": "start over",
+   "korean": "처음부터 다시 시작하다",
+   "test_korean": "처음부터 다시 시작하다",
+   "pos": "phr.",
+   "no": 23
+  },
+  {
+   "number": 17,
+   "english": "do the work",
+   "korean": "해야 할 일을 하다",
+   "test_korean": "해야 할 일을 하다",
+   "pos": "phr.",
+   "no": 19
+  },
+  {
+   "number": 18,
+   "english": "turn in",
+   "korean": "제출하다; 잠자리에 들다",
+   "test_korean": "제출하다; 잠자리에 들다",
+   "pos": "phr.",
+   "no": 8
+  },
+  {
+   "number": 19,
+   "english": "from start to finish",
+   "korean": "처음부터 끝까지, 완전히",
+   "test_korean": "처음부터 끝까지, 완전히",
+   "pos": "phr.",
+   "no": 21
+  },
+  {
+   "number": 20,
+   "english": "out of work",
+   "korean": "실직한, 일이 없는",
+   "test_korean": "실직한, 일이 없는",
+   "pos": "phr.",
+   "no": 18
+  },
+  {
+   "number": 21,
+   "english": "get to work",
+   "korean": "일을 시작하다; 일하러 가다, 출근하다",
+   "test_korean": "일을 시작하다; 일하러 가다, 출근하다",
+   "pos": "phr.",
+   "no": 20
+  },
+  {
+   "number": 22,
+   "english": "break in",
+   "korean": "무단 침입하다",
+   "test_korean": "무단 침입하다",
+   "pos": "phr.",
+   "no": 2
+  },
+  {
+   "number": 23,
+   "english": "run over",
+   "korean": "(차가) 치다, 들이받다; 빠르게 점검하다, 연습하다",
+   "test_korean": "(차가) 치다, 들이받다; 빠르게 점검하다, 연습하다",
+   "pos": "phr.",
+   "no": 12
+  },
+  {
+   "number": 24,
+   "english": "take in",
+   "korean": "받아들이다, 이해하다; 섭취하다",
+   "test_korean": "받아들이다, 이해하다; 섭취하다",
+   "pos": "phr.",
+   "no": 6
+  },
+  {
+   "number": 25,
+   "english": "chip in",
+   "korean": "각출하다, 십시일반으로 보태다",
+   "test_korean": "각출하다, 십시일반으로 보태다",
+   "pos": "phr.",
+   "no": 3
+  },
+  {
+   "number": 26,
+   "english": "work out",
+   "korean": "해결되다; (노력해서) 알아내다, 만들어내다",
+   "test_korean": "해결되다; (노력해서) 알아내다, 만들어내다",
+   "pos": "phr.",
+   "no": 14
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "believe in",
+   "korean": "~이 존재한다고 믿다; ~의 가치를 믿다",
+   "card_korean": "~이 존재한다고 믿다; ~의 가치를 믿다",
+   "part-of-speech": "phr.",
+   "emoji": "🙏",
+   "example": {
+    "en": "Do you believe in love at first sight?",
+    "ko": "너는 첫눈에 반하는 사랑을 믿어?",
+    "answer": "believe in"
+   }
+  },
+  {
+   "no": 2,
+   "english": "break in",
+   "korean": "무단 침입하다",
+   "card_korean": "무단 침입하다",
+   "part-of-speech": "phr.",
+   "emoji": "🚨",
+   "example": {
+    "en": "Someone broke in last night and stole a painting worth millions of dollars.",
+    "ko": "어젯밤 누군가 침입해서 수백만 달러짜리 그림을 훔쳐갔다.",
+    "answer": "broke in"
+   }
+  },
+  {
+   "no": 3,
+   "english": "chip in",
+   "korean": "각출하다, 십시일반으로 보태다",
+   "card_korean": "각출하다, 십시일반으로 보태다",
+   "part-of-speech": "phr.",
+   "emoji": "🪙",
+   "example": {
+    "en": "If everyone chips in, we'll be able to buy our teacher a nice present.",
+    "ko": "모두가 조금씩 보태면 선생님께 좋은 선물을 사 드릴 수 있을 거야.",
+    "answer": "chips in"
+   }
+  },
+  {
+   "no": 4,
+   "english": "count ~ in",
+   "korean": "포함시키다, 끼워주다",
+   "card_korean": "포함시키다, 끼워주다",
+   "part-of-speech": "phr.",
+   "emoji": "➕"
+  },
+  {
+   "no": 5,
+   "english": "give in",
+   "korean": "마침내 항복하다, 굴복하다; 제출하다",
+   "card_korean": "마침내 항복하다, 굴복하다; 제출하다",
+   "part-of-speech": "phr.",
+   "emoji": "🏳️",
+   "example": {
+    "en": "After hours of arguing, she finally gave in.",
+    "ko": "몇 시간의 언쟁 끝에 그녀는 결국 굴복했다.",
+    "answer": "gave in"
+   }
+  },
+  {
+   "no": 6,
+   "english": "take in",
+   "korean": "받아들이다, 이해하다; 섭취하다",
+   "card_korean": "받아들이다, 이해하다; 섭취하다",
+   "part-of-speech": "phr.",
+   "emoji": "📥",
+   "example": {
+    "en": "It was hard to take in the news that he had left the company.",
+    "ko": "그가 회사를 떠났다는 소식을 받아들이기 어려웠다.",
+    "answer": "take in"
+   }
+  },
+  {
+   "no": 7,
+   "english": "let ~ in",
+   "korean": "들여보내다",
+   "card_korean": "들여보내다",
+   "part-of-speech": "phr.",
+   "emoji": "🚪"
+  },
+  {
+   "no": 8,
+   "english": "turn in",
+   "korean": "제출하다; 잠자리에 들다",
+   "card_korean": "제출하다; 잠자리에 들다",
+   "part-of-speech": "phr.",
+   "emoji": "📤",
+   "example": {
+    "en": "Please turn in your report by Friday.",
+    "ko": "리포트는 금요일까지 제출해 주세요.",
+    "answer": "turn in"
+   }
+  },
+  {
+   "no": 9,
+   "english": "look over",
+   "korean": "훑어보다, 검토하다",
+   "card_korean": "훑어보다, 검토하다",
+   "part-of-speech": "phr.",
+   "emoji": "🔍",
+   "example": {
+    "en": "Can you look over my essay before I submit it?",
+    "ko": "내 에세이 제출하기 전에 훑어봐 줄 수 있어?",
+    "answer": "look over"
+   }
+  },
+  {
+   "no": 10,
+   "english": "hand over",
+   "korean": "넘겨주다, 인계하다",
+   "card_korean": "넘겨주다, 인계하다",
+   "part-of-speech": "phr.",
+   "emoji": "🤝",
+   "example": {
+    "en": "Can you hand over the remote control? I want to watch the news.",
+    "ko": "리모콘 좀 넘겨줄래? 뉴스 보고 싶어.",
+    "answer": "hand over"
+   }
+  },
+  {
+   "no": 11,
+   "english": "take over",
+   "korean": "넘겨받다, 인수하다",
+   "card_korean": "넘겨받다, 인수하다",
+   "part-of-speech": "phr.",
+   "emoji": "🔑",
+   "example": {
+    "en": "Will you take over the new store for us?",
+    "ko": "우리 대신 이 새로운 가게를 맡아 주실래요?",
+    "answer": "take over"
+   }
+  },
+  {
+   "no": 12,
+   "english": "run over",
+   "korean": "(차가) 치다, 들이받다; 빠르게 점검하다, 연습하다",
+   "card_korean": "(차가) 치다, 들이받다; 빠르게 점검하다, 연습하다",
+   "part-of-speech": "phr.",
+   "emoji": "🚗",
+   "example": {
+    "en": "Children must be careful not to be run over by cars.",
+    "ko": "아이들은 차에 치이지 않도록 주의해야 한다.",
+    "answer": "run over"
+   }
+  },
+  {
+   "no": 13,
+   "english": "pull over",
+   "korean": "차를 세우다",
+   "card_korean": "차를 세우다",
+   "part-of-speech": "phr.",
+   "emoji": "🚦",
+   "example": {
+    "en": "The police asked him to pull over immediately.",
+    "ko": "경찰은 그에게 즉시 차를 세우라고 요구했다.",
+    "answer": "pull over"
+   }
+  },
+  {
+   "no": 14,
+   "english": "work out",
+   "korean": "해결되다; (노력해서) 알아내다, 만들어내다",
+   "card_korean": "해결되다; (노력해서) 알아내다, 만들어내다",
+   "part-of-speech": "phr.",
+   "emoji": "💡",
+   "example": {
+    "en": "Everything worked out fine despite the earlier problems.",
+    "ko": "처음에 문제가 있었지만 모든 게 잘 해결됐다.",
+    "answer": "worked out"
+   }
+  },
+  {
+   "no": 15,
+   "english": "work on",
+   "korean": "~에 노력을 기울이다, ~을 열심히 하다",
+   "card_korean": "~에 노력을 기울이다, ~을 열심히 하다",
+   "part-of-speech": "phr.",
+   "emoji": "🛠️",
+   "example": {
+    "en": "She's working on improving her English pronunciation daily.",
+    "ko": "그녀는 자신의 영어 발음을 향상시키는 노력을 매일 하고 있다.",
+    "answer": "working on"
+   }
+  },
+  {
+   "no": 16,
+   "english": "work for",
+   "korean": "~에서 일하다, ~에서 근무하다",
+   "card_korean": "~에서 일하다, ~에서 근무하다",
+   "part-of-speech": "phr.",
+   "emoji": "🏢",
+   "example": {
+    "en": "My older brother works for an international company now.",
+    "ko": "우리 형은 지금 다국적 기업에서 일한다.",
+    "answer": "works for"
+   }
+  },
+  {
+   "no": 17,
+   "english": "at work",
+   "korean": "일하는 중인; 출근해 있는",
+   "card_korean": "일하는 중인; 출근해 있는",
+   "part-of-speech": "phr.",
+   "emoji": "👔",
+   "example": {
+    "en": "Don't disturb me when I'm busy at work.",
+    "ko": "내가 바쁘게 일하는 중일 때는 방해하지 마세요.",
+    "answer": "at work"
+   }
+  },
+  {
+   "no": 18,
+   "english": "out of work",
+   "korean": "실직한, 일이 없는",
+   "card_korean": "실직한, 일이 없는",
+   "part-of-speech": "phr.",
+   "emoji": "❌",
+   "example": {
+    "en": "I have been out of work for three months now.",
+    "ko": "나는 지금 석 달째 실직 상태다.",
+    "answer": "out of work"
+   }
+  },
+  {
+   "no": 19,
+   "english": "do the work",
+   "korean": "해야 할 일을 하다",
+   "card_korean": "해야 할 일을 하다",
+   "part-of-speech": "phr.",
+   "emoji": "☑️",
+   "example": {
+    "en": "You must do the work before relaxing.",
+    "ko": "휴식을 갖기 전에 할 일은 해야 합니다.",
+    "answer": "do the work"
+   }
+  },
+  {
+   "no": 20,
+   "english": "get to work",
+   "korean": "일을 시작하다; 일하러 가다, 출근하다",
+   "card_korean": "일을 시작하다; 일하러 가다, 출근하다",
+   "part-of-speech": "phr.",
+   "emoji": "🏃",
+   "example": {
+    "en": "Let's get to work and finish early today.",
+    "ko": "자, 이제 일 시작하고 오늘 일찍 끝냅시다.",
+    "answer": "get to work"
+   }
+  },
+  {
+   "no": 21,
+   "english": "from start to finish",
+   "korean": "처음부터 끝까지, 완전히",
+   "card_korean": "처음부터 끝까지, 완전히",
+   "part-of-speech": "phr.",
+   "emoji": "🏁",
+   "example": {
+    "en": "We painted the mural from start to finish over the weekend.",
+    "ko": "우리는 주말 동안 벽화를 처음부터 끝까지 그렸다.",
+    "answer": "from start to finish"
+   }
+  },
+  {
+   "no": 22,
+   "english": "for a start",
+   "korean": "우선, 먼저",
+   "card_korean": "우선, 먼저",
+   "part-of-speech": "phr.",
+   "emoji": "☝",
+   "example": {
+    "en": "If you want to get fit, for a start, try walking 30 minutes a day.",
+    "ko": "건강해지고 싶다면 우선, 하루 30분 걷기부터 해봐.",
+    "answer": "for a start"
+   }
+  },
+  {
+   "no": 23,
+   "english": "start over",
+   "korean": "처음부터 다시 시작하다",
+   "card_korean": "처음부터 다시 시작하다",
+   "part-of-speech": "phr.",
+   "emoji": "🔄",
+   "example": {
+    "en": "If the plan fails, we can always start over.",
+    "ko": "이 계획이 실패하면 우리는 언제든 다시 시작하면 돼.",
+    "answer": "start over"
+   }
+  },
+  {
+   "no": 24,
+   "english": "start from scratch",
+   "korean": "아무것도 없는 상태에서 시작하다, 맨바닥에서 시작하다",
+   "card_korean": "아무것도 없는 상태에서 시작하다, 맨바닥에서 시작하다",
+   "part-of-speech": "phr.",
+   "emoji": "🧱",
+   "example": {
+    "en": "She had to start from scratch after losing her files.",
+    "ko": "그녀는 파일을 잃어버린 후 처음부터 시작해야 했다.",
+    "answer": "start from scratch"
+   }
+  },
+  {
+   "no": 25,
+   "english": "start a new life",
+   "korean": "(과거에서 벗어나) 새출발하다, 새 삶을 시작하다",
+   "card_korean": "(과거에서 벗어나) 새출발하다, 새 삶을 시작하다",
+   "part-of-speech": "phr.",
+   "emoji": "🌱",
+   "example": {
+    "en": "After moving to a new school, I wanted to start a new life and make new friends.",
+    "ko": "새 학교로 전학 간 후, 나는 새출발을 하고, 새로운 친구들을 사귀고 싶었다.",
+    "answer": "start a new life"
+   }
+  },
+  {
+   "no": 26,
+   "english": "get started",
+   "korean": "시작하다",
+   "card_korean": "시작하다",
+   "part-of-speech": "phr.",
+   "emoji": "▶️",
+   "example": {
+    "en": "When can we get started on this project?",
+    "ko": "이 프로젝트는 언제 시작할 수 있나요?",
+    "answer": "get started"
+   }
+  }
+ ]
+}

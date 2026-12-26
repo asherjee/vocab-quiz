@@ -1,0 +1,539 @@
+{
+ "day": 5,
+ "title": "숙어와 연어",
+ "book": "Word Wise 4",
+ "book_range": [
+  30,
+  33
+ ],
+ "shuffle_seed": 405,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "apply for",
+   "korean": "지원하다, 신청하다",
+   "test_korean": "지원하다, 신청하다",
+   "pos": "phr.",
+   "no": 8
+  },
+  {
+   "number": 2,
+   "english": "put emphasis on",
+   "korean": "~을 강조하다",
+   "test_korean": "~을 강조하다",
+   "pos": "phr.",
+   "no": 22
+  },
+  {
+   "number": 3,
+   "english": "put on weight",
+   "korean": "살이 찌다",
+   "test_korean": "살이 찌다",
+   "pos": "phr.",
+   "no": 25
+  },
+  {
+   "number": 4,
+   "english": "give away",
+   "korean": "무료로 주다; (비밀·감정을) 무심코 드러내다, 누설하다",
+   "test_korean": "무료로 주다; (비밀·감정을) 무심코 드러내다, 누설하다",
+   "pos": "phr.",
+   "no": 3
+  },
+  {
+   "number": 5,
+   "english": "wash away",
+   "korean": "씻어내다, 휩쓸어가다; (감정·걱정 등을) 사라지게 하다",
+   "test_korean": "씻어내다, 휩쓸어가다; (감정·걱정 등을) 사라지게 하다",
+   "pos": "phr.",
+   "no": 7
+  },
+  {
+   "number": 6,
+   "english": "turn a blind eye to",
+   "korean": "~을 못 본 척하다, 외면하다; 묵인하다",
+   "test_korean": "~을 못 본 척하다, 외면하다; 묵인하다",
+   "pos": "phr.",
+   "no": 14
+  },
+  {
+   "number": 7,
+   "english": "prepare for",
+   "korean": "~에 대비하다, ~에 대비해 준비하다",
+   "test_korean": "~에 대비하다, ~에 대비해 준비하다",
+   "pos": "phr.",
+   "no": 11
+  },
+  {
+   "number": 8,
+   "english": "blow away",
+   "korean": "(바람이) ~을 날려버리다; (누군가를) 깜짝 놀라게 하다, 감동시키다, 압도하다; 완전히 이기다, 압승하다",
+   "test_korean": "(바람이) ~을 날려버리다; (누군가를) 깜짝 놀라게 하다, 감동시키다, 압도하다; 완전히 이기다, 압승하다",
+   "pos": "phr.",
+   "no": 1
+  },
+  {
+   "number": 9,
+   "english": "put oneself in someone else's shoes",
+   "korean": "다른 사람의 입장이 돼보다",
+   "test_korean": "다른 사람의 입장이 돼보다",
+   "pos": "phr.",
+   "no": 24
+  },
+  {
+   "number": 10,
+   "english": "account for",
+   "korean": "(이유 등을) 설명하다, 해명하다; (전체 중에서) 차지하다",
+   "test_korean": "(이유 등을) 설명하다, 해명하다; (전체 중에서) 차지하다",
+   "pos": "phr.",
+   "no": 12
+  },
+  {
+   "number": 11,
+   "english": "turn one's back",
+   "korean": "~에게 등을 돌리다, 외면하다",
+   "test_korean": "~에게 등을 돌리다, 외면하다",
+   "pos": "phr.",
+   "no": 16
+  },
+  {
+   "number": 12,
+   "english": "pay for",
+   "korean": "~에 대해 값을 지불하다, ~에 대해 대가를 치르다",
+   "test_korean": "~에 대해 값을 지불하다, ~에 대해 대가를 치르다",
+   "pos": "phr.",
+   "no": 9
+  },
+  {
+   "number": 13,
+   "english": "toss and turn",
+   "korean": "뒤척이느라 잠을 못 자다, 잠을 설치다",
+   "test_korean": "뒤척이느라 잠을 못 자다, 잠을 설치다",
+   "pos": "phr.",
+   "no": 17
+  },
+  {
+   "number": 14,
+   "english": "stay away from",
+   "korean": "~에서 떨어져 있다; ~을 피하다, 멀리하다",
+   "test_korean": "~에서 떨어져 있다; ~을 피하다, 멀리하다",
+   "pos": "phr.",
+   "no": 5
+  },
+  {
+   "number": 15,
+   "english": "call for",
+   "korean": "(공식적으로 강하게) 촉구하다; 필요로 하다, 요하다",
+   "test_korean": "(공식적으로 강하게) 촉구하다; 필요로 하다, 요하다",
+   "pos": "phr.",
+   "no": 10
+  },
+  {
+   "number": 16,
+   "english": "vote for",
+   "korean": "~에 투표하다; ~에 찬성표를 던지다",
+   "test_korean": "~에 투표하다; ~에 찬성표를 던지다",
+   "pos": "phr.",
+   "no": 13
+  },
+  {
+   "number": 17,
+   "english": "put into action",
+   "korean": "(계획 등을) 실행에 옮기다",
+   "test_korean": "(계획 등을) 실행에 옮기다",
+   "pos": "phr.",
+   "no": 21
+  },
+  {
+   "number": 18,
+   "english": "turn red",
+   "korean": "(감정에 의해 얼굴 등이) 빨개지다",
+   "test_korean": "(감정에 의해 얼굴 등이) 빨개지다",
+   "pos": "phr.",
+   "no": 18
+  },
+  {
+   "number": 19,
+   "english": "turn the tide",
+   "korean": "(판세를) 바꾸다, 역전시키다",
+   "test_korean": "(판세를) 바꾸다, 역전시키다",
+   "pos": "phr.",
+   "no": 19
+  },
+  {
+   "number": 20,
+   "english": "take turns",
+   "korean": "교대로 ~하다, 번갈아 ~하다",
+   "test_korean": "교대로 ~하다, 번갈아 ~하다",
+   "pos": "phr.",
+   "no": 20
+  },
+  {
+   "number": 21,
+   "english": "get away",
+   "korean": "도망치다; (+with) ~으로 처벌받지 않고 넘어가다",
+   "test_korean": "도망치다; (+with) ~으로 처벌받지 않고 넘어가다",
+   "pos": "phr.",
+   "no": 4
+  },
+  {
+   "number": 22,
+   "english": "turn a deaf ear to",
+   "korean": "~를 무시하다, (상대의 말을) 듣지 않다",
+   "test_korean": "~를 무시하다, (상대의 말을) 듣지 않다",
+   "pos": "phr.",
+   "no": 15
+  },
+  {
+   "number": 23,
+   "english": "put an end to",
+   "korean": "~을 끝내다, ~에 마침표를 찍다",
+   "test_korean": "~을 끝내다, ~에 마침표를 찍다",
+   "pos": "phr.",
+   "no": 23
+  },
+  {
+   "number": 24,
+   "english": "take away",
+   "korean": "가져가다, 빼앗다",
+   "test_korean": "가져가다, 빼앗다",
+   "pos": "phr.",
+   "no": 6
+  },
+  {
+   "number": 25,
+   "english": "fade away",
+   "korean": "(소리·빛·기억 등이 희미해져서) 사라지다",
+   "test_korean": "(소리·빛·기억 등이 희미해져서) 사라지다",
+   "pos": "phr.",
+   "no": 2
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "blow away",
+   "korean": "(바람이) ~을 날려버리다; (누군가를) 깜짝 놀라게 하다, 감동시키다, 압도하다; 완전히 이기다, 압승하다",
+   "card_korean": "(바람이) ~을 날려버리다; (누군가를) 깜짝 놀라게 하다, 감동시키다, 압도하다; 완전히 이기다, 압승하다",
+   "part-of-speech": "phr.",
+   "emoji": "💨",
+   "example": {
+    "en": "A sudden gust of wind blew away all my notes.",
+    "ko": "갑자기 불어온 바람이 내 노트를 전부 날려버렸어.",
+    "answer": "blew away"
+   }
+  },
+  {
+   "no": 2,
+   "english": "fade away",
+   "korean": "(소리·빛·기억 등이 희미해져서) 사라지다",
+   "card_korean": "(소리·빛·기억 등이 희미해져서) 사라지다",
+   "part-of-speech": "phr.",
+   "emoji": "👻",
+   "example": {
+    "en": "The lights of the city faded away as the plane flew higher.",
+    "ko": "비행기가 높이 오르자 도시의 불빛이 점점 사라졌다.",
+    "answer": "faded away"
+   }
+  },
+  {
+   "no": 3,
+   "english": "give away",
+   "korean": "무료로 주다; (비밀·감정을) 무심코 드러내다, 누설하다",
+   "card_korean": "무료로 주다; (비밀·감정을) 무심코 드러내다, 누설하다",
+   "part-of-speech": "phr.",
+   "emoji": "🎁",
+   "example": {
+    "en": "The store is giving away free samples today.",
+    "ko": "그 가게는 오늘 무료 샘플을 나눠준다.",
+    "answer": "giving away"
+   }
+  },
+  {
+   "no": 4,
+   "english": "get away",
+   "korean": "도망치다; (+with) ~으로 처벌받지 않고 넘어가다",
+   "card_korean": "도망치다; (+with) ~으로 처벌받지 않고 넘어가다",
+   "part-of-speech": "phr.",
+   "emoji": "🏃",
+   "example": {
+    "en": "The thief managed to get away before the police arrived.",
+    "ko": "그 도둑은 경찰이 도착하기 전에 가까스로 도망쳤다.",
+    "answer": "get away"
+   }
+  },
+  {
+   "no": 5,
+   "english": "stay away from",
+   "korean": "~에서 떨어져 있다; ~을 피하다, 멀리하다",
+   "card_korean": "~에서 떨어져 있다; ~을 피하다, 멀리하다",
+   "part-of-speech": "phr.",
+   "emoji": "⛔",
+   "example": {
+    "en": "Kids should stay away from the stove when it's hot.",
+    "ko": "아이들은 난로가 뜨거울 때 떨어져 있어야 한다.",
+    "answer": "stay away from"
+   }
+  },
+  {
+   "no": 6,
+   "english": "take away",
+   "korean": "가져가다, 빼앗다",
+   "card_korean": "가져가다, 빼앗다",
+   "part-of-speech": "phr.",
+   "emoji": "🛍️",
+   "example": {
+    "en": "Please take away the dishes.",
+    "ko": "그릇 좀 치워 주세요.",
+    "answer": "take away"
+   }
+  },
+  {
+   "no": 7,
+   "english": "wash away",
+   "korean": "씻어내다, 휩쓸어가다; (감정·걱정 등을) 사라지게 하다",
+   "card_korean": "씻어내다, 휩쓸어가다; (감정·걱정 등을) 사라지게 하다",
+   "part-of-speech": "phr.",
+   "emoji": "🌊",
+   "example": {
+    "en": "The floodwaters washed away the bridge and part of the road.",
+    "ko": "홍수로 다리와 도로 일부가 쓸려 내려갔다.",
+    "answer": "washed away"
+   }
+  },
+  {
+   "no": 8,
+   "english": "apply for",
+   "korean": "지원하다, 신청하다",
+   "card_korean": "지원하다, 신청하다",
+   "part-of-speech": "phr.",
+   "emoji": "📝",
+   "example": {
+    "en": "I'm going to apply for the school English speech contest.",
+    "ko": "나는 학교 영어 말하기 대회에 지원할 거야.",
+    "answer": "apply for"
+   }
+  },
+  {
+   "no": 9,
+   "english": "pay for",
+   "korean": "~에 대해 값을 지불하다, ~에 대해 대가를 치르다",
+   "card_korean": "~에 대해 값을 지불하다, ~에 대해 대가를 치르다",
+   "part-of-speech": "phr.",
+   "emoji": "💵",
+   "example": {
+    "en": "I'll pay for dinner tonight.",
+    "ko": "오늘 저녁은 내가 낼게.",
+    "answer": "pay for"
+   }
+  },
+  {
+   "no": 10,
+   "english": "call for",
+   "korean": "(공식적으로 강하게) 촉구하다; 필요로 하다, 요하다",
+   "card_korean": "(공식적으로 강하게) 촉구하다; 필요로 하다, 요하다",
+   "part-of-speech": "phr.",
+   "emoji": "📣",
+   "example": {
+    "en": "After the accident, parents called for stricter safety rules.",
+    "ko": "사고가 난 뒤, 학부모들은 더 엄격한 안전 규칙을 촉구했다.",
+    "answer": "called for"
+   }
+  },
+  {
+   "no": 11,
+   "english": "prepare for",
+   "korean": "~에 대비하다, ~에 대비해 준비하다",
+   "card_korean": "~에 대비하다, ~에 대비해 준비하다",
+   "part-of-speech": "phr.",
+   "emoji": "📋",
+   "example": {
+    "en": "Students are preparing for the college entrance exam in November.",
+    "ko": "학생들은 11월에 있는 대학 입학시험을 준비하고 있다.",
+    "answer": "preparing for"
+   }
+  },
+  {
+   "no": 12,
+   "english": "account for",
+   "korean": "(이유 등을) 설명하다, 해명하다; (전체 중에서) 차지하다",
+   "card_korean": "(이유 등을) 설명하다, 해명하다; (전체 중에서) 차지하다",
+   "part-of-speech": "phr.",
+   "emoji": "📊",
+   "example": {
+    "en": "The manager couldn't account for the missing money in the report.",
+    "ko": "매니저는 보고서에서 사라진 돈에 대해 해명하지 못했다.",
+    "answer": "account for"
+   }
+  },
+  {
+   "no": 13,
+   "english": "vote for",
+   "korean": "~에 투표하다; ~에 찬성표를 던지다",
+   "card_korean": "~에 투표하다; ~에 찬성표를 던지다",
+   "part-of-speech": "phr.",
+   "emoji": "🗳️",
+   "example": {
+    "en": "The teacher asked us to vote for the best science project.",
+    "ko": "선생님은 우리에게 최고의 과학 프로젝트에 투표하라고 했다.",
+    "answer": "vote for"
+   }
+  },
+  {
+   "no": 14,
+   "english": "turn a blind eye to",
+   "korean": "~을 못 본 척하다, 외면하다; 묵인하다",
+   "card_korean": "~을 못 본 척하다, 외면하다; 묵인하다",
+   "part-of-speech": "phr.",
+   "emoji": "🙈",
+   "example": {
+    "en": "The teacher turned a blind eye to the students talking quietly during class.",
+    "ko": "선생님은 수업 중 학생들이 조용히 떠드는 것을 못 본 척했다.",
+    "answer": "turned a blind eye to"
+   }
+  },
+  {
+   "no": 15,
+   "english": "turn a deaf ear to",
+   "korean": "~를 무시하다, (상대의 말을) 듣지 않다",
+   "card_korean": "~를 무시하다, (상대의 말을) 듣지 않다",
+   "part-of-speech": "phr.",
+   "emoji": "🙉",
+   "example": {
+    "en": "My little daughter turned a deaf ear to me.",
+    "ko": "내 어린 딸은 내 말을 들으려고 하지 않았다.",
+    "answer": "turned a deaf ear to"
+   }
+  },
+  {
+   "no": 16,
+   "english": "turn one's back",
+   "korean": "~에게 등을 돌리다, 외면하다",
+   "card_korean": "~에게 등을 돌리다, 외면하다",
+   "part-of-speech": "phr.",
+   "emoji": "🙅",
+   "example": {
+    "en": "She turned her back on her family when she became famous.",
+    "ko": "그녀는 유명해지자 가족들에게 등을 돌렸다.",
+    "answer": "turned her back on"
+   }
+  },
+  {
+   "no": 17,
+   "english": "toss and turn",
+   "korean": "뒤척이느라 잠을 못 자다, 잠을 설치다",
+   "card_korean": "뒤척이느라 잠을 못 자다, 잠을 설치다",
+   "part-of-speech": "phr.",
+   "emoji": "🛌",
+   "example": {
+    "en": "I always toss and turn the night before a big presentation.",
+    "ko": "나는 중요한 발표를 앞둔 전날 밤이면 항상 잠을 설친다.",
+    "answer": "toss and turn"
+   }
+  },
+  {
+   "no": 18,
+   "english": "turn red",
+   "korean": "(감정에 의해 얼굴 등이) 빨개지다",
+   "card_korean": "(감정에 의해 얼굴 등이) 빨개지다",
+   "part-of-speech": "phr.",
+   "emoji": "😳",
+   "example": {
+    "en": "My face turned red because I got embarrassed.",
+    "ko": "나는 당황해서 얼굴이 빨개졌다.",
+    "answer": "turned red"
+   }
+  },
+  {
+   "no": 19,
+   "english": "turn the tide",
+   "korean": "(판세를) 바꾸다, 역전시키다",
+   "card_korean": "(판세를) 바꾸다, 역전시키다",
+   "part-of-speech": "phr.",
+   "emoji": "🔄",
+   "example": {
+    "en": "We must turn the tide of battle in our favor.",
+    "ko": "우리에게 유리하도록 전세를 역전시켜야 한다.",
+    "answer": "turn the tide"
+   }
+  },
+  {
+   "no": 20,
+   "english": "take turns",
+   "korean": "교대로 ~하다, 번갈아 ~하다",
+   "card_korean": "교대로 ~하다, 번갈아 ~하다",
+   "part-of-speech": "phr.",
+   "emoji": "🔁",
+   "example": {
+    "en": "We took turns playing video games, so everyone could have a chance.",
+    "ko": "우리는 돌아가며 비디오 게임을 해서 모두가 기회를 가질 수 있었다.",
+    "answer": "took turns"
+   }
+  },
+  {
+   "no": 21,
+   "english": "put into action",
+   "korean": "(계획 등을) 실행에 옮기다",
+   "card_korean": "(계획 등을) 실행에 옮기다",
+   "part-of-speech": "phr.",
+   "emoji": "▶️",
+   "example": {
+    "en": "I'm not sure when the new traffic regulations were put into action.",
+    "ko": "새 교통 규정이 언제 시행되었는지 잘 모르겠어.",
+    "answer": "put into action"
+   }
+  },
+  {
+   "no": 22,
+   "english": "put emphasis on",
+   "korean": "~을 강조하다",
+   "card_korean": "~을 강조하다",
+   "part-of-speech": "phr.",
+   "emoji": "❗",
+   "example": {
+    "en": "My parents put great emphasis on good manners.",
+    "ko": "우리 부모님은 예의범절을 매우 강조하신다.",
+    "answer": "put great emphasis on"
+   }
+  },
+  {
+   "no": 23,
+   "english": "put an end to",
+   "korean": "~을 끝내다, ~에 마침표를 찍다",
+   "card_korean": "~을 끝내다, ~에 마침표를 찍다",
+   "part-of-speech": "phr.",
+   "emoji": "🏁",
+   "example": {
+    "en": "We should put an end to terrorism.",
+    "ko": "우리는 테러를 종식시켜야 한다.",
+    "answer": "put an end to"
+   }
+  },
+  {
+   "no": 24,
+   "english": "put oneself in someone else's shoes",
+   "korean": "다른 사람의 입장이 돼보다",
+   "card_korean": "다른 사람의 입장이 돼보다",
+   "part-of-speech": "phr.",
+   "emoji": "🤗",
+   "example": {
+    "en": "I put myself in his shoes and realized how stressful the situation was.",
+    "ko": "그의 입장에서 생각해보니, 그 상황이 얼마나 스트레스였는지 알겠더라.",
+    "answer": "put myself in his shoes"
+   }
+  },
+  {
+   "no": 25,
+   "english": "put on weight",
+   "korean": "살이 찌다",
+   "card_korean": "살이 찌다",
+   "part-of-speech": "phr.",
+   "emoji": "🍔",
+   "example": {
+    "en": "He's trying not to put on weight by exercising regularly.",
+    "ko": "그는 규칙적으로 운동함으로써 살을 찌지 않으려고 노력 중이다.",
+    "answer": "put on weight"
+   }
+  }
+ ]
+}

@@ -43,6 +43,10 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
 
 `--only word1,word2` 로 특정 단어만 다시 만들 수 있어요.
 
+## 조이 Word Wise 4 (2026-12-26)
+
+`python3 tools/wordwise4.py` 가 `tools/wordwise4.json`(책 사진 추출)과 `tools/wordwise4_extra.json`(그림·어원 풀이)으로 `ww4-dayNN` 단어·아이콘·회차를 만든다. DAY 1 = 2026-12-28, 매주 월·수 17:00, 5일마다 숙어·연어. DAY 18(104쪽)·DAY 23(134쪽)은 사진이 빠져 등록하지 않았다: 사진을 받으면 json 에 넣고 `SKIP` 에서 뺀다. `call ~ names` 처럼 ~ 가 있는 표현은 ~ 없이 써도 정답이고, 발음도 ~ 를 빼고 만든다.
+
 ## 원더스 단어 (사용자 결정 2026-12-16)
 
 이안이 원더스 단어는 어디에 나오든(새 시험·연습·오늘의 복습·도전 복습) **예문 빈칸에 단어 고르기(보기 4개) 70% + 한글 뜻 고르기(보기 4개) 30%** 로 낸다. 쓰기·듣고 쓰기는 없음.

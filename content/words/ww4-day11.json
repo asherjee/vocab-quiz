@@ -1,0 +1,539 @@
+{
+ "day": 11,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  66,
+  68
+ ],
+ "shuffle_seed": 411,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "divorce",
+   "korean": "이혼 / 이혼하다",
+   "test_korean": "이혼; 이혼하다",
+   "pos": "n./v.",
+   "no": 18
+  },
+  {
+   "number": 2,
+   "english": "desperate",
+   "korean": "간절한, 절실한; (상황이) 필사적인, 절망적인",
+   "test_korean": "간절한, 절실한; (상황이) 필사적인, 절망적인",
+   "pos": "adj.",
+   "no": 10
+  },
+  {
+   "number": 3,
+   "english": "shortcut",
+   "korean": "지름길",
+   "test_korean": "지름길",
+   "pos": "n.",
+   "no": 19
+  },
+  {
+   "number": 4,
+   "english": "ease",
+   "korean": "쉬움; 편안함 / (제약·통증·긴장 등을) 완화하다",
+   "test_korean": "쉬움; 편안함; (제약·통증·긴장 등을) 완화하다",
+   "pos": "n./v.",
+   "no": 6
+  },
+  {
+   "number": 5,
+   "english": "cherish",
+   "korean": "소중히 간직하다, 소중히 여기다",
+   "test_korean": "소중히 간직하다, 소중히 여기다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 6,
+   "english": "conclude",
+   "korean": "끝내다, 마치다; 결론을 내리다",
+   "test_korean": "끝내다, 마치다; 결론을 내리다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 7,
+   "english": "dignity",
+   "korean": "존엄, 품격; 자기존중, 자존감",
+   "test_korean": "존엄, 품격; 자기존중, 자존감",
+   "pos": "n.",
+   "no": 15
+  },
+  {
+   "number": 8,
+   "english": "attract",
+   "korean": "(물리적으로) 끌어당기다; (주의·흥미를) 끌다",
+   "test_korean": "(물리적으로) 끌어당기다; (주의·흥미를) 끌다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 9,
+   "english": "claim",
+   "korean": "(사실이라고) 주장하다; (권리·보상을) 요구하다; (자기 소유의 것을) 수령하다; (목숨을) 앗아가다 / 주장; 요구, 청구",
+   "test_korean": "(사실이라고) 주장하다; (권리·보상을) 요구하다; (자기 소유의 것을) 수령하다; (목숨을) 앗아가다; 주장; 요구, 청구",
+   "pos": "v./n.",
+   "no": 2
+  },
+  {
+   "number": 10,
+   "english": "unexpected",
+   "korean": "예상치 못한, 뜻밖의",
+   "test_korean": "예상치 못한, 뜻밖의",
+   "pos": "adj.",
+   "no": 17
+  },
+  {
+   "number": 11,
+   "english": "intense",
+   "korean": "강렬한; 치열한",
+   "test_korean": "강렬한; 치열한",
+   "pos": "adj.",
+   "no": 9
+  },
+  {
+   "number": 12,
+   "english": "ecosystem",
+   "korean": "생태계 *모든 요소가 영향을 주고받는 공동체",
+   "test_korean": "생태계 *모든 요소가 영향을 주고받는 공동체",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 13,
+   "english": "scholar",
+   "korean": "학자",
+   "test_korean": "학자",
+   "pos": "n.",
+   "no": 12
+  },
+  {
+   "number": 14,
+   "english": "state",
+   "korean": "(글·말로) 명시하다",
+   "test_korean": "(글·말로) 명시하다",
+   "pos": "v.",
+   "no": 24
+  },
+  {
+   "number": 15,
+   "english": "outline",
+   "korean": "개요, 윤곽; 요약 / 요약해 제시하다, 개요를 설명하다",
+   "test_korean": "개요, 윤곽; 요약; 요약해 제시하다, 개요를 설명하다",
+   "pos": "n./v.",
+   "no": 14
+  },
+  {
+   "number": 16,
+   "english": "organize",
+   "korean": "(물건·일정 등을) 정리하다, 배열하다; (행사 등을) 기획[준비]하다; 조직을 만들다[구성하다]",
+   "test_korean": "(물건·일정 등을) 정리하다, 배열하다; (행사 등을) 기획[준비]하다; 조직을 만들다[구성하다]",
+   "pos": "v.",
+   "no": 21
+  },
+  {
+   "number": 17,
+   "english": "pioneer",
+   "korean": "개척자, 선구자 / 선구자 역할을 하다, 개척하다",
+   "test_korean": "개척자, 선구자; 선구자 역할을 하다, 개척하다",
+   "pos": "n./v.",
+   "no": 13
+  },
+  {
+   "number": 18,
+   "english": "pavement",
+   "korean": "(미국) 포장도로; (영국) 인도, 보도",
+   "test_korean": "(미국) 포장도로; (영국) 인도, 보도",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 19,
+   "english": "odd",
+   "korean": "이상한, 특이한, 좀 엉뚱한; 홀수의",
+   "test_korean": "이상한, 특이한, 좀 엉뚱한; 홀수의",
+   "pos": "adj.",
+   "no": 8
+  },
+  {
+   "number": 20,
+   "english": "breeze",
+   "korean": "산들바람, 미풍; 아주 쉬운 일",
+   "test_korean": "산들바람, 미풍; 아주 쉬운 일",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 21,
+   "english": "reputation",
+   "korean": "명성, 평판",
+   "test_korean": "명성, 평판",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 22,
+   "english": "tragic",
+   "korean": "비극적인, 안타깝기 그지없는; 비극의",
+   "test_korean": "비극적인, 안타깝기 그지없는; 비극의",
+   "pos": "adj.",
+   "no": 25
+  },
+  {
+   "number": 23,
+   "english": "latest",
+   "korean": "최신의, 가장 최근의",
+   "test_korean": "최신의, 가장 최근의",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 24,
+   "english": "nod",
+   "korean": "(동의·인사의 표시로) 고개를 끄덕이다; 꾸벅꾸벅 졸다 / 끄덕임",
+   "test_korean": "(동의·인사의 표시로) 고개를 끄덕이다; 꾸벅꾸벅 졸다; 끄덕임",
+   "pos": "v./n.",
+   "no": 1
+  },
+  {
+   "number": 25,
+   "english": "split",
+   "korean": "쪼개다, 나누다; 나뉘다, 갈라지다",
+   "test_korean": "쪼개다, 나누다; 나뉘다, 갈라지다",
+   "pos": "v.",
+   "no": 7
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "nod",
+   "korean": "(동의·인사의 표시로) 고개를 끄덕이다; 꾸벅꾸벅 졸다 / 끄덕임",
+   "card_korean": "(동의·인사의 표시로) 고개를 끄덕이다; 꾸벅꾸벅 졸다 / 끄덕임",
+   "part-of-speech": "v./n.",
+   "emoji": "👍",
+   "example": {
+    "en": "He nodded in agreement.",
+    "ko": "그는 동의한다는 뜻으로 고개를 끄덕였다.",
+    "answer": "nodded"
+   }
+  },
+  {
+   "no": 2,
+   "english": "claim",
+   "korean": "(사실이라고) 주장하다; (권리·보상을) 요구하다; (자기 소유의 것을) 수령하다; (목숨을) 앗아가다 / 주장; 요구, 청구",
+   "card_korean": "(사실이라고) 주장하다; (권리·보상을) 요구하다; (자기 소유의 것을) 수령하다; (목숨을) 앗아가다 / 주장; 요구, 청구",
+   "part-of-speech": "v./n.",
+   "emoji": "🙋",
+   "example": {
+    "en": "They claimed they had seen a UFO last night.",
+    "ko": "그들은 어젯밤 UFO를 봤다고 주장했다.",
+    "answer": "claimed"
+   }
+  },
+  {
+   "no": 3,
+   "english": "conclude",
+   "korean": "끝내다, 마치다; 결론을 내리다",
+   "card_korean": "끝내다, 마치다; 결론을 내리다",
+   "part-of-speech": "v.",
+   "emoji": "🏁",
+   "example": {
+    "en": "We concluded the meeting and went out for lunch.",
+    "ko": "우리는 회의를 끝내고 점심을 먹으러 갔다.",
+    "answer": "concluded"
+   }
+  },
+  {
+   "no": 4,
+   "english": "attract",
+   "korean": "(물리적으로) 끌어당기다; (주의·흥미를) 끌다",
+   "card_korean": "(물리적으로) 끌어당기다; (주의·흥미를) 끌다",
+   "part-of-speech": "v.",
+   "emoji": "✨",
+   "example": {
+    "en": "A magnet attracts iron.",
+    "ko": "자석은 철을 잡아당긴다.",
+    "answer": "attracts"
+   }
+  },
+  {
+   "no": 5,
+   "english": "cherish",
+   "korean": "소중히 간직하다, 소중히 여기다",
+   "card_korean": "소중히 간직하다, 소중히 여기다",
+   "part-of-speech": "v.",
+   "emoji": "💖",
+   "example": {
+    "en": "She cherishes her grandmother's old letters.",
+    "ko": "그녀는 할머니의 오래된 편지들을 소중히 간직하고 있다.",
+    "answer": "cherishes"
+   }
+  },
+  {
+   "no": 6,
+   "english": "ease",
+   "korean": "쉬움; 편안함 / (제약·통증·긴장 등을) 완화하다",
+   "card_korean": "쉬움; 편안함 / (제약·통증·긴장 등을) 완화하다",
+   "part-of-speech": "n./v.",
+   "emoji": "😌",
+   "example": {
+    "en": "She passed the test with ease.",
+    "ko": "그녀는 시험을 쉽게 통과했다.",
+    "answer": "ease"
+   }
+  },
+  {
+   "no": 7,
+   "english": "split",
+   "korean": "쪼개다, 나누다; 나뉘다, 갈라지다",
+   "card_korean": "쪼개다, 나누다; 나뉘다, 갈라지다",
+   "part-of-speech": "v.",
+   "emoji": "✂️",
+   "example": {
+    "en": "Let's split the bill.",
+    "ko": "계산서 나눠 내자.",
+    "answer": "split"
+   }
+  },
+  {
+   "no": 8,
+   "english": "odd",
+   "korean": "이상한, 특이한, 좀 엉뚱한; 홀수의",
+   "card_korean": "이상한, 특이한, 좀 엉뚱한; 홀수의",
+   "part-of-speech": "adj.",
+   "emoji": "🙃",
+   "example": {
+    "en": "He looks a bit odd today—is he okay?",
+    "ko": "오늘 그는 좀 이상해 보여. 괜찮은 걸까?",
+    "answer": "odd"
+   }
+  },
+  {
+   "no": 9,
+   "english": "intense",
+   "korean": "강렬한; 치열한",
+   "card_korean": "강렬한; 치열한",
+   "part-of-speech": "adj.",
+   "emoji": "🔥",
+   "example": {
+    "en": "The sun was too intense to stay outside for long.",
+    "ko": "햇빛이 너무 강해서 밖에 오래 있을 수 없었다.",
+    "answer": "intense"
+   }
+  },
+  {
+   "no": 10,
+   "english": "desperate",
+   "korean": "간절한, 절실한; (상황이) 필사적인, 절망적인",
+   "card_korean": "간절한, 절실한; (상황이) 필사적인, 절망적인",
+   "part-of-speech": "adj.",
+   "emoji": "🆘",
+   "example": {
+    "en": "I'm desperate to find a job.",
+    "ko": "나는 취업을 하고 싶은 마음이 간절하다.",
+    "answer": "desperate"
+   }
+  },
+  {
+   "no": 11,
+   "english": "latest",
+   "korean": "최신의, 가장 최근의",
+   "card_korean": "최신의, 가장 최근의",
+   "part-of-speech": "adj.",
+   "emoji": "📰",
+   "example": {
+    "en": "This is the latest model of the iPhone.",
+    "ko": "이것은 최신 아이폰 모델이다.",
+    "answer": "latest"
+   }
+  },
+  {
+   "no": 12,
+   "english": "scholar",
+   "korean": "학자",
+   "card_korean": "학자",
+   "part-of-speech": "n.",
+   "emoji": "🎓",
+   "example": {
+    "en": "As a scholar of history, he has written many books about ancient Korea.",
+    "ko": "역사학자로서 그는 고대 한국에 관한 책을 많이 썼다.",
+    "answer": "scholar"
+   }
+  },
+  {
+   "no": 13,
+   "english": "pioneer",
+   "korean": "개척자, 선구자 / 선구자 역할을 하다, 개척하다",
+   "card_korean": "개척자, 선구자 / 선구자 역할을 하다, 개척하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🚩",
+   "example": {
+    "en": "Thomas Edison was a pioneer in the field of electricity.",
+    "ko": "토머스 에디슨은 전기 분야의 선구자였다.",
+    "answer": "pioneer"
+   }
+  },
+  {
+   "no": 14,
+   "english": "outline",
+   "korean": "개요, 윤곽; 요약 / 요약해 제시하다, 개요를 설명하다",
+   "card_korean": "개요, 윤곽; 요약 / 요약해 제시하다, 개요를 설명하다",
+   "part-of-speech": "n./v.",
+   "emoji": "📋",
+   "example": {
+    "en": "Before writing your essay, make an outline.",
+    "ko": "에세이 쓰기 전에 요점들을 정리해 봐.",
+    "answer": "outline"
+   }
+  },
+  {
+   "no": 15,
+   "english": "dignity",
+   "korean": "존엄, 품격; 자기존중, 자존감",
+   "card_korean": "존엄, 품격; 자기존중, 자존감",
+   "part-of-speech": "n.",
+   "emoji": "👑",
+   "example": {
+    "en": "Every person has the right to live with dignity.",
+    "ko": "모든 사람은 존엄을 지키며 살 권리가 있다.",
+    "answer": "dignity"
+   }
+  },
+  {
+   "no": 16,
+   "english": "pavement",
+   "korean": "(미국) 포장도로; (영국) 인도, 보도",
+   "card_korean": "(미국) 포장도로; (영국) 인도, 보도",
+   "part-of-speech": "n.",
+   "emoji": "🚶",
+   "example": {
+    "en": "The workers are repairing the damaged pavement on Main Street.",
+    "ko": "인부들이 메인 스트리트의 손상된 포장도로를 보수하고 있다.",
+    "answer": "pavement"
+   }
+  },
+  {
+   "no": 17,
+   "english": "unexpected",
+   "korean": "예상치 못한, 뜻밖의",
+   "card_korean": "예상치 못한, 뜻밖의",
+   "part-of-speech": "adj.",
+   "emoji": "😲",
+   "example": {
+    "en": "She received an unexpected phone call from her old friend.",
+    "ko": "그녀는 오랜 친구에게서 예상치 못한 전화를 받았다.",
+    "answer": "unexpected"
+   }
+  },
+  {
+   "no": 18,
+   "english": "divorce",
+   "korean": "이혼 / 이혼하다",
+   "card_korean": "이혼 / 이혼하다",
+   "part-of-speech": "n./v.",
+   "emoji": "↔️",
+   "example": {
+    "en": "Many children find it hard to cope with their parents' divorce.",
+    "ko": "많은 아이들이 부모의 이혼을 받아들이기 힘들어한다.",
+    "answer": "divorce"
+   }
+  },
+  {
+   "no": 19,
+   "english": "shortcut",
+   "korean": "지름길",
+   "card_korean": "지름길",
+   "part-of-speech": "n.",
+   "emoji": "⏩",
+   "example": {
+    "en": "We took a shortcut through the park.",
+    "ko": "우리는 공원을 지나는 지름길로 갔다.",
+    "answer": "shortcut"
+   }
+  },
+  {
+   "no": 20,
+   "english": "reputation",
+   "korean": "명성, 평판",
+   "card_korean": "명성, 평판",
+   "part-of-speech": "n.",
+   "emoji": "⭐",
+   "example": {
+    "en": "The restaurant has a good reputation for serving fresh seafood.",
+    "ko": "그 식당은 신선한 해산물을 내놓기로 평판이 좋다.",
+    "answer": "reputation"
+   }
+  },
+  {
+   "no": 21,
+   "english": "organize",
+   "korean": "(물건·일정 등을) 정리하다, 배열하다; (행사 등을) 기획[준비]하다; 조직을 만들다[구성하다]",
+   "card_korean": "(물건·일정 등을) 정리하다, 배열하다; (행사 등을) 기획[준비]하다; 조직을 만들다[구성하다]",
+   "part-of-speech": "v.",
+   "emoji": "📑",
+   "example": {
+    "en": "Let's organize the ideas on the board by topic.",
+    "ko": "칠판에 적은 아이디어들을 주제별로 정리해 봅시다.",
+    "answer": "organize"
+   }
+  },
+  {
+   "no": 22,
+   "english": "breeze",
+   "korean": "산들바람, 미풍; 아주 쉬운 일",
+   "card_korean": "산들바람, 미풍; 아주 쉬운 일",
+   "part-of-speech": "n.",
+   "emoji": "💨",
+   "example": {
+    "en": "The candle light went out in the breeze.",
+    "ko": "촛불이 바람에 꺼졌다.",
+    "answer": "breeze"
+   }
+  },
+  {
+   "no": 23,
+   "english": "ecosystem",
+   "korean": "생태계 *모든 요소가 영향을 주고받는 공동체",
+   "card_korean": "생태계 *모든 요소가 영향을 주고받는 공동체",
+   "part-of-speech": "n.",
+   "emoji": "🌿",
+   "example": {
+    "en": "Coral reefs are important ecosystems that support marine life.",
+    "ko": "산호초는 해양 생물을 지탱하는 중요한 생태계이다.",
+    "answer": "ecosystems"
+   }
+  },
+  {
+   "no": 24,
+   "english": "state",
+   "korean": "(글·말로) 명시하다",
+   "card_korean": "(글·말로) 명시하다",
+   "part-of-speech": "v.",
+   "emoji": "📢",
+   "example": {
+    "en": "The rules clearly state that no phones are allowed.",
+    "ko": "규칙은 전화기는 금지된다고 분명히 명시하고 있다.",
+    "answer": "state"
+   }
+  },
+  {
+   "no": 25,
+   "english": "tragic",
+   "korean": "비극적인, 안타깝기 그지없는; 비극의",
+   "card_korean": "비극적인, 안타깝기 그지없는; 비극의",
+   "part-of-speech": "adj.",
+   "emoji": "🎭",
+   "example": {
+    "en": "It's tragic that such a talented singer died so young.",
+    "ko": "그렇게 재능 있는 가수가 그토록 젊은 나이에 세상을 떠나다니 안타깝다.",
+    "answer": "tragic"
+   }
+  }
+ ]
+}

@@ -1,0 +1,539 @@
+{
+ "day": 1,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  10,
+  12
+ ],
+ "shuffle_seed": 401,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "rank",
+   "korean": "(순위에서) ~위를 차지하다, ~수준에 속하다 / (조직 내에서의) 지위",
+   "test_korean": "(순위에서) ~위를 차지하다, ~수준에 속하다; (조직 내에서의) 지위",
+   "pos": "v./n.",
+   "no": 15
+  },
+  {
+   "number": 2,
+   "english": "observe",
+   "korean": "주의 깊게 보다, 관찰하다; 주시하다; (규칙·법 등을) 따르다, 준수하다",
+   "test_korean": "주의 깊게 보다, 관찰하다; 주시하다; (규칙·법 등을) 따르다, 준수하다",
+   "pos": "v.",
+   "no": 7
+  },
+  {
+   "number": 3,
+   "english": "aspect",
+   "korean": "측면, 양상",
+   "test_korean": "측면, 양상",
+   "pos": "n.",
+   "no": 12
+  },
+  {
+   "number": 4,
+   "english": "eventually",
+   "korean": "(긴 과정 끝에) 마침내, 드디어",
+   "test_korean": "(긴 과정 끝에) 마침내, 드디어",
+   "pos": "adv.",
+   "no": 24
+  },
+  {
+   "number": 5,
+   "english": "pursue",
+   "korean": "(목표·꿈·진로 등을) 부단히 추구하다, 좇다",
+   "test_korean": "(목표·꿈·진로 등을) 부단히 추구하다, 좇다",
+   "pos": "v.",
+   "no": 1
+  },
+  {
+   "number": 6,
+   "english": "notion",
+   "korean": "개념; (사람들의) 생각, 관념",
+   "test_korean": "개념; (사람들의) 생각, 관념",
+   "pos": "n.",
+   "no": 17
+  },
+  {
+   "number": 7,
+   "english": "concept",
+   "korean": "추상 개념; 구상, 기획",
+   "test_korean": "추상 개념; 구상, 기획",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 8,
+   "english": "legend",
+   "korean": "전설; 전설적 인물",
+   "test_korean": "전설; 전설적 인물",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 9,
+   "english": "remote",
+   "korean": "(시공간적으로) 멀리 떨어진, 외딴",
+   "test_korean": "(시공간적으로) 멀리 떨어진, 외딴",
+   "pos": "adj.",
+   "no": 5
+  },
+  {
+   "number": 10,
+   "english": "slogan",
+   "korean": "슬로건, 구호, 표어",
+   "test_korean": "슬로건, 구호, 표어",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 11,
+   "english": "extend",
+   "korean": "(기한 등을) 연장하다; (영역을) 넓히다, 확장하다; (앞으로 길게) 뻗어 있다; 뻗다, 펼치다",
+   "test_korean": "(기한 등을) 연장하다; (영역을) 넓히다, 확장하다; (앞으로 길게) 뻗어 있다; 뻗다, 펼치다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 12,
+   "english": "purchase",
+   "korean": "사다, 구입하다 / 구매; 구입한 물건",
+   "test_korean": "사다, 구입하다; 구매; 구입한 물건",
+   "pos": "v./n.",
+   "no": 3
+  },
+  {
+   "number": 13,
+   "english": "owe",
+   "korean": "(돈·사과·해명 등을) 빚지다; 신세를 지다, ~덕분이다",
+   "test_korean": "(돈·사과·해명 등을) 빚지다; 신세를 지다, ~덕분이다",
+   "pos": "v.",
+   "no": 8
+  },
+  {
+   "number": 14,
+   "english": "standard",
+   "korean": "수준, 기준; 표준 / 일반적인, 보편적인",
+   "test_korean": "수준, 기준; 표준; 일반적인, 보편적인",
+   "pos": "n./adj.",
+   "no": 18
+  },
+  {
+   "number": 15,
+   "english": "guarantee",
+   "korean": "보장[보증]하다, 장담하다 / 보장, 보증(서)",
+   "test_korean": "보장[보증]하다, 장담하다; 보장, 보증(서)",
+   "pos": "v./n.",
+   "no": 20
+  },
+  {
+   "number": 16,
+   "english": "ridiculous",
+   "korean": "터무니없는, 어이없는, 말도 안 되는",
+   "test_korean": "터무니없는, 어이없는, 말도 안 되는",
+   "pos": "adj.",
+   "no": 10
+  },
+  {
+   "number": 17,
+   "english": "allow",
+   "korean": "허락하다; ~할 수 있게 하다, 가능하게 하다",
+   "test_korean": "허락하다; ~할 수 있게 하다, 가능하게 하다",
+   "pos": "v.",
+   "no": 6
+  },
+  {
+   "number": 18,
+   "english": "diverse",
+   "korean": "여러 다양한, 각양각색의",
+   "test_korean": "여러 다양한, 각양각색의",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 19,
+   "english": "hilarious",
+   "korean": "배꼽 잡게 웃긴, 엄청 웃긴",
+   "test_korean": "배꼽 잡게 웃긴, 엄청 웃긴",
+   "pos": "adj.",
+   "no": 25
+  },
+  {
+   "number": 20,
+   "english": "condition",
+   "korean": "(사물·사람의) 물리적 상태; 여건, 환경; 질환, 병; (전제) 조건",
+   "test_korean": "(사물·사람의) 물리적 상태; 여건, 환경; 질환, 병; (전제) 조건",
+   "pos": "n.",
+   "no": 13
+  },
+  {
+   "number": 21,
+   "english": "sweat",
+   "korean": "땀 / 땀을 흘리다",
+   "test_korean": "땀; 땀을 흘리다",
+   "pos": "n./v.",
+   "no": 19
+  },
+  {
+   "number": 22,
+   "english": "ignore",
+   "korean": "(사람·충고·전화 등을) 무시하다, 못 본 체하다, 신경 쓰지 않다",
+   "test_korean": "(사람·충고·전화 등을) 무시하다, 못 본 체하다, 신경 쓰지 않다",
+   "pos": "v.",
+   "no": 9
+  },
+  {
+   "number": 23,
+   "english": "master",
+   "korean": "대가, 명인 / 완전히 익히다, 터득[통달]하다",
+   "test_korean": "대가, 명인; 완전히 익히다, 터득[통달]하다",
+   "pos": "n./v.",
+   "no": 14
+  },
+  {
+   "number": 24,
+   "english": "prove",
+   "korean": "입증[증명]하다; ~임이 드러나다, ~로 판명나다",
+   "test_korean": "입증[증명]하다; ~임이 드러나다, ~로 판명나다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 25,
+   "english": "civilization",
+   "korean": "(고대의) 문명; (편리한 현대의) 문명 세계",
+   "test_korean": "(고대의) 문명; (편리한 현대의) 문명 세계",
+   "pos": "n.",
+   "no": 16
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "pursue",
+   "korean": "(목표·꿈·진로 등을) 부단히 추구하다, 좇다",
+   "card_korean": "(목표·꿈·진로 등을) 부단히 추구하다, 좇다",
+   "part-of-speech": "v.",
+   "emoji": "🎯",
+   "example": {
+    "en": "I studied film in college, but I never pursued it as a career.",
+    "ko": "나는 대학에서 영화를 공부했지만, 커리어로 추구해본 적은 없다.",
+    "answer": "pursued"
+   }
+  },
+  {
+   "no": 2,
+   "english": "extend",
+   "korean": "(기한 등을) 연장하다; (영역을) 넓히다, 확장하다; (앞으로 길게) 뻗어 있다; 뻗다, 펼치다",
+   "card_korean": "(기한 등을) 연장하다; (영역을) 넓히다, 확장하다; (앞으로 길게) 뻗어 있다; 뻗다, 펼치다",
+   "part-of-speech": "v.",
+   "emoji": "↔️",
+   "example": {
+    "en": "They decided to extend the deadline by two days.",
+    "ko": "그들은 마감일을 이틀 연장하기로 했다.",
+    "answer": "extend"
+   }
+  },
+  {
+   "no": 3,
+   "english": "purchase",
+   "korean": "사다, 구입하다 / 구매; 구입한 물건",
+   "card_korean": "사다, 구입하다 / 구매; 구입한 물건",
+   "part-of-speech": "v./n.",
+   "emoji": "🛒",
+   "example": {
+    "en": "I purchased my bags online.",
+    "ko": "나는 온라인에서 가방을 구매했다.",
+    "answer": "purchased"
+   }
+  },
+  {
+   "no": 4,
+   "english": "prove",
+   "korean": "입증[증명]하다; ~임이 드러나다, ~로 판명나다",
+   "card_korean": "입증[증명]하다; ~임이 드러나다, ~로 판명나다",
+   "part-of-speech": "v.",
+   "emoji": "✅",
+   "example": {
+    "en": "The evidence proved his innocence.",
+    "ko": "그 증거가 그의 무죄를 입증했다.",
+    "answer": "proved"
+   }
+  },
+  {
+   "no": 5,
+   "english": "remote",
+   "korean": "(시공간적으로) 멀리 떨어진, 외딴",
+   "card_korean": "(시공간적으로) 멀리 떨어진, 외딴",
+   "part-of-speech": "adj.",
+   "emoji": "🏝️",
+   "example": {
+    "en": "Education can change lives in remote areas.",
+    "ko": "교육은 외딴 지역의 삶을 바꿀 수 있다.",
+    "answer": "remote"
+   }
+  },
+  {
+   "no": 6,
+   "english": "allow",
+   "korean": "허락하다; ~할 수 있게 하다, 가능하게 하다",
+   "card_korean": "허락하다; ~할 수 있게 하다, 가능하게 하다",
+   "part-of-speech": "v.",
+   "emoji": "🆗",
+   "example": {
+    "en": "The teacher allowed the students to use their phones only after class.",
+    "ko": "선생님은 학생들이 수업이 끝난 후에만 휴대폰을 사용하도록 허락했다.",
+    "answer": "allowed"
+   }
+  },
+  {
+   "no": 7,
+   "english": "observe",
+   "korean": "주의 깊게 보다, 관찰하다; 주시하다; (규칙·법 등을) 따르다, 준수하다",
+   "card_korean": "주의 깊게 보다, 관찰하다; 주시하다; (규칙·법 등을) 따르다, 준수하다",
+   "part-of-speech": "v.",
+   "emoji": "🔭",
+   "example": {
+    "en": "We observe the clouds to predict tomorrow's weather.",
+    "ko": "우리는 내일 날씨를 예측하기 위해 구름을 관찰한다.",
+    "answer": "observe"
+   }
+  },
+  {
+   "no": 8,
+   "english": "owe",
+   "korean": "(돈·사과·해명 등을) 빚지다; 신세를 지다, ~덕분이다",
+   "card_korean": "(돈·사과·해명 등을) 빚지다; 신세를 지다, ~덕분이다",
+   "part-of-speech": "v.",
+   "emoji": "💸",
+   "example": {
+    "en": "I still owe my friend $50 for the concert tickets.",
+    "ko": "나는 아직 친구에게 콘서트 티켓값 50달러를 갚아야 한다.",
+    "answer": "owe"
+   }
+  },
+  {
+   "no": 9,
+   "english": "ignore",
+   "korean": "(사람·충고·전화 등을) 무시하다, 못 본 체하다, 신경 쓰지 않다",
+   "card_korean": "(사람·충고·전화 등을) 무시하다, 못 본 체하다, 신경 쓰지 않다",
+   "part-of-speech": "v.",
+   "emoji": "🙈",
+   "example": {
+    "en": "The king ignored the advice of the wise, older men.",
+    "ko": "그 왕은 현명하고 나이 많은 사람들의 충고를 무시했다.",
+    "answer": "ignored"
+   }
+  },
+  {
+   "no": 10,
+   "english": "ridiculous",
+   "korean": "터무니없는, 어이없는, 말도 안 되는",
+   "card_korean": "터무니없는, 어이없는, 말도 안 되는",
+   "part-of-speech": "adj.",
+   "emoji": "🙄",
+   "example": {
+    "en": "The idea that the Earth is flat is simply ridiculous.",
+    "ko": "지구가 평평하다는 생각은 정말 터무니없다.",
+    "answer": "ridiculous"
+   }
+  },
+  {
+   "no": 11,
+   "english": "diverse",
+   "korean": "여러 다양한, 각양각색의",
+   "card_korean": "여러 다양한, 각양각색의",
+   "part-of-speech": "adj.",
+   "emoji": "🌈",
+   "example": {
+    "en": "Students from diverse backgrounds attend the school.",
+    "ko": "여러 다양한 배경을 가진 학생들이 그 학교에 다닌다.",
+    "answer": "diverse"
+   }
+  },
+  {
+   "no": 12,
+   "english": "aspect",
+   "korean": "측면, 양상",
+   "card_korean": "측면, 양상",
+   "part-of-speech": "n.",
+   "emoji": "📐",
+   "example": {
+    "en": "We need to consider all aspects of the problem before making a decision.",
+    "ko": "결정을 내리기 전에 그 문제의 모든 측면을 고려해야 한다.",
+    "answer": "aspects"
+   }
+  },
+  {
+   "no": 13,
+   "english": "condition",
+   "korean": "(사물·사람의) 물리적 상태; 여건, 환경; 질환, 병; (전제) 조건",
+   "card_korean": "(사물·사람의) 물리적 상태; 여건, 환경; 질환, 병; (전제) 조건",
+   "part-of-speech": "n.",
+   "emoji": "🌡️",
+   "example": {
+    "en": "The car is old but still in good condition.",
+    "ko": "그 차는 오래됐지만 여전히 상태가 좋다.",
+    "answer": "condition"
+   }
+  },
+  {
+   "no": 14,
+   "english": "master",
+   "korean": "대가, 명인 / 완전히 익히다, 터득[통달]하다",
+   "card_korean": "대가, 명인 / 완전히 익히다, 터득[통달]하다",
+   "part-of-speech": "n./v.",
+   "emoji": "👑",
+   "example": {
+    "en": "Leonardo da Vinci is considered a master of the Renaissance.",
+    "ko": "레오나르도 다빈치는 르네상스의 대가로 여겨진다.",
+    "answer": "master"
+   }
+  },
+  {
+   "no": 15,
+   "english": "rank",
+   "korean": "(순위에서) ~위를 차지하다, ~수준에 속하다 / (조직 내에서의) 지위",
+   "card_korean": "(순위에서) ~위를 차지하다, ~수준에 속하다 / (조직 내에서의) 지위",
+   "part-of-speech": "v./n.",
+   "emoji": "🥇",
+   "example": {
+    "en": "Our school ranks among the best in the country.",
+    "ko": "우리 학교는 이 나라에서 최상위에 든다.",
+    "answer": "ranks"
+   }
+  },
+  {
+   "no": 16,
+   "english": "civilization",
+   "korean": "(고대의) 문명; (편리한 현대의) 문명 세계",
+   "card_korean": "(고대의) 문명; (편리한 현대의) 문명 세계",
+   "part-of-speech": "n.",
+   "emoji": "🏛️",
+   "example": {
+    "en": "The pyramids are one of the greatest achievements of Egyptian civilization.",
+    "ko": "피라미드는 이집트 문명의 가장 위대한 업적 중 하나이다.",
+    "answer": "civilization"
+   }
+  },
+  {
+   "no": 17,
+   "english": "notion",
+   "korean": "개념; (사람들의) 생각, 관념",
+   "card_korean": "개념; (사람들의) 생각, 관념",
+   "part-of-speech": "n.",
+   "emoji": "💭",
+   "example": {
+    "en": "The notion of time travel has fascinated scientists and writers for decades.",
+    "ko": "시간 여행이라는 개념은 수십 년 동안 과학자와 작가들을 매료시켜 왔다.",
+    "answer": "notion"
+   }
+  },
+  {
+   "no": 18,
+   "english": "standard",
+   "korean": "수준, 기준; 표준 / 일반적인, 보편적인",
+   "card_korean": "수준, 기준; 표준 / 일반적인, 보편적인",
+   "part-of-speech": "n./adj.",
+   "emoji": "📏",
+   "example": {
+    "en": "The device was built according to international safety standards.",
+    "ko": "그 장치는 국제 안전 규격에 따라 제작되었다.",
+    "answer": "standards"
+   }
+  },
+  {
+   "no": 19,
+   "english": "sweat",
+   "korean": "땀 / 땀을 흘리다",
+   "card_korean": "땀 / 땀을 흘리다",
+   "part-of-speech": "n./v.",
+   "emoji": "💦",
+   "example": {
+    "en": "I was covered in sweat after the workout.",
+    "ko": "나는 운동 후에 땀이 흠뻑 났다.",
+    "answer": "sweat"
+   }
+  },
+  {
+   "no": 20,
+   "english": "guarantee",
+   "korean": "보장[보증]하다, 장담하다 / 보장, 보증(서)",
+   "card_korean": "보장[보증]하다, 장담하다 / 보장, 보증(서)",
+   "part-of-speech": "v./n.",
+   "emoji": "🛡️",
+   "example": {
+    "en": "We guarantee that all our products are 100% natural.",
+    "ko": "저희는 모든 제품이 100% 천연이라는 것을 보장합니다.",
+    "answer": "guarantee"
+   }
+  },
+  {
+   "no": 21,
+   "english": "legend",
+   "korean": "전설; 전설적 인물",
+   "card_korean": "전설; 전설적 인물",
+   "part-of-speech": "n.",
+   "emoji": "🐉",
+   "example": {
+    "en": "Pele is a football legend.",
+    "ko": "펠레는 축구 전설이다.",
+    "answer": "legend"
+   }
+  },
+  {
+   "no": 22,
+   "english": "concept",
+   "korean": "추상 개념; 구상, 기획",
+   "card_korean": "추상 개념; 구상, 기획",
+   "part-of-speech": "n.",
+   "emoji": "💡",
+   "example": {
+    "en": "You need to have a concept in mind for the picture before you start painting.",
+    "ko": "너는 그림을 그리기 전에 마음속에 그림의 구상이 있어야 한다.",
+    "answer": "concept"
+   }
+  },
+  {
+   "no": 23,
+   "english": "slogan",
+   "korean": "슬로건, 구호, 표어",
+   "card_korean": "슬로건, 구호, 표어",
+   "part-of-speech": "n.",
+   "emoji": "📣",
+   "example": {
+    "en": "The campaign was launched under the slogan of “Save the Earth, Save Ourselves.”",
+    "ko": "지구를 살리자, 우리 자신을 살리자'라는 슬로건 아래 그 캠페인이 시작되었다.",
+    "answer": "slogan"
+   }
+  },
+  {
+   "no": 24,
+   "english": "eventually",
+   "korean": "(긴 과정 끝에) 마침내, 드디어",
+   "card_korean": "(긴 과정 끝에) 마침내, 드디어",
+   "part-of-speech": "adv.",
+   "emoji": "🏁",
+   "example": {
+    "en": "After months of negotiation, they eventually reached an agreement.",
+    "ko": "수개월의 협상 끝에 그들은 결국 합의에 도달했다.",
+    "answer": "eventually"
+   }
+  },
+  {
+   "no": 25,
+   "english": "hilarious",
+   "korean": "배꼽 잡게 웃긴, 엄청 웃긴",
+   "card_korean": "배꼽 잡게 웃긴, 엄청 웃긴",
+   "part-of-speech": "adj.",
+   "emoji": "🤪",
+   "example": {
+    "en": "You should have seen his face—it was hilarious!",
+    "ko": "걔 얼굴 표정 봤어야 해. 진짜 웃겼어!",
+    "answer": "hilarious"
+   }
+  }
+ ]
+}

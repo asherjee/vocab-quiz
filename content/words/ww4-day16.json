@@ -1,0 +1,539 @@
+{
+ "day": 16,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  94,
+  96
+ ],
+ "shuffle_seed": 416,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "vision",
+   "korean": "시력; 미래에 대한 비전, 목표의식",
+   "test_korean": "시력; 미래에 대한 비전, 목표의식",
+   "pos": "n.",
+   "no": 3
+  },
+  {
+   "number": 2,
+   "english": "nutrition",
+   "korean": "영양, 영양 공급[섭취]",
+   "test_korean": "영양, 영양 공급[섭취]",
+   "pos": "n.",
+   "no": 14
+  },
+  {
+   "number": 3,
+   "english": "empire",
+   "korean": "제국, 대제국; 규모나 영향력이 큰 기업",
+   "test_korean": "제국, 대제국; 규모나 영향력이 큰 기업",
+   "pos": "n.",
+   "no": 13
+  },
+  {
+   "number": 4,
+   "english": "challenge",
+   "korean": "어려운 일, 난관 / 도전하다, 대항하다",
+   "test_korean": "어려운 일, 난관; 도전하다, 대항하다",
+   "pos": "n./v.",
+   "no": 2
+  },
+  {
+   "number": 5,
+   "english": "decade",
+   "korean": "10년",
+   "test_korean": "10년",
+   "pos": "n.",
+   "no": 7
+  },
+  {
+   "number": 6,
+   "english": "involve",
+   "korean": "포함하다, 수반하다; (사건·사고에) 연루[관여]시키다",
+   "test_korean": "포함하다, 수반하다; (사건·사고에) 연루[관여]시키다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 7,
+   "english": "dramatic",
+   "korean": "극적인, 놀랍고도 급격한",
+   "test_korean": "극적인, 놀랍고도 급격한",
+   "pos": "adj.",
+   "no": 8
+  },
+  {
+   "number": 8,
+   "english": "accent",
+   "korean": "(사람의) 억양, 말투; (단어의) 강세",
+   "test_korean": "(사람의) 억양, 말투; (단어의) 강세",
+   "pos": "n.",
+   "no": 4
+  },
+  {
+   "number": 9,
+   "english": "tend",
+   "korean": "~하는 경향이 있다, ~하기 쉽다",
+   "test_korean": "~하는 경향이 있다, ~하기 쉽다",
+   "pos": "v.",
+   "no": 12
+  },
+  {
+   "number": 10,
+   "english": "strengthen",
+   "korean": "강화하다, 튼튼하게 하다",
+   "test_korean": "강화하다, 튼튼하게 하다",
+   "pos": "v.",
+   "no": 6
+  },
+  {
+   "number": 11,
+   "english": "democracy",
+   "korean": "민주주의, 민주정치",
+   "test_korean": "민주주의, 민주정치",
+   "pos": "n.",
+   "no": 25
+  },
+  {
+   "number": 12,
+   "english": "proper",
+   "korean": "(예의상·규칙상) 적절한, 올바른, 알맞은",
+   "test_korean": "(예의상·규칙상) 적절한, 올바른, 알맞은",
+   "pos": "adj.",
+   "no": 24
+  },
+  {
+   "number": 13,
+   "english": "struggle",
+   "korean": "안간힘을 쓰다, 노력하다; 어려움을 겪다, 고군분투하다 / 힘겨운 싸움, 고난",
+   "test_korean": "안간힘을 쓰다, 노력하다; 어려움을 겪다, 고군분투하다; 힘겨운 싸움, 고난",
+   "pos": "v./n.",
+   "no": 21
+  },
+  {
+   "number": 14,
+   "english": "reflect",
+   "korean": "(빛·소리를) 반사하다; 반영하다, 보여주다; (+on) ~을 되돌아보다, 성찰하다",
+   "test_korean": "(빛·소리를) 반사하다; 반영하다, 보여주다; (+on) ~을 되돌아보다, 성찰하다",
+   "pos": "v.",
+   "no": 18
+  },
+  {
+   "number": 15,
+   "english": "pulse",
+   "korean": "맥박, 심장박동; 규칙적인 진동[파동]; 활력, 생동감",
+   "test_korean": "맥박, 심장박동; 규칙적인 진동[파동]; 활력, 생동감",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 16,
+   "english": "actual",
+   "korean": "실제의, 진짜의",
+   "test_korean": "실제의, 진짜의",
+   "pos": "adj.",
+   "no": 15
+  },
+  {
+   "number": 17,
+   "english": "conscious",
+   "korean": "의식이 있는; 의식하는, 신경을 쓰는",
+   "test_korean": "의식이 있는; 의식하는, 신경을 쓰는",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 18,
+   "english": "capable",
+   "korean": "~할 능력을 갖춘; 유능한, 능력 있는",
+   "test_korean": "~할 능력을 갖춘; 유능한, 능력 있는",
+   "pos": "adj.",
+   "no": 23
+  },
+  {
+   "number": 19,
+   "english": "refresh",
+   "korean": "상쾌하게 하다; 재충전시키다; (기억 등을) 되살리다, 떠올리다; (화면을) 새로고침 하다",
+   "test_korean": "상쾌하게 하다; 재충전시키다; (기억 등을) 되살리다, 떠올리다; (화면을) 새로고침 하다",
+   "pos": "v.",
+   "no": 10
+  },
+  {
+   "number": 20,
+   "english": "fossil",
+   "korean": "화석",
+   "test_korean": "화석",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 21,
+   "english": "overseas",
+   "korean": "해외로 / 해외의",
+   "test_korean": "해외로; 해외의",
+   "pos": "adv./adj.",
+   "no": 20
+  },
+  {
+   "number": 22,
+   "english": "moreover",
+   "korean": "(앞서 말한 내용에 추가할 때) 게다가, 더구나",
+   "test_korean": "(앞서 말한 내용에 추가할 때) 게다가, 더구나",
+   "pos": "adv.",
+   "no": 19
+  },
+  {
+   "number": 23,
+   "english": "sentimental",
+   "korean": "감상적인, 쉽게 감상에 젖는",
+   "test_korean": "감상적인, 쉽게 감상에 젖는",
+   "pos": "adj.",
+   "no": 17
+  },
+  {
+   "number": 24,
+   "english": "prime",
+   "korean": "주요한; 대표적인 / 전성기, 한창 때",
+   "test_korean": "주요한; 대표적인; 전성기, 한창 때",
+   "pos": "adj./n.",
+   "no": 1
+  },
+  {
+   "number": 25,
+   "english": "lean",
+   "korean": "기대다, 기울이다 / 군살 없는; (육류가) 지방이 적은; 수확이 적은",
+   "test_korean": "기대다, 기울이다; 군살 없는; (육류가) 지방이 적은; 수확이 적은",
+   "pos": "v./adj.",
+   "no": 9
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "prime",
+   "korean": "주요한; 대표적인 / 전성기, 한창 때",
+   "card_korean": "주요한; 대표적인 / 전성기, 한창 때",
+   "part-of-speech": "adj./n.",
+   "emoji": "🥇",
+   "example": {
+    "en": "Safety is a prime concern for travelers.",
+    "ko": "여행객들에게 안전은 주된 관심사다.",
+    "answer": "prime"
+   }
+  },
+  {
+   "no": 2,
+   "english": "challenge",
+   "korean": "어려운 일, 난관 / 도전하다, 대항하다",
+   "card_korean": "어려운 일, 난관 / 도전하다, 대항하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🧗",
+   "example": {
+    "en": "She rose to the challenge of leading a team for the first time.",
+    "ko": "그녀는 처음으로 팀을 이끄는 도전을 훌륭히 해냈다.",
+    "answer": "challenge"
+   }
+  },
+  {
+   "no": 3,
+   "english": "vision",
+   "korean": "시력; 미래에 대한 비전, 목표의식",
+   "card_korean": "시력; 미래에 대한 비전, 목표의식",
+   "part-of-speech": "n.",
+   "emoji": "👁️",
+   "example": {
+    "en": "I have poor vision in my right eye.",
+    "ko": "나는 오른쪽 눈의 시력이 나쁘다.",
+    "answer": "vision"
+   }
+  },
+  {
+   "no": 4,
+   "english": "accent",
+   "korean": "(사람의) 억양, 말투; (단어의) 강세",
+   "card_korean": "(사람의) 억양, 말투; (단어의) 강세",
+   "part-of-speech": "n.",
+   "emoji": "🗣️",
+   "example": {
+    "en": "She speaks English with a strong British accent.",
+    "ko": "그녀가 말하는 영어에는 센 영국식 억양이 있다.",
+    "answer": "accent"
+   }
+  },
+  {
+   "no": 5,
+   "english": "involve",
+   "korean": "포함하다, 수반하다; (사건·사고에) 연루[관여]시키다",
+   "card_korean": "포함하다, 수반하다; (사건·사고에) 연루[관여]시키다",
+   "part-of-speech": "v.",
+   "emoji": "🔗",
+   "example": {
+    "en": "The job involves traveling to different countries.",
+    "ko": "그 일에는 여러 나라로 여행하는 일도 포함된다.",
+    "answer": "involves"
+   }
+  },
+  {
+   "no": 6,
+   "english": "strengthen",
+   "korean": "강화하다, 튼튼하게 하다",
+   "card_korean": "강화하다, 튼튼하게 하다",
+   "part-of-speech": "v.",
+   "emoji": "💪",
+   "example": {
+    "en": "Exercise helps strengthen your muscles and bones.",
+    "ko": "운동은 근육과 뼈를 강화하는 데 도움을 준다.",
+    "answer": "strengthen"
+   }
+  },
+  {
+   "no": 7,
+   "english": "decade",
+   "korean": "10년",
+   "card_korean": "10년",
+   "part-of-speech": "n.",
+   "emoji": "🔟",
+   "example": {
+    "en": "After decades of war, Vietnam is one of the world's poorest countries.",
+    "ko": "수십 년간에 걸친 전쟁이 끝난 후 베트남은 세계 최빈국 중 하나가 되었다.",
+    "answer": "decades"
+   }
+  },
+  {
+   "no": 8,
+   "english": "dramatic",
+   "korean": "극적인, 놀랍고도 급격한",
+   "card_korean": "극적인, 놀랍고도 급격한",
+   "part-of-speech": "adj.",
+   "emoji": "🎭",
+   "example": {
+    "en": "The movie director lived a life just as dramatic as a movie.",
+    "ko": "그 영화감독은 영화만큼이나 극적인 삶을 살았다.",
+    "answer": "dramatic"
+   }
+  },
+  {
+   "no": 9,
+   "english": "lean",
+   "korean": "기대다, 기울이다 / 군살 없는; (육류가) 지방이 적은; 수확이 적은",
+   "card_korean": "기대다, 기울이다 / 군살 없는; (육류가) 지방이 적은; 수확이 적은",
+   "part-of-speech": "v./adj.",
+   "emoji": "",
+   "example": {
+    "en": "The tower leaned slightly to one side.",
+    "ko": "그 탑은 한쪽으로 살짝 기울었다.",
+    "answer": "leaned"
+   }
+  },
+  {
+   "no": 10,
+   "english": "refresh",
+   "korean": "상쾌하게 하다; 재충전시키다; (기억 등을) 되살리다, 떠올리다; (화면을) 새로고침 하다",
+   "card_korean": "상쾌하게 하다; 재충전시키다; (기억 등을) 되살리다, 떠올리다; (화면을) 새로고침 하다",
+   "part-of-speech": "v.",
+   "emoji": "🔄",
+   "example": {
+    "en": "I felt refreshed after a short nap.",
+    "ko": "짧은 낮잠을 자고 난 후 나는 기분이 상쾌해졌다.",
+    "answer": "refreshed"
+   }
+  },
+  {
+   "no": 11,
+   "english": "conscious",
+   "korean": "의식이 있는; 의식하는, 신경을 쓰는",
+   "card_korean": "의식이 있는; 의식하는, 신경을 쓰는",
+   "part-of-speech": "adj.",
+   "emoji": "🧠",
+   "example": {
+    "en": "She is badly injured but still conscious.",
+    "ko": "그녀는 크게 다쳤지만, 아직 의식이 있다.",
+    "answer": "conscious"
+   }
+  },
+  {
+   "no": 12,
+   "english": "tend",
+   "korean": "~하는 경향이 있다, ~하기 쉽다",
+   "card_korean": "~하는 경향이 있다, ~하기 쉽다",
+   "part-of-speech": "v.",
+   "emoji": "➡️",
+   "example": {
+    "en": "People tend to eat more when they are stressed.",
+    "ko": "사람들은 스트레스를 받을 때 더 많이 먹는 경향이 있다.",
+    "answer": "tend"
+   }
+  },
+  {
+   "no": 13,
+   "english": "empire",
+   "korean": "제국, 대제국; 규모나 영향력이 큰 기업",
+   "card_korean": "제국, 대제국; 규모나 영향력이 큰 기업",
+   "part-of-speech": "n.",
+   "emoji": "👑",
+   "example": {
+    "en": "The British Empire once controlled lands all over the world.",
+    "ko": "영국 제국은 한때 전 세계에 걸쳐 영토를 지배했다.",
+    "answer": "Empire"
+   }
+  },
+  {
+   "no": 14,
+   "english": "nutrition",
+   "korean": "영양, 영양 공급[섭취]",
+   "card_korean": "영양, 영양 공급[섭취]",
+   "part-of-speech": "n.",
+   "emoji": "🥦",
+   "example": {
+    "en": "Proper nutrition is vital to the health of children.",
+    "ko": "적절한 영양 섭취는 아이들의 건강에 매우 중요하다.",
+    "answer": "nutrition"
+   }
+  },
+  {
+   "no": 15,
+   "english": "actual",
+   "korean": "실제의, 진짜의",
+   "card_korean": "실제의, 진짜의",
+   "part-of-speech": "adj.",
+   "emoji": "✅",
+   "example": {
+    "en": "The movie is based on an actual event.",
+    "ko": "그 영화는 실화를 바탕으로 했다.",
+    "answer": "actual"
+   }
+  },
+  {
+   "no": 16,
+   "english": "pulse",
+   "korean": "맥박, 심장박동; 규칙적인 진동[파동]; 활력, 생동감",
+   "card_korean": "맥박, 심장박동; 규칙적인 진동[파동]; 활력, 생동감",
+   "part-of-speech": "n.",
+   "emoji": "🫀",
+   "example": {
+    "en": "The nurse checked the patient's pulse.",
+    "ko": "간호사는 환자의 맥박을 쟀다.",
+    "answer": "pulse"
+   }
+  },
+  {
+   "no": 17,
+   "english": "sentimental",
+   "korean": "감상적인, 쉽게 감상에 젖는",
+   "card_korean": "감상적인, 쉽게 감상에 젖는",
+   "part-of-speech": "adj.",
+   "emoji": "😢",
+   "example": {
+    "en": "My father gets sentimental when he talks about his childhood.",
+    "ko": "아버지는 당신의 어린 시절에 대해 이야기할 때 감상적이 된다.",
+    "answer": "sentimental"
+   }
+  },
+  {
+   "no": 18,
+   "english": "reflect",
+   "korean": "(빛·소리를) 반사하다; 반영하다, 보여주다; (+on) ~을 되돌아보다, 성찰하다",
+   "card_korean": "(빛·소리를) 반사하다; 반영하다, 보여주다; (+on) ~을 되돌아보다, 성찰하다",
+   "part-of-speech": "v.",
+   "emoji": "🔙",
+   "example": {
+    "en": "The lake reflected the clear blue sky.",
+    "ko": "호수가 맑은 푸른 하늘을 비췄다.",
+    "answer": "reflected"
+   }
+  },
+  {
+   "no": 19,
+   "english": "moreover",
+   "korean": "(앞서 말한 내용에 추가할 때) 게다가, 더구나",
+   "card_korean": "(앞서 말한 내용에 추가할 때) 게다가, 더구나",
+   "part-of-speech": "adv.",
+   "emoji": "➕",
+   "example": {
+    "en": "The plan is expensive. Moreover, it may not even work.",
+    "ko": "그 계획은 비용도 많이 든다. 게다가, 효과가 없을 수도 있다.",
+    "answer": "Moreover"
+   }
+  },
+  {
+   "no": 20,
+   "english": "overseas",
+   "korean": "해외로 / 해외의",
+   "card_korean": "해외로 / 해외의",
+   "part-of-speech": "adv./adj.",
+   "emoji": "🌍",
+   "example": {
+    "en": "My brother is working overseas right now.",
+    "ko": "내 남동생은 지금 해외에서 일하고 있다.",
+    "answer": "overseas"
+   }
+  },
+  {
+   "no": 21,
+   "english": "struggle",
+   "korean": "안간힘을 쓰다, 노력하다; 어려움을 겪다, 고군분투하다 / 힘겨운 싸움, 고난",
+   "card_korean": "안간힘을 쓰다, 노력하다; 어려움을 겪다, 고군분투하다 / 힘겨운 싸움, 고난",
+   "part-of-speech": "v./n.",
+   "emoji": "🤼",
+   "example": {
+    "en": "I struggled to find the right word in English.",
+    "ko": "나는 영어로 딱 맞는 단어를 찾으려고 안간힘을 썼다.",
+    "answer": "struggled"
+   }
+  },
+  {
+   "no": 22,
+   "english": "fossil",
+   "korean": "화석",
+   "card_korean": "화석",
+   "part-of-speech": "n.",
+   "emoji": "🦴",
+   "example": {
+    "en": "The museum has the world's largest collection of dinosaur fossils.",
+    "ko": "그 박물관은 공룡 화석 소장품이 세계에서 가장 많다.",
+    "answer": "fossils"
+   }
+  },
+  {
+   "no": 23,
+   "english": "capable",
+   "korean": "~할 능력을 갖춘; 유능한, 능력 있는",
+   "card_korean": "~할 능력을 갖춘; 유능한, 능력 있는",
+   "part-of-speech": "adj.",
+   "emoji": "🦸",
+   "example": {
+    "en": "She is capable of speaking more than two languages.",
+    "ko": "그녀는 2개 국어 이상 구사할 수 있다.",
+    "answer": "capable"
+   }
+  },
+  {
+   "no": 24,
+   "english": "proper",
+   "korean": "(예의상·규칙상) 적절한, 올바른, 알맞은",
+   "card_korean": "(예의상·규칙상) 적절한, 올바른, 알맞은",
+   "part-of-speech": "adj.",
+   "emoji": "👌",
+   "example": {
+    "en": "It's not the proper time to talk about that.",
+    "ko": "지금은 그 얘기를 할 적절한 때가 아니야.",
+    "answer": "proper"
+   }
+  },
+  {
+   "no": 25,
+   "english": "democracy",
+   "korean": "민주주의, 민주정치",
+   "card_korean": "민주주의, 민주정치",
+   "part-of-speech": "n.",
+   "emoji": "🗳️",
+   "example": {
+    "en": "Democracy is based on the idea that all people are equal.",
+    "ko": "민주주의는 모든 사람이 평등하다는 생각에 기반한다.",
+    "answer": "Democracy"
+   }
+  }
+ ]
+}

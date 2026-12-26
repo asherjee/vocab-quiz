@@ -1,0 +1,539 @@
+{
+ "day": 3,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  20,
+  22
+ ],
+ "shuffle_seed": 403,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "opportunity",
+   "korean": "(좋은) 기회",
+   "test_korean": "(좋은) 기회",
+   "pos": "n.",
+   "no": 25
+  },
+  {
+   "number": 2,
+   "english": "pharmacy",
+   "korean": "약국; 약학",
+   "test_korean": "약국; 약학",
+   "pos": "n.",
+   "no": 24
+  },
+  {
+   "number": 3,
+   "english": "consider",
+   "korean": "신중히 생각하다, 고려하다; ~라고 여기다[간주하다]",
+   "test_korean": "신중히 생각하다, 고려하다; ~라고 여기다[간주하다]",
+   "pos": "v.",
+   "no": 1
+  },
+  {
+   "number": 4,
+   "english": "gap",
+   "korean": "벌어진 틈; 차이, 격차",
+   "test_korean": "벌어진 틈; 차이, 격차",
+   "pos": "n.",
+   "no": 19
+  },
+  {
+   "number": 5,
+   "english": "criticize",
+   "korean": "(잘못을) 비난하다, 비판하다; (예술 작품을) 비평하다",
+   "test_korean": "(잘못을) 비난하다, 비판하다; (예술 작품을) 비평하다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 6,
+   "english": "aware",
+   "korean": "(사실을) 알고 있는; 잘 의식하고 있는",
+   "test_korean": "(사실을) 알고 있는; 잘 의식하고 있는",
+   "pos": "adj.",
+   "no": 14
+  },
+  {
+   "number": 7,
+   "english": "complicated",
+   "korean": "(구조·절차·상황 등이) 복잡한, 단순하지 않은",
+   "test_korean": "(구조·절차·상황 등이) 복잡한, 단순하지 않은",
+   "pos": "adj.",
+   "no": 10
+  },
+  {
+   "number": 8,
+   "english": "risk",
+   "korean": "위험, 위험 가능성 / ~을 잃을 위험을 감수하다",
+   "test_korean": "위험, 위험 가능성; ~을 잃을 위험을 감수하다",
+   "pos": "n./v.",
+   "no": 23
+  },
+  {
+   "number": 9,
+   "english": "ideal",
+   "korean": "이상적인, 완벽한 / (추구하는) 이상, 이상적 가치[목표]",
+   "test_korean": "이상적인, 완벽한; (추구하는) 이상, 이상적 가치[목표]",
+   "pos": "adj./n.",
+   "no": 18
+  },
+  {
+   "number": 10,
+   "english": "labor",
+   "korean": "노동; 노동자 집단 / (몸을 써서) 열심히 일하다",
+   "test_korean": "노동; 노동자 집단; (몸을 써서) 열심히 일하다",
+   "pos": "n./v.",
+   "no": 22
+  },
+  {
+   "number": 11,
+   "english": "distinguish",
+   "korean": "(차이를) 구별[구분]하다, 식별하다",
+   "test_korean": "(차이를) 구별[구분]하다, 식별하다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 12,
+   "english": "demand",
+   "korean": "강하게 요구하다; 필요로 하다 / 강한 요구; (시장의) 수요",
+   "test_korean": "강하게 요구하다; 필요로 하다; 강한 요구; (시장의) 수요",
+   "pos": "v./n.",
+   "no": 7
+  },
+  {
+   "number": 13,
+   "english": "destination",
+   "korean": "도착지, 목적지",
+   "test_korean": "도착지, 목적지",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 14,
+   "english": "positive",
+   "korean": "긍정적인, 낙관적인; 확신하는, 확실한; (검사 결과가) 양성인",
+   "test_korean": "긍정적인, 낙관적인; 확신하는, 확실한; (검사 결과가) 양성인",
+   "pos": "adj.",
+   "no": 15
+  },
+  {
+   "number": 15,
+   "english": "enthusiasm",
+   "korean": "열정, 의욕, 적극적 태도",
+   "test_korean": "열정, 의욕, 적극적 태도",
+   "pos": "n.",
+   "no": 12
+  },
+  {
+   "number": 16,
+   "english": "notable",
+   "korean": "뛰어난; 두드러진",
+   "test_korean": "뛰어난; 두드러진",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 17,
+   "english": "initially",
+   "korean": "처음에는",
+   "test_korean": "처음에는",
+   "pos": "adv.",
+   "no": 17
+  },
+  {
+   "number": 18,
+   "english": "boast",
+   "korean": "자랑하다, 뽐내다; (자랑거리를) 보유하다",
+   "test_korean": "자랑하다, 뽐내다; (자랑거리를) 보유하다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 19,
+   "english": "contagious",
+   "korean": "전염성의, 전염되는",
+   "test_korean": "전염성의, 전염되는",
+   "pos": "adj.",
+   "no": 16
+  },
+  {
+   "number": 20,
+   "english": "gorgeous",
+   "korean": "(겉모습이) 눈부시게 아름다운, 아주 멋진, 근사한",
+   "test_korean": "(겉모습이) 눈부시게 아름다운, 아주 멋진, 근사한",
+   "pos": "adj.",
+   "no": 9
+  },
+  {
+   "number": 21,
+   "english": "overhear",
+   "korean": "의도치 않게 듣다, 우연히 엿듣다",
+   "test_korean": "의도치 않게 듣다, 우연히 엿듣다",
+   "pos": "v.",
+   "no": 6
+  },
+  {
+   "number": 22,
+   "english": "request",
+   "korean": "요청, 요구 / (공식) 요청하다, 정중히 부탁하다",
+   "test_korean": "요청, 요구; (공식) 요청하다, 정중히 부탁하다",
+   "pos": "n./v.",
+   "no": 2
+  },
+  {
+   "number": 23,
+   "english": "moist",
+   "korean": "(피부·음식·토양 등이) 촉촉한, 습기가 적당한",
+   "test_korean": "(피부·음식·토양 등이) 촉촉한, 습기가 적당한",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 24,
+   "english": "spectacle",
+   "korean": "멋진 광경, 장관; 이목을 끄는 사건, 구경거리",
+   "test_korean": "멋진 광경, 장관; 이목을 끄는 사건, 구경거리",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 25,
+   "english": "essential",
+   "korean": "꼭 필요한, 없어서는 안 될, 매우 중요한",
+   "test_korean": "꼭 필요한, 없어서는 안 될, 매우 중요한",
+   "pos": "adj.",
+   "no": 8
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "consider",
+   "korean": "신중히 생각하다, 고려하다; ~라고 여기다[간주하다]",
+   "card_korean": "신중히 생각하다, 고려하다; ~라고 여기다[간주하다]",
+   "part-of-speech": "v.",
+   "emoji": "🤔",
+   "example": {
+    "en": "She is considering moving to a big city.",
+    "ko": "그녀는 대도시로 이사할 것인지 생각중이다.",
+    "answer": "considering"
+   }
+  },
+  {
+   "no": 2,
+   "english": "request",
+   "korean": "요청, 요구 / (공식) 요청하다, 정중히 부탁하다",
+   "card_korean": "요청, 요구 / (공식) 요청하다, 정중히 부탁하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🙏",
+   "example": {
+    "en": "At the customer's request, we changed the delivery date.",
+    "ko": "고객의 요청에 따라 배송일을 변경했다.",
+    "answer": "request"
+   }
+  },
+  {
+   "no": 3,
+   "english": "distinguish",
+   "korean": "(차이를) 구별[구분]하다, 식별하다",
+   "card_korean": "(차이를) 구별[구분]하다, 식별하다",
+   "part-of-speech": "v.",
+   "emoji": "🔍",
+   "example": {
+    "en": "Wisdom is the ability to distinguish good from evil.",
+    "ko": "지혜는 선과 악을 구별하는 능력이다.",
+    "answer": "distinguish"
+   }
+  },
+  {
+   "no": 4,
+   "english": "criticize",
+   "korean": "(잘못을) 비난하다, 비판하다; (예술 작품을) 비평하다",
+   "card_korean": "(잘못을) 비난하다, 비판하다; (예술 작품을) 비평하다",
+   "part-of-speech": "v.",
+   "emoji": "👎",
+   "example": {
+    "en": "He was criticized for lying to the public.",
+    "ko": "그는 대중에게 거짓말을 해서 비난을 받았다.",
+    "answer": "criticized"
+   }
+  },
+  {
+   "no": 5,
+   "english": "boast",
+   "korean": "자랑하다, 뽐내다; (자랑거리를) 보유하다",
+   "card_korean": "자랑하다, 뽐내다; (자랑거리를) 보유하다",
+   "part-of-speech": "v.",
+   "emoji": "😎",
+   "example": {
+    "en": "She boasted that she got the highest score in class.",
+    "ko": "그녀는 반에서 최고 점수를 받았다고 자랑했다.",
+    "answer": "boasted"
+   }
+  },
+  {
+   "no": 6,
+   "english": "overhear",
+   "korean": "의도치 않게 듣다, 우연히 엿듣다",
+   "card_korean": "의도치 않게 듣다, 우연히 엿듣다",
+   "part-of-speech": "v.",
+   "emoji": "🫣",
+   "example": {
+    "en": "I overheard a funny conversation on the bus this morning.",
+    "ko": "오늘 아침 버스에서 재미있는 대화를 우연히 엿들었다.",
+    "answer": "overheard"
+   }
+  },
+  {
+   "no": 7,
+   "english": "demand",
+   "korean": "강하게 요구하다; 필요로 하다 / 강한 요구; (시장의) 수요",
+   "card_korean": "강하게 요구하다; 필요로 하다 / 강한 요구; (시장의) 수요",
+   "part-of-speech": "v./n.",
+   "emoji": "📢",
+   "example": {
+    "en": "The protesters demanded that the government take action.",
+    "ko": "시위대는 정부가 조치를 취할 것을 요구했다.",
+    "answer": "demanded"
+   }
+  },
+  {
+   "no": 8,
+   "english": "essential",
+   "korean": "꼭 필요한, 없어서는 안 될, 매우 중요한",
+   "card_korean": "꼭 필요한, 없어서는 안 될, 매우 중요한",
+   "part-of-speech": "adj.",
+   "emoji": "🔑",
+   "example": {
+    "en": "Air and water are essential to human life.",
+    "ko": "공기와 물은 인간의 삶에 필수적이다.",
+    "answer": "essential"
+   }
+  },
+  {
+   "no": 9,
+   "english": "gorgeous",
+   "korean": "(겉모습이) 눈부시게 아름다운, 아주 멋진, 근사한",
+   "card_korean": "(겉모습이) 눈부시게 아름다운, 아주 멋진, 근사한",
+   "part-of-speech": "adj.",
+   "emoji": "✨",
+   "example": {
+    "en": "You look absolutely gorgeous tonight!",
+    "ko": "오늘밤 정말 눈부시게 아름다워 보여요!",
+    "answer": "gorgeous"
+   }
+  },
+  {
+   "no": 10,
+   "english": "complicated",
+   "korean": "(구조·절차·상황 등이) 복잡한, 단순하지 않은",
+   "card_korean": "(구조·절차·상황 등이) 복잡한, 단순하지 않은",
+   "part-of-speech": "adj.",
+   "emoji": "🧩",
+   "example": {
+    "en": "The visa application process was quite complicated.",
+    "ko": "비자 신청 절차는 꽤 복잡했다.",
+    "answer": "complicated"
+   }
+  },
+  {
+   "no": 11,
+   "english": "moist",
+   "korean": "(피부·음식·토양 등이) 촉촉한, 습기가 적당한",
+   "card_korean": "(피부·음식·토양 등이) 촉촉한, 습기가 적당한",
+   "part-of-speech": "adj.",
+   "emoji": "💦",
+   "example": {
+    "en": "To keep the meat moist, cover it with foil while baking.",
+    "ko": "고기를 촉촉하게 유지하려면 굽는 동안 호일로 덮으세요.",
+    "answer": "moist"
+   }
+  },
+  {
+   "no": 12,
+   "english": "enthusiasm",
+   "korean": "열정, 의욕, 적극적 태도",
+   "card_korean": "열정, 의욕, 적극적 태도",
+   "part-of-speech": "n.",
+   "emoji": "🔥",
+   "example": {
+    "en": "His enthusiasm for the project motivated the whole team.",
+    "ko": "프로젝트에 임하는 그의 적극적 태도는 팀 전체에 동기를 부여했다.",
+    "answer": "enthusiasm"
+   }
+  },
+  {
+   "no": 13,
+   "english": "notable",
+   "korean": "뛰어난; 두드러진",
+   "card_korean": "뛰어난; 두드러진",
+   "part-of-speech": "adj.",
+   "emoji": "🌟",
+   "example": {
+    "en": "She received several awards for her notable achievements in science.",
+    "ko": "그녀는 과학 분야에서의 뛰어난 업적으로 여러 상을 받았다.",
+    "answer": "notable"
+   }
+  },
+  {
+   "no": 14,
+   "english": "aware",
+   "korean": "(사실을) 알고 있는; 잘 의식하고 있는",
+   "card_korean": "(사실을) 알고 있는; 잘 의식하고 있는",
+   "part-of-speech": "adj.",
+   "emoji": "💡",
+   "example": {
+    "en": "I wasn't aware that the meeting had been canceled.",
+    "ko": "난 회의가 취소된 줄 모르고 있었다.",
+    "answer": "aware"
+   }
+  },
+  {
+   "no": 15,
+   "english": "positive",
+   "korean": "긍정적인, 낙관적인; 확신하는, 확실한; (검사 결과가) 양성인",
+   "card_korean": "긍정적인, 낙관적인; 확신하는, 확실한; (검사 결과가) 양성인",
+   "part-of-speech": "adj.",
+   "emoji": "➕",
+   "example": {
+    "en": "A positive attitude can make dreams come true.",
+    "ko": "긍정적인 태도가 꿈을 이루게 할 수 있다.",
+    "answer": "positive"
+   }
+  },
+  {
+   "no": 16,
+   "english": "contagious",
+   "korean": "전염성의, 전염되는",
+   "card_korean": "전염성의, 전염되는",
+   "part-of-speech": "adj.",
+   "emoji": "🤒",
+   "example": {
+    "en": "The flu is highly contagious, so stay home if you're sick.",
+    "ko": "독감은 전염성이 매우 강하니, 아프면 집에 계세요.",
+    "answer": "contagious"
+   }
+  },
+  {
+   "no": 17,
+   "english": "initially",
+   "korean": "처음에는",
+   "card_korean": "처음에는",
+   "part-of-speech": "adv.",
+   "emoji": "▶️",
+   "example": {
+    "en": "I initially thought the task would be easy.",
+    "ko": "나는 처음에는 그 일이 쉬울 거라고 생각했다.",
+    "answer": "initially"
+   }
+  },
+  {
+   "no": 18,
+   "english": "ideal",
+   "korean": "이상적인, 완벽한 / (추구하는) 이상, 이상적 가치[목표]",
+   "card_korean": "이상적인, 완벽한 / (추구하는) 이상, 이상적 가치[목표]",
+   "part-of-speech": "adj./n.",
+   "emoji": "⭐",
+   "example": {
+    "en": "The weather today is ideal for a picnic.",
+    "ko": "오늘 날씨는 소풍 가기에 딱이다.",
+    "answer": "ideal"
+   }
+  },
+  {
+   "no": 19,
+   "english": "gap",
+   "korean": "벌어진 틈; 차이, 격차",
+   "card_korean": "벌어진 틈; 차이, 격차",
+   "part-of-speech": "n.",
+   "emoji": "↔️",
+   "example": {
+    "en": "Mind the gap between the train and the platform.",
+    "ko": "기차와 승강장 사이 틈을 조심하세요.",
+    "answer": "gap"
+   }
+  },
+  {
+   "no": 20,
+   "english": "spectacle",
+   "korean": "멋진 광경, 장관; 이목을 끄는 사건, 구경거리",
+   "card_korean": "멋진 광경, 장관; 이목을 끄는 사건, 구경거리",
+   "part-of-speech": "n.",
+   "emoji": "🎆",
+   "example": {
+    "en": "The fireworks were a magnificent spectacle.",
+    "ko": "그 불꽃놀이 쇼는 정말 장관이었다.",
+    "answer": "spectacle"
+   }
+  },
+  {
+   "no": 21,
+   "english": "destination",
+   "korean": "도착지, 목적지",
+   "card_korean": "도착지, 목적지",
+   "part-of-speech": "n.",
+   "emoji": "📍",
+   "example": {
+    "en": "The final destination of this trip is London.",
+    "ko": "이 여행의 최종 목적지는 런던이다.",
+    "answer": "destination"
+   }
+  },
+  {
+   "no": 22,
+   "english": "labor",
+   "korean": "노동; 노동자 집단 / (몸을 써서) 열심히 일하다",
+   "card_korean": "노동; 노동자 집단 / (몸을 써서) 열심히 일하다",
+   "part-of-speech": "n./v.",
+   "emoji": "⛏️",
+   "example": {
+    "en": "Life gives nothing to man without labor.",
+    "ko": "삶은 노동 없이는 인간에게 아무것도 주지 않는다.",
+    "answer": "labor"
+   }
+  },
+  {
+   "no": 23,
+   "english": "risk",
+   "korean": "위험, 위험 가능성 / ~을 잃을 위험을 감수하다",
+   "card_korean": "위험, 위험 가능성 / ~을 잃을 위험을 감수하다",
+   "part-of-speech": "n./v.",
+   "emoji": "⚠️",
+   "example": {
+    "en": "Smoking increases the risk of heart disease.",
+    "ko": "흡연은 심장병의 위험을 높인다.",
+    "answer": "risk"
+   }
+  },
+  {
+   "no": 24,
+   "english": "pharmacy",
+   "korean": "약국; 약학",
+   "card_korean": "약국; 약학",
+   "part-of-speech": "n.",
+   "emoji": "💊",
+   "example": {
+    "en": "I visited a pharmacy to buy some aspirin.",
+    "ko": "나는 아스피린 몇 알을 사기 위해서 약국에 들렀다.",
+    "answer": "pharmacy"
+   }
+  },
+  {
+   "no": 25,
+   "english": "opportunity",
+   "korean": "(좋은) 기회",
+   "card_korean": "(좋은) 기회",
+   "part-of-speech": "n.",
+   "emoji": "🚪",
+   "example": {
+    "en": "This city offers great job opportunities for young people.",
+    "ko": "이 도시는 젊은이들에게 좋은 일자리 기회를 제공한다.",
+    "answer": "opportunities"
+   }
+  }
+ ]
+}

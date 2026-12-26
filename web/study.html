@@ -438,7 +438,7 @@
 
   // ---------- 써 보기: 한글 뜻을 보고 영어를 입력해 확인 ----------
   function normalizeTyped(s) {
-    return String(s || "").trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "").trim().toLowerCase()
+    return String(s || "").replace(/[’‘]/g, "'").replace(/~/g, " ").trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "").trim().toLowerCase()
       .replace(/[’‘]/g, "'");
   }
 

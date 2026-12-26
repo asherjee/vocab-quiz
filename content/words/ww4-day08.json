@@ -1,0 +1,539 @@
+{
+ "day": 8,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  48,
+  50
+ ],
+ "shuffle_seed": 408,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "stuff",
+   "korean": "(정확히 구체화하지 않은) 물건들, 얘기들, 일들 / (안에) 채워 넣다, 가득 넣다",
+   "test_korean": "(정확히 구체화하지 않은) 물건들, 얘기들, 일들; (안에) 채워 넣다, 가득 넣다",
+   "pos": "n./v.",
+   "no": 22
+  },
+  {
+   "number": 2,
+   "english": "ultimate",
+   "korean": "궁극적인, 최고의; 최종의",
+   "test_korean": "궁극적인, 최고의; 최종의",
+   "pos": "adj.",
+   "no": 7
+  },
+  {
+   "number": 3,
+   "english": "emphasize",
+   "korean": "강조하다, 역설하다",
+   "test_korean": "강조하다, 역설하다",
+   "pos": "v.",
+   "no": 1
+  },
+  {
+   "number": 4,
+   "english": "periodical",
+   "korean": "정기 간행물, 잡지",
+   "test_korean": "정기 간행물, 잡지",
+   "pos": "n.",
+   "no": 12
+  },
+  {
+   "number": 5,
+   "english": "experiment",
+   "korean": "실험 / 실험하다; 시도해보다",
+   "test_korean": "실험; 실험하다; 시도해보다",
+   "pos": "n./v.",
+   "no": 10
+  },
+  {
+   "number": 6,
+   "english": "striking",
+   "korean": "강렬한, 매우 인상적인; 두드러진, 뚜렷한",
+   "test_korean": "강렬한, 매우 인상적인; 두드러진, 뚜렷한",
+   "pos": "adj.",
+   "no": 6
+  },
+  {
+   "number": 7,
+   "english": "disturb",
+   "korean": "방해하다; (평온함·질서를) 깨뜨리다, 어지럽히다; 심란하게 하다, 동요시키다",
+   "test_korean": "방해하다; (평온함·질서를) 깨뜨리다, 어지럽히다; 심란하게 하다, 동요시키다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 8,
+   "english": "cruise",
+   "korean": "(배·비행기가) 순항하다; (차가) 일정 속도로 달리다",
+   "test_korean": "(배·비행기가) 순항하다; (차가) 일정 속도로 달리다",
+   "pos": "v.",
+   "no": 5
+  },
+  {
+   "number": 9,
+   "english": "credit",
+   "korean": "신용, 외상 거래; 공로에 대한 인정[칭찬] / ~에게 공로를 돌리다, 높이 평가하다",
+   "test_korean": "신용, 외상 거래; 공로에 대한 인정[칭찬]; ~에게 공로를 돌리다, 높이 평가하다",
+   "pos": "n./v.",
+   "no": 24
+  },
+  {
+   "number": 10,
+   "english": "register",
+   "korean": "등록하다, 신청하다; (명부에) 등록하다, 기록하다; 표시하다, 나타내다",
+   "test_korean": "등록하다, 신청하다; (명부에) 등록하다, 기록하다; 표시하다, 나타내다",
+   "pos": "v.",
+   "no": 11
+  },
+  {
+   "number": 11,
+   "english": "crew",
+   "korean": "(배·비행기 등의) 승무원 전체; (같은 일을 하는) 팀, 작업반",
+   "test_korean": "(배·비행기 등의) 승무원 전체; (같은 일을 하는) 팀, 작업반",
+   "pos": "n.",
+   "no": 17
+  },
+  {
+   "number": 12,
+   "english": "relatively",
+   "korean": "비교적, 상대적으로",
+   "test_korean": "비교적, 상대적으로",
+   "pos": "adv.",
+   "no": 21
+  },
+  {
+   "number": 13,
+   "english": "pardon",
+   "korean": "용서하다, 사면하다 / 용서",
+   "test_korean": "용서하다, 사면하다; 용서",
+   "pos": "v./n.",
+   "no": 13
+  },
+  {
+   "number": 14,
+   "english": "fury",
+   "korean": "엄청난 분노, 격분; (기세가) 맹렬함, 격렬함",
+   "test_korean": "엄청난 분노, 격분; (기세가) 맹렬함, 격렬함",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 15,
+   "english": "inherit",
+   "korean": "상속받다, 물려받다",
+   "test_korean": "상속받다, 물려받다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 16,
+   "english": "hospitality",
+   "korean": "친절한 접객, 환대; 숙박서비스업",
+   "test_korean": "친절한 접객, 환대; 숙박서비스업",
+   "pos": "n.",
+   "no": 25
+  },
+  {
+   "number": 17,
+   "english": "nonsense",
+   "korean": "터무니없는 말, 헛소리",
+   "test_korean": "터무니없는 말, 헛소리",
+   "pos": "n.",
+   "no": 14
+  },
+  {
+   "number": 18,
+   "english": "shift",
+   "korean": "바뀌다, 달라지다; (위치·방향을) 이동하다, 옮기다 / 교대 근무; 변화, 이동",
+   "test_korean": "바뀌다, 달라지다; (위치·방향을) 이동하다, 옮기다; 교대 근무; 변화, 이동",
+   "pos": "v./n.",
+   "no": 4
+  },
+  {
+   "number": 19,
+   "english": "autobiography",
+   "korean": "자서전",
+   "test_korean": "자서전",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 20,
+   "english": "systematic",
+   "korean": "(긍정적) 체계적인, 조직적인; (부정적) 계획적인, 조직적인",
+   "test_korean": "(긍정적) 체계적인, 조직적인; (부정적) 계획적인, 조직적인",
+   "pos": "adj.",
+   "no": 19
+  },
+  {
+   "number": 21,
+   "english": "liquid",
+   "korean": "액체 / 액체 상태의",
+   "test_korean": "액체; 액체 상태의",
+   "pos": "n./adj.",
+   "no": 8
+  },
+  {
+   "number": 22,
+   "english": "track",
+   "korean": "길; 선로; 진로; 지나간 흔적, 발자국 / 추적하다, 따라가다",
+   "test_korean": "길; 선로; 진로; 지나간 흔적, 발자국; 추적하다, 따라가다",
+   "pos": "n./v.",
+   "no": 18
+  },
+  {
+   "number": 23,
+   "english": "domestic",
+   "korean": "국내의, 자국의; 가정의, 집안의",
+   "test_korean": "국내의, 자국의; 가정의, 집안의",
+   "pos": "adj.",
+   "no": 9
+  },
+  {
+   "number": 24,
+   "english": "costume",
+   "korean": "(특정 시대·직업·문화를 보여주는) 복장, 의상",
+   "test_korean": "(특정 시대·직업·문화를 보여주는) 복장, 의상",
+   "pos": "n.",
+   "no": 15
+  },
+  {
+   "number": 25,
+   "english": "peer",
+   "korean": "(나이·지위·능력이) 비슷한 사람, 또래, 동료",
+   "test_korean": "(나이·지위·능력이) 비슷한 사람, 또래, 동료",
+   "pos": "n.",
+   "no": 23
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "emphasize",
+   "korean": "강조하다, 역설하다",
+   "card_korean": "강조하다, 역설하다",
+   "part-of-speech": "v.",
+   "emoji": "❗",
+   "example": {
+    "en": "She emphasized her point by repeating it slowly.",
+    "ko": "그녀는 자신의 요점을 천천히 반복함으로써 강조했다.",
+    "answer": "emphasized"
+   }
+  },
+  {
+   "no": 2,
+   "english": "inherit",
+   "korean": "상속받다, 물려받다",
+   "card_korean": "상속받다, 물려받다",
+   "part-of-speech": "v.",
+   "emoji": "👑",
+   "example": {
+    "en": "I inherited a house from my grandfather.",
+    "ko": "나는 할아버지에게 집을 물려받았다.",
+    "answer": "inherited"
+   }
+  },
+  {
+   "no": 3,
+   "english": "disturb",
+   "korean": "방해하다; (평온함·질서를) 깨뜨리다, 어지럽히다; 심란하게 하다, 동요시키다",
+   "card_korean": "방해하다; (평온함·질서를) 깨뜨리다, 어지럽히다; 심란하게 하다, 동요시키다",
+   "part-of-speech": "v.",
+   "emoji": "🙉",
+   "example": {
+    "en": "Please don't disturb me while I'm studying.",
+    "ko": "내가 공부하는 동안 방해하지 말아 줘.",
+    "answer": "disturb"
+   }
+  },
+  {
+   "no": 4,
+   "english": "shift",
+   "korean": "바뀌다, 달라지다; (위치·방향을) 이동하다, 옮기다 / 교대 근무; 변화, 이동",
+   "card_korean": "바뀌다, 달라지다; (위치·방향을) 이동하다, 옮기다 / 교대 근무; 변화, 이동",
+   "part-of-speech": "v./n.",
+   "emoji": "↔️",
+   "example": {
+    "en": "Public opinion is slowly shifting.",
+    "ko": "여론이 서서히 달라지고 있다.",
+    "answer": "shifting"
+   }
+  },
+  {
+   "no": 5,
+   "english": "cruise",
+   "korean": "(배·비행기가) 순항하다; (차가) 일정 속도로 달리다",
+   "card_korean": "(배·비행기가) 순항하다; (차가) 일정 속도로 달리다",
+   "part-of-speech": "v.",
+   "emoji": "⚓",
+   "example": {
+    "en": "We were cruising at 1,000 meters above the ocean.",
+    "ko": "우리는 바다 위 1천미터 상공에서 순항 중이었다.",
+    "answer": "cruising"
+   }
+  },
+  {
+   "no": 6,
+   "english": "striking",
+   "korean": "강렬한, 매우 인상적인; 두드러진, 뚜렷한",
+   "card_korean": "강렬한, 매우 인상적인; 두드러진, 뚜렷한",
+   "part-of-speech": "adj.",
+   "emoji": "⚡",
+   "example": {
+    "en": "The painting's striking colors made it stand out on the wall.",
+    "ko": "그 그림의 강렬한 색채가 그림을 벽에서 돋보이게 했다.",
+    "answer": "striking"
+   }
+  },
+  {
+   "no": 7,
+   "english": "ultimate",
+   "korean": "궁극적인, 최고의; 최종의",
+   "card_korean": "궁극적인, 최고의; 최종의",
+   "part-of-speech": "adj.",
+   "emoji": "🏆",
+   "example": {
+    "en": "The resort offers the ultimate luxury experience.",
+    "ko": "그 리조트는 궁극의 럭셔리 경험을 제공한다.",
+    "answer": "ultimate"
+   }
+  },
+  {
+   "no": 8,
+   "english": "liquid",
+   "korean": "액체 / 액체 상태의",
+   "card_korean": "액체 / 액체 상태의",
+   "part-of-speech": "n./adj.",
+   "emoji": "💦",
+   "example": {
+    "en": "Please pour the liquid into the beaker.",
+    "ko": "그 액체를 비커에 부어 주세요.",
+    "answer": "liquid"
+   }
+  },
+  {
+   "no": 9,
+   "english": "domestic",
+   "korean": "국내의, 자국의; 가정의, 집안의",
+   "card_korean": "국내의, 자국의; 가정의, 집안의",
+   "part-of-speech": "adj.",
+   "emoji": "🏠",
+   "example": {
+    "en": "The company only sells its products in the domestic market.",
+    "ko": "그 회사는 국내 시장에서만 제품을 판매한다.",
+    "answer": "domestic"
+   }
+  },
+  {
+   "no": 10,
+   "english": "experiment",
+   "korean": "실험 / 실험하다; 시도해보다",
+   "card_korean": "실험 / 실험하다; 시도해보다",
+   "part-of-speech": "n./v.",
+   "emoji": "🧪",
+   "example": {
+    "en": "The students did a science experiment in class.",
+    "ko": "학생들이 수업 시간에 과학 실험을 했다.",
+    "answer": "experiment"
+   }
+  },
+  {
+   "no": 11,
+   "english": "register",
+   "korean": "등록하다, 신청하다; (명부에) 등록하다, 기록하다; 표시하다, 나타내다",
+   "card_korean": "등록하다, 신청하다; (명부에) 등록하다, 기록하다; 표시하다, 나타내다",
+   "part-of-speech": "v.",
+   "emoji": "📝",
+   "example": {
+    "en": "You need to register online before attending the event.",
+    "ko": "행사를 참석하려면 온라인으로 등록해야 한다.",
+    "answer": "register"
+   }
+  },
+  {
+   "no": 12,
+   "english": "periodical",
+   "korean": "정기 간행물, 잡지",
+   "card_korean": "정기 간행물, 잡지",
+   "part-of-speech": "n.",
+   "emoji": "📰",
+   "example": {
+    "en": "The library subscribes to several periodicals.",
+    "ko": "이 도서관은 여러 정기 간행물을 구독하고 있다.",
+    "answer": "periodicals"
+   }
+  },
+  {
+   "no": 13,
+   "english": "pardon",
+   "korean": "용서하다, 사면하다 / 용서",
+   "card_korean": "용서하다, 사면하다 / 용서",
+   "part-of-speech": "v./n.",
+   "emoji": "🙏",
+   "example": {
+    "en": "Please pardon my mistake.",
+    "ko": "제 실수를 용서해 주세요.",
+    "answer": "pardon"
+   }
+  },
+  {
+   "no": 14,
+   "english": "nonsense",
+   "korean": "터무니없는 말, 헛소리",
+   "card_korean": "터무니없는 말, 헛소리",
+   "part-of-speech": "n.",
+   "emoji": "🤪",
+   "example": {
+    "en": "Don't talk nonsense—of course ghosts aren't real!",
+    "ko": "허튼소리 하지 마. 유령이 진짜 있을 리 없잖아!",
+    "answer": "nonsense"
+   }
+  },
+  {
+   "no": 15,
+   "english": "costume",
+   "korean": "(특정 시대·직업·문화를 보여주는) 복장, 의상",
+   "card_korean": "(특정 시대·직업·문화를 보여주는) 복장, 의상",
+   "part-of-speech": "n.",
+   "emoji": "🎭",
+   "example": {
+    "en": "The actors were dressed in 18th-century costumes.",
+    "ko": "배우들은 18세기 의상을 입고 있었다.",
+    "answer": "costumes"
+   }
+  },
+  {
+   "no": 16,
+   "english": "fury",
+   "korean": "엄청난 분노, 격분; (기세가) 맹렬함, 격렬함",
+   "card_korean": "엄청난 분노, 격분; (기세가) 맹렬함, 격렬함",
+   "part-of-speech": "n.",
+   "emoji": "😠",
+   "example": {
+    "en": "He shouted in fury after being accused unfairly.",
+    "ko": "부당하게 비난 받자 그는 격노하며 소리쳤다.",
+    "answer": "fury"
+   }
+  },
+  {
+   "no": 17,
+   "english": "crew",
+   "korean": "(배·비행기 등의) 승무원 전체; (같은 일을 하는) 팀, 작업반",
+   "card_korean": "(배·비행기 등의) 승무원 전체; (같은 일을 하는) 팀, 작업반",
+   "part-of-speech": "n.",
+   "emoji": "🧑‍✈️",
+   "example": {
+    "en": "The airplane has a crew of twelve.",
+    "ko": "그 항공기에는 12명의 승무원이 있다.",
+    "answer": "crew"
+   }
+  },
+  {
+   "no": 18,
+   "english": "track",
+   "korean": "길; 선로; 진로; 지나간 흔적, 발자국 / 추적하다, 따라가다",
+   "card_korean": "길; 선로; 진로; 지나간 흔적, 발자국 / 추적하다, 따라가다",
+   "part-of-speech": "n./v.",
+   "emoji": "🛤️",
+   "example": {
+    "en": "He's on the right track to becoming a doctor.",
+    "ko": "그는 의사가 되는 길로 제대로 가고 있다.",
+    "answer": "track"
+   }
+  },
+  {
+   "no": 19,
+   "english": "systematic",
+   "korean": "(긍정적) 체계적인, 조직적인; (부정적) 계획적인, 조직적인",
+   "card_korean": "(긍정적) 체계적인, 조직적인; (부정적) 계획적인, 조직적인",
+   "part-of-speech": "adj.",
+   "emoji": "📊",
+   "example": {
+    "en": "The police conducted a systematic search of the area.",
+    "ko": "경찰은 그 지역에 대해 조직적인 수색을 실시했다.",
+    "answer": "systematic"
+   }
+  },
+  {
+   "no": 20,
+   "english": "autobiography",
+   "korean": "자서전",
+   "card_korean": "자서전",
+   "part-of-speech": "n.",
+   "emoji": "📘",
+   "example": {
+    "en": "I learned a lot about her childhood from her autobiography.",
+    "ko": "나는 자서전을 통해 그녀의 어린 시절에 대해 많이 알게 되었다.",
+    "answer": "autobiography"
+   }
+  },
+  {
+   "no": 21,
+   "english": "relatively",
+   "korean": "비교적, 상대적으로",
+   "card_korean": "비교적, 상대적으로",
+   "part-of-speech": "adv.",
+   "emoji": "⚖️",
+   "example": {
+    "en": "It's relatively warm today for December.",
+    "ko": "12월치고는 오늘 비교적 따뜻하다.",
+    "answer": "relatively"
+   }
+  },
+  {
+   "no": 22,
+   "english": "stuff",
+   "korean": "(정확히 구체화하지 않은) 물건들, 얘기들, 일들 / (안에) 채워 넣다, 가득 넣다",
+   "card_korean": "(정확히 구체화하지 않은) 물건들, 얘기들, 일들 / (안에) 채워 넣다, 가득 넣다",
+   "part-of-speech": "n./v.",
+   "emoji": "🎒",
+   "example": {
+    "en": "She loves reading science stuff.",
+    "ko": "그녀는 과학 관련된 것들 읽는 걸 좋아해.",
+    "answer": "stuff"
+   }
+  },
+  {
+   "no": 23,
+   "english": "peer",
+   "korean": "(나이·지위·능력이) 비슷한 사람, 또래, 동료",
+   "card_korean": "(나이·지위·능력이) 비슷한 사람, 또래, 동료",
+   "part-of-speech": "n.",
+   "emoji": "🧑‍🤝‍🧑",
+   "example": {
+    "en": "Children tend to behave like their peer group.",
+    "ko": "아이들은 또래 집단처럼 행동하려는 경향이 있다.",
+    "answer": "peer"
+   }
+  },
+  {
+   "no": 24,
+   "english": "credit",
+   "korean": "신용, 외상 거래; 공로에 대한 인정[칭찬] / ~에게 공로를 돌리다, 높이 평가하다",
+   "card_korean": "신용, 외상 거래; 공로에 대한 인정[칭찬] / ~에게 공로를 돌리다, 높이 평가하다",
+   "part-of-speech": "n./v.",
+   "emoji": "👏",
+   "example": {
+    "en": "She bought the TV on credit.",
+    "ko": "그녀는 그 TV를 외상으로 샀다.",
+    "answer": "credit"
+   }
+  },
+  {
+   "no": 25,
+   "english": "hospitality",
+   "korean": "친절한 접객, 환대; 숙박서비스업",
+   "card_korean": "친절한 접객, 환대; 숙박서비스업",
+   "part-of-speech": "n.",
+   "emoji": "🤗",
+   "example": {
+    "en": "Thank you for your kind hospitality during my stay.",
+    "ko": "제가 머무는 동안 친절히 대해 주셔서 감사합니다.",
+    "answer": "hospitality"
+   }
+  }
+ ]
+}

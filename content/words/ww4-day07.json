@@ -1,0 +1,539 @@
+{
+ "day": 7,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  43,
+  45
+ ],
+ "shuffle_seed": 407,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "elegant",
+   "korean": "우아한, 세련된",
+   "test_korean": "우아한, 세련된",
+   "pos": "adj.",
+   "no": 5
+  },
+  {
+   "number": 2,
+   "english": "represent",
+   "korean": "(사람·조직을) 대신 보여주다, 대표하다; 나타내다, 상징하다",
+   "test_korean": "(사람·조직을) 대신 보여주다, 대표하다; 나타내다, 상징하다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 3,
+   "english": "suspicious",
+   "korean": "의심하는, 수상쩍게 여기는; (사람·물건이) 수상한, 의심스러운",
+   "test_korean": "의심하는, 수상쩍게 여기는; (사람·물건이) 수상한, 의심스러운",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 4,
+   "english": "arrange",
+   "korean": "(일정·약속 등을) 계획하다, 준비하다; (물건 등을) 배치[배열]하다",
+   "test_korean": "(일정·약속 등을) 계획하다, 준비하다; (물건 등을) 배치[배열]하다",
+   "pos": "v.",
+   "no": 6
+  },
+  {
+   "number": 5,
+   "english": "influence",
+   "korean": "영향(력) / ~에 영향을 미치다",
+   "test_korean": "영향(력); ~에 영향을 미치다",
+   "pos": "n./v.",
+   "no": 20
+  },
+  {
+   "number": 6,
+   "english": "geography",
+   "korean": "지리, 지리적 특성, 지형; 지리학",
+   "test_korean": "지리, 지리적 특성, 지형; 지리학",
+   "pos": "n.",
+   "no": 24
+  },
+  {
+   "number": 7,
+   "english": "well-being",
+   "korean": "안녕, 안정된 삶",
+   "test_korean": "안녕, 안정된 삶",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 8,
+   "english": "participate",
+   "korean": "참여하다, 참가하다",
+   "test_korean": "참여하다, 참가하다",
+   "pos": "v.",
+   "no": 8
+  },
+  {
+   "number": 9,
+   "english": "pile",
+   "korean": "쌓아 올린 것, 산더미; 다량 / 쌓이다; 우르르 몰려들다; 쌓다",
+   "test_korean": "쌓아 올린 것, 산더미; 다량; 쌓이다; 우르르 몰려들다; 쌓다",
+   "pos": "n./v.",
+   "no": 19
+  },
+  {
+   "number": 10,
+   "english": "normal",
+   "korean": "평범한, 보통의; 정상적인 / 정상, 표준 상태",
+   "test_korean": "평범한, 보통의; 정상적인; 정상, 표준 상태",
+   "pos": "adj./n.",
+   "no": 9
+  },
+  {
+   "number": 11,
+   "english": "contain",
+   "korean": "(내용물로) 들어 있다; (확산을) 막다, 억제하다; (감정을) 억누르다",
+   "test_korean": "(내용물로) 들어 있다; (확산을) 막다, 억제하다; (감정을) 억누르다",
+   "pos": "v.",
+   "no": 1
+  },
+  {
+   "number": 12,
+   "english": "delicate",
+   "korean": "연약한, 상하기 쉬운; 섬세한, 정교한; 민감한",
+   "test_korean": "연약한, 상하기 쉬운; 섬세한, 정교한; 민감한",
+   "pos": "adj.",
+   "no": 14
+  },
+  {
+   "number": 13,
+   "english": "volcano",
+   "korean": "화산; 분화구",
+   "test_korean": "화산; 분화구",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 14,
+   "english": "spoil",
+   "korean": "망치다; (아이를) 버릇없게 만들다; (음식이) 상하다",
+   "test_korean": "망치다; (아이를) 버릇없게 만들다; (음식이) 상하다",
+   "pos": "v.",
+   "no": 7
+  },
+  {
+   "number": 15,
+   "english": "terrify",
+   "korean": "무섭게 하다, 공포에 떨게 하다",
+   "test_korean": "무섭게 하다, 공포에 떨게 하다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 16,
+   "english": "innocent",
+   "korean": "잘못이 없는, 결백한; 순수한, 순진한",
+   "test_korean": "잘못이 없는, 결백한; 순수한, 순진한",
+   "pos": "adj.",
+   "no": 21
+  },
+  {
+   "number": 17,
+   "english": "rather",
+   "korean": "(~보다) 차라리, ~대신; 꽤, 생각보다",
+   "test_korean": "(~보다) 차라리, ~대신; 꽤, 생각보다",
+   "pos": "adv.",
+   "no": 25
+  },
+  {
+   "number": 18,
+   "english": "load",
+   "korean": "짐을 싣다 / 짐; 부담",
+   "test_korean": "짐을 싣다; 짐; 부담",
+   "pos": "v./n.",
+   "no": 17
+  },
+  {
+   "number": 19,
+   "english": "stiff",
+   "korean": "뻣뻣한, 굳은; (태도·표정이) 딱딱한, 경직된; 혹독한, 치열한",
+   "test_korean": "뻣뻣한, 굳은; (태도·표정이) 딱딱한, 경직된; 혹독한, 치열한",
+   "pos": "adj.",
+   "no": 15
+  },
+  {
+   "number": 20,
+   "english": "automatic",
+   "korean": "자동의, 자동으로 움직이는; (반응이) 자동반사적인",
+   "test_korean": "자동의, 자동으로 움직이는; (반응이) 자동반사적인",
+   "pos": "adj.",
+   "no": 12
+  },
+  {
+   "number": 21,
+   "english": "thrifty",
+   "korean": "절약하는, 검소한",
+   "test_korean": "절약하는, 검소한",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 22,
+   "english": "bomb",
+   "korean": "폭탄, 폭발물 / 폭격하다",
+   "test_korean": "폭탄, 폭발물; 폭격하다",
+   "pos": "n./v.",
+   "no": 18
+  },
+  {
+   "number": 23,
+   "english": "debate",
+   "korean": "토론, 논쟁 / 토론하다, 논의하다",
+   "test_korean": "토론, 논쟁; 토론하다, 논의하다",
+   "pos": "n./v.",
+   "no": 10
+  },
+  {
+   "number": 24,
+   "english": "replace",
+   "korean": "대신하다, 대체하다",
+   "test_korean": "대신하다, 대체하다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 25,
+   "english": "crisis",
+   "korean": "위기; 고비",
+   "test_korean": "위기; 고비",
+   "pos": "n.",
+   "no": 22
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "contain",
+   "korean": "(내용물로) 들어 있다; (확산을) 막다, 억제하다; (감정을) 억누르다",
+   "card_korean": "(내용물로) 들어 있다; (확산을) 막다, 억제하다; (감정을) 억누르다",
+   "part-of-speech": "v.",
+   "emoji": "🫙",
+   "example": {
+    "en": "The bottle contains one liter of water.",
+    "ko": "그 병에는 1리터의 물이 들어 있다.",
+    "answer": "contains"
+   }
+  },
+  {
+   "no": 2,
+   "english": "terrify",
+   "korean": "무섭게 하다, 공포에 떨게 하다",
+   "card_korean": "무섭게 하다, 공포에 떨게 하다",
+   "part-of-speech": "v.",
+   "emoji": "😱",
+   "example": {
+    "en": "Big hairy spiders terrify my mom.",
+    "ko": "크고 털 많은 거미는 엄마를 공포에 떨게 한다.",
+    "answer": "terrify"
+   }
+  },
+  {
+   "no": 3,
+   "english": "represent",
+   "korean": "(사람·조직을) 대신 보여주다, 대표하다; 나타내다, 상징하다",
+   "card_korean": "(사람·조직을) 대신 보여주다, 대표하다; 나타내다, 상징하다",
+   "part-of-speech": "v.",
+   "emoji": "🚩",
+   "example": {
+    "en": "The athlete represents her country.",
+    "ko": "그 선수는 자신의 나라를 대표한다.",
+    "answer": "represents"
+   }
+  },
+  {
+   "no": 4,
+   "english": "replace",
+   "korean": "대신하다, 대체하다",
+   "card_korean": "대신하다, 대체하다",
+   "part-of-speech": "v.",
+   "emoji": "🔄",
+   "example": {
+    "en": "Electric cars may soon replace gasoline cars.",
+    "ko": "전기차가 곧 휘발유차를 대체할지도 모른다.",
+    "answer": "replace"
+   }
+  },
+  {
+   "no": 5,
+   "english": "elegant",
+   "korean": "우아한, 세련된",
+   "card_korean": "우아한, 세련된",
+   "part-of-speech": "adj.",
+   "emoji": "🩰",
+   "example": {
+    "en": "She looked elegant in a black evening dress.",
+    "ko": "검은색 이브닝 드레스를 입은 그녀는 우아해 보였다.",
+    "answer": "elegant"
+   }
+  },
+  {
+   "no": 6,
+   "english": "arrange",
+   "korean": "(일정·약속 등을) 계획하다, 준비하다; (물건 등을) 배치[배열]하다",
+   "card_korean": "(일정·약속 등을) 계획하다, 준비하다; (물건 등을) 배치[배열]하다",
+   "part-of-speech": "v.",
+   "emoji": "📅",
+   "example": {
+    "en": "He arranged for a taxi to pick us up.",
+    "ko": "그는 택시가 우리를 태워서 오게끔 준비했다.",
+    "answer": "arranged"
+   }
+  },
+  {
+   "no": 7,
+   "english": "spoil",
+   "korean": "망치다; (아이를) 버릇없게 만들다; (음식이) 상하다",
+   "card_korean": "망치다; (아이를) 버릇없게 만들다; (음식이) 상하다",
+   "part-of-speech": "v.",
+   "emoji": "👎",
+   "example": {
+    "en": "Too many cooks spoil the broth.",
+    "ko": "요리사가 너무 많으면 국을 망친다. (= 사공이 많으면 배가 산으로 간다.)",
+    "answer": "spoil"
+   }
+  },
+  {
+   "no": 8,
+   "english": "participate",
+   "korean": "참여하다, 참가하다",
+   "card_korean": "참여하다, 참가하다",
+   "part-of-speech": "v.",
+   "emoji": "🙋",
+   "example": {
+    "en": "She always participates in class discussions.",
+    "ko": "그녀는 항상 수업 토론에 참여한다.",
+    "answer": "participates"
+   }
+  },
+  {
+   "no": 9,
+   "english": "normal",
+   "korean": "평범한, 보통의; 정상적인 / 정상, 표준 상태",
+   "card_korean": "평범한, 보통의; 정상적인 / 정상, 표준 상태",
+   "part-of-speech": "adj./n.",
+   "emoji": "🙂",
+   "example": {
+    "en": "I just want to live a normal life.",
+    "ko": "난 그저 평범한 삶을 살고 싶어.",
+    "answer": "normal"
+   }
+  },
+  {
+   "no": 10,
+   "english": "debate",
+   "korean": "토론, 논쟁 / 토론하다, 논의하다",
+   "card_korean": "토론, 논쟁 / 토론하다, 논의하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🗣️",
+   "example": {
+    "en": "There's an ongoing debate over the use of AI in education.",
+    "ko": "교육에 AI를 사용하는 문제를 놓고 논쟁이 계속되고 있다.",
+    "answer": "debate"
+   }
+  },
+  {
+   "no": 11,
+   "english": "suspicious",
+   "korean": "의심하는, 수상쩍게 여기는; (사람·물건이) 수상한, 의심스러운",
+   "card_korean": "의심하는, 수상쩍게 여기는; (사람·물건이) 수상한, 의심스러운",
+   "part-of-speech": "adj.",
+   "emoji": "🧐",
+   "example": {
+    "en": "He became suspicious of his friend's sudden kindness.",
+    "ko": "그는 친구의 갑작스러운 친절함을 의심하기 시작했다.",
+    "answer": "suspicious"
+   }
+  },
+  {
+   "no": 12,
+   "english": "automatic",
+   "korean": "자동의, 자동으로 움직이는; (반응이) 자동반사적인",
+   "card_korean": "자동의, 자동으로 움직이는; (반응이) 자동반사적인",
+   "part-of-speech": "adj.",
+   "emoji": "⚙️",
+   "example": {
+    "en": "This building has an automatic heating system.",
+    "ko": "이 건물은 자동 난방 시스템을 갖추고 있다.",
+    "answer": "automatic"
+   }
+  },
+  {
+   "no": 13,
+   "english": "thrifty",
+   "korean": "절약하는, 검소한",
+   "card_korean": "절약하는, 검소한",
+   "part-of-speech": "adj.",
+   "emoji": "🪙",
+   "example": {
+    "en": "Being thrifty doesn't mean being stingy.",
+    "ko": "절약한다는 건 인색하다는 뜻이 아니다.",
+    "answer": "thrifty"
+   }
+  },
+  {
+   "no": 14,
+   "english": "delicate",
+   "korean": "연약한, 상하기 쉬운; 섬세한, 정교한; 민감한",
+   "card_korean": "연약한, 상하기 쉬운; 섬세한, 정교한; 민감한",
+   "part-of-speech": "adj.",
+   "emoji": "🦋",
+   "example": {
+    "en": "Be careful with that vase—it's very delicate.",
+    "ko": "그 꽃병 조심해, 깨지기 아주 쉬워",
+    "answer": "delicate"
+   }
+  },
+  {
+   "no": 15,
+   "english": "stiff",
+   "korean": "뻣뻣한, 굳은; (태도·표정이) 딱딱한, 경직된; 혹독한, 치열한",
+   "card_korean": "뻣뻣한, 굳은; (태도·표정이) 딱딱한, 경직된; 혹독한, 치열한",
+   "part-of-speech": "adj.",
+   "emoji": "🪨",
+   "example": {
+    "en": "Scrub away any residue with a stiff brush.",
+    "ko": "뻣뻣한 솔로 남은 것을 싹 긁어내.",
+    "answer": "stiff"
+   }
+  },
+  {
+   "no": 16,
+   "english": "well-being",
+   "korean": "안녕, 안정된 삶",
+   "card_korean": "안녕, 안정된 삶",
+   "part-of-speech": "n.",
+   "emoji": "🧘",
+   "example": {
+    "en": "Good relationships are important to emotional well-being.",
+    "ko": "좋은 인간관계는 정서적 행복에 중요하다.",
+    "answer": "well-being"
+   }
+  },
+  {
+   "no": 17,
+   "english": "load",
+   "korean": "짐을 싣다 / 짐; 부담",
+   "card_korean": "짐을 싣다 / 짐; 부담",
+   "part-of-speech": "v./n.",
+   "emoji": "🏋️",
+   "example": {
+    "en": "They loaded the boxes onto the truck.",
+    "ko": "그들은 박스들을 트럭에 실었다.",
+    "answer": "loaded"
+   }
+  },
+  {
+   "no": 18,
+   "english": "bomb",
+   "korean": "폭탄, 폭발물 / 폭격하다",
+   "card_korean": "폭탄, 폭발물 / 폭격하다",
+   "part-of-speech": "n./v.",
+   "emoji": "💣",
+   "example": {
+    "en": "The bomb exploded near the airport.",
+    "ko": "폭탄은 공항 인근에서 폭발했다.",
+    "answer": "bomb"
+   }
+  },
+  {
+   "no": 19,
+   "english": "pile",
+   "korean": "쌓아 올린 것, 산더미; 다량 / 쌓이다; 우르르 몰려들다; 쌓다",
+   "card_korean": "쌓아 올린 것, 산더미; 다량 / 쌓이다; 우르르 몰려들다; 쌓다",
+   "part-of-speech": "n./v.",
+   "emoji": "📚",
+   "example": {
+    "en": "There's a pile of clothes on your bed.",
+    "ko": "네 침대에 옷이 산더미야.",
+    "answer": "pile"
+   }
+  },
+  {
+   "no": 20,
+   "english": "influence",
+   "korean": "영향(력) / ~에 영향을 미치다",
+   "card_korean": "영향(력) / ~에 영향을 미치다",
+   "part-of-speech": "n./v.",
+   "emoji": "🌊",
+   "example": {
+    "en": "Her teacher had a strong influence on her choice of career.",
+    "ko": "선생님은 그녀의 진로 선택에 큰 영향을 미쳤다.",
+    "answer": "influence"
+   }
+  },
+  {
+   "no": 21,
+   "english": "innocent",
+   "korean": "잘못이 없는, 결백한; 순수한, 순진한",
+   "card_korean": "잘못이 없는, 결백한; 순수한, 순진한",
+   "part-of-speech": "adj.",
+   "emoji": "😇",
+   "example": {
+    "en": "The court found him innocent of all charges.",
+    "ko": "법원은 그가 모든 혐의에 대해 무죄라고 판결했다.",
+    "answer": "innocent"
+   }
+  },
+  {
+   "no": 22,
+   "english": "crisis",
+   "korean": "위기; 고비",
+   "card_korean": "위기; 고비",
+   "part-of-speech": "n.",
+   "emoji": "🚨",
+   "example": {
+    "en": "They are working to prevent another health crisis.",
+    "ko": "그들은 또 한 번의 보건 위기를 막기 위해 노력하고 있다.",
+    "answer": "crisis"
+   }
+  },
+  {
+   "no": 23,
+   "english": "volcano",
+   "korean": "화산; 분화구",
+   "card_korean": "화산; 분화구",
+   "part-of-speech": "n.",
+   "emoji": "🔥",
+   "example": {
+    "en": "The volcano is still showing signs of activity.",
+    "ko": "그 화산은 아직도 활동의 기미를 보이고 있다.",
+    "answer": "volcano"
+   }
+  },
+  {
+   "no": 24,
+   "english": "geography",
+   "korean": "지리, 지리적 특성, 지형; 지리학",
+   "card_korean": "지리, 지리적 특성, 지형; 지리학",
+   "part-of-speech": "n.",
+   "emoji": "🗺️",
+   "example": {
+    "en": "The geography of this area is mostly mountainous.",
+    "ko": "이 지역의 지형은 대부분 산악지대이다.",
+    "answer": "geography"
+   }
+  },
+  {
+   "no": 25,
+   "english": "rather",
+   "korean": "(~보다) 차라리, ~대신; 꽤, 생각보다",
+   "card_korean": "(~보다) 차라리, ~대신; 꽤, 생각보다",
+   "part-of-speech": "adv.",
+   "emoji": "⚖️",
+   "example": {
+    "en": "I'd rather take a rest in my house than go out.",
+    "ko": "나는 외출하기보다 집에서 쉬고 싶다.",
+    "answer": "rather"
+   }
+  }
+ ]
+}

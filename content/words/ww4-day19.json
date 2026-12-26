@@ -1,0 +1,539 @@
+{
+ "day": 19,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  109,
+  111
+ ],
+ "shuffle_seed": 419,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "addict",
+   "korean": "중독시키다 / 중독된 사람; -광",
+   "test_korean": "중독시키다; 중독된 사람; -광",
+   "pos": "v./n.",
+   "no": 7
+  },
+  {
+   "number": 2,
+   "english": "toward",
+   "korean": "(방향, 목적) ~쪽으로, ~을 향하여; (태도) ~에 대해",
+   "test_korean": "(방향, 목적) ~쪽으로, ~을 향하여; (태도) ~에 대해",
+   "pos": "prep.",
+   "no": 9
+  },
+  {
+   "number": 3,
+   "english": "clumsy",
+   "korean": "어설픈, 칠칠맞지 못한; 둔한, 눈치 없는",
+   "test_korean": "어설픈, 칠칠맞지 못한; 둔한, 눈치 없는",
+   "pos": "adj.",
+   "no": 11
+  },
+  {
+   "number": 4,
+   "english": "stain",
+   "korean": "얼룩을 묻히다; (명예를) 훼손하다 / 얼룩; 불명예",
+   "test_korean": "얼룩을 묻히다; (명예를) 훼손하다; 얼룩; 불명예",
+   "pos": "v./n.",
+   "no": 21
+  },
+  {
+   "number": 5,
+   "english": "narrative",
+   "korean": "이야기, 서사, 서술 / 이야기 형식의, 서사적인",
+   "test_korean": "이야기, 서사, 서술; 이야기 형식의, 서사적인",
+   "pos": "n./adj.",
+   "no": 4
+  },
+  {
+   "number": 6,
+   "english": "ethnic",
+   "korean": "민족의; 민족의 전통적인",
+   "test_korean": "민족의; 민족의 전통적인",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 7,
+   "english": "poverty",
+   "korean": "가난, 빈곤",
+   "test_korean": "가난, 빈곤",
+   "pos": "n.",
+   "no": 18
+  },
+  {
+   "number": 8,
+   "english": "adjust",
+   "korean": "조정하다, 약간 수정[변경]하다; (+to) ~에 적응하다, 익숙해지다",
+   "test_korean": "조정하다, 약간 수정[변경]하다; (+to) ~에 적응하다, 익숙해지다",
+   "pos": "v.",
+   "no": 14
+  },
+  {
+   "number": 9,
+   "english": "desire",
+   "korean": "욕망, 열망 / 바라다, 원하다",
+   "test_korean": "욕망, 열망; 바라다, 원하다",
+   "pos": "n./v.",
+   "no": 15
+  },
+  {
+   "number": 10,
+   "english": "outstanding",
+   "korean": "눈에 띄게 뛰어난, 단연 돋보이는; 미해결된, 미지불된",
+   "test_korean": "눈에 띄게 뛰어난, 단연 돋보이는; 미해결된, 미지불된",
+   "pos": "adj.",
+   "no": 16
+  },
+  {
+   "number": 11,
+   "english": "coherent",
+   "korean": "(말·글이) 잘 짜여진, 앞뒤의 논리가 맞는, 조리 있는",
+   "test_korean": "(말·글이) 잘 짜여진, 앞뒤의 논리가 맞는, 조리 있는",
+   "pos": "adj.",
+   "no": 25
+  },
+  {
+   "number": 12,
+   "english": "alleviate",
+   "korean": "(고통·문제 등을) 완화하다, 누그러뜨리다",
+   "test_korean": "(고통·문제 등을) 완화하다, 누그러뜨리다",
+   "pos": "v.",
+   "no": 19
+  },
+  {
+   "number": 13,
+   "english": "aid",
+   "korean": "도움, 지원, 원조 / 돕다, 원조하다",
+   "test_korean": "도움, 지원, 원조; 돕다, 원조하다",
+   "pos": "n./v.",
+   "no": 24
+  },
+  {
+   "number": 14,
+   "english": "freeze",
+   "korean": "얼다; (몸·표정이) 얼어붙다, 굳다; 동결하다",
+   "test_korean": "얼다; (몸·표정이) 얼어붙다, 굳다; 동결하다",
+   "pos": "v.",
+   "no": 8
+  },
+  {
+   "number": 15,
+   "english": "drastic",
+   "korean": "과감한, 강도 높은, 대대적인",
+   "test_korean": "과감한, 강도 높은, 대대적인",
+   "pos": "adj.",
+   "no": 2
+  },
+  {
+   "number": 16,
+   "english": "profit",
+   "korean": "이익, 수익 / 이익을 얻다",
+   "test_korean": "이익, 수익; 이익을 얻다",
+   "pos": "n./v.",
+   "no": 6
+  },
+  {
+   "number": 17,
+   "english": "spot",
+   "korean": "바로 알아보다, 즉시 발견하다 / 자리, 장소; 점, 얼룩",
+   "test_korean": "바로 알아보다, 즉시 발견하다; 자리, 장소; 점, 얼룩",
+   "pos": "v./n.",
+   "no": 1
+  },
+  {
+   "number": 18,
+   "english": "mend",
+   "korean": "고치다, 수선하다; (관계 등을) 회복하다",
+   "test_korean": "고치다, 수선하다; (관계 등을) 회복하다",
+   "pos": "v.",
+   "no": 3
+  },
+  {
+   "number": 19,
+   "english": "contribute",
+   "korean": "(+to) ~에 기여하다; ~의 원인이 되다",
+   "test_korean": "(+to) ~에 기여하다; ~의 원인이 되다",
+   "pos": "v.",
+   "no": 17
+  },
+  {
+   "number": 20,
+   "english": "memorial",
+   "korean": "기념관, 기념비; 추모식 / 기념하는, 기리는",
+   "test_korean": "기념관, 기념비; 추모식; 기념하는, 기리는",
+   "pos": "n./adj.",
+   "no": 12
+  },
+  {
+   "number": 21,
+   "english": "satisfaction",
+   "korean": "만족감; 충족, 달성",
+   "test_korean": "만족감; 충족, 달성",
+   "pos": "n.",
+   "no": 10
+  },
+  {
+   "number": 22,
+   "english": "surgery",
+   "korean": "(외과적) 수술",
+   "test_korean": "(외과적) 수술",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 23,
+   "english": "version",
+   "korean": "(형태·관점·해석 등이 다른) 버전, ~판",
+   "test_korean": "(형태·관점·해석 등이 다른) 버전, ~판",
+   "pos": "n.",
+   "no": 5
+  },
+  {
+   "number": 24,
+   "english": "invaluable",
+   "korean": "매우 귀중한, 값을 매길 수 없는",
+   "test_korean": "매우 귀중한, 값을 매길 수 없는",
+   "pos": "adj.",
+   "no": 22
+  },
+  {
+   "number": 25,
+   "english": "household",
+   "korean": "가정, 세대 / 가정용의, 가사의",
+   "test_korean": "가정, 세대; 가정용의, 가사의",
+   "pos": "n./adj.",
+   "no": 20
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "spot",
+   "korean": "바로 알아보다, 즉시 발견하다 / 자리, 장소; 점, 얼룩",
+   "card_korean": "바로 알아보다, 즉시 발견하다 / 자리, 장소; 점, 얼룩",
+   "part-of-speech": "v./n.",
+   "emoji": "📍",
+   "example": {
+    "en": "I spotted my friend in the crowd.",
+    "ko": "나는 군중 속에서 친구를 단번에 알아봤다.",
+    "answer": "spotted"
+   }
+  },
+  {
+   "no": 2,
+   "english": "drastic",
+   "korean": "과감한, 강도 높은, 대대적인",
+   "card_korean": "과감한, 강도 높은, 대대적인",
+   "part-of-speech": "adj.",
+   "emoji": "⚡",
+   "example": {
+    "en": "The school took drastic measures to solve cheating problems.",
+    "ko": "그 학교는 부정행위를 해결하기 위해 강력한 조치를 취했다.",
+    "answer": "drastic"
+   }
+  },
+  {
+   "no": 3,
+   "english": "mend",
+   "korean": "고치다, 수선하다; (관계 등을) 회복하다",
+   "card_korean": "고치다, 수선하다; (관계 등을) 회복하다",
+   "part-of-speech": "v.",
+   "emoji": "🛠️",
+   "example": {
+    "en": "She mended her torn jacket.",
+    "ko": "그녀는 찢어진 자켓을 수선했다.",
+    "answer": "mended"
+   }
+  },
+  {
+   "no": 4,
+   "english": "narrative",
+   "korean": "이야기, 서사, 서술 / 이야기 형식의, 서사적인",
+   "card_korean": "이야기, 서사, 서술 / 이야기 형식의, 서사적인",
+   "part-of-speech": "n./adj.",
+   "emoji": "📖",
+   "example": {
+    "en": "A good narrative connects events in a clear and meaningful way.",
+    "ko": "좋은 이야기는 사건들을 명확하고 의미 있게 연결한다.",
+    "answer": "narrative"
+   }
+  },
+  {
+   "no": 5,
+   "english": "version",
+   "korean": "(형태·관점·해석 등이 다른) 버전, ~판",
+   "card_korean": "(형태·관점·해석 등이 다른) 버전, ~판",
+   "part-of-speech": "n.",
+   "emoji": "📑",
+   "example": {
+    "en": "I heard a very different version of the incident.",
+    "ko": "나는 그 사건에 대해 아주 다른 해석을 들었다.",
+    "answer": "version"
+   }
+  },
+  {
+   "no": 6,
+   "english": "profit",
+   "korean": "이익, 수익 / 이익을 얻다",
+   "card_korean": "이익, 수익 / 이익을 얻다",
+   "part-of-speech": "n./v.",
+   "emoji": "💰",
+   "example": {
+    "en": "We made huge profits last month.",
+    "ko": "우리는 지난달에 크게 이익을 냈다.",
+    "answer": "profits"
+   }
+  },
+  {
+   "no": 7,
+   "english": "addict",
+   "korean": "중독시키다 / 중독된 사람; -광",
+   "card_korean": "중독시키다 / 중독된 사람; -광",
+   "part-of-speech": "v./n.",
+   "emoji": "😵",
+   "example": {
+    "en": "I became addicted to video games during the pandemic.",
+    "ko": "나는 팬데믹 때 비디오게임이 중독됐다.",
+    "answer": "addicted"
+   }
+  },
+  {
+   "no": 8,
+   "english": "freeze",
+   "korean": "얼다; (몸·표정이) 얼어붙다, 굳다; 동결하다",
+   "card_korean": "얼다; (몸·표정이) 얼어붙다, 굳다; 동결하다",
+   "part-of-speech": "v.",
+   "emoji": "❄️",
+   "example": {
+    "en": "Water freezes at 0℃.",
+    "ko": "물은 0도에서 언다.",
+    "answer": "freezes"
+   }
+  },
+  {
+   "no": 9,
+   "english": "toward",
+   "korean": "(방향, 목적) ~쪽으로, ~을 향하여; (태도) ~에 대해",
+   "card_korean": "(방향, 목적) ~쪽으로, ~을 향하여; (태도) ~에 대해",
+   "part-of-speech": "prep.",
+   "emoji": "➡️",
+   "example": {
+    "en": "They are working toward peace.",
+    "ko": "그들은 평화를 향해 노력하고 있다.",
+    "answer": "toward"
+   }
+  },
+  {
+   "no": 10,
+   "english": "satisfaction",
+   "korean": "만족감; 충족, 달성",
+   "card_korean": "만족감; 충족, 달성",
+   "part-of-speech": "n.",
+   "emoji": "😊",
+   "example": {
+    "en": "She expressed satisfaction with the results.",
+    "ko": "그녀는 그 결과에 만족감을 표시했다.",
+    "answer": "satisfaction"
+   }
+  },
+  {
+   "no": 11,
+   "english": "clumsy",
+   "korean": "어설픈, 칠칠맞지 못한; 둔한, 눈치 없는",
+   "card_korean": "어설픈, 칠칠맞지 못한; 둔한, 눈치 없는",
+   "part-of-speech": "adj.",
+   "emoji": "🤕",
+   "example": {
+    "en": "He is so clumsy—he always drops things.",
+    "ko": "그는 어찌나 칠칠맞지 못한지 늘 물건을 떨어뜨린다.",
+    "answer": "clumsy"
+   }
+  },
+  {
+   "no": 12,
+   "english": "memorial",
+   "korean": "기념관, 기념비; 추모식 / 기념하는, 기리는",
+   "card_korean": "기념관, 기념비; 추모식 / 기념하는, 기리는",
+   "part-of-speech": "n./adj.",
+   "emoji": "🏛️",
+   "example": {
+    "en": "The town built a memorial to honor the local heroes.",
+    "ko": "그 마을은 지역 영웅들을 기리기 위해 기념비를 세웠다.",
+    "answer": "memorial"
+   }
+  },
+  {
+   "no": 13,
+   "english": "ethnic",
+   "korean": "민족의; 민족의 전통적인",
+   "card_korean": "민족의; 민족의 전통적인",
+   "part-of-speech": "adj.",
+   "emoji": "🎎",
+   "example": {
+    "en": "There are many ethnic groups in Southeast Asia.",
+    "ko": "동남아시아에는 다양한 민족들이 있다.",
+    "answer": "ethnic"
+   }
+  },
+  {
+   "no": 14,
+   "english": "adjust",
+   "korean": "조정하다, 약간 수정[변경]하다; (+to) ~에 적응하다, 익숙해지다",
+   "card_korean": "조정하다, 약간 수정[변경]하다; (+to) ~에 적응하다, 익숙해지다",
+   "part-of-speech": "v.",
+   "emoji": "⚙️",
+   "example": {
+    "en": "You can adjust the seat to your comfort.",
+    "ko": "좌석을 자신에게 편안하게 조절할 수 있어요.",
+    "answer": "adjust"
+   }
+  },
+  {
+   "no": 15,
+   "english": "desire",
+   "korean": "욕망, 열망 / 바라다, 원하다",
+   "card_korean": "욕망, 열망 / 바라다, 원하다",
+   "part-of-speech": "n./v.",
+   "emoji": "💖",
+   "example": {
+    "en": "The desire for freedom is universal.",
+    "ko": "자유에 대한 열망은 보편적이다.",
+    "answer": "desire"
+   }
+  },
+  {
+   "no": 16,
+   "english": "outstanding",
+   "korean": "눈에 띄게 뛰어난, 단연 돋보이는; 미해결된, 미지불된",
+   "card_korean": "눈에 띄게 뛰어난, 단연 돋보이는; 미해결된, 미지불된",
+   "part-of-speech": "adj.",
+   "emoji": "🌟",
+   "example": {
+    "en": "He is an outstanding student in his class.",
+    "ko": "그는 반에서 뛰어난 학생이다.",
+    "answer": "outstanding"
+   }
+  },
+  {
+   "no": 17,
+   "english": "contribute",
+   "korean": "(+to) ~에 기여하다; ~의 원인이 되다",
+   "card_korean": "(+to) ~에 기여하다; ~의 원인이 되다",
+   "part-of-speech": "v.",
+   "emoji": "🤝",
+   "example": {
+    "en": "Many factors contributed to the team's success.",
+    "ko": "여러 요인이 팀의 성공에 기여했다.",
+    "answer": "contributed"
+   }
+  },
+  {
+   "no": 18,
+   "english": "poverty",
+   "korean": "가난, 빈곤",
+   "card_korean": "가난, 빈곤",
+   "part-of-speech": "n.",
+   "emoji": "🏚️",
+   "example": {
+    "en": "Ending poverty is one of the UN's global goals.",
+    "ko": "빈곤의 종식은 유엔의 세계적 목표 중 하나다.",
+    "answer": "poverty"
+   }
+  },
+  {
+   "no": 19,
+   "english": "alleviate",
+   "korean": "(고통·문제 등을) 완화하다, 누그러뜨리다",
+   "card_korean": "(고통·문제 등을) 완화하다, 누그러뜨리다",
+   "part-of-speech": "v.",
+   "emoji": "😌",
+   "example": {
+    "en": "This medicine will help alleviate your headache.",
+    "ko": "이 약이 두통을 경감하는 데 도움이 될 거예요.",
+    "answer": "alleviate"
+   }
+  },
+  {
+   "no": 20,
+   "english": "household",
+   "korean": "가정, 세대 / 가정용의, 가사의",
+   "card_korean": "가정, 세대 / 가정용의, 가사의",
+   "part-of-speech": "n./adj.",
+   "emoji": "👨‍👩‍👧‍👦",
+   "example": {
+    "en": "There are four people in my household.",
+    "ko": "우리 집에는 네 명이 산다.",
+    "answer": "household"
+   }
+  },
+  {
+   "no": 21,
+   "english": "stain",
+   "korean": "얼룩을 묻히다; (명예를) 훼손하다 / 얼룩; 불명예",
+   "card_korean": "얼룩을 묻히다; (명예를) 훼손하다 / 얼룩; 불명예",
+   "part-of-speech": "v./n.",
+   "emoji": "",
+   "example": {
+    "en": "My shirt became stained with oil.",
+    "ko": "내 셔츠에 기름때가 묻었다.",
+    "answer": "stained"
+   }
+  },
+  {
+   "no": 22,
+   "english": "invaluable",
+   "korean": "매우 귀중한, 값을 매길 수 없는",
+   "card_korean": "매우 귀중한, 값을 매길 수 없는",
+   "part-of-speech": "adj.",
+   "emoji": "💎",
+   "example": {
+    "en": "This watch from my father is invaluable to me.",
+    "ko": "우리 아버지한테 받은 이 시계는 내게 너무 소중하다.",
+    "answer": "invaluable"
+   }
+  },
+  {
+   "no": 23,
+   "english": "surgery",
+   "korean": "(외과적) 수술",
+   "card_korean": "(외과적) 수술",
+   "part-of-speech": "n.",
+   "emoji": "🩺",
+   "example": {
+    "en": "The baseball player had surgery on his right foot.",
+    "ko": "그 야구선수는 오른발 수술을 받았다.",
+    "answer": "surgery"
+   }
+  },
+  {
+   "no": 24,
+   "english": "aid",
+   "korean": "도움, 지원, 원조 / 돕다, 원조하다",
+   "card_korean": "도움, 지원, 원조 / 돕다, 원조하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🩹",
+   "example": {
+    "en": "Students can get financial aid for college.",
+    "ko": "학생들은 대학 학비 지원을 받을 수 있다.",
+    "answer": "aid"
+   }
+  },
+  {
+   "no": 25,
+   "english": "coherent",
+   "korean": "(말·글이) 잘 짜여진, 앞뒤의 논리가 맞는, 조리 있는",
+   "card_korean": "(말·글이) 잘 짜여진, 앞뒤의 논리가 맞는, 조리 있는",
+   "part-of-speech": "adj.",
+   "emoji": "🧩",
+   "example": {
+    "en": "The essay has a coherent structure.",
+    "ko": "그 에세이의 구조는 조리가 있다.",
+    "answer": "coherent"
+   }
+  }
+ ]
+}

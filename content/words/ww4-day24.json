@@ -1,0 +1,539 @@
+{
+ "day": 24,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  137,
+  139
+ ],
+ "shuffle_seed": 424,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "casual",
+   "korean": "편한, 격식 없는, 일상적인; 우연한, 의도치 않은",
+   "test_korean": "편한, 격식 없는, 일상적인; 우연한, 의도치 않은",
+   "pos": "adj.",
+   "no": 17
+  },
+  {
+   "number": 2,
+   "english": "suitable",
+   "korean": "적합한, 알맞은",
+   "test_korean": "적합한, 알맞은",
+   "pos": "adj.",
+   "no": 23
+  },
+  {
+   "number": 3,
+   "english": "violate",
+   "korean": "(법규·합의 등을) 위반하다, 어기다; (권리를) 침해하다",
+   "test_korean": "(법규·합의 등을) 위반하다, 어기다; (권리를) 침해하다",
+   "pos": "v.",
+   "no": 24
+  },
+  {
+   "number": 4,
+   "english": "humility",
+   "korean": "겸손, 겸허함",
+   "test_korean": "겸손, 겸허함",
+   "pos": "n.",
+   "no": 13
+  },
+  {
+   "number": 5,
+   "english": "bunch",
+   "korean": "한 다발, 한 송이, 한 무리; 다수, 많음",
+   "test_korean": "한 다발, 한 송이, 한 무리; 다수, 많음",
+   "pos": "n.",
+   "no": 25
+  },
+  {
+   "number": 6,
+   "english": "machinery",
+   "korean": "기계류, 기계 장비 일체",
+   "test_korean": "기계류, 기계 장비 일체",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 7,
+   "english": "prejudice",
+   "korean": "편견, 선입견",
+   "test_korean": "편견, 선입견",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 8,
+   "english": "delight",
+   "korean": "기쁨, 큰 즐거움 / 기쁨을 주다, 즐겁게 해주다",
+   "test_korean": "기쁨, 큰 즐거움; 기쁨을 주다, 즐겁게 해주다",
+   "pos": "n./v.",
+   "no": 10
+  },
+  {
+   "number": 9,
+   "english": "delay",
+   "korean": "늦추다, 지연시키다 / 지연",
+   "test_korean": "늦추다, 지연시키다; 지연",
+   "pos": "v./n.",
+   "no": 4
+  },
+  {
+   "number": 10,
+   "english": "objective",
+   "korean": "객관적인, 사실에 기반한 / 목표",
+   "test_korean": "객관적인, 사실에 기반한; 목표",
+   "pos": "adj./n.",
+   "no": 9
+  },
+  {
+   "number": 11,
+   "english": "tear",
+   "korean": "찢다, 찢어지다 / 눈물; 찢어진 부분, 파손",
+   "test_korean": "찢다, 찢어지다; 눈물; 찢어진 부분, 파손",
+   "pos": "v./n.",
+   "no": 11
+  },
+  {
+   "number": 12,
+   "english": "steep",
+   "korean": "(경사가) 가파른; (증감이) 급격한; 터무니없이 비싼",
+   "test_korean": "(경사가) 가파른; (증감이) 급격한; 터무니없이 비싼",
+   "pos": "adj.",
+   "no": 7
+  },
+  {
+   "number": 13,
+   "english": "remain",
+   "korean": "남다; 계속 ~한 상태로 있다",
+   "test_korean": "남다; 계속 ~한 상태로 있다",
+   "pos": "v.",
+   "no": 12
+  },
+  {
+   "number": 14,
+   "english": "literate",
+   "korean": "읽고 쓸 줄 아는, 문해력이 있는; (어떤 분야에) 지식과 이해력이 있는",
+   "test_korean": "읽고 쓸 줄 아는, 문해력이 있는; (어떤 분야에) 지식과 이해력이 있는",
+   "pos": "adj.",
+   "no": 19
+  },
+  {
+   "number": 15,
+   "english": "council",
+   "korean": "(지역) 의회, (학교·조직의) 위원회",
+   "test_korean": "(지역) 의회, (학교·조직의) 위원회",
+   "pos": "n.",
+   "no": 20
+  },
+  {
+   "number": 16,
+   "english": "negative",
+   "korean": "부정적인, 반대의; (검사 결과가) 음성의",
+   "test_korean": "부정적인, 반대의; (검사 결과가) 음성의",
+   "pos": "adj.",
+   "no": 1
+  },
+  {
+   "number": 17,
+   "english": "psychology",
+   "korean": "심리학; (사람의) 심리, 심리상태",
+   "test_korean": "심리학; (사람의) 심리, 심리상태",
+   "pos": "n.",
+   "no": 6
+  },
+  {
+   "number": 18,
+   "english": "approve",
+   "korean": "찬성하다; 승인하다, 허가하다",
+   "test_korean": "찬성하다; 승인하다, 허가하다",
+   "pos": "v.",
+   "no": 8
+  },
+  {
+   "number": 19,
+   "english": "rumor",
+   "korean": "소문, 확인되지 않은 정보",
+   "test_korean": "소문, 확인되지 않은 정보",
+   "pos": "n.",
+   "no": 3
+  },
+  {
+   "number": 20,
+   "english": "puzzle",
+   "korean": "수수께끼, 난해한 문제 / 이해가 안 되게 하다, 당황시키다",
+   "test_korean": "수수께끼, 난해한 문제; 이해가 안 되게 하다, 당황시키다",
+   "pos": "n./v.",
+   "no": 14
+  },
+  {
+   "number": 21,
+   "english": "enable",
+   "korean": "~할 수 있게 하다, 가능하게 하다",
+   "test_korean": "~할 수 있게 하다, 가능하게 하다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 22,
+   "english": "mental",
+   "korean": "정신의, 마음의",
+   "test_korean": "정신의, 마음의",
+   "pos": "adj.",
+   "no": 5
+  },
+  {
+   "number": 23,
+   "english": "cruel",
+   "korean": "잔인한; 가혹한, 냉혹한",
+   "test_korean": "잔인한; 가혹한, 냉혹한",
+   "pos": "adj.",
+   "no": 22
+  },
+  {
+   "number": 24,
+   "english": "switch",
+   "korean": "바꾸다, 변경하다; 서로 맞바꾸다",
+   "test_korean": "바꾸다, 변경하다; 서로 맞바꾸다",
+   "pos": "v.",
+   "no": 15
+  },
+  {
+   "number": 25,
+   "english": "administer",
+   "korean": "(조직·프로그램을) 운영하다, 관리하다; (약·주사를) 투여하다, (처치·검사를) 실시하다",
+   "test_korean": "(조직·프로그램을) 운영하다, 관리하다; (약·주사를) 투여하다, (처치·검사를) 실시하다",
+   "pos": "v.",
+   "no": 18
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "negative",
+   "korean": "부정적인, 반대의; (검사 결과가) 음성의",
+   "card_korean": "부정적인, 반대의; (검사 결과가) 음성의",
+   "part-of-speech": "adj.",
+   "emoji": "👎",
+   "example": {
+    "en": "He has a very negative attitude toward everything.",
+    "ko": "그는 매사에 부정적인 태도를 갖고 있다.",
+    "answer": "negative"
+   }
+  },
+  {
+   "no": 2,
+   "english": "enable",
+   "korean": "~할 수 있게 하다, 가능하게 하다",
+   "card_korean": "~할 수 있게 하다, 가능하게 하다",
+   "part-of-speech": "v.",
+   "emoji": "🔑",
+   "example": {
+    "en": "The new feature enables users to edit photos quickly.",
+    "ko": "이 새로운 기능은 사용자들이 사진을 빨리 편집할 수 있게 해준다.",
+    "answer": "enables"
+   }
+  },
+  {
+   "no": 3,
+   "english": "rumor",
+   "korean": "소문, 확인되지 않은 정보",
+   "card_korean": "소문, 확인되지 않은 정보",
+   "part-of-speech": "n.",
+   "emoji": "🤫",
+   "example": {
+    "en": "I heard a rumor that he'd been seeing Kate.",
+    "ko": "내가 들은 소문으론 걔가 케이트와 사귀고 있대.",
+    "answer": "rumor"
+   }
+  },
+  {
+   "no": 4,
+   "english": "delay",
+   "korean": "늦추다, 지연시키다 / 지연",
+   "card_korean": "늦추다, 지연시키다 / 지연",
+   "part-of-speech": "v./n.",
+   "emoji": "⏳",
+   "example": {
+    "en": "The snow storm delayed the rescue efforts.",
+    "ko": "폭설로 구조 작업이 지체되었다.",
+    "answer": "delayed"
+   }
+  },
+  {
+   "no": 5,
+   "english": "mental",
+   "korean": "정신의, 마음의",
+   "card_korean": "정신의, 마음의",
+   "part-of-speech": "adj.",
+   "emoji": "🧠",
+   "example": {
+    "en": "Humans form mental images based on memory.",
+    "ko": "인간은 기억에 근거해 심상을 형성한다.",
+    "answer": "mental"
+   }
+  },
+  {
+   "no": 6,
+   "english": "psychology",
+   "korean": "심리학; (사람의) 심리, 심리상태",
+   "card_korean": "심리학; (사람의) 심리, 심리상태",
+   "part-of-speech": "n.",
+   "emoji": "💭",
+   "example": {
+    "en": "Understanding consumer psychology helps companies design effective advertisements.",
+    "ko": "소비자 심리를 이해하는 것은 회사들이 효과적인 광고를 설계하는 데 도움이 된다.",
+    "answer": "psychology"
+   }
+  },
+  {
+   "no": 7,
+   "english": "steep",
+   "korean": "(경사가) 가파른; (증감이) 급격한; 터무니없이 비싼",
+   "card_korean": "(경사가) 가파른; (증감이) 급격한; 터무니없이 비싼",
+   "part-of-speech": "adj.",
+   "emoji": "🧗",
+   "example": {
+    "en": "Be careful on this steep staircase.",
+    "ko": "이 가파른 계단을 조심하세요.",
+    "answer": "steep"
+   }
+  },
+  {
+   "no": 8,
+   "english": "approve",
+   "korean": "찬성하다; 승인하다, 허가하다",
+   "card_korean": "찬성하다; 승인하다, 허가하다",
+   "part-of-speech": "v.",
+   "emoji": "👍",
+   "example": {
+    "en": "My parents didn't approve of the trip.",
+    "ko": "우리 부모님은 이 여행을 찬성하지 않으셨다.",
+    "answer": "approve"
+   }
+  },
+  {
+   "no": 9,
+   "english": "objective",
+   "korean": "객관적인, 사실에 기반한 / 목표",
+   "card_korean": "객관적인, 사실에 기반한 / 목표",
+   "part-of-speech": "adj./n.",
+   "emoji": "⚖️",
+   "example": {
+    "en": "Journalists should remain objective when reporting news stories.",
+    "ko": "기자들은 뉴스 보도를 할 때 객관성을 유지해야 한다.",
+    "answer": "objective"
+   }
+  },
+  {
+   "no": 10,
+   "english": "delight",
+   "korean": "기쁨, 큰 즐거움 / 기쁨을 주다, 즐겁게 해주다",
+   "card_korean": "기쁨, 큰 즐거움 / 기쁨을 주다, 즐겁게 해주다",
+   "part-of-speech": "n./v.",
+   "emoji": "😊",
+   "example": {
+    "en": "The surprise event brought the children great delight.",
+    "ko": "깜짝 이벤트는 아이들에게 큰 기쁨을 주었다.",
+    "answer": "delight"
+   }
+  },
+  {
+   "no": 11,
+   "english": "tear",
+   "korean": "찢다, 찢어지다 / 눈물; 찢어진 부분, 파손",
+   "card_korean": "찢다, 찢어지다 / 눈물; 찢어진 부분, 파손",
+   "part-of-speech": "v./n.",
+   "emoji": "😢",
+   "example": {
+    "en": "She tore her dress while climbing over the fence.",
+    "ko": "그녀는 울타리를 넘어가다가 드레스를 찢었다.",
+    "answer": "tore"
+   }
+  },
+  {
+   "no": 12,
+   "english": "remain",
+   "korean": "남다; 계속 ~한 상태로 있다",
+   "card_korean": "남다; 계속 ~한 상태로 있다",
+   "part-of-speech": "v.",
+   "emoji": "⚓",
+   "example": {
+    "en": "Nothing remained after the fire.",
+    "ko": "화재 후에는 아무것도 남지 않았다.",
+    "answer": "remained"
+   }
+  },
+  {
+   "no": 13,
+   "english": "humility",
+   "korean": "겸손, 겸허함",
+   "card_korean": "겸손, 겸허함",
+   "part-of-speech": "n.",
+   "emoji": "🙏",
+   "example": {
+    "en": "With humility, he recognizes his mistakes and learns from them.",
+    "ko": "그는 겸허히 자신의 실수를 솔직하게 받아들이고 그 실수로부터 배운다.",
+    "answer": "humility"
+   }
+  },
+  {
+   "no": 14,
+   "english": "puzzle",
+   "korean": "수수께끼, 난해한 문제 / 이해가 안 되게 하다, 당황시키다",
+   "card_korean": "수수께끼, 난해한 문제 / 이해가 안 되게 하다, 당황시키다",
+   "part-of-speech": "n./v.",
+   "emoji": "🧩",
+   "example": {
+    "en": "The origin of the universe remains a puzzle for scientists.",
+    "ko": "우주의 기원은 과학자들에게 여전히 미스터리로 남아 있다.",
+    "answer": "puzzle"
+   }
+  },
+  {
+   "no": 15,
+   "english": "switch",
+   "korean": "바꾸다, 변경하다; 서로 맞바꾸다",
+   "card_korean": "바꾸다, 변경하다; 서로 맞바꾸다",
+   "part-of-speech": "v.",
+   "emoji": "🔄",
+   "example": {
+    "en": "Many people are switching to renewable energy to reduce carbon emissions.",
+    "ko": "많은 사람들이 탄소 배출을 줄이기 위해 재생 에너지로 전환하고 있다.",
+    "answer": "switching"
+   }
+  },
+  {
+   "no": 16,
+   "english": "machinery",
+   "korean": "기계류, 기계 장비 일체",
+   "card_korean": "기계류, 기계 장비 일체",
+   "part-of-speech": "n.",
+   "emoji": "⚙️",
+   "example": {
+    "en": "Most of the machinery needs maintenance.",
+    "ko": "대부분의 기계 장비가 정비가 필요하다.",
+    "answer": "machinery"
+   }
+  },
+  {
+   "no": 17,
+   "english": "casual",
+   "korean": "편한, 격식 없는, 일상적인; 우연한, 의도치 않은",
+   "card_korean": "편한, 격식 없는, 일상적인; 우연한, 의도치 않은",
+   "part-of-speech": "adj.",
+   "emoji": "👕",
+   "example": {
+    "en": "They had a casual meeting at a café.",
+    "ko": "그들은 카페에서 격식 없는 만남을 가졌다.",
+    "answer": "casual"
+   }
+  },
+  {
+   "no": 18,
+   "english": "administer",
+   "korean": "(조직·프로그램을) 운영하다, 관리하다; (약·주사를) 투여하다, (처치·검사를) 실시하다",
+   "card_korean": "(조직·프로그램을) 운영하다, 관리하다; (약·주사를) 투여하다, (처치·검사를) 실시하다",
+   "part-of-speech": "v.",
+   "emoji": "📋",
+   "example": {
+    "en": "The program is administered by volunteers.",
+    "ko": "그 프로그램은 자원봉사자들에게 의해 운영된다.",
+    "answer": "administered"
+   }
+  },
+  {
+   "no": 19,
+   "english": "literate",
+   "korean": "읽고 쓸 줄 아는, 문해력이 있는; (어떤 분야에) 지식과 이해력이 있는",
+   "card_korean": "읽고 쓸 줄 아는, 문해력이 있는; (어떤 분야에) 지식과 이해력이 있는",
+   "part-of-speech": "adj.",
+   "emoji": "📖",
+   "example": {
+    "en": "Only about 30% of the population was literate at that time.",
+    "ko": "그 당시 인구 중 30%만이 읽고 쓸 줄 알았다.",
+    "answer": "literate"
+   }
+  },
+  {
+   "no": 20,
+   "english": "council",
+   "korean": "(지역) 의회, (학교·조직의) 위원회",
+   "card_korean": "(지역) 의회, (학교·조직의) 위원회",
+   "part-of-speech": "n.",
+   "emoji": "🏛️",
+   "example": {
+    "en": "The city council is a kind of a small government serving a city.",
+    "ko": "시 의회는 시를 위해 일하는 일종의 작은 정부이다.",
+    "answer": "council"
+   }
+  },
+  {
+   "no": 21,
+   "english": "prejudice",
+   "korean": "편견, 선입견",
+   "card_korean": "편견, 선입견",
+   "part-of-speech": "n.",
+   "emoji": "🙈",
+   "example": {
+    "en": "We should not judge people based on prejudice.",
+    "ko": "우리는 편견에 기초해 사람을 판단해서는 안 된다.",
+    "answer": "prejudice"
+   }
+  },
+  {
+   "no": 22,
+   "english": "cruel",
+   "korean": "잔인한; 가혹한, 냉혹한",
+   "card_korean": "잔인한; 가혹한, 냉혹한",
+   "part-of-speech": "adj.",
+   "emoji": "😈",
+   "example": {
+    "en": "How cruel of you to laugh at my mistake.",
+    "ko": "내 실수를 비웃다니, 너 참 잔인하다.",
+    "answer": "cruel"
+   }
+  },
+  {
+   "no": 23,
+   "english": "suitable",
+   "korean": "적합한, 알맞은",
+   "card_korean": "적합한, 알맞은",
+   "part-of-speech": "adj.",
+   "emoji": "👌",
+   "example": {
+    "en": "These shoes are not suitable for hiking.",
+    "ko": "이 신발은 등산용으로 맞지 않다.",
+    "answer": "suitable"
+   }
+  },
+  {
+   "no": 24,
+   "english": "violate",
+   "korean": "(법규·합의 등을) 위반하다, 어기다; (권리를) 침해하다",
+   "card_korean": "(법규·합의 등을) 위반하다, 어기다; (권리를) 침해하다",
+   "part-of-speech": "v.",
+   "emoji": "🚨",
+   "example": {
+    "en": "My father violated the speed limit and got a ticket.",
+    "ko": "우리 아버지는 속도위반으로 딱지를 받았다.",
+    "answer": "violated"
+   }
+  },
+  {
+   "no": 25,
+   "english": "bunch",
+   "korean": "한 다발, 한 송이, 한 무리; 다수, 많음",
+   "card_korean": "한 다발, 한 송이, 한 무리; 다수, 많음",
+   "part-of-speech": "n.",
+   "emoji": "👥",
+   "example": {
+    "en": "A bunch of students gathered near the entrance to watch the performance.",
+    "ko": "한 무리의 학생들이 공연을 보러 입구 근처에 모였다.",
+    "answer": "bunch"
+   }
+  }
+ ]
+}

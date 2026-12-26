@@ -1,0 +1,539 @@
+{
+ "day": 14,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  81,
+  83
+ ],
+ "shuffle_seed": 414,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "publish",
+   "korean": "출판하다, 발행하다; (연구·정보 등을) 발표하다, 공개하다",
+   "test_korean": "출판하다, 발행하다; (연구·정보 등을) 발표하다, 공개하다",
+   "pos": "v.",
+   "no": 4
+  },
+  {
+   "number": 2,
+   "english": "dense",
+   "korean": "빽빽한, 밀집한, 밀도가 높은",
+   "test_korean": "빽빽한, 밀집한, 밀도가 높은",
+   "pos": "adj.",
+   "no": 13
+  },
+  {
+   "number": 3,
+   "english": "dominate",
+   "korean": "우세하다, 주도하다; 장악하다",
+   "test_korean": "우세하다, 주도하다; 장악하다",
+   "pos": "v.",
+   "no": 2
+  },
+  {
+   "number": 4,
+   "english": "rust",
+   "korean": "(금속의) 녹 / 녹슬다, 부식되다; (솜씨·실력이) 무뎌지다",
+   "test_korean": "(금속의) 녹; 녹슬다, 부식되다; (솜씨·실력이) 무뎌지다",
+   "pos": "n./v.",
+   "no": 25
+  },
+  {
+   "number": 5,
+   "english": "property",
+   "korean": "재산; 부동산; (물질의) 특성, 성질",
+   "test_korean": "재산; 부동산; (물질의) 특성, 성질",
+   "pos": "n.",
+   "no": 19
+  },
+  {
+   "number": 6,
+   "english": "election",
+   "korean": "선거, 선출",
+   "test_korean": "선거, 선출",
+   "pos": "n.",
+   "no": 17
+  },
+  {
+   "number": 7,
+   "english": "brilliant",
+   "korean": "(재능·아이디어 등이) 탁월한, 대단한; 밝게 빛나는, 눈부신",
+   "test_korean": "(재능·아이디어 등이) 탁월한, 대단한; 밝게 빛나는, 눈부신",
+   "pos": "adj.",
+   "no": 15
+  },
+  {
+   "number": 8,
+   "english": "stable",
+   "korean": "안정된, 변화 없이 유지되는; 견고한",
+   "test_korean": "안정된, 변화 없이 유지되는; 견고한",
+   "pos": "adj.",
+   "no": 1
+  },
+  {
+   "number": 9,
+   "english": "manufacture",
+   "korean": "(공장에서) 제조하다, 생산하다 / 제조",
+   "test_korean": "(공장에서) 제조하다, 생산하다; 제조",
+   "pos": "v./n.",
+   "no": 24
+  },
+  {
+   "number": 10,
+   "english": "privilege",
+   "korean": "특권, 특별 혜택; 영예, 영광",
+   "test_korean": "특권, 특별 혜택; 영예, 영광",
+   "pos": "n.",
+   "no": 22
+  },
+  {
+   "number": 11,
+   "english": "apologize",
+   "korean": "사과하다, 사죄하다",
+   "test_korean": "사과하다, 사죄하다",
+   "pos": "v.",
+   "no": 16
+  },
+  {
+   "number": 12,
+   "english": "jam",
+   "korean": "정체, 막힘 / 막히다; (사람·물건이) 꽉 들어차다",
+   "test_korean": "정체, 막힘; 막히다; (사람·물건이) 꽉 들어차다",
+   "pos": "n./v.",
+   "no": 18
+  },
+  {
+   "number": 13,
+   "english": "scent",
+   "korean": "향기, 냄새 / (어떤 낌새를) 감지하다",
+   "test_korean": "향기, 냄새; (어떤 낌새를) 감지하다",
+   "pos": "n./v.",
+   "no": 7
+  },
+  {
+   "number": 14,
+   "english": "oxygen",
+   "korean": "산소",
+   "test_korean": "산소",
+   "pos": "n.",
+   "no": 6
+  },
+  {
+   "number": 15,
+   "english": "oblige",
+   "korean": "~에게 의무를 지우다, 어쩔 수 없이 ~하게 하다; (남에게) 호의를 베풀다, 도와주다",
+   "test_korean": "~에게 의무를 지우다, 어쩔 수 없이 ~하게 하다; (남에게) 호의를 베풀다, 도와주다",
+   "pos": "v.",
+   "no": 11
+  },
+  {
+   "number": 16,
+   "english": "crime",
+   "korean": "범죄; 죄악",
+   "test_korean": "범죄; 죄악",
+   "pos": "n.",
+   "no": 5
+  },
+  {
+   "number": 17,
+   "english": "hardship",
+   "korean": "어려움, 고난, 역경",
+   "test_korean": "어려움, 고난, 역경",
+   "pos": "n.",
+   "no": 21
+  },
+  {
+   "number": 18,
+   "english": "imaginary",
+   "korean": "상상 속의, 가상의",
+   "test_korean": "상상 속의, 가상의",
+   "pos": "adj.",
+   "no": 3
+  },
+  {
+   "number": 19,
+   "english": "conflict",
+   "korean": "갈등, 대립; 분쟁 / 충돌하다, 대립하다",
+   "test_korean": "갈등, 대립; 분쟁; 충돌하다, 대립하다",
+   "pos": "n./v.",
+   "no": 10
+  },
+  {
+   "number": 20,
+   "english": "resemble",
+   "korean": "닮다, 비슷하다",
+   "test_korean": "닮다, 비슷하다",
+   "pos": "v.",
+   "no": 9
+  },
+  {
+   "number": 21,
+   "english": "outlook",
+   "korean": "(미래에 대한) 전망; 관점, 태도",
+   "test_korean": "(미래에 대한) 전망; 관점, 태도",
+   "pos": "n.",
+   "no": 23
+  },
+  {
+   "number": 22,
+   "english": "famine",
+   "korean": "기근, 식량 부족",
+   "test_korean": "기근, 식량 부족",
+   "pos": "n.",
+   "no": 8
+  },
+  {
+   "number": 23,
+   "english": "scold",
+   "korean": "꾸짖다, 야단치다",
+   "test_korean": "꾸짖다, 야단치다",
+   "pos": "v.",
+   "no": 20
+  },
+  {
+   "number": 24,
+   "english": "astronomy",
+   "korean": "천문학",
+   "test_korean": "천문학",
+   "pos": "n.",
+   "no": 12
+  },
+  {
+   "number": 25,
+   "english": "mandate",
+   "korean": "(공적으로 부여받은) 권한, 위임 / (공적으로) 명령하다, 의무화하다",
+   "test_korean": "(공적으로 부여받은) 권한, 위임; (공적으로) 명령하다, 의무화하다",
+   "pos": "n./v.",
+   "no": 14
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "stable",
+   "korean": "안정된, 변화 없이 유지되는; 견고한",
+   "card_korean": "안정된, 변화 없이 유지되는; 견고한",
+   "part-of-speech": "adj.",
+   "emoji": "⚓",
+   "example": {
+    "en": "Prices have remained stable over the past year.",
+    "ko": "지난 1년간 물가가 안정세를 유지하고 있다.",
+    "answer": "stable"
+   }
+  },
+  {
+   "no": 2,
+   "english": "dominate",
+   "korean": "우세하다, 주도하다; 장악하다",
+   "card_korean": "우세하다, 주도하다; 장악하다",
+   "part-of-speech": "v.",
+   "emoji": "👑",
+   "example": {
+    "en": "Big companies dominate the global market.",
+    "ko": "대기업들이 세계 시장을 장악하고 있다.",
+    "answer": "dominate"
+   }
+  },
+  {
+   "no": 3,
+   "english": "imaginary",
+   "korean": "상상 속의, 가상의",
+   "card_korean": "상상 속의, 가상의",
+   "part-of-speech": "adj.",
+   "emoji": "🦄",
+   "example": {
+    "en": "\"Don't be afraid,\" said the teacher. \"Those monsters are just imaginary.\"",
+    "ko": "\"무서워하지 마,\" 선생님이 말했다. \"그 괴물들은 그냥 상상 속에 있을 뿐이야.\"",
+    "answer": "imaginary"
+   }
+  },
+  {
+   "no": 4,
+   "english": "publish",
+   "korean": "출판하다, 발행하다; (연구·정보 등을) 발표하다, 공개하다",
+   "card_korean": "출판하다, 발행하다; (연구·정보 등을) 발표하다, 공개하다",
+   "part-of-speech": "v.",
+   "emoji": "📰",
+   "example": {
+    "en": "The author published her first novel at the age of twenty-five.",
+    "ko": "그 작가는 25세에 첫 소설을 펴냈다.",
+    "answer": "published"
+   }
+  },
+  {
+   "no": 5,
+   "english": "crime",
+   "korean": "범죄; 죄악",
+   "card_korean": "범죄; 죄악",
+   "part-of-speech": "n.",
+   "emoji": "🚨",
+   "example": {
+    "en": "He was arrested for a serious crime.",
+    "ko": "그는 중대 범죄로 체포되었다.",
+    "answer": "crime"
+   }
+  },
+  {
+   "no": 6,
+   "english": "oxygen",
+   "korean": "산소",
+   "card_korean": "산소",
+   "part-of-speech": "n.",
+   "emoji": "🫁",
+   "example": {
+    "en": "Plants release oxygen during photosynthesis.",
+    "ko": "식물은 광합성을 하는 동안 산소를 배출한다.",
+    "answer": "oxygen"
+   }
+  },
+  {
+   "no": 7,
+   "english": "scent",
+   "korean": "향기, 냄새 / (어떤 낌새를) 감지하다",
+   "card_korean": "향기, 냄새 / (어떤 낌새를) 감지하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🌸",
+   "example": {
+    "en": "The scent of roses filled the garden.",
+    "ko": "장미 향기가 정원에 가득했다.",
+    "answer": "scent"
+   }
+  },
+  {
+   "no": 8,
+   "english": "famine",
+   "korean": "기근, 식량 부족",
+   "card_korean": "기근, 식량 부족",
+   "part-of-speech": "n.",
+   "emoji": "",
+   "example": {
+    "en": "Millions of people are suffering from a famine in the region.",
+    "ko": "그 지역에서는 수백만 명이 기근에 시달리고 있다.",
+    "answer": "famine"
+   }
+  },
+  {
+   "no": 9,
+   "english": "resemble",
+   "korean": "닮다, 비슷하다",
+   "card_korean": "닮다, 비슷하다",
+   "part-of-speech": "v.",
+   "emoji": "👯",
+   "example": {
+    "en": "She resembles her mother in both looks and personality.",
+    "ko": "그녀는 외모와 성격 모두 어머니를 닮았다.",
+    "answer": "resembles"
+   }
+  },
+  {
+   "no": 10,
+   "english": "conflict",
+   "korean": "갈등, 대립; 분쟁 / 충돌하다, 대립하다",
+   "card_korean": "갈등, 대립; 분쟁 / 충돌하다, 대립하다",
+   "part-of-speech": "n./v.",
+   "emoji": "⚔️",
+   "example": {
+    "en": "The two countries are trying to avoid military conflict.",
+    "ko": "두 나라는 군사적 충돌을 피하려 하고 있다.",
+    "answer": "conflict"
+   }
+  },
+  {
+   "no": 11,
+   "english": "oblige",
+   "korean": "~에게 의무를 지우다, 어쩔 수 없이 ~하게 하다; (남에게) 호의를 베풀다, 도와주다",
+   "card_korean": "~에게 의무를 지우다, 어쩔 수 없이 ~하게 하다; (남에게) 호의를 베풀다, 도와주다",
+   "part-of-speech": "v.",
+   "emoji": "🔗",
+   "example": {
+    "en": "The law obliges companies to protect personal data.",
+    "ko": "그 법은 기업들에게 개인정보를 보호할 의무를 부과한다.",
+    "answer": "obliges"
+   }
+  },
+  {
+   "no": 12,
+   "english": "astronomy",
+   "korean": "천문학",
+   "card_korean": "천문학",
+   "part-of-speech": "n.",
+   "emoji": "🔭",
+   "example": {
+    "en": "Thanks to advances in astronomy, we now know that the universe is expanding.",
+    "ko": "천문학의 발전 덕분에 우리는 우주가 팽창하고 있다는 사실을 알게 되었다.",
+    "answer": "astronomy"
+   }
+  },
+  {
+   "no": 13,
+   "english": "dense",
+   "korean": "빽빽한, 밀집한, 밀도가 높은",
+   "card_korean": "빽빽한, 밀집한, 밀도가 높은",
+   "part-of-speech": "adj.",
+   "emoji": "🧱",
+   "example": {
+    "en": "The city has a dense population.",
+    "ko": "그 도시는 인구 밀도가 높다.",
+    "answer": "dense"
+   }
+  },
+  {
+   "no": 14,
+   "english": "mandate",
+   "korean": "(공적으로 부여받은) 권한, 위임 / (공적으로) 명령하다, 의무화하다",
+   "card_korean": "(공적으로 부여받은) 권한, 위임 / (공적으로) 명령하다, 의무화하다",
+   "part-of-speech": "n./v.",
+   "emoji": "📜",
+   "example": {
+    "en": "The new president won a strong mandate to reform the education system.",
+    "ko": "신임 대통령은 교육 제도를 개혁하라는 강력한 위임을 받았다.",
+    "answer": "mandate"
+   }
+  },
+  {
+   "no": 15,
+   "english": "brilliant",
+   "korean": "(재능·아이디어 등이) 탁월한, 대단한; 밝게 빛나는, 눈부신",
+   "card_korean": "(재능·아이디어 등이) 탁월한, 대단한; 밝게 빛나는, 눈부신",
+   "part-of-speech": "adj.",
+   "emoji": "🌟",
+   "example": {
+    "en": "John was a brilliant student.",
+    "ko": "존은 아주 훌륭한 학생이었다.",
+    "answer": "brilliant"
+   }
+  },
+  {
+   "no": 16,
+   "english": "apologize",
+   "korean": "사과하다, 사죄하다",
+   "card_korean": "사과하다, 사죄하다",
+   "part-of-speech": "v.",
+   "emoji": "🙏",
+   "example": {
+    "en": "You should apologize to her for breaking her phone.",
+    "ko": "휴대폰을 깨뜨린 것에 대해 그녀에게 사과해야 해.",
+    "answer": "apologize"
+   }
+  },
+  {
+   "no": 17,
+   "english": "election",
+   "korean": "선거, 선출",
+   "card_korean": "선거, 선출",
+   "part-of-speech": "n.",
+   "emoji": "🗳️",
+   "example": {
+    "en": "Presidential elections are held every four years.",
+    "ko": "대통령 선거는 4년마다 치러진다.",
+    "answer": "elections"
+   }
+  },
+  {
+   "no": 18,
+   "english": "jam",
+   "korean": "정체, 막힘 / 막히다; (사람·물건이) 꽉 들어차다",
+   "card_korean": "정체, 막힘 / 막히다; (사람·물건이) 꽉 들어차다",
+   "part-of-speech": "n./v.",
+   "emoji": "🚦",
+   "example": {
+    "en": "A paper jam stopped the printer from working.",
+    "ko": "종이 걸림 때문에 프린터가 멈췄다.",
+    "answer": "jam"
+   }
+  },
+  {
+   "no": 19,
+   "english": "property",
+   "korean": "재산; 부동산; (물질의) 특성, 성질",
+   "card_korean": "재산; 부동산; (물질의) 특성, 성질",
+   "part-of-speech": "n.",
+   "emoji": "🏠",
+   "example": {
+    "en": "Please keep off private property.",
+    "ko": "사유지에 들어가지 마시오.",
+    "answer": "property"
+   }
+  },
+  {
+   "no": 20,
+   "english": "scold",
+   "korean": "꾸짖다, 야단치다",
+   "card_korean": "꾸짖다, 야단치다",
+   "part-of-speech": "v.",
+   "emoji": "😠",
+   "example": {
+    "en": "I was scolded by my teacher for messing around in class.",
+    "ko": "나는 수업시간에 장난쳤다고 선생님께 혼났다.",
+    "answer": "scolded"
+   }
+  },
+  {
+   "no": 21,
+   "english": "hardship",
+   "korean": "어려움, 고난, 역경",
+   "card_korean": "어려움, 고난, 역경",
+   "part-of-speech": "n.",
+   "emoji": "😩",
+   "example": {
+    "en": "My parents went through many hardships after moving to America.",
+    "ko": "우리 부모님은 미국으로 이주한 뒤 갖은 고생을 하셨다.",
+    "answer": "hardships"
+   }
+  },
+  {
+   "no": 22,
+   "english": "privilege",
+   "korean": "특권, 특별 혜택; 영예, 영광",
+   "card_korean": "특권, 특별 혜택; 영예, 영광",
+   "part-of-speech": "n.",
+   "emoji": "🎖️",
+   "example": {
+    "en": "Members of parliament have certain legal privileges.",
+    "ko": "국회의원들은 몇 가지 법적 특권을 가진다.",
+    "answer": "privileges"
+   }
+  },
+  {
+   "no": 23,
+   "english": "outlook",
+   "korean": "(미래에 대한) 전망; 관점, 태도",
+   "card_korean": "(미래에 대한) 전망; 관점, 태도",
+   "part-of-speech": "n.",
+   "emoji": "👀",
+   "example": {
+    "en": "Experts gave a positive outlook for the job market.",
+    "ko": "전문가들은 고용 시장에 대해 긍정적인 전망을 내놓았다.",
+    "answer": "outlook"
+   }
+  },
+  {
+   "no": 24,
+   "english": "manufacture",
+   "korean": "(공장에서) 제조하다, 생산하다 / 제조",
+   "card_korean": "(공장에서) 제조하다, 생산하다 / 제조",
+   "part-of-speech": "v./n.",
+   "emoji": "🏭",
+   "example": {
+    "en": "This factory manufactures parts for electric vehicles.",
+    "ko": "이 공장은 전기차 부품을 생산한다.",
+    "answer": "manufactures"
+   }
+  },
+  {
+   "no": 25,
+   "english": "rust",
+   "korean": "(금속의) 녹 / 녹슬다, 부식되다; (솜씨·실력이) 무뎌지다",
+   "card_korean": "(금속의) 녹 / 녹슬다, 부식되다; (솜씨·실력이) 무뎌지다",
+   "part-of-speech": "n./v.",
+   "emoji": "",
+   "example": {
+    "en": "Rust weakens metal and makes it break easily.",
+    "ko": "녹은 금속을 약하게 만들어 쉽게 부러지게 한다.",
+    "answer": "Rust"
+   }
+  }
+ ]
+}

@@ -1,0 +1,498 @@
+{
+ "day": 20,
+ "title": "숙어와 연어",
+ "book": "Word Wise 4",
+ "book_range": [
+  114,
+  117
+ ],
+ "shuffle_seed": 420,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "call on",
+   "korean": "~를 지명해···을 하라고 시키다; (도움을) 촉구하다, 호소하다",
+   "test_korean": "~를 지명해···을 하라고 시키다; (도움을) 촉구하다, 호소하다",
+   "pos": "phr.",
+   "no": 2
+  },
+  {
+   "number": 2,
+   "english": "set out",
+   "korean": "(큰 목표를 위해) 첫걸음을 내딛다, 본격 돌입하다; 여행길에 오르다, 길을 떠나다",
+   "test_korean": "(큰 목표를 위해) 첫걸음을 내딛다, 본격 돌입하다; 여행길에 오르다, 길을 떠나다",
+   "pos": "phr.",
+   "no": 18
+  },
+  {
+   "number": 3,
+   "english": "set ~ apart",
+   "korean": "~을 구별시키다, 차별화시키다, 돋보이게 하다",
+   "test_korean": "~을 구별시키다, 차별화시키다, 돋보이게 하다",
+   "pos": "phr.",
+   "no": 23
+  },
+  {
+   "number": 4,
+   "english": "fall on",
+   "korean": "(책임·부담이) ~에게 부과되다; (특정한 날이) ~날짜에 해당하다",
+   "test_korean": "(책임·부담이) ~에게 부과되다; (특정한 날이) ~날짜에 해당하다",
+   "pos": "phr.",
+   "no": 5
+  },
+  {
+   "number": 5,
+   "english": "call into question",
+   "korean": "~에 의문을 제기하다, ~의 신뢰성을 의심하다, 정말 맞는지 문제 삼다",
+   "test_korean": "~에 의문을 제기하다, ~의 신뢰성을 의심하다, 정말 맞는지 문제 삼다",
+   "pos": "phr.",
+   "no": 15
+  },
+  {
+   "number": 6,
+   "english": "set back",
+   "korean": "지연시키다, 방해하다; 비용[손실]을 안기다",
+   "test_korean": "지연시키다, 방해하다; 비용[손실]을 안기다",
+   "pos": "phr.",
+   "no": 20
+  },
+  {
+   "number": 7,
+   "english": "call ~ names",
+   "korean": "~를 욕하다, 놀리다",
+   "test_korean": "~를 욕하다, 놀리다",
+   "pos": "phr.",
+   "no": 14
+  },
+  {
+   "number": 8,
+   "english": "go off",
+   "korean": "폭발하다; (벨·알람이) 울리다; 떠나다, 자리를 뜨다",
+   "test_korean": "폭발하다; (벨·알람이) 울리다; 떠나다, 자리를 뜨다",
+   "pos": "phr.",
+   "no": 7
+  },
+  {
+   "number": 9,
+   "english": "hang on",
+   "korean": "잠깐 기다리다; 꽉 붙잡다",
+   "test_korean": "잠깐 기다리다; 꽉 붙잡다",
+   "pos": "phr.",
+   "no": 6
+  },
+  {
+   "number": 10,
+   "english": "set in",
+   "korean": "(안 좋은 일이) 엄습하다, 밀려오다, 찾아들다, 깃들다",
+   "test_korean": "(안 좋은 일이) 엄습하다, 밀려오다, 찾아들다, 깃들다",
+   "pos": "phr.",
+   "no": 21
+  },
+  {
+   "number": 11,
+   "english": "catch on",
+   "korean": "이해하다, 파악하다; 유행하다, 인기를 얻다",
+   "test_korean": "이해하다, 파악하다; 유행하다, 인기를 얻다",
+   "pos": "phr.",
+   "no": 3
+  },
+  {
+   "number": 12,
+   "english": "see off",
+   "korean": "배웅하다",
+   "test_korean": "배웅하다",
+   "pos": "phr.",
+   "no": 10
+  },
+  {
+   "number": 13,
+   "english": "set up",
+   "korean": "설립하다; 준비하다",
+   "test_korean": "설립하다; 준비하다",
+   "pos": "phr.",
+   "no": 17
+  },
+  {
+   "number": 14,
+   "english": "call the shots",
+   "korean": "결정권[주도권]을 쥐다, 지휘하다",
+   "test_korean": "결정권[주도권]을 쥐다, 지휘하다",
+   "pos": "phr.",
+   "no": 16
+  },
+  {
+   "number": 15,
+   "english": "keep off",
+   "korean": "~에 가까이 가지 않다; 멀리 하다, 삼가다; (해충 등의) 접근을 막다, 쫓다",
+   "test_korean": "~에 가까이 가지 않다; 멀리 하다, 삼가다; (해충 등의) 접근을 막다, 쫓다",
+   "pos": "phr.",
+   "no": 8
+  },
+  {
+   "number": 16,
+   "english": "show off",
+   "korean": "자랑하다, 뽐내다",
+   "test_korean": "자랑하다, 뽐내다",
+   "pos": "phr.",
+   "no": 11
+  },
+  {
+   "number": 17,
+   "english": "set free",
+   "korean": "풀어주다, 석방하다",
+   "test_korean": "풀어주다, 석방하다",
+   "pos": "phr.",
+   "no": 24
+  },
+  {
+   "number": 18,
+   "english": "set about",
+   "korean": "(구체적 행위를) 즉시 시작하다",
+   "test_korean": "(구체적 행위를) 즉시 시작하다",
+   "pos": "phr.",
+   "no": 19
+  },
+  {
+   "number": 19,
+   "english": "prey on",
+   "korean": "먹이로 삼다, 사냥하다",
+   "test_korean": "먹이로 삼다, 사냥하다",
+   "pos": "phr.",
+   "no": 4
+  },
+  {
+   "number": 20,
+   "english": "call it a day",
+   "korean": "오늘은 여기까지 하다, 마무리하다",
+   "test_korean": "오늘은 여기까지 하다, 마무리하다",
+   "pos": "phr.",
+   "no": 13
+  },
+  {
+   "number": 21,
+   "english": "pay off",
+   "korean": "(빚을) 다 갚다; (노력의) 대가를 얻다, 보상을 받다",
+   "test_korean": "(빚을) 다 갚다; (노력의) 대가를 얻다, 보상을 받다",
+   "pos": "phr.",
+   "no": 9
+  },
+  {
+   "number": 22,
+   "english": "wear off",
+   "korean": "서서히 사라지다, 가라앉다, 누그러지다; 닳아 없어지다, 지워지다",
+   "test_korean": "서서히 사라지다, 가라앉다, 누그러지다; 닳아 없어지다, 지워지다",
+   "pos": "phr.",
+   "no": 12
+  },
+  {
+   "number": 23,
+   "english": "set aside",
+   "korean": "한쪽으로 제쳐두다, 접어두다; (돈·시간을) 따로 떼어두다, 저축하다",
+   "test_korean": "한쪽으로 제쳐두다, 접어두다; (돈·시간을) 따로 떼어두다, 저축하다",
+   "pos": "phr.",
+   "no": 22
+  },
+  {
+   "number": 24,
+   "english": "focus on",
+   "korean": "~에 집중하다, ~에 초점을 두다",
+   "test_korean": "~에 집중하다, ~에 초점을 두다",
+   "pos": "phr.",
+   "no": 1
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "focus on",
+   "korean": "~에 집중하다, ~에 초점을 두다",
+   "card_korean": "~에 집중하다, ~에 초점을 두다",
+   "part-of-speech": "phr.",
+   "emoji": "🎯",
+   "example": {
+    "en": "Don't focus on the past; look forward to the future.",
+    "ko": "과거에 집중하지 말고, 미래를 바라봐.",
+    "answer": "focus on"
+   }
+  },
+  {
+   "no": 2,
+   "english": "call on",
+   "korean": "~를 지명해···을 하라고 시키다; (도움을) 촉구하다, 호소하다",
+   "card_korean": "~를 지명해···을 하라고 시키다; (도움을) 촉구하다, 호소하다",
+   "part-of-speech": "phr.",
+   "emoji": "📣",
+   "example": {
+    "en": "Ms. Janet called on Tim to read the next paragraph.",
+    "ko": "자넷 선생님은 팀에게 다음 문단을 읽으라고 했다.",
+    "answer": "called on"
+   }
+  },
+  {
+   "no": 3,
+   "english": "catch on",
+   "korean": "이해하다, 파악하다; 유행하다, 인기를 얻다",
+   "card_korean": "이해하다, 파악하다; 유행하다, 인기를 얻다",
+   "part-of-speech": "phr.",
+   "emoji": "💡",
+   "example": {
+    "en": "He doesn't seem to understand what I'm saying, but he'll catch on eventually.",
+    "ko": "그는 내가 말하는 것을 이해하지 못하는 것 같지만, 결국 이해할 것이다.",
+    "answer": "catch on"
+   }
+  },
+  {
+   "no": 4,
+   "english": "prey on",
+   "korean": "먹이로 삼다, 사냥하다",
+   "card_korean": "먹이로 삼다, 사냥하다",
+   "part-of-speech": "phr.",
+   "emoji": "🦅",
+   "example": {
+    "en": "Hawks prey on small birds and other insects.",
+    "ko": "매는 작은 새와 다른 곤충들을 잡아먹는다.",
+    "answer": "prey on"
+   }
+  },
+  {
+   "no": 5,
+   "english": "fall on",
+   "korean": "(책임·부담이) ~에게 부과되다; (특정한 날이) ~날짜에 해당하다",
+   "card_korean": "(책임·부담이) ~에게 부과되다; (특정한 날이) ~날짜에 해당하다",
+   "part-of-speech": "phr.",
+   "emoji": "📅",
+   "example": {
+    "en": "When the team leader quit suddenly, all the work fell on me.",
+    "ko": "팀장이 갑자기 그만두자, 모든 일이 나에게 떨어졌다.",
+    "answer": "fell on"
+   }
+  },
+  {
+   "no": 6,
+   "english": "hang on",
+   "korean": "잠깐 기다리다; 꽉 붙잡다",
+   "card_korean": "잠깐 기다리다; 꽉 붙잡다",
+   "part-of-speech": "phr.",
+   "emoji": "✋",
+   "example": {
+    "en": "He's on the other phone—would you like to hang on?",
+    "ko": "그는 다른 전화를 받고 있어요. 잠시 기다리시겠어요?",
+    "answer": "hang on"
+   }
+  },
+  {
+   "no": 7,
+   "english": "go off",
+   "korean": "폭발하다; (벨·알람이) 울리다; 떠나다, 자리를 뜨다",
+   "card_korean": "폭발하다; (벨·알람이) 울리다; 떠나다, 자리를 뜨다",
+   "part-of-speech": "phr.",
+   "emoji": "💥",
+   "example": {
+    "en": "A bomb went off in the downtown last night.",
+    "ko": "어젯밤에 시내 중심에서 폭탄이 터졌다.",
+    "answer": "went off"
+   }
+  },
+  {
+   "no": 8,
+   "english": "keep off",
+   "korean": "~에 가까이 가지 않다; 멀리 하다, 삼가다; (해충 등의) 접근을 막다, 쫓다",
+   "card_korean": "~에 가까이 가지 않다; 멀리 하다, 삼가다; (해충 등의) 접근을 막다, 쫓다",
+   "part-of-speech": "phr.",
+   "emoji": "🚫",
+   "example": {
+    "en": "Keep off the grass, please.",
+    "ko": "잔디밭에 들어가지 마세요.",
+    "answer": "Keep off"
+   }
+  },
+  {
+   "no": 9,
+   "english": "pay off",
+   "korean": "(빚을) 다 갚다; (노력의) 대가를 얻다, 보상을 받다",
+   "card_korean": "(빚을) 다 갚다; (노력의) 대가를 얻다, 보상을 받다",
+   "part-of-speech": "phr.",
+   "emoji": "🏆",
+   "example": {
+    "en": "He finally paid off his student loans.",
+    "ko": "그는 마침내 학자금 대출을 다 갚았다.",
+    "answer": "paid off"
+   }
+  },
+  {
+   "no": 10,
+   "english": "see off",
+   "korean": "배웅하다",
+   "card_korean": "배웅하다",
+   "part-of-speech": "phr.",
+   "emoji": "👋"
+  },
+  {
+   "no": 11,
+   "english": "show off",
+   "korean": "자랑하다, 뽐내다",
+   "card_korean": "자랑하다, 뽐내다",
+   "part-of-speech": "phr.",
+   "emoji": "😎",
+   "example": {
+    "en": "He showed off his new car to his friends.",
+    "ko": "그는 친구들에게 자신의 새 차를 자랑했다.",
+    "answer": "showed off"
+   }
+  },
+  {
+   "no": 12,
+   "english": "wear off",
+   "korean": "서서히 사라지다, 가라앉다, 누그러지다; 닳아 없어지다, 지워지다",
+   "card_korean": "서서히 사라지다, 가라앉다, 누그러지다; 닳아 없어지다, 지워지다",
+   "part-of-speech": "phr.",
+   "emoji": "⏳",
+   "example": {
+    "en": "The pain was slowly wearing off.",
+    "ko": "통증이 느리게 사라지고 있었다.",
+    "answer": "wearing off"
+   }
+  },
+  {
+   "no": 13,
+   "english": "call it a day",
+   "korean": "오늘은 여기까지 하다, 마무리하다",
+   "card_korean": "오늘은 여기까지 하다, 마무리하다",
+   "part-of-speech": "phr.",
+   "emoji": "🌇",
+   "example": {
+    "en": "Let's call it a day and go home.",
+    "ko": "자, 오늘은 여기까지 하고, 집에 갑시다.",
+    "answer": "call it a day"
+   }
+  },
+  {
+   "no": 14,
+   "english": "call ~ names",
+   "korean": "~를 욕하다, 놀리다",
+   "card_korean": "~를 욕하다, 놀리다",
+   "part-of-speech": "phr.",
+   "emoji": "🗯️"
+  },
+  {
+   "no": 15,
+   "english": "call into question",
+   "korean": "~에 의문을 제기하다, ~의 신뢰성을 의심하다, 정말 맞는지 문제 삼다",
+   "card_korean": "~에 의문을 제기하다, ~의 신뢰성을 의심하다, 정말 맞는지 문제 삼다",
+   "part-of-speech": "phr.",
+   "emoji": "❓"
+  },
+  {
+   "no": 16,
+   "english": "call the shots",
+   "korean": "결정권[주도권]을 쥐다, 지휘하다",
+   "card_korean": "결정권[주도권]을 쥐다, 지휘하다",
+   "part-of-speech": "phr.",
+   "emoji": "👑",
+   "example": {
+    "en": "In this company, the CEO calls the shots.",
+    "ko": "이 회사에서 CEO는 모든 중요한 결정을 내린다.",
+    "answer": "calls the shots"
+   }
+  },
+  {
+   "no": 17,
+   "english": "set up",
+   "korean": "설립하다; 준비하다",
+   "card_korean": "설립하다; 준비하다",
+   "part-of-speech": "phr.",
+   "emoji": "🏗️",
+   "example": {
+    "en": "They set up a new company last year.",
+    "ko": "그들은 작년에 새 회사를 설립했다.",
+    "answer": "set up"
+   }
+  },
+  {
+   "no": 18,
+   "english": "set out",
+   "korean": "(큰 목표를 위해) 첫걸음을 내딛다, 본격 돌입하다; 여행길에 오르다, 길을 떠나다",
+   "card_korean": "(큰 목표를 위해) 첫걸음을 내딛다, 본격 돌입하다; 여행길에 오르다, 길을 떠나다",
+   "part-of-speech": "phr.",
+   "emoji": "🛫",
+   "example": {
+    "en": "She set out to become a doctor.",
+    "ko": "그녀는 의사가 되기 위한 노력에 돌입했다.",
+    "answer": "set out"
+   }
+  },
+  {
+   "no": 19,
+   "english": "set about",
+   "korean": "(구체적 행위를) 즉시 시작하다",
+   "card_korean": "(구체적 행위를) 즉시 시작하다",
+   "part-of-speech": "phr.",
+   "emoji": "▶️",
+   "example": {
+    "en": "After breakfast, she set about cleaning the house.",
+    "ko": "아침을 먹고 그녀는 집 청소를 시작했다.",
+    "answer": "set about"
+   }
+  },
+  {
+   "no": 20,
+   "english": "set back",
+   "korean": "지연시키다, 방해하다; 비용[손실]을 안기다",
+   "card_korean": "지연시키다, 방해하다; 비용[손실]을 안기다",
+   "part-of-speech": "phr.",
+   "emoji": "🚧",
+   "example": {
+    "en": "The storm set back the construction project by two weeks.",
+    "ko": "폭풍 때문에 공사가 2주 지연되었다.",
+    "answer": "set back"
+   }
+  },
+  {
+   "no": 21,
+   "english": "set in",
+   "korean": "(안 좋은 일이) 엄습하다, 밀려오다, 찾아들다, 깃들다",
+   "card_korean": "(안 좋은 일이) 엄습하다, 밀려오다, 찾아들다, 깃들다",
+   "part-of-speech": "phr.",
+   "emoji": "🌧️",
+   "example": {
+    "en": "Winter has finally set in, and the mornings are freezing.",
+    "ko": "겨울이 드디어 찾아오니, 아침마다 얼어붙을 듯 춥다.",
+    "answer": "set in"
+   }
+  },
+  {
+   "no": 22,
+   "english": "set aside",
+   "korean": "한쪽으로 제쳐두다, 접어두다; (돈·시간을) 따로 떼어두다, 저축하다",
+   "card_korean": "한쪽으로 제쳐두다, 접어두다; (돈·시간을) 따로 떼어두다, 저축하다",
+   "part-of-speech": "phr.",
+   "emoji": "💰",
+   "example": {
+    "en": "He set aside his pride and asked for help.",
+    "ko": "그는 자존심을 접어두고 도움을 청했다.",
+    "answer": "set aside"
+   }
+  },
+  {
+   "no": 23,
+   "english": "set ~ apart",
+   "korean": "~을 구별시키다, 차별화시키다, 돋보이게 하다",
+   "card_korean": "~을 구별시키다, 차별화시키다, 돋보이게 하다",
+   "part-of-speech": "phr.",
+   "emoji": "✨"
+  },
+  {
+   "no": 24,
+   "english": "set free",
+   "korean": "풀어주다, 석방하다",
+   "card_korean": "풀어주다, 석방하다",
+   "part-of-speech": "phr.",
+   "emoji": "🕊️",
+   "example": {
+    "en": "The injured bird was treated and then set free.",
+    "ko": "부상당한 새는 치료받은 뒤 방사되었다.",
+    "answer": "set free"
+   }
+  }
+ ]
+}

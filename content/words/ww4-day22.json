@@ -1,0 +1,539 @@
+{
+ "day": 22,
+ "title": "Word Wise 4",
+ "book": "Word Wise 4",
+ "book_range": [
+  127,
+  129
+ ],
+ "shuffle_seed": 422,
+ "test_order": [
+  {
+   "number": 1,
+   "english": "commonplace",
+   "korean": "아주 흔한, 평범한 / 흔한 일; 상투적인 말",
+   "test_korean": "아주 흔한, 평범한; 흔한 일; 상투적인 말",
+   "pos": "adj./n.",
+   "no": 22
+  },
+  {
+   "number": 2,
+   "english": "bare",
+   "korean": "벌거벗은, 아무것도 걸치지 않은; 있는 그대로의",
+   "test_korean": "벌거벗은, 아무것도 걸치지 않은; 있는 그대로의",
+   "pos": "adj.",
+   "no": 12
+  },
+  {
+   "number": 3,
+   "english": "regret",
+   "korean": "후회하다; 유감스럽게 생각하다 / 유감, 후회",
+   "test_korean": "후회하다; 유감스럽게 생각하다; 유감, 후회",
+   "pos": "v./n.",
+   "no": 4
+  },
+  {
+   "number": 4,
+   "english": "priceless",
+   "korean": "값을 매길 수 없는, 매우 귀중한",
+   "test_korean": "값을 매길 수 없는, 매우 귀중한",
+   "pos": "adj.",
+   "no": 14
+  },
+  {
+   "number": 5,
+   "english": "amuse",
+   "korean": "즐겁게 하다, 재미를 주다",
+   "test_korean": "즐겁게 하다, 재미를 주다",
+   "pos": "v.",
+   "no": 21
+  },
+  {
+   "number": 6,
+   "english": "salary",
+   "korean": "월급, 급여",
+   "test_korean": "월급, 급여",
+   "pos": "n.",
+   "no": 16
+  },
+  {
+   "number": 7,
+   "english": "cancer",
+   "korean": "암",
+   "test_korean": "암",
+   "pos": "n.",
+   "no": 9
+  },
+  {
+   "number": 8,
+   "english": "mechanic",
+   "korean": "(자동차·기계의) 수리공, 정비사",
+   "test_korean": "(자동차·기계의) 수리공, 정비사",
+   "pos": "n.",
+   "no": 18
+  },
+  {
+   "number": 9,
+   "english": "facility",
+   "korean": "(특정 목적을 위한) 설비, 시설; (pl.) (호텔, 병원 등의) 편의시설; 부대시설",
+   "test_korean": "(특정 목적을 위한) 설비, 시설; (pl.) (호텔, 병원 등의) 편의시설; 부대시설",
+   "pos": "n.",
+   "no": 6
+  },
+  {
+   "number": 10,
+   "english": "crash",
+   "korean": "충돌하다, 들이받다; 추락하다; (경제·시장이) 붕괴하다; 기능을 멈추다, 다운되다 / 충돌; 추락사고; 폭락, 붕괴, 마비",
+   "test_korean": "충돌하다, 들이받다; 추락하다; (경제·시장이) 붕괴하다; 기능을 멈추다, 다운되다; 충돌; 추락사고; 폭락, 붕괴, 마비",
+   "pos": "v./n.",
+   "no": 15
+  },
+  {
+   "number": 11,
+   "english": "native",
+   "korean": "태생의, 그 나라 출신의; 토착의 / 토박이, 그 나라 출신",
+   "test_korean": "태생의, 그 나라 출신의; 토착의; 토박이, 그 나라 출신",
+   "pos": "adj./n.",
+   "no": 23
+  },
+  {
+   "number": 12,
+   "english": "destiny",
+   "korean": "(피할 수 없는) 운명, 숙명",
+   "test_korean": "(피할 수 없는) 운명, 숙명",
+   "pos": "n.",
+   "no": 19
+  },
+  {
+   "number": 13,
+   "english": "favorable",
+   "korean": "우호적인, 호의적인; (조건·상황이) 유리한",
+   "test_korean": "우호적인, 호의적인; (조건·상황이) 유리한",
+   "pos": "adj.",
+   "no": 25
+  },
+  {
+   "number": 14,
+   "english": "offspring",
+   "korean": "자식, 후손, (동물의) 새끼",
+   "test_korean": "자식, 후손, (동물의) 새끼",
+   "pos": "n.",
+   "no": 5
+  },
+  {
+   "number": 15,
+   "english": "manual",
+   "korean": "손으로 하는; 수동 조작의 / 사용설명서",
+   "test_korean": "손으로 하는; 수동 조작의; 사용설명서",
+   "pos": "adj./n.",
+   "no": 8
+  },
+  {
+   "number": 16,
+   "english": "sensible",
+   "korean": "분별 있는, 현명한; 합리적인",
+   "test_korean": "분별 있는, 현명한; 합리적인",
+   "pos": "adj.",
+   "no": 2
+  },
+  {
+   "number": 17,
+   "english": "process",
+   "korean": "(일의) 과정, 진행절차 / 처리하다, 가공하다",
+   "test_korean": "(일의) 과정, 진행절차; 처리하다, 가공하다",
+   "pos": "n./v.",
+   "no": 24
+  },
+  {
+   "number": 18,
+   "english": "demonstrate",
+   "korean": "(실례로) 보여주다, 입증하다; 직접 보여주다, 시연하다",
+   "test_korean": "(실례로) 보여주다, 입증하다; 직접 보여주다, 시연하다",
+   "pos": "v.",
+   "no": 7
+  },
+  {
+   "number": 19,
+   "english": "category",
+   "korean": "범주, 유형",
+   "test_korean": "범주, 유형",
+   "pos": "n.",
+   "no": 3
+  },
+  {
+   "number": 20,
+   "english": "target",
+   "korean": "목표, (겨냥) 대상 / 겨냥하다, 공략하다; ~을 대상으로 삼다",
+   "test_korean": "목표, (겨냥) 대상; 겨냥하다, 공략하다; ~을 대상으로 삼다",
+   "pos": "n./v.",
+   "no": 20
+  },
+  {
+   "number": 21,
+   "english": "efficient",
+   "korean": "효율적인; 능률적인",
+   "test_korean": "효율적인; 능률적인",
+   "pos": "adj.",
+   "no": 17
+  },
+  {
+   "number": 22,
+   "english": "declare",
+   "korean": "공식적으로 밝히다, 선언하다",
+   "test_korean": "공식적으로 밝히다, 선언하다",
+   "pos": "v.",
+   "no": 11
+  },
+  {
+   "number": 23,
+   "english": "bruise",
+   "korean": "타박상, 멍 / 멍들게 하다",
+   "test_korean": "타박상, 멍; 멍들게 하다",
+   "pos": "n./v.",
+   "no": 1
+  },
+  {
+   "number": 24,
+   "english": "indifferent",
+   "korean": "무관심한, 흥미 없는",
+   "test_korean": "무관심한, 흥미 없는",
+   "pos": "adj.",
+   "no": 10
+  },
+  {
+   "number": 25,
+   "english": "staff",
+   "korean": "직원, 직원들",
+   "test_korean": "직원, 직원들",
+   "pos": "n.",
+   "no": 13
+  }
+ ],
+ "words": [
+  {
+   "no": 1,
+   "english": "bruise",
+   "korean": "타박상, 멍 / 멍들게 하다",
+   "card_korean": "타박상, 멍 / 멍들게 하다",
+   "part-of-speech": "n./v.",
+   "emoji": "🤕",
+   "example": {
+    "en": "I got a bruise on my leg.",
+    "ko": "내 다리에 멍이 들었다.",
+    "answer": "bruise"
+   }
+  },
+  {
+   "no": 2,
+   "english": "sensible",
+   "korean": "분별 있는, 현명한; 합리적인",
+   "card_korean": "분별 있는, 현명한; 합리적인",
+   "part-of-speech": "adj.",
+   "emoji": "🧠",
+   "example": {
+    "en": "It was sensible of you to reject his offer.",
+    "ko": "네가 그의 제안을 거절한 것은 현명했어.",
+    "answer": "sensible"
+   }
+  },
+  {
+   "no": 3,
+   "english": "category",
+   "korean": "범주, 유형",
+   "card_korean": "범주, 유형",
+   "part-of-speech": "n.",
+   "emoji": "📑",
+   "example": {
+    "en": "Human emotions are often grouped into basic categories such as joy, anger, and fear.",
+    "ko": "인간의 감정은 흔히 기쁨, 분노, 두려움 같은 기본 범주 안에 묶인다.",
+    "answer": "categories"
+   }
+  },
+  {
+   "no": 4,
+   "english": "regret",
+   "korean": "후회하다; 유감스럽게 생각하다 / 유감, 후회",
+   "card_korean": "후회하다; 유감스럽게 생각하다 / 유감, 후회",
+   "part-of-speech": "v./n.",
+   "emoji": "😢",
+   "example": {
+    "en": "I regret not studying harder.",
+    "ko": "더 열심히 공부하지 않은 게 후회돼.",
+    "answer": "regret"
+   }
+  },
+  {
+   "no": 5,
+   "english": "offspring",
+   "korean": "자식, 후손, (동물의) 새끼",
+   "card_korean": "자식, 후손, (동물의) 새끼",
+   "part-of-speech": "n.",
+   "emoji": "👶",
+   "example": {
+    "en": "Lions protect their offspring fiercely.",
+    "ko": "사자는 새끼를 맹렬하게 보호한다.",
+    "answer": "offspring"
+   }
+  },
+  {
+   "no": 6,
+   "english": "facility",
+   "korean": "(특정 목적을 위한) 설비, 시설; (pl.) (호텔, 병원 등의) 편의시설; 부대시설",
+   "card_korean": "(특정 목적을 위한) 설비, 시설; (pl.) (호텔, 병원 등의) 편의시설; 부대시설",
+   "part-of-speech": "n.",
+   "emoji": "🏢",
+   "example": {
+    "en": "The hotel's facilities include a gym, a pool, and a spa.",
+    "ko": "호텔의 편의시설로는 체육관, 수영장, 스파가 있다.",
+    "answer": "facilities"
+   }
+  },
+  {
+   "no": 7,
+   "english": "demonstrate",
+   "korean": "(실례로) 보여주다, 입증하다; 직접 보여주다, 시연하다",
+   "card_korean": "(실례로) 보여주다, 입증하다; 직접 보여주다, 시연하다",
+   "part-of-speech": "v.",
+   "emoji": "🧪",
+   "example": {
+    "en": "The results demonstrate the effectiveness of the medicine.",
+    "ko": "그 결과는 약의 효능을 입증한다.",
+    "answer": "demonstrate"
+   }
+  },
+  {
+   "no": 8,
+   "english": "manual",
+   "korean": "손으로 하는; 수동 조작의 / 사용설명서",
+   "card_korean": "손으로 하는; 수동 조작의 / 사용설명서",
+   "part-of-speech": "adj./n.",
+   "emoji": "📘",
+   "example": {
+    "en": "Many traditional jobs required manual labor.",
+    "ko": "많은 전통적인 일자리들이 손으로 하는 일이었다.",
+    "answer": "manual"
+   }
+  },
+  {
+   "no": 9,
+   "english": "cancer",
+   "korean": "암",
+   "card_korean": "암",
+   "part-of-speech": "n.",
+   "emoji": "🩺",
+   "example": {
+    "en": "Early detection increases the chances of surviving cancer.",
+    "ko": "조기 발견은 암 생존 확률을 높인다.",
+    "answer": "cancer"
+   }
+  },
+  {
+   "no": 10,
+   "english": "indifferent",
+   "korean": "무관심한, 흥미 없는",
+   "card_korean": "무관심한, 흥미 없는",
+   "part-of-speech": "adj.",
+   "emoji": "🥱",
+   "example": {
+    "en": "How can you be so indifferent to politics?",
+    "ko": "정치에 어떻게 그렇게 무관심할 수가 있어?",
+    "answer": "indifferent"
+   }
+  },
+  {
+   "no": 11,
+   "english": "declare",
+   "korean": "공식적으로 밝히다, 선언하다",
+   "card_korean": "공식적으로 밝히다, 선언하다",
+   "part-of-speech": "v.",
+   "emoji": "📢",
+   "example": {
+    "en": "She declared that she would run for mayor.",
+    "ko": "그녀는 시장 선거에 출마한다고 선언했다.",
+    "answer": "declared"
+   }
+  },
+  {
+   "no": 12,
+   "english": "bare",
+   "korean": "벌거벗은, 아무것도 걸치지 않은; 있는 그대로의",
+   "card_korean": "벌거벗은, 아무것도 걸치지 않은; 있는 그대로의",
+   "part-of-speech": "adj.",
+   "emoji": "",
+   "example": {
+    "en": "I walked along the seashore with bare feet.",
+    "ko": "나는 맨발로 바닷가를 따라 걸었다.",
+    "answer": "bare"
+   }
+  },
+  {
+   "no": 13,
+   "english": "staff",
+   "korean": "직원, 직원들",
+   "card_korean": "직원, 직원들",
+   "part-of-speech": "n.",
+   "emoji": "👥",
+   "example": {
+    "en": "We need more staff during the holiday season.",
+    "ko": "우린 연휴 기간에 직원이 더 필요해요.",
+    "answer": "staff"
+   }
+  },
+  {
+   "no": 14,
+   "english": "priceless",
+   "korean": "값을 매길 수 없는, 매우 귀중한",
+   "card_korean": "값을 매길 수 없는, 매우 귀중한",
+   "part-of-speech": "adj.",
+   "emoji": "💎",
+   "example": {
+    "en": "The robbers stole four priceless works of art.",
+    "ko": "강도들은 값을 매길 수 없는 미술작품 네 점을 훔쳤다.",
+    "answer": "priceless"
+   }
+  },
+  {
+   "no": 15,
+   "english": "crash",
+   "korean": "충돌하다, 들이받다; 추락하다; (경제·시장이) 붕괴하다; 기능을 멈추다, 다운되다 / 충돌; 추락사고; 폭락, 붕괴, 마비",
+   "card_korean": "충돌하다, 들이받다; 추락하다; (경제·시장이) 붕괴하다; 기능을 멈추다, 다운되다 / 충돌; 추락사고; 폭락, 붕괴, 마비",
+   "part-of-speech": "v./n.",
+   "emoji": "💥",
+   "example": {
+    "en": "The cyclist crashed into the fence.",
+    "ko": "자전거를 타고 있던 사람은 울타리를 들이받았다.",
+    "answer": "crashed"
+   }
+  },
+  {
+   "no": 16,
+   "english": "salary",
+   "korean": "월급, 급여",
+   "card_korean": "월급, 급여",
+   "part-of-speech": "n.",
+   "emoji": "💵",
+   "example": {
+    "en": "She receives a monthly salary of $3,000.",
+    "ko": "그녀는 월 3,000달러의 급여를 받는다.",
+    "answer": "salary"
+   }
+  },
+  {
+   "no": 17,
+   "english": "efficient",
+   "korean": "효율적인; 능률적인",
+   "card_korean": "효율적인; 능률적인",
+   "part-of-speech": "adj.",
+   "emoji": "⚡",
+   "example": {
+    "en": "She is an efficient worker who finishes tasks quickly.",
+    "ko": "그녀는 업무를 빨리 끝내는 능률이 좋은 직원이다.",
+    "answer": "efficient"
+   }
+  },
+  {
+   "no": 18,
+   "english": "mechanic",
+   "korean": "(자동차·기계의) 수리공, 정비사",
+   "card_korean": "(자동차·기계의) 수리공, 정비사",
+   "part-of-speech": "n.",
+   "emoji": "🛠️",
+   "example": {
+    "en": "The mechanic fixed the flat tire in just 10 minutes.",
+    "ko": "정비사가 펑크 난 타이어를 10분 만에 고쳤다.",
+    "answer": "mechanic"
+   }
+  },
+  {
+   "no": 19,
+   "english": "destiny",
+   "korean": "(피할 수 없는) 운명, 숙명",
+   "card_korean": "(피할 수 없는) 운명, 숙명",
+   "part-of-speech": "n.",
+   "emoji": "🔮",
+   "example": {
+    "en": "They believe that love brought them together by destiny.",
+    "ko": "그들은 사랑이 운명적으로 그들을 만나게 했다고 믿는다.",
+    "answer": "destiny"
+   }
+  },
+  {
+   "no": 20,
+   "english": "target",
+   "korean": "목표, (겨냥) 대상 / 겨냥하다, 공략하다; ~을 대상으로 삼다",
+   "card_korean": "목표, (겨냥) 대상 / 겨냥하다, 공략하다; ~을 대상으로 삼다",
+   "part-of-speech": "n./v.",
+   "emoji": "🎯",
+   "example": {
+    "en": "Teenagers are the main target of this campaign.",
+    "ko": "십대는 이 광고가 겨냥하는 대상이다.",
+    "answer": "target"
+   }
+  },
+  {
+   "no": 21,
+   "english": "amuse",
+   "korean": "즐겁게 하다, 재미를 주다",
+   "card_korean": "즐겁게 하다, 재미를 주다",
+   "part-of-speech": "v.",
+   "emoji": "🤹",
+   "example": {
+    "en": "Her stories always amuse the children.",
+    "ko": "그녀의 이야기는 언제나 아이들을 즐겁게 한다.",
+    "answer": "amuse"
+   }
+  },
+  {
+   "no": 22,
+   "english": "commonplace",
+   "korean": "아주 흔한, 평범한 / 흔한 일; 상투적인 말",
+   "card_korean": "아주 흔한, 평범한 / 흔한 일; 상투적인 말",
+   "part-of-speech": "adj./n.",
+   "emoji": "🙂",
+   "example": {
+    "en": "Remote work has become commonplace since the pandemic.",
+    "ko": "원격 근무는 팬데믹 이후 아주 흔해졌다.",
+    "answer": "commonplace"
+   }
+  },
+  {
+   "no": 23,
+   "english": "native",
+   "korean": "태생의, 그 나라 출신의; 토착의 / 토박이, 그 나라 출신",
+   "card_korean": "태생의, 그 나라 출신의; 토착의 / 토박이, 그 나라 출신",
+   "part-of-speech": "adj./n.",
+   "emoji": "🏡",
+   "example": {
+    "en": "I want to practice English with native speakers.",
+    "ko": "나는 원어민들과 영어를 연습하고 싶다.",
+    "answer": "native"
+   }
+  },
+  {
+   "no": 24,
+   "english": "process",
+   "korean": "(일의) 과정, 진행절차 / 처리하다, 가공하다",
+   "card_korean": "(일의) 과정, 진행절차 / 처리하다, 가공하다",
+   "part-of-speech": "n./v.",
+   "emoji": "⚙️",
+   "example": {
+    "en": "Follow the process step by step.",
+    "ko": "단계별로 이 과정을 밟으세요.",
+    "answer": "process"
+   }
+  },
+  {
+   "no": 25,
+   "english": "favorable",
+   "korean": "우호적인, 호의적인; (조건·상황이) 유리한",
+   "card_korean": "우호적인, 호의적인; (조건·상황이) 유리한",
+   "part-of-speech": "adj.",
+   "emoji": "👍",
+   "example": {
+    "en": "The singer received a favorable response from the audience.",
+    "ko": "그 가수는 관객으로부터 호의적인 반응을 얻었다.",
+    "answer": "favorable"
+   }
+  }
+ ]
+}

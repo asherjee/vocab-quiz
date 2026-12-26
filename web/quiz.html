@@ -445,6 +445,7 @@
 
   function normalize(s) {
     return String(s || "")
+      .replace(/[’‘]/g, "'").replace(/~/g, " ") // call ~ names 는 ~ 없이 써도 정답
       .trim()
       .replace(/\s+/g, " ")
       .replace(/\.+$/, "")
