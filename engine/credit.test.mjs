@@ -516,17 +516,17 @@ test("보상표: 새 시험 5/7/8, 복습 4/5/6, 도전 복습 4/5/6", () => {
   assert.deepEqual([t("오늘의 복습", 27, 30), t("오늘의 복습", 29, 30), t("오늘의 복습", 30, 30)], [4, 5, 6]);
 });
 
-test("도전 복습: 틀린 단어 먼저, 예전 회차로 20문제, 하루 한도와 따로, 하루 1번", () => {
+test("도전 복습: 틀린 단어 먼저, 예전 회차로 25문제, 하루 한도와 따로, 하루 1번", () => {
   const load = (s) => JSON.parse(readFileSync(new URL(`../content/words/${s}.json`, import.meta.url), "utf8")).words;
   const W = Object.fromEntries(["day33", "day34", "day35", "day36"].map((s) => [s, load(s)]));
   let e = rec([], { name: "Joy", round: "DAY 35", firstScore: 28, total: 30, day: "2026-12-08", wrongWords: ["end up", "sacred"] }).entries;
   e = rec(e, { name: "Joy", round: "DAY 36", firstScore: 29, total: 30, day: "2026-12-09", wrongWords: ["sacred"] }).entries;
   const p = C.challengePart(config, e, "Joy", "2026-12-10", W);
-  assert.equal(p.words.length, 20);
+  assert.equal(p.words.length, 25);
   assert.equal(p.fromWrong, 2);
   const eng = p.words.map((w) => w.english);
   assert.ok(eng.includes("sacred") && eng.includes("end up"));
-  assert.equal(new Set(eng).size, 20);
+  assert.equal(new Set(eng).size, 25);
   // 같은 날은 같은 단어
   assert.deepEqual(C.challengePart(config, e, "Joy", "2026-12-10", W).words, p.words);
   // 오늘 복습 A 회차(목=최신 DAY 36)는 채우기에서 빠짐
@@ -534,14 +534,14 @@ test("도전 복습: 틀린 단어 먼저, 예전 회차로 20문제, 하루 한
   // 하루 2개 한도를 다 써도 도전 복습은 받음
   e = rec(e, { name: "Joy", round: "오늘의 복습", firstScore: 30, total: 30, day: "2026-12-10" }).entries;
   e = rec(e, { name: "Joy", round: "DAY 33", firstScore: 30, total: 30, day: "2026-12-10" }).entries;
-  let r = rec(e, { name: "Joy", round: "도전 복습", firstScore: 20, total: 20, day: "2026-12-10" });
+  let r = rec(e, { name: "Joy", round: "도전 복습", firstScore: 25, total: 25, day: "2026-12-10" });
   assert.equal(r.result.kind, "challenge");
   assert.equal(r.result.totalAwarded, 6);
-  r = rec(r.entries, { name: "Joy", round: "도전 복습", firstScore: 20, total: 20, day: "2026-12-10" });
+  r = rec(r.entries, { name: "Joy", round: "도전 복습", firstScore: 25, total: 25, day: "2026-12-10" });
   assert.equal(r.result.totalAwarded, 0);
-  // 16/20개(80%) 통과 +4, 15개 미달
-  assert.equal(rec(e, { name: "Joy", round: "도전 복습", firstScore: 16, total: 20, day: "2026-12-10" }).result.totalAwarded, 4);
-  assert.equal(rec(e, { name: "Joy", round: "도전 복습", firstScore: 15, total: 20, day: "2026-12-10" }).result.totalAwarded, 0);
+  // 20/25개(80%) 통과 +4, 19개 미달
+  assert.equal(rec(e, { name: "Joy", round: "도전 복습", firstScore: 20, total: 25, day: "2026-12-10" }).result.totalAwarded, 4);
+  assert.equal(rec(e, { name: "Joy", round: "도전 복습", firstScore: 19, total: 25, day: "2026-12-10" }).result.totalAwarded, 0);
   // 주간 복습 일수에는 안 셈
   assert.equal(C.reviewDays(r.entries, "Joy", C.weekStart("2026-12-10")).length, 1);
 });
@@ -556,7 +556,7 @@ test("Ian: 오늘의 복습은 시험 본 최신 Unit, 도전 복습은 그 앞 
   ];
   assert.deepEqual(C.reviewRounds(config, "Ian", day, entries).map((r) => r.slug), ["unit15"]);
   let ch = C.challengePart(config, entries, "Ian", day, bySlug);
-  assert.equal(ch.words.length, 20);
+  assert.equal(ch.words.length, 25);
   assert.ok(ch.words.every((w) => w.slug === "unit14"));
   assert.ok(ch.words.some((w) => w.english === "unit14-w3"));
   assert.equal(ch.fromWrong, 1);

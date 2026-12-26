@@ -264,6 +264,8 @@ def build_all() -> list[Path]:
     # 단어·아이콘 원본을 그대로 복사 (복습 화면이 content/words 를 읽고, 외우기 화면이 아이콘을 씀)
     for sub in ("words", "icons", "audio", "grammar"):
         sync_tree(CONTENT / sub, SITE / "content" / sub)
+    also = CONTENT / "also.json"  # 빈칸 고르기 보기에서 뺄 단어 (도전 복습)
+    out("content/also.json", also.read_text(encoding="utf-8") if also.is_file() else "{}\n")
     out("robots.txt", "User-agent: *\nDisallow: /\n")
 
     # 공용 자산

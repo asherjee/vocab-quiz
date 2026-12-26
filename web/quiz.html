@@ -429,7 +429,7 @@
 
   <script src="__ROOT__assets/gem.js"></script>
   <script type="module">
-  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today, challengeItems, assignListenFormat, clozeParts, loadWords, assignByRound } from "__ROOT__assets/app.js";
+  import { getStatus, submitResult, flushQueue, sendMail, flushMail, reviewItems, assignMixedFormat, passLine, today, challengeItems, assignListenFormat, loadAlso, clozeParts, loadWords, assignByRound } from "__ROOT__assets/app.js";
   const DATA = __DATA__;
 
   const $ = (id) => document.getElementById(id);
@@ -1233,8 +1233,9 @@
       document.title = part.label + " (" + name + ")";
       const items = await challengeItems(part);
       const full = Object.values(await loadWords([...new Set(part.words.map((w) => w.slug))])).flat();
+      const also = await loadAlso();
       DATA.words = assignByRound(items, full, name, status.day, part.label,
-        (rest) => assignListenFormat(rest, name, status.day, part.label));
+        (rest) => assignListenFormat(rest, name, status.day, part.label, full, also));
     } else if (DATA.review) {
       part = status && status.review.find((p) => p.label === want);
       if (!part) {
@@ -1294,8 +1295,8 @@
       $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 📝 문제는 문장의 빈칸에 들어갈 단어를, 🔊 문제는 듣기 버튼을 눌러 들리는 단어를 쓰세요." +
         (nPick + nChoice ? " 보기가 있는 문제는 알맞은 단어나 뜻을 고르세요." : "");
       $("startCount").textContent = "도전 복습은 " + DATA.words.length + "문제예요. 쓰기 " + (DATA.words.length - nListen - nCloze - nPick - nChoice) + "개, " +
-        (nPick + nChoice ? pickCounts() + ", " : "") +
-        (nCloze ? "예문 빈칸 " + nCloze + "개, " : "") + "듣고 쓰기 " + nListen + "개" +
+        (nChoice ? pickCounts() + ", " : nPick ? "빈칸 고르기 " + nPick + "개, " : "") +
+        (nCloze ? "예문 빈칸 쓰기 " + nCloze + "개, " : "") + "듣고 쓰기 " + nListen + "개" +
         (part.fromWrong ? " (내가 틀렸던 단어 " + part.fromWrong + "개 포함)" : "") + ". " + line;
       $("btnStart").disabled = false;
       return;

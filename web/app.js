@@ -1,6 +1,6 @@
 // 사이트 공통 모듈: Worker API 호출 · 제출 대기열 · 결과 메일 백업 · 복습 문항 형식.
 // 크레딧 규칙 계산은 하지 않는다(서버가 계산해서 돌려준다). 복습 단어 목록만 엔진으로 계산.
-import { reviewWords, seoulParts, REWARDS } from "./credit.js";
+import { reviewWords, seoulParts, REWARDS, RULES } from "./credit.js";
 
 const BASE = new URL("../", import.meta.url); // 사이트 루트 (assets/ 의 부모)
 let configPromise = null;
@@ -191,10 +191,9 @@ export async function loadWords(slugs) {
     const res = await fetch(new URL(`content/words/${slug}.json`, BASE), { cache: "no-cache" });
     const data = await res.json();
     out[slug] = quizItems(data, r ? r.shortLabel : slug);
-    if (r && r.format === "wonders") {
-      const pos = new Map((data.words || []).map((w) => [String(w.english || "").trim(), w["part-of-speech"] || ""]));
-      out[slug] = out[slug].map((w) => ({ ...w, format: "wonders", pos: pos.get(w.english) || "" }));
-    }
+    const pos = new Map((data.words || []).map((w) => [String(w.english || "").trim(), w["part-of-speech"] || ""]));
+    out[slug] = out[slug].map((w) => ({ ...w, slug, pos: pos.get(w.english) || "" }));
+    if (r && r.format === "wonders") out[slug] = out[slug].map((w) => ({ ...w, format: "wonders" }));
   }));
   return out;
 }
@@ -293,15 +292,49 @@ export async function challengeItems(part) {
   return part.words.map((w) => (bySlug[w.slug] || []).find((x) => x.english === w.english)).filter(Boolean);
 }
 
-// 도전 복습 형식 (하루 동안 고정): 3분의 1은 📝 예문 빈칸, 3분의 1은 🔊 듣고 쓰기, 나머지는 한→영 쓰기.
-// 예문이 없는 단어는 빈칸 문제가 되지 않는다.
-export function assignListenFormat(items, name, day, label) {
+// 빈칸 고르기 보기에서 뺄 단어 {slug: {english: [넣어도 말이 되는 보기]}}. 못 읽으면 null → 고르기 문제를 내지 않는다.
+export async function loadAlso() {
+  try {
+    const res = await fetch(new URL("content/also.json", BASE), { cache: "no-cache" });
+    return res.ok ? await res.json() : null;
+  } catch (err) { return null; }
+}
+
+// 📝 빈칸 고르기 보기 4개: 같은 회차 단어 중 답이 될 수 있는 것(also)을 빼고, 같은 품사 → 비슷한 꼴 순으로. 4개가 안 되면 null
+export function pickChoices(word, pool, also, rnd) {
+  const ok = also && also[word.slug] && also[word.slug][word.english];
+  if (!ok || !word.example || !word.example.answer || !clozeParts(word.example.en, word.example.answer)) return null;
+  const right = word.example.answer.toLowerCase();
+  const bad = new Set([right, ...ok.map((x) => x.toLowerCase())]);
+  const ending = (s) => (/(ing|ed|s)$/.exec(s.toLowerCase()) || [""])[0];
+  const kinds = (p) => new Set(String(p || "").split(/[/,]/).map((x) => x.trim()).filter(Boolean));
+  const mine = kinds(word.pos);
+  const score = (o) => ([...kinds(o.pos)].some((p) => mine.has(p)) ? 2 : 0) +
+    (ending(o.example.answer) === ending(right) ? 1 : 0);
+  const others = shuffleInPlace(pool.filter((o) => o.slug === word.slug && o.english !== word.english && o.example && o.example.answer), rnd)
+    .sort((a, b) => score(b) - score(a));
+  const wrong = [...new Set(others.map((o) => o.example.answer.toLowerCase()))].filter((x) => !bad.has(x)).slice(0, 3);
+  return wrong.length === 3 ? shuffleInPlace([right, ...wrong], rnd) : null;
+}
+
+// 도전 복습 형식 (하루 동안 고정): 25문제 중 7개는 📝 예문 빈칸에 알맞은 단어 고르기(뜻 없음, 보기 4개),
+// 나머지 18개는 6개씩 📝 예문 빈칸 쓰기, 🔊 듣고 쓰기, 한→영 쓰기. 예문이 없는 단어는 빈칸 문제가 되지 않는다.
+export function assignListenFormat(items, name, day, label, pool = [], also = null) {
   const rnd = mulberry32(fnv1a32(`${name}|${day}|${label}|listen`));
-  const third = Math.round(items.length / 3);
-  const idx = shuffleInPlace(items.map((_, i) => i), rnd);
+  const all = shuffleInPlace(items.map((_, i) => i), rnd);
+  const nPick = Math.round(items.length * RULES.challengePick / RULES.challengeSize);
+  const pickAt = new Map();
+  for (const i of all) {
+    if (pickAt.size >= nPick) break;
+    const choices = pickChoices(items[i], pool, also, rnd);
+    if (choices) pickAt.set(i, choices);
+  }
+  const idx = all.filter((i) => !pickAt.has(i));
+  const third = Math.round(idx.length / 3);
   const clozeAt = new Set(idx.filter((i) => items[i].example).slice(0, third));
   const listenAt = new Set(idx.filter((i) => !clozeAt.has(i)).slice(0, third));
-  return items.map((w, i) => ({ ...w, round: label, qtype: clozeAt.has(i) ? "cloze" : listenAt.has(i) ? "listen" : "type" }));
+  return items.map((w, i) => pickAt.has(i) ? { ...w, round: label, qtype: "pick", choices: pickAt.get(i) }
+    : ({ ...w, round: label, qtype: clozeAt.has(i) ? "cloze" : listenAt.has(i) ? "listen" : "type" }));
 }
 
 // 예문에서 단어 자리를 빈칸으로: [앞, 뒤] (못 찾으면 null)
