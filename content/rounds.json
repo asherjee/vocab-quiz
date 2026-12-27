@@ -981,6 +981,15 @@
       ]
     },
     {
+      "id": "essay",
+      "label": "논술시험 2페이지",
+      "kind": "check",
+      "credits": 3,
+      "kids": [
+        "Joy"
+      ]
+    },
+    {
       "id": "water",
       "label": "물을 스스로 떠먹음",
       "kind": "check",
