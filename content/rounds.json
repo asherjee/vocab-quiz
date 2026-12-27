@@ -982,9 +982,20 @@
     },
     {
       "id": "essay",
-      "label": "논술시험 2페이지",
-      "kind": "check",
-      "credits": 3,
+      "label": "논술시험",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "2",
+          "label": "2페이지",
+          "credits": 3
+        },
+        {
+          "value": "4",
+          "label": "4페이지",
+          "credits": 6
+        }
+      ],
       "kids": [
         "Joy"
       ]
