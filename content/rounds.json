@@ -2,6 +2,7 @@
   "email": "tommy.harkor@gmail.com",
   "web3forms": "https://api.web3forms.com/submit",
   "access_key": "54b35d3b-4e52-4630-808e-f6dc9e3220b0",
+  "exam_mail": false,
   "api_url": "",
   "site_url": "https://vocab.asherjee.workers.dev",
   "kids": [

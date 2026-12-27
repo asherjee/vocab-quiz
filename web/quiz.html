@@ -947,9 +947,12 @@
     const mail = buildMailPayload(finished);
     if (!finished) setCreditBox("크레딧 확인 중…", "wait");
     const server = submitResult(serverPayload(finished ? "done" : "first", mail));
-    setMailStatus("wait", "결과를 보내는 중이에요…");
-    sendMail(mail).then((ok) => setMailStatus(ok ? "ok" : "bad",
-      ok ? "아빠께 결과 메일도 보냈어요!" : "메일은 나중에 다시 보낼게요. ‘결과 복사’로도 보낼 수 있어요."));
+    // 메일을 꺼 두면(null) 아무 안내도 하지 않는다. 결과는 위 크레딧 상자에 나온다.
+    sendMail(mail).then((ok) => {
+      if (ok === null) return;
+      setMailStatus(ok ? "ok" : "bad",
+        ok ? "아빠께 결과 메일도 보냈어요!" : "메일은 나중에 다시 보낼게요. ‘결과 복사’로도 보낼 수 있어요.");
+    });
     const body = await server;
     // 1차 결과(또는 한 번에 다 맞혀 끝난 경우)의 응답만 화면에 보여 준다
     if (!state.shownCredit) { state.shownCredit = true; showCreditResult(body); }

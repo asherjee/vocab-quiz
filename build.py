@@ -29,7 +29,7 @@ SITE = ROOT / "dist"
 REVIEW_LABEL = "오늘의 복습"
 GRAMMAR_REVIEW_LABEL = "오늘의 문법 복습"
 # 공개 config.json 에 넣는 필드 (그 밖의 설정은 사이트에 올리지 않는다)
-PUBLIC_FIELDS = ("api_url", "web3forms", "access_key", "kids", "rounds", "boxes")
+PUBLIC_FIELDS = ("api_url", "exam_mail", "web3forms", "access_key", "kids", "rounds", "boxes")
 
 
 def load_config() -> dict:

@@ -137,6 +137,7 @@ function testMode() {
 
 export async function sendMail(body) {
   const cfg = await loadConfig();
+  if (cfg.exam_mail === false) return null; // 시험 결과 메일 끔 (rounds.json exam_mail)
   if (testMode()) return true;
   if (!cfg.web3forms || !cfg.access_key) return false;
   const full = { access_key: cfg.access_key, from_name: "단어시험", botcheck: "", ...body };
@@ -156,6 +157,7 @@ export async function flushMail() {
   try { q = JSON.parse(localStorage.getItem(MAIL_KEY) || "[]"); } catch (err) { return; }
   if (!q.length) return;
   const cfg = await loadConfig();
+  if (cfg.exam_mail === false) { try { localStorage.removeItem(MAIL_KEY); } catch (err) { /* 무시 */ } return; } // 밀린 메일도 보내지 않는다
   const left = [];
   for (const m of q) { try { await postMail(cfg, m); } catch (err) { left.push(m); } }
   try { localStorage.setItem(MAIL_KEY, JSON.stringify(left)); } catch (err) { /* 무시 */ }
