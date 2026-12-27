@@ -1,6 +1,9 @@
-// vocab Worker 진입점: 라우팅 · CORS · 매일 백업.
+// vocab Worker 진입점: 라우팅 · CORS · 매일 백업 · 주간 요약 메일.
 import { handleSubmit, handleStatus, handleLifeClaim, handleDashboard, json } from "./api.js";
 import { handleAdmin, backup } from "./admin.js";
+import { sendWeekly } from "./report.js";
+
+const WEEKLY_CRON = "0 22 * * SUN"; // 월요일 07:00 KST (wrangler.toml 과 같아야 한다)
 
 function cors(request, env) {
   const origin = request.headers.get("origin") || "";
@@ -32,7 +35,12 @@ export default {
     for (const [k, v] of Object.entries(headers)) res.headers.set(k, v);
     return res;
   },
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
+    if (event.cron === WEEKLY_CRON) {
+      const r = await sendWeekly(env);
+      if (!r.ok) throw new Error(r.reason); // 실패가 Cloudflare 기록에 남게
+      return;
+    }
     await backup(env);
   },
 };

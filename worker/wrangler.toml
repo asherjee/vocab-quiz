@@ -9,7 +9,7 @@ rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 directory = "../dist"
 
 [triggers]
-crons = ["0 15 * * *"]   # 매일 00:00 KST 백업
+crons = ["0 15 * * *", "0 22 * * SUN"]   # 매일 00:00 KST 백업, 월요일 07:00 KST 주간 요약 메일
 
 [vars]
 ENVIRONMENT = "production"

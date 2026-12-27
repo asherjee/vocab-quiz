@@ -4,7 +4,7 @@ import * as C from "../../engine/credit.js";
 import { CONFIG } from "./generated/content.js";
 import { withKid, loadAll } from "./db.js";
 import { json } from "./api.js";
-import { sendReport, buildReport } from "./report.js";
+import { sendReport, buildReport, sendWeekly, buildWeekly, lastWeek } from "./report.js";
 import ADMIN_HTML from "./admin.html";
 
 let jwksCache = { at: 0, keys: null };
@@ -193,6 +193,10 @@ export async function handleAdmin(request, env, url) {
     }
     if (path === "/admin/api/report") {
       const today = C.seoulParts().day;
+      if (body.weekly) {
+        const week = lastWeek(today);
+        return json(body.preview ? { ok: true, ...buildWeekly(await loadAll(env.DB), week) } : await sendWeekly(env, week));
+      }
       const day = /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || "")) && body.day <= today ? body.day : today;
       if (body.preview) return json({ ok: true, ...buildReport(await loadAll(env.DB), day) });
       return json(await sendReport(env, day));

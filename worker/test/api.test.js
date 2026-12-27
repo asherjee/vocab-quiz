@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { exports } from "cloudflare:workers";
 import { env } from "cloudflare:test";
 import { seoulParts } from "../../engine/credit.js";
+import { buildWeekly, lastWeek } from "../src/report.js";
 
 const ORIGIN = "http://localhost:8000";
 
@@ -180,7 +181,7 @@ describe("생활 크레딧·일별 기록", () => {
   });
 });
 
-describe("밤 11시 요약 메일", () => {
+describe("요약 메일", () => {
   it("오늘 시험·생활 크레딧과 잔액을 요약하고, 연결이 없으면 보내지 않는다", async () => {
     await submit({});
     const { day } = seoulParts();
@@ -193,6 +194,28 @@ describe("밤 11시 요약 메일", () => {
     expect(r.text).toContain("잔액 6");
     const sent = await admin("/admin/api/report", {});
     expect(sent.ok).toBe(false);
+  });
+
+  it("주간 요약: 지난주 월~일만, 통과·미통과·복습 일수·자주 틀린 단어, 취소한 기록 제외", () => {
+    const e = (date, kind, credits, first_score, extra = {}) => ({ name: "Joy", type: "earn", date, kind, credits, first_score,
+      round: { new: "DAY 40", review: "오늘의 복습" }[kind] || kind, wrong_words: [], note: credits ? "" : `x (80% 미만)`, ...extra });
+    const list = [
+      e("2026-12-20", "new", 5, "30/30"), // 지난주 전날
+      e("2026-12-21", "new", 0, "20/30", { wrong_words: ["civil", "deed"] }),
+      e("2026-12-22", "review", 4, "28/30", { wrong_words: ["civil"] }),
+      e("2026-12-23", "review", 4, "28/30", { voided: true }),
+      e("2026-12-27", "retake", 4, "28/30", { round: "DAY 40" }),
+      { name: "Joy", type: "spend", date: "2026-12-24", credits: -3, note: "사용" },
+      e("2026-12-28", "new", 5, "25/25"), // 이번 주
+    ];
+    expect(lastWeek("2026-12-28")).toBe("2026-12-21");
+    const r = buildWeekly(list, lastWeek("2026-12-28"));
+    expect(r.subject).toContain("주간 12/21~12/27 Joy +5");
+    expect(r.text).toContain("[크레딧] 시험 +8 · 사용 -3");
+    expect(r.text).toContain("[본 시험] 12/27 DAY 40 두 번째 28/30");
+    expect(r.text).toContain("[통과 못 한 시험] 12/21 DAY 40 20/30");
+    expect(r.text).toContain("못 받음 (1/5일)");
+    expect(r.text).toContain("[자주 틀린 단어] civil (2번)");
   });
 });
 

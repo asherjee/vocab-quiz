@@ -1,5 +1,5 @@
 // 크레딧 하루 요약 메일 중계 (Google Apps Script 웹앱)
-// 관리 페이지에서 생활 체크를 승인하면 Worker 가 {secret, subject, html, text} 를 POST 하고, 아래 주소로 메일을 보낸다.
+// 월요일 아침(주간 요약)이나 관리 페이지에서 보내기를 누르면 Worker 가 {secret, subject, html, text} 를 POST 하고, 아래 주소로 메일을 보낸다.
 // 받는 사람은 여기서만 정한다 (Worker 는 받는 사람을 바꿀 수 없다).
 //
 // 설치: script.google.com → 새 프로젝트 → 이 코드 붙여넣기 → SECRET·TO 채우기
