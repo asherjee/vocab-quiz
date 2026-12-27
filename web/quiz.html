@@ -354,6 +354,8 @@
     .q-sent { font-size: 1.08rem; font-weight: 700; line-height: 1.5; }
     .q-sent .blank { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--navy, #1E3A5F); color: transparent; margin: 0 2px; }
     .q-hint { font-size: .9rem; color: var(--muted, #667); }
+    .q-hint-btn { align-self: flex-start; min-height: 40px; padding: 6px 14px; border: 1px solid #E3C766; border-radius: 999px; background: #FFF8E1; color: #6B4E00; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+    .q-hint-btn[hidden] { display: none; }
     .q-listen { font: inherit; font-weight: 800; font-size: 1.05rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--navy, #1E3A5F); background: #fff; color: var(--navy, #1E3A5F); cursor: pointer; }
     .q-listen:active { transform: scale(0.97); }
 </style>
@@ -707,6 +709,19 @@
         sent.className = "q-sent";
         sent.append(pre, Object.assign(document.createElement("span"), { className: "blank", textContent: "______" }), post);
         box.append(sent);
+        if (w.hint) {
+          // 💡 도전 복습: 막힐 때만 눌러서 문장 해석을 본다 (감점 없음)
+          const more = document.createElement("button");
+          more.type = "button";
+          more.className = "q-hint-btn";
+          more.textContent = "💡 힌트 보기";
+          more.setAttribute("aria-label", (i + 1) + "번 힌트 보기");
+          const hint = document.createElement("div");
+          hint.className = "q-hint";
+          hint.setAttribute("role", "status");
+          more.addEventListener("click", () => { hint.textContent = "해석: " + w.hint; more.hidden = true; });
+          box.append(more, hint);
+        }
         top.appendChild(box);
       } else if (w.qtype === "cloze" && clozeParts(w.example.en, w.example.answer || w.english)) {
         // 📝 예문 빈칸: 문장 속 빈칸에 알맞은 영어 단어를 쓴다 (뜻은 힌트로)
@@ -1238,7 +1253,8 @@
       const full = Object.values(await loadWords([...new Set(part.words.map((w) => w.slug))])).flat();
       const also = await loadAlso();
       DATA.words = assignByRound(items, full, name, status.day, part.label,
-        (rest) => assignListenFormat(rest, name, status.day, part.label, full, also));
+        (rest) => assignListenFormat(rest, name, status.day, part.label, full, also))
+        .map((w) => (w.qtype === "pick" && w.example.ko ? { ...w, hint: w.example.ko } : w));
     } else if (DATA.review) {
       part = status && status.review.find((p) => p.label === want);
       if (!part) {
@@ -1296,7 +1312,7 @@
       if (hero) hero.innerHTML = "최근에 틀린 단어와 예전 회차 단어로 만든 도전 복습이에요.<br>📝 예문 빈칸과 🔊 듣고 쓰기 문제도 있어요.";
       const nCloze = countType("cloze");
       $("quizHelp").textContent = "쓰기 문제는 한글 뜻을 보고 영어를 쓰고, 📝 문제는 문장의 빈칸에 들어갈 단어를, 🔊 문제는 듣기 버튼을 눌러 들리는 단어를 쓰세요." +
-        (nPick + nChoice ? " 보기가 있는 문제는 알맞은 단어나 뜻을 고르세요." : "");
+        (nPick + nChoice ? " 보기가 있는 문제는 알맞은 단어나 뜻을 고르세요. 막히면 💡 힌트를 눌러 보세요. 눌러도 점수는 깎이지 않아요." : "");
       $("startCount").textContent = "도전 복습은 " + DATA.words.length + "문제예요. 쓰기 " + (DATA.words.length - nListen - nCloze - nPick - nChoice) + "개, " +
         (nChoice ? pickCounts() + ", " : nPick ? "빈칸 고르기 " + nPick + "개, " : "") +
         (nCloze ? "예문 빈칸 쓰기 " + nCloze + "개, " : "") + "듣고 쓰기 " + nListen + "개" +
