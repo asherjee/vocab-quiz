@@ -227,6 +227,7 @@ export function rewardedRoundsToday(entries, name, day, track = "vocab") {
 // (단어는 90%, 문법은 80% 기준. 하루 한도 1칸을 쓴다. 사용자 결정 2026-12-25, 그 전에는 1차와의 차액만 줬다).
 // 1차가 만점이면 두 번째 기회 없음.
 // 다음 날에 새 회차가 나와 있으면(공개일 <= 그날) 두 번째 기회 없이 바로 복습으로 간다.
+// 같은 날 함께 공개된 회차끼리는 서로 막지 않는다(Word Wise 4 DAY 1·2, 사용자 결정 2026-12-28).
 // 두 번째 기회 날에는 그 회차를 오늘의 복습·도전 복습에 넣지 않는다(그날은 하루 종일 같은 화면).
 const retakeRewardKind = (track) => (track === "grammar" ? "grammar_review" : "review");
 
@@ -247,7 +248,7 @@ function retakeFirst(config, entries, name, label, day) {
     const me = kidRounds(config, name).find((r) => r.shortLabel === label);
     const all = kidRounds(config, name).filter((r) => isGrammar(r) === isGrammar(me));
     const i = all.findIndex((r) => r.shortLabel === label);
-    if (i >= 0 && all.slice(i + 1).some((r) => r.released != null && r.released <= day)) return null;
+    if (i >= 0 && all.slice(i + 1).some((r) => r.released != null && r.released <= day && r.released !== me.released)) return null;
   }
   return first;
 }

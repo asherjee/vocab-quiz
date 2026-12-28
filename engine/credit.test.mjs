@@ -667,3 +667,21 @@ test("오늘의 문법 복습: 어제까지 본 단원, 틀린 개념 먼저, �
   assert.deepEqual(st.roundLabels, ["문법 15", "문법 16"]);
   assert.equal(st.canEarn, true);
 });
+
+test("두 번째 기회: 같은 날 함께 공개된 회차끼리는 막지 않고, 더 나중 회차가 나오면 막는다", () => {
+  const cfg = {
+    kids: [{ name: "Joy", slug: "joy" }],
+    rounds: [
+      { slug: "a1", kid: "Joy", shortLabel: "DAY 1", released: "2026-12-28" },
+      { slug: "a2", kid: "Joy", shortLabel: "DAY 2", released: "2026-12-28" },
+      { slug: "a3", kid: "Joy", shortLabel: "DAY 3", released: "2027-01-04" },
+    ],
+  };
+  const first = (round, date) => ({ name: "Joy", type: "earn", kind: "new", round, date, first_score: "22/25", total: 25, credits: 5 });
+  let entries = [first("DAY 1", "2026-12-29"), first("DAY 2", "2026-12-29")];
+  assert.deepEqual(C.retakeInfo(entries, "Joy", "DAY 1", "2026-12-30", cfg), { firstScore: 22, total: 25 });
+  assert.deepEqual(C.retakeInfo(entries, "Joy", "DAY 2", "2026-12-30", cfg), { firstScore: 22, total: 25 });
+  entries = [first("DAY 1", "2027-01-03"), first("DAY 2", "2027-01-03")];
+  assert.equal(C.retakeInfo(entries, "Joy", "DAY 1", "2027-01-04", cfg), null);
+  assert.equal(C.retakeInfo(entries, "Joy", "DAY 2", "2027-01-04", cfg), null);
+});
