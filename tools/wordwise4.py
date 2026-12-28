@@ -102,6 +102,8 @@ def main():
                 "words": words}
         (CONTENT / "words" / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         released = START + dt.timedelta(days=(day - 1) // 2 * 7 + (day - 1) % 2 * 2)  # 월, 수
+        if day == 2:
+            released = START  # DAY 1·2 는 첫날 함께 공개 (2026-12-28 사용자 요청)
         cfg["rounds"].append({"slug": slug, "kid": "Joy", "heading": f"Word Wise 4 · DAY {day}", "shortLabel": f"DAY {day}",
                               "topic": title, "released": released.isoformat()})
     # 어원 풀이: 이미 있는 단어는 그대로 둔다
