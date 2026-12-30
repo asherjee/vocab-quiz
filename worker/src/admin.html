@@ -132,7 +132,7 @@
 <main class="pane" id="pane-daily" hidden>
   <section class="card">
     <h2>일별 기록</h2>
-    <p class="muted">최근 60일, 크레딧이 바뀐 날만 보여요. 날짜 칸을 누르면 자세한 내역이 나와요.</p>
+    <p class="muted">최근 60일, 크레딧이 바뀐 날만 보여요. 총점은 그날 받은 크레딧 합계예요(사용은 따로). 날짜 칸을 누르면 자세한 내역이 나와요.</p>
     <p><button type="button" id="reportPreview">오늘 요약 메일 미리보기</button> <button type="button" id="reportSend">지금 보내기</button>
       <button type="button" id="weeklyPreview">지난주 요약 미리보기</button> <button type="button" id="weeklySend">지난주 요약 보내기</button>
       <span class="muted">지난주 요약은 매주 월요일 아침 7시에 자동으로 메일로 가요.</span></p>
@@ -509,8 +509,9 @@ function renderDaily() {
   const cell = (n, day) => {
     const d = (S.daily[n] || []).find((x) => x.day === day);
     if (!d) return `<td class="muted">–</td>`;
+    const got = d.net - d.spend; // 총점: 그날 받은 크레딧 합계 (사용은 빼지 않는다)
     const list = d.items.map((it) => `<li>${esc(it.time ? it.time + " " : "")}${esc(it.note)} <b class="${cls(it.credits)}">${sign(it.credits)}</b></li>`).join("");
-    return `<td><details class="dd"><summary><span class="net ${cls(d.net)}">${sign(d.net)}</span><div class="parts">${part(d)}</div></summary><ul>${list}</ul></details></td>`;
+    return `<td><details class="dd"><summary><span class="net ${cls(got)}">총점 ${sign(got)}</span><div class="parts">${part(d)}${d.spend ? `<br>사용 빼고 ${sign(d.net)}` : ""}</div></summary><ul>${list}</ul></details></td>`;
   };
   const wd = (d) => "일월화수목금토"[new Date(d + "T00:00:00Z").getUTCDay()];
   $("#dailyBody").innerHTML = days.map((day) => `<tr><td class="day">${day.slice(5).replace("-", "/")} (${wd(day)})</td>${names.map((n) => cell(n, day)).join("")}</tr>`).join("")
