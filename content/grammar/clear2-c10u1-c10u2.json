@@ -1,0 +1,1626 @@
+{
+ "title": "중학영문법 클리어 2 · 10-1 + 10-2",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 10 Unit 1: 시간·이유·조건의 접속사 / 중학영문법클리어2.pdf (Google Drive) Chapter 10 Unit 2: 명령문 + and / or, 짝을 이루는 접속사",
+ "concepts": {
+  "time": "시간 접속사 when·while·until·before·after·as",
+  "reason": "이유·결과 접속사 because·since·as (~때문에) / so (그래서)",
+  "becauseof": "접속사 because(+주어·동사) vs 전치사구 because of(+명사구)",
+  "sothat": "so + 형용사/부사 + that + 절 (매우 ~해서 …하다)",
+  "if": "조건 접속사 if (만약 ~하면)",
+  "unless": "조건 접속사 unless = if ~ not (not 중복 금지)",
+  "though": "양보 접속사 though·although·even though (비록 ~이지만)",
+  "tense": "시간·조건 부사절의 시제 (미래 대신 현재시제)",
+  "impand": "명령문, and ~ = …해라, 그러면 ~",
+  "impor": "명령문, or ~ = …해라, 그러지 않으면 ~",
+  "impif": "명령문, and / or ↔ If / Unless 전환",
+  "both": "both A and B = A와 B 둘 다 (항상 복수)",
+  "either": "either A or B = A나 B 둘 중 하나",
+  "neither": "neither A nor B = A도 B도 아닌",
+  "notonly": "not only A but (also) B = B as well as A",
+  "agree": "상관접속사 주어의 수 일치 (both 복수 / 나머지 B에 일치)"
+ },
+ "finalIntro": "두 단원 문제가 번갈아 나와요.<br><b>10-1</b> · 먼저 두 절의 관계가 <b>시간·이유·결과·조건·양보</b> 중 무엇인지 파악하고, <b>because of(+명사구)</b>·<b>unless(not 금지)</b>·<b>시간·조건 부사절 현재시제</b> 함정을 꼭 확인하세요.<br><b>10-2</b> · 먼저 <b>명령문 뒤가 긍정 결과(and)인지 부정 결과(or)인지</b>, 그리고 <b>상관접속사의 짝과 동사 수 일치(both는 복수, 나머지는 B에 일치)</b>를 확인하세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 10-1 · 시험 기간 하루",
+   "title": "시간을 나타내는 접속사",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 핍과 모모가 시험 공부를 해요</div><div class=\"panel\"><div class=\"pic\">🕛</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">When</b> I checked my phone, it was already midnight.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I listened to music <b class=\"v\">while</b> I was studying.</span></div></div><div class=\"panel\"><div class=\"pic\">☕</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Review your notes <b class=\"v\">before</b> you take the test, and rest <b class=\"v\">after</b> it ends.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">Let's stay here <b class=\"r\">until</b> we finish this chapter.</span></div></div><div class=\"panel\"><div class=\"pic\">📈</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"r\">As</b> the exam got closer, we became more focused!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! when, while, until, before, after, as 뒤에는 모두 어떤 형태가 왔을까?</span></summary><div>모두 <b>접속사</b>라서 뒤에 <b>주어 + 동사</b>(절)가 와요. 문맥에 맞게 때(when), 동안(while), ~할 때까지(until), 전/후(before/after), ~하면서(as)를 골라요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>when</b> ~할 때 · <b>while</b> ~하는 동안 · <b>until</b> ~할 때까지<br><b>before</b> ~하기 전에 · <b>after</b> ~한 후에 · <b>as</b> ~할 때, ~하면서<br>접속사절이 문장 앞에 오면 콤마(,)로 주절과 구분해요: <b>When</b> I looked outside, it was snowing.</div>",
+   "qs": [
+    {
+     "s": "She listened to podcasts ____ she was walking to school.",
+     "o": [
+      "while",
+      "before"
+     ],
+     "a": 0,
+     "w": "등교하는 <b>동안</b> 팟캐스트를 들었다는 뜻이므로 <b>while</b>."
+    },
+    {
+     "s": "Check your answers carefully ____ you hand in the test.",
+     "o": [
+      "before",
+      "after"
+     ],
+     "a": 0,
+     "w": "시험지를 내기 <b>전에</b> 답을 확인하라는 뜻이므로 <b>before</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 10-1 · 비 오는 날 동아리실",
+   "title": "이유·결과의 접속사 & because of",
+   "html": "<div class=\"comic\"><div class=\"scene\">☔ 비가 쏟아져 동아리실에 모였어요</div><div class=\"panel\"><div class=\"pic\">🌧️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">I missed the bus <b class=\"v\">because</b> I left school late.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Since</b> it's raining hard, let's wait inside.</span></div></div><div class=\"panel\"><div class=\"pic\">🏀</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The match was canceled <b class=\"r\">because of</b> the heavy rain, <b class=\"v\">so</b> we'll practice indoors.</span></div></div><div class=\"panel\"><div class=\"pic\">💨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">The wind was <b class=\"r\">so</b> strong <b class=\"r\">that</b> I couldn't open my umbrella!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Good thing you made it here safely!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! because 뒤와 because of 뒤는 어떻게 다르고, so 와 so ~ that 은 무슨 차이일까?</span></summary><div><b>because</b> 뒤에는 <b>주어 + 동사</b>(I left ...), <b>because of</b> 뒤에는 <b>명사(구)</b>(the heavy rain)가 와요. <b>so</b>는 '그래서', <b>so + 형용사/부사 + that</b>은 '매우 ~해서 …하다'예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br>이유: <b>because / since / as</b> + 주어 + 동사 (~이기 때문에, ~이므로)<br>주의: <b>because of</b> + 명사(구) (전치사구이므로 뒤에 주어·동사 ❌)<br>결과: <b>so</b> (그래서) · <b>so + 형용사/부사 + that + 주어 + 동사</b> (너무 ~해서 …하다)</div>",
+   "qs": [
+    {
+     "s": "The picnic was canceled ____ the bad weather.",
+     "o": [
+      "because",
+      "because of"
+     ],
+     "a": 1,
+     "w": "뒤에 the bad weather(명사구)가 오므로 전치사구 <b>because of</b>."
+    },
+    {
+     "s": "The math problem was ____ difficult that nobody solved it.",
+     "o": [
+      "so",
+      "because"
+     ],
+     "a": 0,
+     "w": "<b>so + 형용사 + that</b>(너무 ~해서 …하다) 구문이므로 <b>so</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 10-1 · 수학여행 준비",
+   "title": "조건·양보의 접속사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎒 수학여행 짐을 싸며 이야기해요</div><div class=\"panel\"><div class=\"pic\">🚌</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">If</b> you pack light, walking around will be much easier.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"r\">Unless</b> we leave by 8:00, we'll miss the school bus!</span></div></div><div class=\"panel\"><div class=\"pic\">🌦️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b class=\"v\">Although</b> the forecast says it might rain, the trip will still go on.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I'm excited <b class=\"v\">even though</b> I have to wake up early!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! Unless you don't leave 처럼 쓰면 왜 틀릴까? 또 if 와 although 는 어떻게 다를까?</span></summary><div><b>unless</b> 자체가 <b>if ~ not</b>(~하지 않으면)이라는 부정 뜻이라서 <b>not을 함께 쓰면 이중 부정</b>이 돼요. <b>if</b>는 조건(~하면), <b>though/although/even though</b>는 반대되는 사실(비록 ~이지만)을 연결해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>if</b> (만약) ~하면 · <b>unless</b> (만약) ~하지 않으면 (= if ~ not)<br>⚠️ <b>unless</b> 절에는 <b>not 금지</b>! (Unless you don't have a ticket ❌ → Unless you have a ticket ⭕)<br><b>though / although / even though</b> = 비록 ~이지만, ~에도 불구하고</div>",
+   "qs": [
+    {
+     "s": "____ you finish your report today, you can't join the club tomorrow.",
+     "o": [
+      "If",
+      "Unless"
+     ],
+     "a": 1,
+     "w": "'오늘 보고서를 끝내지 않으면'이라는 부정 조건이므로 <b>Unless</b>."
+    },
+    {
+     "s": "____ he practiced only for a week, he played the song well.",
+     "o": [
+      "Although",
+      "Because"
+     ],
+     "a": 0,
+     "w": "'일주일밖에 연습하지 않았지만 잘 연주했다'는 양보 관계이므로 <b>Although</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 10-1 · 내일 발표 약속",
+   "title": "시험 point: 시간·조건 부사절의 시제",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎤 내일 발표 자료를 준비해요</div><div class=\"panel\"><div class=\"pic\">💻</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">When</b> I <b class=\"r\">finish</b> my slides tonight, I will send them to you.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Tonight is the future! Why didn't you say \"will finish\"?</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Good question! <b class=\"v\">If</b> it <b class=\"r\">rains</b> tomorrow, we will stay inside. No \"will\" after <b class=\"v\">when</b> or <b class=\"v\">if</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Aha! So we wait <b class=\"v\">until</b> he <b class=\"r\">gets</b> here, not \"will get\"!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 미래의 일인데도 when 절과 if 절에 will을 쓰지 않는 규칙은 무엇일까?</span></summary><div><b>시간·조건 부사절</b>(when, while, before, after, until, if, unless)에서는 <b>미래시제(will) 대신 현재시제</b>를 써요. 주절에는 그대로 미래시제(will)를 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>시간·조건 부사절</b>에서는 미래시제 대신 <b>현재시제</b> 사용!<br>When I <b>come</b> back, I will call you. (will come ❌)<br>If it <b>rains</b> tomorrow, the event will be canceled. (will rain ❌)<br>※ 주어가 3인칭 단수(he, she, it)이면 현재시제 동사에 <b>-s/-es</b>를 꼭 붙여요!</div>",
+   "qs": [
+    {
+     "s": "I will text you when the train ____.",
+     "o": [
+      "arrives",
+      "will arrive"
+     ],
+     "a": 0,
+     "w": "when이 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>arrives</b>."
+    },
+    {
+     "s": "If it ____ sunny tomorrow, we will ride our bikes.",
+     "o": [
+      "is",
+      "will be"
+     ],
+     "a": 0,
+     "w": "if가 이끄는 조건 부사절에서는 미래 대신 현재시제 → <b>is</b>."
+    }
+   ]
+  },
+  {
+   "tag": "5단계 · 10-2 · 아침 등굣길",
+   "title": "명령문, and / or ~",
+   "html": "<div class=\"comic\"><div class=\"scene\">🚌 핍과 모모가 등굣길에 서둘러요</div><div class=\"panel\"><div class=\"pic\">🏃</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Hurry up, <b class=\"v\">and</b> we'll catch the bus!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Run faster, <b class=\"r\">or</b> we'll be late for class!</span></div></div><div class=\"panel\"><div class=\"pic\">🏫</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Study steadily, <b class=\"v\">and</b> you'll do well on the exam.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">If</b> we study steadily, we'll get good grades!</span></div></div><div class=\"panel\"><div class=\"pic\">⏰</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Get up early, <b class=\"r\">or</b> you'll miss the school bus.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">That means '<b class=\"r\">Unless</b> you get up early, you'll miss it'!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 명령문 뒤에 and가 붙을 때와 or가 붙을 때, 뜻과 if / unless 전환이 어떻게 다를까?</span></summary><div><b>명령문, and ~</b>는 '…해라, <b>그러면</b> ~'이라서 긍정 조건 <b>If you ~</b>로 바꿀 수 있어요. 반대로 <b>명령문, or ~</b>는 '…해라, <b>그러지 않으면</b> ~'이라서 부정 조건 <b>If you don't ~</b> 또는 <b>Unless you ~</b>로 바꿔요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>명령문, and ~</b> = …해라, 그러면 ~ (= <b>If</b> you …)<br>예: Exercise regularly, <b>and</b> you'll be healthier. (= If you exercise regularly, …)<br><b>명령문, or ~</b> = …해라, 그러지 않으면 ~ (= <b>If</b> you don't … / <b>Unless</b> you …)<br>예: Be careful, <b>or</b> you might get hurt. (= Unless you are careful, …)</div>",
+   "qs": [
+    {
+     "s": "Study hard, ____ you'll pass the test.",
+     "o": [
+      "and",
+      "or"
+     ],
+     "a": 0,
+     "w": "열심히 공부하면 합격할 것이므로 '…해라, 그러면' 뜻의 <b>and</b>를 써요."
+    },
+    {
+     "s": "Wear a jacket, ____ you'll catch a cold.",
+     "o": [
+      "and",
+      "or"
+     ],
+     "a": 1,
+     "w": "재킷을 입지 않으면 감기에 걸릴 것이므로 '그러지 않으면' 뜻의 <b>or</b>를 써요."
+    }
+   ]
+  },
+  {
+   "tag": "6단계 · 10-2 · 동아리 박람회",
+   "title": "both A and B · either A or B · neither A nor B",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎨 핍과 모모가 새 학기 동아리를 골라요</div><div class=\"panel\"><div class=\"pic\">🎸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I like <b class=\"v\">both</b> painting <b class=\"v\">and</b> playing guitar.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice! You can join <b class=\"v\">either</b> the art club <b class=\"v\">or</b> the band club.</span></div></div><div class=\"panel\"><div class=\"pic\">⚽</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">How about a sports club? Soccer or basketball?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Hmm, I'm good at <b class=\"r\">neither</b> soccer <b class=\"r\">nor</b> basketball.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! both, either, neither는 각각 어떤 접속사와 짝을 이루고, A와 B는 어떤 형태로 쓸까?</span></summary><div>셋 다 두 대상을 연결하는 <b>상관접속사</b>예요. <b>both ~ and</b>는 '둘 다', <b>either ~ or</b>는 '둘 중 하나', <b>neither ~ nor</b>는 '둘 다 아닌' 뜻이에요. 이때 A와 B는 문법적으로 <b>같은 형태</b>(명사-명사, 동명사-동명사 등)로 맞춰요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>both A and B</b>: A와 B 둘 다 (both cooking and baking)<br><b>either A or B</b>: A나 B 둘 중 하나 (either pasta or pizza)<br><b>neither A nor B</b>: A도 B도 아닌 (neither bored nor interested)<br>※ 연결되는 두 대상 A와 B는 문법적으로 같은 형태(병렬 구조)여야 해요.</div>",
+   "qs": [
+    {
+     "s": "You can take ____ the subway or the bus to school.",
+     "o": [
+      "both",
+      "either",
+      "neither"
+     ],
+     "a": 1,
+     "w": "뒤에 <b>or</b>와 짝을 이뤄 '둘 중 하나'를 뜻하는 접속사는 <b>either</b>예요."
+    },
+    {
+     "s": "The movie was neither exciting ____ funny.",
+     "o": [
+      "and",
+      "or",
+      "nor"
+     ],
+     "a": 2,
+     "w": "<b>neither</b>는 <b>nor</b>와 짝을 이뤄 'A도 B도 아닌'을 뜻해요."
+    }
+   ]
+  },
+  {
+   "tag": "7단계 · 10-2 · 학교 축제 준비",
+   "title": "not only A but (also) B = B as well as A",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎤 학교 축제 무대를 함께 준비해요</div><div class=\"panel\"><div class=\"pic\">🎶</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Momo is good at <b class=\"v\">not only</b> singing <b class=\"v\">but also</b> dancing!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Wow, she's good at dancing <b class=\"r\">as well as</b> singing!</span></div></div><div class=\"panel\"><div class=\"pic\">🎭</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Pip helps <b class=\"v\">not only</b> the band <b class=\"v\">but also</b> the drama club.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Look — in <b class=\"r\">as well as</b>, the order of A and B flips!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! not only singing but also dancing을 as well as로 바꿨을 때 무엇이 달라졌을까?</span></summary><div>A와 B의 <b>순서가 반대로</b> 바뀌었어요! <b>not only A but (also) B</b>는 <b>B as well as A</b>와 같은 뜻이에요. 또한 also는 생략할 수 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>not only A but (also) B</b> = A뿐만 아니라 B도<br>= <b>B as well as A</b> (A와 B 순서가 바뀜에 주의!)<br>예: She likes <b>not only</b> singing <b>but also</b> dancing.<br>= She likes dancing <b>as well as</b> singing.</div>",
+   "qs": [
+    {
+     "s": "He speaks not only Korean ____ Japanese.",
+     "o": [
+      "but also",
+      "and also",
+      "as well as"
+     ],
+     "a": 0,
+     "w": "<b>not only A but (also) B</b>가 올바른 짝이에요."
+    },
+    {
+     "s": "Minji plays not only the piano but also the violin. → Minji plays the violin ____ the piano.",
+     "o": [
+      "as well as",
+      "as soon as",
+      "as well or"
+     ],
+     "a": 0,
+     "w": "<b>not only A but also B = B as well as A</b>이므로 <b>as well as</b>를 써요."
+    }
+   ]
+  },
+  {
+   "tag": "8단계 · 10-2 · 시험 전날 복습",
+   "title": "주어로 쓰일 때 동사 수 일치",
+   "html": "<div class=\"comic\"><div class=\"scene\">📝 중간고사 전날, 수 일치 핵심을 정리해요</div><div class=\"panel\"><div class=\"pic\">🤔</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">Both</b> Momo <b class=\"v\">and</b> I <b class=\"v\">are</b> ready for the test. Why not 'am'?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\"><b>Both A and B</b> means two people together, so it's <b>always plural</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Then what about <b class=\"r\">either</b>, <b class=\"r\">neither</b>, and <b class=\"r\">not only</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Match the verb to <b>B</b>! '<b class=\"r\">Either</b> you <b class=\"r\">or</b> Minho <b class=\"r\">has</b> the notes.'</span></div></div><div class=\"panel\"><div class=\"pic\">🎯</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">So '<b class=\"r\">Neither</b> Leo <b class=\"r\">nor</b> I <b class=\"r\">am</b> nervous' — B is 'I', so 'am'!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And in <b class=\"r\">B as well as A</b>, it also matches B — the one in front!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! Both Momo and I 뒤에는 are, Neither Leo nor I 뒤에는 am. 왜 동사가 다를까?</span></summary><div><b>Both A and B</b>는 둘 다를 가리키므로 B가 I나 단수여도 <b>항상 복수 동사</b>를 써요. 반면 <b>either A or B / neither A nor B / not only A but also B</b>는 동사를 <b>B에 일치</b>시켜요. (B as well as A도 강조 대상인 앞쪽 B에 수 일치!)</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>Both A and B</b> + <b>복수 동사</b> (항상 복수 취급)<br>예: Both learning and playing <b>are</b> important.<br><b>Either A or B / Neither A nor B / Not only A but (also) B</b> + <b>B에 수 일치</b><br>예: Either you or Harry <b>has</b> to cook dinner. / Not only you but also Tom <b>is</b> wrong.<br>※ <b>B as well as A</b>도 <b>B</b>(앞쪽)에 수 일치: Tom as well as you <b>is</b> wrong.</div>",
+   "qs": [
+    {
+     "s": "Both Mina and I ____ in the same class.",
+     "o": [
+      "am",
+      "are"
+     ],
+     "a": 1,
+     "w": "<b>Both A and B</b>가 주어면 항상 복수 취급하므로 <b>are</b>를 써요."
+    },
+    {
+     "s": "Not only you but also Junho ____ to visit Jeju.",
+     "o": [
+      "want",
+      "wants"
+     ],
+     "a": 1,
+     "w": "<b>not only A but also B</b>는 B(<b>Junho</b>, 3인칭 단수)에 수 일치 → <b>wants</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "Please wait here <u>until I come back</u>. (밑줄 친 부분의 알맞은 해석은?)",
+   "o": [
+    "내가 돌아오기 때문에",
+    "내가 돌아올 때까지"
+   ],
+   "a": 1,
+   "w": "시간 접속사 <b>until</b>은 '~할 때까지'라는 뜻이므로 <b>내가 돌아올 때까지</b>.",
+   "id": "10-1-K1 until",
+   "c": "time"
+  },
+  {
+   "s": "(택시를 타, 그러면 늦지 않을 거야.) ____",
+   "o": [
+    "Take a taxi, or you won't be late.",
+    "Take a taxi, and you won't be late."
+   ],
+   "a": 1,
+   "w": "'…해라, 그러면 ~'은 <b>명령문, and ~</b>로 써요. → <b>Take a taxi, and you won't be late.</b>",
+   "id": "10-2-K1 and",
+   "c": "impand"
+  },
+  {
+   "s": "<u>If it stops raining</u>, let's go on a picnic. (밑줄 친 부분의 알맞은 해석은?)",
+   "o": [
+    "비오는 것이 멈추면",
+    "비오는 것이 멈추지 않으면"
+   ],
+   "a": 0,
+   "w": "조건 접속사 <b>if</b>는 '(만약) ~하면'이라는 뜻이므로 <b>비오는 것이 멈추면</b>.",
+   "id": "10-1-K2 if",
+   "c": "if"
+  },
+  {
+   "s": "(나는 여름도 겨울도 좋아하지 않는다.) ____",
+   "o": [
+    "I like either summer or winter.",
+    "I like neither summer nor winter."
+   ],
+   "a": 1,
+   "w": "'A도 B도 아닌'은 <b>neither A nor B</b>예요. → <b>I like neither summer nor winter.</b>",
+   "id": "10-2-K2 neither",
+   "c": "neither"
+  },
+  {
+   "s": "I set the table ____ Dad was cooking pasta.",
+   "o": [
+    "while",
+    "unless"
+   ],
+   "a": 0,
+   "w": "'아빠가 파스타를 요리하는 동안'이라는 동시 상황의 시간이므로 <b>while</b>.",
+   "id": "10-1-A1 while",
+   "c": "time"
+  },
+  {
+   "s": "Put on your coat, ____ you'll be cold.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "코트를 입지 않으면 추울 것이므로 '그러지 않으면' 뜻의 <b>or</b>가 맞아요.",
+   "id": "10-2-A1 or",
+   "c": "impor"
+  },
+  {
+   "s": "Emily couldn't call you ____ she was very busy.",
+   "o": [
+    "until",
+    "because"
+   ],
+   "a": 1,
+   "w": "전화하지 못한 이유('매우 바빴기 때문에')를 나타내므로 <b>because</b>.",
+   "id": "10-1-A2 because",
+   "c": "reason"
+  },
+  {
+   "s": "I have been to ____ Spain and France.",
+   "o": [
+    "either",
+    "both"
+   ],
+   "a": 1,
+   "w": "뒤의 <b>and</b>와 짝을 이뤄 '둘 다'를 뜻하는 접속사는 <b>both</b>(both A and B)예요.",
+   "id": "10-2-A2 both",
+   "c": "both"
+  },
+  {
+   "s": "It was so hot ____ I couldn't do anything.",
+   "o": [
+    "as",
+    "that"
+   ],
+   "a": 1,
+   "w": "<b>so + 형용사 + that</b>(매우 ~해서 …하다) 구문이므로 <b>that</b>.",
+   "id": "10-1-A3 so that",
+   "c": "sothat"
+  },
+  {
+   "s": "Either Jack ____ you have to clean the window.",
+   "o": [
+    "or",
+    "nor"
+   ],
+   "a": 0,
+   "w": "<b>either</b>는 <b>or</b>와 짝을 이뤄요(either A or B). nor는 neither의 짝이에요.",
+   "id": "10-2-A3 either",
+   "c": "either"
+  },
+  {
+   "s": "Steve got good grades ____ he didn't study hard.",
+   "o": [
+    "if",
+    "even though"
+   ],
+   "a": 1,
+   "w": "'열심히 공부하지 않았음에도 불구하고' 좋은 성적을 받았다는 양보 관계이므로 <b>even though</b>.",
+   "id": "10-1-A4 even though",
+   "c": "though"
+  },
+  {
+   "s": "Neither Sally nor her brother ____ baseball.",
+   "o": [
+    "like",
+    "likes"
+   ],
+   "a": 1,
+   "w": "neither A nor B가 주어면 동사를 B(<b>her brother</b>, 3인칭 단수)에 일치시켜 <b>likes</b>를 써요.",
+   "id": "10-2-A4 likes",
+   "c": "agree"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) If you <u>will call</u> her, she will be pleased.",
+   "o": [
+    "If you call her, she will be pleased.",
+    "If you will call her, she is pleased.",
+    "If you called her, she will be pleased.",
+    "If you calls her, she will be pleased."
+   ],
+   "a": 0,
+   "w": "조건 부사절(if절)에서는 미래 대신 현재시제를 쓰므로 <b>If you call her, she will be pleased.</b>",
+   "id": "10-1-B1 if present",
+   "c": "tense"
+  },
+  {
+   "s": "Jenny is good at not only running but also swimming. → Jenny is good at swimming ____ running.",
+   "o": [
+    "as well as",
+    "as well",
+    "as well or",
+    "so well as"
+   ],
+   "a": 0,
+   "w": "<b>not only A but also B = B as well as A</b>이므로 <b>as well as</b>를 써요.",
+   "id": "10-2-B1 as well as",
+   "c": "notonly"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) Jack didn't come <u>because of</u> he was sick.",
+   "o": [
+    "Jack didn't come because of his sick.",
+    "Jack didn't come because he was sick.",
+    "Jack didn't come because of was sick."
+   ],
+   "a": 1,
+   "w": "뒤에 주어+동사(he was sick)가 오므로 전치사구 because of 대신 접속사 <b>because</b>를 써요.",
+   "id": "10-1-B2 because",
+   "c": "becauseof"
+  },
+  {
+   "s": "Go straight, and you'll find the restroom. → ____ straight, you'll find the restroom.",
+   "o": [
+    "If you go",
+    "Unless you go",
+    "If you don't go",
+    "If you will go"
+   ],
+   "a": 0,
+   "w": "'명령문, and ~'는 긍정 조건 <b>If you ~</b>로 바꾸며, 조건절에는 현재시제를 써요. → <b>If you go</b>",
+   "id": "10-2-B2 If",
+   "c": "impif"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) Unless you <u>don't leave</u> now, you'll be late for the meeting.",
+   "o": [
+    "Unless you didn't leave now, you'll be late for the meeting.",
+    "Unless you not leave now, you'll be late for the meeting.",
+    "Unless you leave now, you'll be late for the meeting.",
+    "Unless you will leave now, you'll be late for the meeting."
+   ],
+   "a": 2,
+   "w": "unless에는 이미 부정(not)이 포함되어 있으므로 not을 빼고 <b>Unless you leave now, you'll be late for the meeting.</b>",
+   "id": "10-1-B3 unless",
+   "c": "unless"
+  },
+  {
+   "s": "Take this medicine, or you won't get better. → ____ this medicine, you won't get better.",
+   "o": [
+    "Unless you take",
+    "If you take",
+    "Unless you don't take",
+    "Unless you will take"
+   ],
+   "a": 0,
+   "w": "'명령문, or ~'는 부정 조건 <b>Unless you ~</b>로 바꿔요(unless 자체에 부정 뜻 포함). → <b>Unless you take</b>",
+   "id": "10-2-B3 Unless",
+   "c": "impif"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) She'll study abroad after she <u>will graduate</u> from high school.",
+   "o": [
+    "She'll study abroad after she graduate from high school.",
+    "She'll study abroad after she graduates from high school.",
+    "She studies abroad after she will graduate from high school.",
+    "She'll study abroad after she graduating from high school."
+   ],
+   "a": 1,
+   "w": "시간 부사절(after절)에서는 미래 대신 현재시제를 쓰고 주어가 3인칭 단수(she)이므로 <b>graduates</b>.",
+   "id": "10-1-B4 after present",
+   "c": "tense"
+  },
+  {
+   "s": "(나는 행복하지도 슬프지도 않았다.) ____",
+   "o": [
+    "I felt neither happy nor sad.",
+    "I felt neither happy or sad.",
+    "I felt either happy nor sad.",
+    "I didn't feel neither happy nor sad."
+   ],
+   "a": 0,
+   "w": "과거시제 felt에 'A도 B도 아닌'의 <b>neither A nor B</b>를 써요(이중 부정 금지). → <b>I felt neither happy nor sad.</b>",
+   "id": "10-2-C1 neither",
+   "c": "neither"
+  },
+  {
+   "s": "(비밀번호를 잊어버려서 나는 그 파일을 열 수 없었다.) I couldn't open the file ____ the password.",
+   "o": [
+    "I couldn't open the file since I forget the password.",
+    "I couldn't open the file since I forgot the password.",
+    "I couldn't open the file although I forgot the password.",
+    "I couldn't open the file since forgot the password."
+   ],
+   "a": 1,
+   "w": "이유 접속사 <b>since</b>(~때문에)와 과거시제(I forgot)를 써서 <b>I couldn't open the file since I forgot the password.</b>",
+   "id": "10-1-C2 since",
+   "c": "reason"
+  },
+  {
+   "s": "(언니와 나는 둘 다 뮤지컬 보는 것을 즐긴다.) ____",
+   "o": [
+    "Both my sister and I enjoys watching musicals.",
+    "Both my sister and I enjoy watching musicals.",
+    "Both my sister or I enjoy watching musicals.",
+    "Either my sister and I enjoy watching musicals."
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>는 항상 복수 동사를 써요. → <b>Both my sister and I enjoy watching musicals.</b>",
+   "id": "10-2-C2 both",
+   "c": "both"
+  },
+  {
+   "s": "(비록 나는 피곤했지만 잠을 잘 수 없었다.) ____, I couldn't sleep.",
+   "o": [
+    "Although I tired, I couldn't sleep.",
+    "Although I am tired, I couldn't sleep.",
+    "Although I was tired, I couldn't sleep.",
+    "Since I was tired, I couldn't sleep."
+   ],
+   "a": 2,
+   "w": "양보 접속사 <b>Although</b> 뒤에 주어+be동사 과거형(I was tired)을 써서 <b>Although I was tired, I couldn't sleep.</b>",
+   "id": "10-1-C3 although",
+   "c": "though"
+  },
+  {
+   "s": "(너는 점심으로 햄버거나 샌드위치 중 하나를 먹을 수 있다.) ____",
+   "o": [
+    "You can have either a hamburger nor a sandwich for lunch.",
+    "You can have neither a hamburger or a sandwich for lunch.",
+    "You can have either a hamburger or a sandwich for lunch.",
+    "You can have both a hamburger or a sandwich for lunch."
+   ],
+   "a": 2,
+   "w": "'둘 중 하나'는 <b>either A or B</b>로 써요. → <b>You can have either a hamburger or a sandwich for lunch.</b>",
+   "id": "10-2-C3 either",
+   "c": "either"
+  },
+  {
+   "s": "(네가 바쁘지 않으면 쇼핑하러 가자.) ____, let's go shopping.",
+   "o": [
+    "Unless you aren't busy, let's go shopping.",
+    "Unless you busy, let's go shopping.",
+    "Unless you are busy, let's go shopping.",
+    "When you are busy, let's go shopping."
+   ],
+   "a": 2,
+   "w": "'~하지 않으면'은 <b>Unless</b>(not 중복 금지) + 주어·be동사(you are busy) → <b>Unless you are busy, let's go shopping.</b>",
+   "id": "10-1-C4 unless",
+   "c": "unless"
+  },
+  {
+   "s": "(너뿐만 아니라 Chris도 연극부에 가입하고 싶어 한다.) ____",
+   "o": [
+    "Not only you but also Chris want to join the drama club.",
+    "Not only you but also Chris wants to join the drama club.",
+    "Not only Chris but also you wants to join the drama club.",
+    "Not only you and also Chris wants to join the drama club."
+   ],
+   "a": 1,
+   "w": "<b>Not only A but also B</b>는 B(<b>Chris</b>, 3인칭 단수)에 수 일치 → <b>Not only you but also Chris wants to join the drama club.</b>",
+   "id": "10-2-C4 not only",
+   "c": "notonly"
+  },
+  {
+   "s": "He is ____ short that he can't ride the roller coaster.",
+   "o": [
+    "so",
+    "as"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b>(너무 ~해서 …하다) 구문이므로 <b>so</b>.",
+   "id": "10-1-M3 so that",
+   "c": "sothat"
+  },
+  {
+   "s": "Go to bed early, ____ you'll be tired tomorrow.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "일찍 자지 않으면 내일 피곤할 것이므로 '그러지 않으면' 뜻의 <b>or</b>가 맞아요.",
+   "id": "10-2-M2 or",
+   "c": "impor"
+  },
+  {
+   "s": "All flights were canceled ____ the hurricane.",
+   "o": [
+    "because",
+    "because of",
+    "so"
+   ],
+   "a": 1,
+   "w": "뒤에 the hurricane(명사구)이 오므로 접속사 because가 아니라 전치사구 <b>because of</b>.",
+   "id": "10-1-E1 because of",
+   "c": "becauseof"
+  },
+  {
+   "s": "Either you or I ____ wrong.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 0,
+   "w": "<b>Either A or B</b>가 주어면 동사를 B(<b>I</b>)에 일치시켜 <b>am</b>을 써요.",
+   "id": "10-2-M4 either am",
+   "c": "agree"
+  }
+ ],
+ "bank": [
+  {
+   "s": "Turn off the lights ____ you leave the classroom.",
+   "o": [
+    "before",
+    "until",
+    "while"
+   ],
+   "a": 0,
+   "w": "교실을 나가기 <b>전에</b> 불을 끄라는 뜻이므로 <b>before</b>.",
+   "id": "10-1-r01",
+   "c": "time"
+  },
+  {
+   "s": "Someone knocked on the door ____ I was taking a shower.",
+   "o": [
+    "while",
+    "until",
+    "unless"
+   ],
+   "a": 0,
+   "w": "샤워를 하는 <b>동안</b> 누가 문을 두드렸다는 뜻이므로 <b>while</b>.",
+   "id": "10-1-r02",
+   "c": "time"
+  },
+  {
+   "s": "____ I opened the window, fresh air came into the room.",
+   "o": [
+    "When",
+    "Until",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "창문을 열었을 <b>때</b> 신선한 공기가 들어왔으므로 <b>When</b>.",
+   "id": "10-1-r03",
+   "c": "time"
+  },
+  {
+   "s": "We stayed at the library ____ it closed at 9:00.",
+   "o": [
+    "until",
+    "because",
+    "unless"
+   ],
+   "a": 0,
+   "w": "9시에 문을 닫을 <b>때까지</b> 도서관에 있었으므로 <b>until</b>.",
+   "id": "10-1-r04",
+   "c": "time"
+  },
+  {
+   "s": "(축제가 끝난 후에 우리는 공원을 청소했다.) We cleaned up the park ____ the festival ended.",
+   "o": [
+    "after",
+    "before",
+    "while"
+   ],
+   "a": 0,
+   "w": "축제가 끝난 <b>후에</b> 공원을 청소했으므로 <b>after</b>.",
+   "id": "10-1-r05",
+   "c": "time"
+  },
+  {
+   "s": "____ time went by, the puppy grew much bigger.",
+   "o": [
+    "As",
+    "Until",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'시간이 흐르면서'라는 변화를 나타내므로 <b>As</b>.",
+   "id": "10-1-r06",
+   "c": "time"
+  },
+  {
+   "s": "Don't send text messages ____ you are riding a bike.",
+   "o": [
+    "while",
+    "until",
+    "after"
+   ],
+   "a": 0,
+   "w": "자전거를 타는 <b>동안</b> 문자를 보내지 말라는 뜻이므로 <b>while</b>.",
+   "id": "10-1-r07",
+   "c": "time"
+  },
+  {
+   "s": "I stayed home ____ I had a high fever.",
+   "o": [
+    "because",
+    "so",
+    "although"
+   ],
+   "a": 0,
+   "w": "집에 머문 이유('열이 높았기 때문에')를 나타내므로 <b>because</b>.",
+   "id": "10-1-r08",
+   "c": "reason"
+  },
+  {
+   "s": "____ it was very late, we decided to take a taxi.",
+   "o": [
+    "Since",
+    "Until",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'매우 늦었기 때문에' 택시를 타기로 했다는 이유이므로 <b>Since</b>.",
+   "id": "10-1-r09",
+   "c": "reason"
+  },
+  {
+   "s": "My bike broke down, ____ I had to walk to school.",
+   "o": [
+    "so",
+    "because",
+    "although"
+   ],
+   "a": 0,
+   "w": "자전거가 고장 나서 <b>그래서</b> 걸어가야 했다는 결과이므로 <b>so</b>.",
+   "id": "10-1-r10",
+   "c": "reason"
+  },
+  {
+   "s": "She missed the morning class ____ she overslept.",
+   "o": [
+    "as",
+    "so",
+    "until"
+   ],
+   "a": 0,
+   "w": "수업에 빠진 이유('늦잠을 잤기 때문에')를 나타내므로 <b>as</b>.",
+   "id": "10-1-r11",
+   "c": "reason"
+  },
+  {
+   "s": "The tickets were sold out, ____ we watched a movie at home.",
+   "o": [
+    "so",
+    "because",
+    "since"
+   ],
+   "a": 0,
+   "w": "표가 매진되어 <b>그래서</b> 집에서 영화를 봤다는 결과이므로 <b>so</b>.",
+   "id": "10-1-r12",
+   "c": "reason"
+  },
+  {
+   "s": "____ he forgot his wallet, he couldn't buy lunch.",
+   "o": [
+    "Since",
+    "So",
+    "Although"
+   ],
+   "a": 0,
+   "w": "'지갑을 잊어버렸기 때문에' 점심을 살 수 없었다는 이유이므로 <b>Since</b>.",
+   "id": "10-1-r13",
+   "c": "reason"
+  },
+  {
+   "s": "The soccer game was delayed ____ the heavy snow.",
+   "o": [
+    "because of",
+    "because",
+    "since"
+   ],
+   "a": 0,
+   "w": "뒤에 the heavy snow(명사구)가 오므로 전치사구 <b>because of</b>.",
+   "id": "10-1-r14",
+   "c": "becauseof"
+  },
+  {
+   "s": "We couldn't go hiking ____ it was too foggy.",
+   "o": [
+    "because",
+    "because of"
+   ],
+   "a": 0,
+   "w": "뒤에 주어+동사(it was too foggy)가 오므로 접속사 <b>because</b>.",
+   "id": "10-1-r15",
+   "c": "becauseof"
+  },
+  {
+   "s": "She was late for school ____ the traffic jam.",
+   "o": [
+    "because of",
+    "because",
+    "as"
+   ],
+   "a": 0,
+   "w": "뒤에 the traffic jam(명사구)이 오므로 전치사구 <b>because of</b>.",
+   "id": "10-1-r16",
+   "c": "becauseof"
+  },
+  {
+   "s": "I woke up early ____ the loud noise outside.",
+   "o": [
+    "because of",
+    "because"
+   ],
+   "a": 0,
+   "w": "뒤에 the loud noise outside(명사구)가 오므로 전치사구 <b>because of</b>.",
+   "id": "10-1-r17",
+   "c": "becauseof"
+  },
+  {
+   "s": "He didn't join the trip ____ he had a math exam.",
+   "o": [
+    "because",
+    "because of"
+   ],
+   "a": 0,
+   "w": "뒤에 주어+동사(he had a math exam)가 오므로 접속사 <b>because</b>.",
+   "id": "10-1-r18",
+   "c": "becauseof"
+  },
+  {
+   "s": "The box was ____ heavy that I couldn't lift it.",
+   "o": [
+    "so",
+    "as",
+    "because"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b>(너무 ~해서 …하다) 구문이므로 <b>so</b>.",
+   "id": "10-1-r19",
+   "c": "sothat"
+  },
+  {
+   "s": "She ran so fast ____ nobody could catch her.",
+   "o": [
+    "that",
+    "as",
+    "until"
+   ],
+   "a": 0,
+   "w": "<b>so + 부사 + that</b>(매우 ~해서 …하다) 구문이므로 <b>that</b>.",
+   "id": "10-1-r20",
+   "c": "sothat"
+  },
+  {
+   "s": "The soup was ____ hot that I burned my tongue.",
+   "o": [
+    "so",
+    "as",
+    "when"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b> 구문이므로 <b>so</b>.",
+   "id": "10-1-r21",
+   "c": "sothat"
+  },
+  {
+   "s": "The movie was so boring ____ I fell asleep in the theater.",
+   "o": [
+    "that",
+    "as",
+    "while"
+   ],
+   "a": 0,
+   "w": "<b>so + 형용사 + that</b> 구문이므로 <b>that</b>.",
+   "id": "10-1-r22",
+   "c": "sothat"
+  },
+  {
+   "s": "He spoke ____ quietly that we couldn't hear him.",
+   "o": [
+    "so",
+    "as",
+    "if"
+   ],
+   "a": 0,
+   "w": "<b>so + 부사 + that</b> 구문이므로 <b>so</b>.",
+   "id": "10-1-r23",
+   "c": "sothat"
+  },
+  {
+   "s": "____ you have any questions, please raise your hand.",
+   "o": [
+    "If",
+    "Unless",
+    "Although"
+   ],
+   "a": 0,
+   "w": "'만약 질문이 있으면' 손을 들라는 조건이므로 <b>If</b>.",
+   "id": "10-1-r24",
+   "c": "if"
+  },
+  {
+   "s": "We can play basketball outside ____ the weather is nice.",
+   "o": [
+    "if",
+    "unless",
+    "although"
+   ],
+   "a": 0,
+   "w": "'날씨가 좋으면' 밖에서 농구를 할 수 있다는 조건이므로 <b>if</b>.",
+   "id": "10-1-r25",
+   "c": "if"
+  },
+  {
+   "s": "____ you press this button, the machine will start.",
+   "o": [
+    "If",
+    "Unless",
+    "Though"
+   ],
+   "a": 0,
+   "w": "'이 버튼을 누르면' 기계가 작동한다는 조건이므로 <b>If</b>.",
+   "id": "10-1-r26",
+   "c": "if"
+  },
+  {
+   "s": "You can borrow my umbrella ____ you need one.",
+   "o": [
+    "if",
+    "unless",
+    "although"
+   ],
+   "a": 0,
+   "w": "'우산이 필요하면' 빌려 가도 된다는 조건이므로 <b>if</b>.",
+   "id": "10-1-r27",
+   "c": "if"
+  },
+  {
+   "s": "____ you study harder, you won't pass the test.",
+   "o": [
+    "Unless",
+    "If",
+    "Because"
+   ],
+   "a": 0,
+   "w": "'더 열심히 공부하지 않으면' 통과하지 못한다는 부정 조건이므로 <b>Unless</b>.",
+   "id": "10-1-r28",
+   "c": "unless"
+  },
+  {
+   "s": "You'll catch a cold ____ you wear a warm jacket.",
+   "o": [
+    "unless",
+    "if",
+    "because"
+   ],
+   "a": 0,
+   "w": "'따뜻한 재킷을 입지 않으면' 감기에 걸린다는 뜻이므로 <b>unless</b>.",
+   "id": "10-1-r29",
+   "c": "unless"
+  },
+  {
+   "s": "If you don't water the plants, they will die. = ____ you water the plants, they will die.",
+   "o": [
+    "Unless",
+    "If",
+    "Although"
+   ],
+   "a": 0,
+   "w": "<b>if ~ not</b>(~하지 않으면)은 접속사 <b>Unless</b>로 바꿀 수 있어요.",
+   "id": "10-1-r30",
+   "c": "unless"
+  },
+  {
+   "s": "We will miss the train ____ we leave right now.",
+   "o": [
+    "unless",
+    "if",
+    "since"
+   ],
+   "a": 0,
+   "w": "'지금 바로 출발하지 않으면' 기차를 놓친다는 뜻이므로 <b>unless</b>.",
+   "id": "10-1-r31",
+   "c": "unless"
+  },
+  {
+   "s": "(어법에 맞는 문장은?) ____, you can't borrow books from the library.",
+   "o": [
+    "Unless you have a student ID",
+    "Unless you don't have a student ID",
+    "Unless you will have a student ID"
+   ],
+   "a": 0,
+   "w": "unless절에는 not과 will을 쓰지 않으므로 <b>Unless you have a student ID</b>.",
+   "id": "10-1-r32",
+   "c": "unless"
+  },
+  {
+   "s": "(어법에 맞는 문장은?) ____, we can't start the game.",
+   "o": [
+    "Unless everyone arrives",
+    "Unless everyone doesn't arrive",
+    "Unless everyone will arrive"
+   ],
+   "a": 0,
+   "w": "unless절에는 not과 will을 쓰지 않고 현재시제로 쓰므로 <b>Unless everyone arrives</b>.",
+   "id": "10-1-r33",
+   "c": "unless"
+  },
+  {
+   "s": "____ it was very cold, they went swimming in the sea.",
+   "o": [
+    "Although",
+    "Because",
+    "If"
+   ],
+   "a": 0,
+   "w": "'매우 추웠지만 바다에서 수영했다'는 양보 관계이므로 <b>Although</b>.",
+   "id": "10-1-r34",
+   "c": "though"
+  },
+  {
+   "s": "He kept running ____ his leg hurt a lot.",
+   "o": [
+    "even though",
+    "because",
+    "if"
+   ],
+   "a": 0,
+   "w": "'다리가 많이 아팠음에도 불구하고' 계속 달렸으므로 <b>even though</b>.",
+   "id": "10-1-r35",
+   "c": "though"
+  },
+  {
+   "s": "____ she is young, she speaks three languages well.",
+   "o": [
+    "Though",
+    "Because",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'어리지만 3개 국어를 잘한다'는 양보 관계이므로 <b>Though</b>.",
+   "id": "10-1-r36",
+   "c": "though"
+  },
+  {
+   "s": "They lost the game ____ they tried their best.",
+   "o": [
+    "although",
+    "so",
+    "if"
+   ],
+   "a": 0,
+   "w": "'최선을 다했지만 경기에 졌다'는 양보 관계이므로 <b>although</b>.",
+   "id": "10-1-r37",
+   "c": "though"
+  },
+  {
+   "s": "____ the restaurant was small, the food was amazing.",
+   "o": [
+    "Even though",
+    "Because",
+    "Unless"
+   ],
+   "a": 0,
+   "w": "'식당은 작았지만 음식은 훌륭했다'는 양보 관계이므로 <b>Even though</b>.",
+   "id": "10-1-r38",
+   "c": "though"
+  },
+  {
+   "s": "I'll lend you the book when I ____ reading it.",
+   "o": [
+    "finish",
+    "will finish"
+   ],
+   "a": 0,
+   "w": "when이 이끄는 시간 부사절에서는 미래 대신 현재시제를 쓰므로 <b>finish</b>.",
+   "id": "10-1-r39",
+   "c": "tense"
+  },
+  {
+   "s": "If she ____ the contest, she will be very happy.",
+   "o": [
+    "wins",
+    "will win",
+    "win"
+   ],
+   "a": 0,
+   "w": "if가 이끄는 조건 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>wins</b>.",
+   "id": "10-1-r40",
+   "c": "tense"
+  },
+  {
+   "s": "Let's stay in the classroom until the teacher ____.",
+   "o": [
+    "comes",
+    "will come",
+    "come"
+   ],
+   "a": 0,
+   "w": "until이 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>comes</b>.",
+   "id": "10-1-r41",
+   "c": "tense"
+  },
+  {
+   "s": "Before he ____ for Busan, we will have a goodbye party.",
+   "o": [
+    "leaves",
+    "will leave",
+    "leave"
+   ],
+   "a": 0,
+   "w": "before가 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>leaves</b>.",
+   "id": "10-1-r42",
+   "c": "tense"
+  },
+  {
+   "s": "We will go camping if it ____ too cold this weekend.",
+   "o": [
+    "isn't",
+    "won't be"
+   ],
+   "a": 0,
+   "w": "if가 이끄는 조건 부사절에서는 미래 대신 현재시제(부정형) → <b>isn't</b>.",
+   "id": "10-1-r43",
+   "c": "tense"
+  },
+  {
+   "s": "After she ____ dinner, she will do her homework.",
+   "o": [
+    "eats",
+    "will eat",
+    "eat"
+   ],
+   "a": 0,
+   "w": "after가 이끄는 시간 부사절에서는 미래 대신 현재시제(3인칭 단수) → <b>eats</b>.",
+   "id": "10-1-r44",
+   "c": "tense"
+  },
+  {
+   "s": "Turn left at the corner, ____ you'll see the library.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 0,
+   "w": "모퉁이에서 왼쪽으로 돌면 도서관이 보일 것이므로 '그러면' 뜻의 <b>and</b>가 맞아요.",
+   "id": "10-2-r01",
+   "c": "impand"
+  },
+  {
+   "s": "Follow these steps, ____ you can make delicious pancakes.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 1,
+   "w": "이 단계를 따르면 맛있는 팬케이크를 만들 수 있으므로 <b>and</b>를 써요.",
+   "id": "10-2-r02",
+   "c": "impand"
+  },
+  {
+   "s": "Listen carefully to the teacher, ____ you'll understand the lesson.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 0,
+   "w": "설명을 잘 들으면 수업을 이해할 것이므로 긍정 결과를 잇는 <b>and</b>가 맞아요.",
+   "id": "10-2-r03",
+   "c": "impand"
+  },
+  {
+   "s": "Practice the song every day, ____ you'll play it well.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 1,
+   "w": "매일 연습하면 잘 연주할 것이므로 '…해라, 그러면' 뜻의 <b>and</b>를 써요.",
+   "id": "10-2-r04",
+   "c": "impand"
+  },
+  {
+   "s": "Smile at others, ____ they will smile back at you.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 0,
+   "w": "다른 사람에게 웃어 주면 함께 웃어 줄 것이므로 <b>and</b>가 알맞아요.",
+   "id": "10-2-r05",
+   "c": "impand"
+  },
+  {
+   "s": "Bring an umbrella, ____ you'll get wet in the rain.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "우산을 챙기지 않으면 비에 젖을 것이므로 '그러지 않으면' 뜻의 <b>or</b>를 써요.",
+   "id": "10-2-r06",
+   "c": "impor"
+  },
+  {
+   "s": "Write down the password, ____ you might forget it.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 0,
+   "w": "비밀번호를 적어 두지 않으면 잊어버릴 수 있으므로 <b>or</b>가 맞아요.",
+   "id": "10-2-r07",
+   "c": "impor"
+  },
+  {
+   "s": "Leave now, ____ we'll miss the last train.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "지금 출발하지 않으면 막차를 놓칠 것이므로 <b>or</b>를 써요.",
+   "id": "10-2-r08",
+   "c": "impor"
+  },
+  {
+   "s": "Water the plant regularly, ____ it will die.",
+   "o": [
+    "or",
+    "and"
+   ],
+   "a": 0,
+   "w": "식물에 물을 주지 않으면 죽을 것이므로 '그러지 않으면'의 <b>or</b>가 알맞아요.",
+   "id": "10-2-r09",
+   "c": "impor"
+  },
+  {
+   "s": "Speak louder, ____ nobody at the back can hear you.",
+   "o": [
+    "and",
+    "or"
+   ],
+   "a": 1,
+   "w": "크게 말하지 않으면 뒤에서 못 듣기 때문에 <b>or</b>를 써요.",
+   "id": "10-2-r10",
+   "c": "impor"
+  },
+  {
+   "s": "Read this book, and you'll learn a lot. → ____ this book, you'll learn a lot.",
+   "o": [
+    "If you read",
+    "Unless you read",
+    "If you don't read"
+   ],
+   "a": 0,
+   "w": "'명령문, and ~'는 긍정 조건 <b>If you ~</b>로 바꿔요. → <b>If you read</b>",
+   "id": "10-2-r11",
+   "c": "impif"
+  },
+  {
+   "s": "Save your money, or you won't buy the bike. → ____ your money, you won't buy the bike.",
+   "o": [
+    "If you save",
+    "Unless you save",
+    "Unless you don't save"
+   ],
+   "a": 1,
+   "w": "'명령문, or ~'는 부정 조건 <b>Unless you ~</b>로 바꿔요. → <b>Unless you save</b>",
+   "id": "10-2-r12",
+   "c": "impif"
+  },
+  {
+   "s": "Start early, or you'll arrive late. → ____ early, you'll arrive late.",
+   "o": [
+    "If you start",
+    "If you don't start",
+    "Unless you don't start"
+   ],
+   "a": 1,
+   "w": "'명령문, or ~'는 <b>If you don't ~</b>로 바꿀 수 있어요. → <b>If you don't start</b>",
+   "id": "10-2-r13",
+   "c": "impif"
+  },
+  {
+   "s": "If you ask for help, someone will help you. → ____, and someone will help you.",
+   "o": [
+    "Ask for help",
+    "Asking for help",
+    "Don't ask for help"
+   ],
+   "a": 0,
+   "w": "<b>If you ~</b> 조건절은 동사원형으로 시작하는 <b>명령문, and ~</b>로 바꿔요. → <b>Ask for help</b>",
+   "id": "10-2-r14",
+   "c": "impif"
+  },
+  {
+   "s": "Unless you lock the door, it isn't safe. → Lock the door, ____ it isn't safe.",
+   "o": [
+    "and",
+    "or",
+    "so"
+   ],
+   "a": 1,
+   "w": "<b>Unless you ~</b>(하지 않으면)는 <b>명령문, or ~</b>와 같은 뜻이에요.",
+   "id": "10-2-r15",
+   "c": "impif"
+  },
+  {
+   "s": "Check your bag, or you'll leave your notebook behind. → ____ your bag, you'll leave your notebook behind.",
+   "o": [
+    "If you check",
+    "Unless you check",
+    "Unless you will check"
+   ],
+   "a": 1,
+   "w": "'명령문, or ~'는 <b>Unless you ~</b>로 바꾸며 조건절에는 will을 쓰지 않아요. → <b>Unless you check</b>",
+   "id": "10-2-r16",
+   "c": "impif"
+  },
+  {
+   "s": "We visited ____ Busan and Gyeongju during the break.",
+   "o": [
+    "both",
+    "either",
+    "neither"
+   ],
+   "a": 0,
+   "w": "뒤의 <b>and</b>와 짝을 이뤄 '둘 다'를 뜻하는 접속사는 <b>both</b>예요.",
+   "id": "10-2-r17",
+   "c": "both"
+  },
+  {
+   "s": "The cafe is famous for both its coffee ____ its cakes.",
+   "o": [
+    "or",
+    "and",
+    "nor"
+   ],
+   "a": 1,
+   "w": "<b>both</b>는 <b>and</b>와 짝을 이뤄요(both A and B).",
+   "id": "10-2-r18",
+   "c": "both"
+  },
+  {
+   "s": "He enjoys both reading novels and ____ short stories.",
+   "o": [
+    "write",
+    "writing",
+    "to write"
+   ],
+   "a": 1,
+   "w": "both A and B에서 A(reading)가 동명사이므로 B도 같은 형태인 <b>writing</b>을 써요.",
+   "id": "10-2-r19",
+   "c": "both"
+  },
+  {
+   "s": "(그 방은 넓기도 하고 밝기도 하다.) The room is ____.",
+   "o": [
+    "both large and bright",
+    "both large or bright",
+    "either large and bright"
+   ],
+   "a": 0,
+   "w": "'A와 B 둘 다'는 <b>both A and B</b>로 써요. → <b>both large and bright</b>",
+   "id": "10-2-r20",
+   "c": "both"
+  },
+  {
+   "s": "Both math and history ____ my favorite subjects.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>가 주어면 항상 복수 취급하므로 <b>are</b>가 맞아요.",
+   "id": "10-2-r21",
+   "c": "both"
+  },
+  {
+   "s": "We can meet ____ today or tomorrow.",
+   "o": [
+    "both",
+    "either",
+    "neither"
+   ],
+   "a": 1,
+   "w": "뒤의 <b>or</b>와 짝을 이뤄 '둘 중 하나'를 뜻하는 접속사는 <b>either</b>예요.",
+   "id": "10-2-r22",
+   "c": "either"
+  },
+  {
+   "s": "You can pay either by card ____ in cash.",
+   "o": [
+    "and",
+    "or",
+    "nor"
+   ],
+   "a": 1,
+   "w": "<b>either</b>는 <b>or</b>와 짝을 이뤄요(either A or B).",
+   "id": "10-2-r23",
+   "c": "either"
+  },
+  {
+   "s": "After dinner, I either watch TV or ____ to music.",
+   "o": [
+    "listen",
+    "listening",
+    "to listen"
+   ],
+   "a": 0,
+   "w": "either A or B에서 A(watch)가 동사원형이므로 B도 같은 형태인 <b>listen</b>을 써요.",
+   "id": "10-2-r24",
+   "c": "either"
+  },
+  {
+   "s": "(너는 차나 주스 중 하나를 마실 수 있다.) You can drink ____.",
+   "o": [
+    "either tea or juice",
+    "neither tea nor juice",
+    "both tea and juice"
+   ],
+   "a": 0,
+   "w": "'A나 B 둘 중 하나'는 <b>either A or B</b>예요. → <b>either tea or juice</b>",
+   "id": "10-2-r25",
+   "c": "either"
+  },
+  {
+   "s": "My umbrella is either in my locker ____ on the bus.",
+   "o": [
+    "nor",
+    "or",
+    "and"
+   ],
+   "a": 1,
+   "w": "<b>either</b>와 짝을 이루는 접속사는 <b>or</b>예요.",
+   "id": "10-2-r26",
+   "c": "either"
+  },
+  {
+   "s": "The soup was ____ too salty nor too spicy.",
+   "o": [
+    "both",
+    "either",
+    "neither"
+   ],
+   "a": 2,
+   "w": "뒤의 <b>nor</b>와 짝을 이뤄 '둘 다 아닌'을 뜻하는 접속사는 <b>neither</b>예요.",
+   "id": "10-2-r27",
+   "c": "neither"
+  },
+  {
+   "s": "She wears neither glasses ____ a watch.",
+   "o": [
+    "or",
+    "nor",
+    "and"
+   ],
+   "a": 1,
+   "w": "<b>neither</b>는 <b>nor</b>와 짝을 이뤄요(neither A nor B).",
+   "id": "10-2-r28",
+   "c": "neither"
+  },
+  {
+   "s": "(나는 커피도 녹차도 마시지 않는다.) ____",
+   "o": [
+    "I drink neither coffee nor green tea.",
+    "I don't drink neither coffee nor green tea.",
+    "I drink neither coffee or green tea."
+   ],
+   "a": 0,
+   "w": "<b>neither</b>에 이미 부정 뜻이 있어 don't를 중복해 쓰지 않고 <b>nor</b>와 짝을 이뤄요.",
+   "id": "10-2-r29",
+   "c": "neither"
+  },
+  {
+   "s": "Today is neither windy ____ rainy, so let's ride bikes.",
+   "o": [
+    "and",
+    "or",
+    "nor"
+   ],
+   "a": 2,
+   "w": "'바람도 불지 않고 비도 오지 않는' → <b>neither A nor B</b>이므로 <b>nor</b>.",
+   "id": "10-2-r30",
+   "c": "neither"
+  },
+  {
+   "s": "He could neither swim nor ____.",
+   "o": [
+    "skate",
+    "skating",
+    "to skate"
+   ],
+   "a": 0,
+   "w": "A(swim)가 조동사 뒤 동사원형이므로 B도 같은 형태인 <b>skate</b>를 써요.",
+   "id": "10-2-r31",
+   "c": "neither"
+  },
+  {
+   "s": "(그 영화는 지루하지도 무섭지도 않았다.) The movie was ____.",
+   "o": [
+    "neither boring nor scary",
+    "either boring or scary",
+    "neither boring or scary"
+   ],
+   "a": 0,
+   "w": "'A도 B도 아닌'은 <b>neither A nor B</b>예요. → <b>neither boring nor scary</b>",
+   "id": "10-2-r32",
+   "c": "neither"
+  },
+  {
+   "s": "This app is ____ useful but also free.",
+   "o": [
+    "both",
+    "not only",
+    "neither"
+   ],
+   "a": 1,
+   "w": "뒤의 <b>but also</b>와 짝을 이루는 표현은 <b>not only</b>예요.",
+   "id": "10-2-r33",
+   "c": "notonly"
+  },
+  {
+   "s": "He is good at not only science ____ art.",
+   "o": [
+    "but also",
+    "and also",
+    "or also"
+   ],
+   "a": 0,
+   "w": "<b>not only A but (also) B</b>가 올바른 짝이에요.",
+   "id": "10-2-r34",
+   "c": "notonly"
+  },
+  {
+   "s": "The jacket is not only warm but also ____.",
+   "o": [
+    "light",
+    "lightly",
+    "lightness"
+   ],
+   "a": 0,
+   "w": "A(warm, 형용사)와 같은 품사로 맞춰 형용사 <b>light</b>를 써요.",
+   "id": "10-2-r35",
+   "c": "notonly"
+  },
+  {
+   "s": "Mina speaks not only English but also Spanish. → Mina speaks Spanish ____ English.",
+   "o": [
+    "as well as",
+    "as well or",
+    "not only"
+   ],
+   "a": 0,
+   "w": "<b>not only A but also B = B as well as A</b>이므로 <b>as well as</b>를 써요.",
+   "id": "10-2-r36",
+   "c": "notonly"
+  },
+  {
+   "s": "The park has not only a lake but also a zoo. → The park has a zoo ____ a lake.",
+   "o": [
+    "as soon as",
+    "as well as",
+    "as far as"
+   ],
+   "a": 1,
+   "w": "'A뿐만 아니라 B도'는 <b>B as well as A</b>로 바꿀 수 있어요. → <b>as well as</b>",
+   "id": "10-2-r37",
+   "c": "notonly"
+  },
+  {
+   "s": "(그녀는 친절할 뿐만 아니라 똑똑하기도 하다.) ____",
+   "o": [
+    "She is not only kind but also smart.",
+    "She is not only kind and also smart.",
+    "She is not only kind or smart."
+   ],
+   "a": 0,
+   "w": "'A뿐만 아니라 B도'는 <b>not only A but also B</b>예요.",
+   "id": "10-2-r38",
+   "c": "notonly"
+  },
+  {
+   "s": "Either you or Jinho ____ to bring the snacks.",
+   "o": [
+    "have",
+    "has"
+   ],
+   "a": 1,
+   "w": "<b>either A or B</b>가 주어면 동사를 B(<b>Jinho</b>, 3인칭 단수)에 일치시켜 <b>has</b>를 써요.",
+   "id": "10-2-r39",
+   "c": "agree"
+  },
+  {
+   "s": "Neither my parents nor my sister ____ spicy food.",
+   "o": [
+    "like",
+    "likes"
+   ],
+   "a": 1,
+   "w": "<b>neither A nor B</b>는 B(<b>my sister</b>, 3인칭 단수)에 수 일치 → <b>likes</b>.",
+   "id": "10-2-r40",
+   "c": "agree"
+  },
+  {
+   "s": "Neither the teacher nor the students ____ in the room now.",
+   "o": [
+    "is",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>neither A nor B</b>는 B(<b>the students</b>, 복수)에 수 일치 → <b>are</b>.",
+   "id": "10-2-r41",
+   "c": "agree"
+  },
+  {
+   "s": "Not only Mia but also her friends ____ playing badminton.",
+   "o": [
+    "enjoys",
+    "enjoy"
+   ],
+   "a": 1,
+   "w": "<b>not only A but also B</b>는 B(<b>her friends</b>, 복수)에 수 일치 → <b>enjoy</b>.",
+   "id": "10-2-r42",
+   "c": "agree"
+  },
+  {
+   "s": "Both Sora and I ____ going to the concert tonight.",
+   "o": [
+    "am",
+    "are"
+   ],
+   "a": 1,
+   "w": "<b>Both A and B</b>는 B가 I여도 항상 복수 취급하므로 <b>are</b>를 써요.",
+   "id": "10-2-r43",
+   "c": "agree"
+  },
+  {
+   "s": "Kevin as well as his brothers ____ soccer every Sunday.",
+   "o": [
+    "play",
+    "plays"
+   ],
+   "a": 1,
+   "w": "<b>B as well as A</b>는 앞쪽의 B(<b>Kevin</b>, 3인칭 단수)에 동사를 일치시켜 <b>plays</b>를 써요.",
+   "id": "10-2-r44",
+   "c": "agree"
+  }
+ ],
+ "summary": "<b>10-1</b> ⭐ <b>정리</b> · 시간 when/while/until/before/after/as · 이유 because/since/as (+절) vs because of (+명사구) · 결과 so / so ~ that · 조건 if / unless(=if ~ not, not 금지) · 양보 though/although/even though · 시간·조건 부사절은 미래 대신 현재시제!<br><br><b>10-2</b> ⭐ <b>정리</b> · 명령문, and(그러면 = If you ~) / or(그러지 않으면 = If you don't ~ / Unless you ~) · both A and B(둘 다, 항상 복수) · either A or B(둘 중 하나) · neither A nor B(둘 다 아닌) · not only A but (also) B = B as well as A · 수 일치: both만 복수, 나머지는 B에 일치"
+}

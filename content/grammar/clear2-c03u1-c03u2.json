@@ -1,0 +1,1658 @@
+{
+ "title": "중학영문법 클리어 2 · 3-1 + 3-2",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 3 Unit 1: to부정사의 명사적 용법 / 중학영문법클리어2.pdf (Google Drive) Chapter 3 Unit 2: to부정사의 형용사적·부사적 용법",
+ "concepts": {
+  "subj": "주어 역할 (~하는 것은) · 단수 취급",
+  "it": "가주어 It ~ 진주어 to부정사 (It은 해석 X)",
+  "obj": "목적어 역할 (want·hope·decide·plan + to부정사)",
+  "neg": "to부정사의 부정 (not to + 동사원형)",
+  "comp": "보어 역할 (be동사 + to부정사 = ~하는 것이다)",
+  "wh": "의문사 + to부정사 (what·how·when·where, why ❌)",
+  "should": "의문사 + to부정사 = 의문사 + 주어 + should + 동사원형",
+  "adj": "명사 + to부정사 (~할, ~하는)",
+  "thing": "-thing/-one/-body + 형용사 + to부정사",
+  "prep": "명사 + to부정사 + 전치사 (to live in 등)",
+  "purpose": "부사적 용법(목적): ~하기 위해 (in order to)",
+  "emotion": "부사적 용법(감정의 원인): ~해서, ~하여",
+  "result": "부사적 용법(결과): (…해서) ~하다",
+  "judge": "부사적 용법(판단의 근거): ~하다니"
+ },
+ "finalIntro": "두 단원 문제가 번갈아 나와요.<br><b>3-1</b> · 먼저 to부정사가 문장에서 <b>주어·목적어·보어</b> 중 어떤 역할인지, <b>가주어 It</b>이나 <b>not to</b>, <b>의문사 + to부정사</b> 규칙이 적용되는지 확인해 보세요. 답을 고르면 바로 해설이 나와요.<br><b>3-2</b> · 먼저 to부정사가 <b>명사를 꾸미는지(형용사적 용법)</b>, <b>목적·감정의 원인·결과·판단의 근거인지(부사적 용법)</b>를 구분해 보세요. 답을 고르면 바로 해설이 나와요.",
+ "steps": [
+  {
+   "tag": "1단계 · 3-1 · 동아리 홍보",
+   "title": "주어 역할과 가주어 It",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎨 핍과 모모가 학교 동아리 포스터를 만들어요</div><div class=\"panel\"><div class=\"pic\">📌</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">To learn</b> new skills <b class=\"r\">is</b> exciting!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Nice! <b class=\"v\">To visit</b> new places <b class=\"r\">is</b> fun, too.</span></div></div><div class=\"panel\"><div class=\"pic\">💡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Great, but the subject is long. Try \"<b class=\"v\">It</b> is fun <b class=\"v\">to visit</b> new places.\"</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Oh! So \"<b class=\"v\">It</b>\" doesn't mean \"그것\"?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! \"To visit new places is fun.\"에서 places가 복수인데 왜 동사가 is일까? 또 가주어 It은 어떻게 해석할까?</span></summary><div><b>to부정사 주어</b>('새로운 곳을 방문하는 것은')는 항상 <b>단수 취급</b>해서 동사를 <b>is</b>로 써요. 주어가 길면 맨 앞에 <b>가주어 It</b>을 두고 진주어(to부정사)를 뒤로 보내며, 가주어 It은 <b>'그것'으로 해석하지 않아요</b>.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>주어 역할 (~하는 것은)</b>: to + 동사원형이 주어 자리 → <b>항상 단수 취급</b><br>To ride a bike <b>is</b> exciting. / To visit new places <b>is</b> fun.<br><b>가주어 It ~ 진주어 to부정사</b>: To fly a kite is fun. = <b>It</b> is fun <b>to fly</b> a kite.<br>시험 point: 가주어 <b>It</b>은 형식적인 주어이므로 '그것'으로 해석하지 않는다.</div>",
+   "qs": [
+    {
+     "s": "To read English books ____ helpful.",
+     "o": [
+      "is",
+      "are"
+     ],
+     "a": 0,
+     "w": "to부정사 주어는 항상 <b>단수 취급</b> → <b>is</b>."
+    },
+    {
+     "s": "(그 산을 등반하는 것은 쉽지 않다.) ____ is not easy to climb the mountain.",
+     "o": [
+      "It",
+      "That",
+      "There"
+     ],
+     "a": 0,
+     "w": "to부정사 진주어를 대신하는 가주어는 <b>It</b>."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 3-1 · 중간고사 계획",
+   "title": "목적어 역할과 to부정사의 부정",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 핍과 모모가 시험 공부 계획을 세워요</div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">I plan <b class=\"v\">to study</b> in the library today.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Good! I want <b class=\"v\">to finish</b> my math homework.</span></div></div><div class=\"panel\"><div class=\"pic\">🎮</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Should we play a game during our break?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\">No! I decided <b class=\"r\">not to play</b> games before the test.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! plan, want, decide 뒤에는 어떤 형태가 왔고, 부정할 때 not은 어디에 붙었을까?</span></summary><div><b>want, hope, decide, plan</b> 같은 동사는 <b>to부정사</b>를 목적어('~하는 것을')로 취해요. to부정사를 부정할 때는 반드시 <b>to 바로 앞</b>에 not을 붙여 <b>not to + 동사원형</b>으로 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>목적어 역할 (~하는 것을)</b>: <b>want, hope, decide, plan</b> + to + 동사원형<br>I want <b>to eat</b> chocolate. / He plans <b>to study</b> abroad.<br><b>to부정사의 부정</b>: <b>not + to + 동사원형</b> (to not ❌)<br>He decided <b>not to go</b> there.</div>",
+   "qs": [
+    {
+     "s": "We plan ____ a science museum this Saturday.",
+     "o": [
+      "to visit",
+      "visit"
+     ],
+     "a": 0,
+     "w": "plan은 목적어로 <b>to부정사</b>를 취하는 동사 → <b>to visit</b>."
+    },
+    {
+     "s": "(그는 늦지 않기로 결심했다.) He decided ____ late.",
+     "o": [
+      "not to be",
+      "to not be"
+     ],
+     "a": 0,
+     "w": "to부정사의 부정은 <b>not + to + 동사원형</b> → <b>not to be</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 3-1 · 진로 상담",
+   "title": "보어 역할과 쓰임 구분",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎬 진로 시간에 곰 아저씨와 장래 희망을 나눠요</div><div class=\"panel\"><div class=\"pic\">🌟</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">What is your dream, Pip?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">My dream is <b class=\"v\">to become</b> a film director.</span></div></div><div class=\"panel\"><div class=\"pic\">🎵</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">My goal is <b class=\"v\">to pass</b> the music audition!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Great! After \"<b class=\"r\">is</b>\", the to-infinitive explains the subject.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/bear-thinking.webp\" alt=\"곰 아저씨\"><span>🔍 찾아봐! \"I want to be a singer.\"의 to be와 \"My dream is to be a singer.\"의 to be는 역할이 어떻게 다를까?</span></summary><div>want 뒤의 to be는 '~하는 것을'에 해당하는 <b>목적어</b>예요. 반면 <b>be동사(is)</b> 뒤에서 주어(My dream)가 무엇인지 설명하면 '~하는 것(이다)'에 해당하는 <b>보어</b>예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>보어 역할 (~하는 것이다)</b>: 주로 <b>be동사 뒤</b>에서 주어의 내용을 보충 설명 (주어 = to부정사)<br>My goal is <b>to pass</b> the exam. / His hope is <b>to become</b> an actor.<br><b>명사적 용법 3가지 구분</b>: 주어(~하는 것은) · 목적어(~하는 것을) · 보어(~하는 것이다)</div>",
+   "qs": [
+    {
+     "s": "Her job is ____ math to middle school students.",
+     "o": [
+      "to teach",
+      "teach"
+     ],
+     "a": 0,
+     "w": "be동사(is) 뒤에서 주어를 설명하는 보어 → <b>to teach</b>."
+    },
+    {
+     "s": "My plan is [to join] the school band. ([ ] 안의 역할은?)",
+     "o": [
+      "주어",
+      "목적어",
+      "보어"
+     ],
+     "a": 2,
+     "w": "be동사(is) 뒤에서 주어(My plan)의 내용을 설명하므로 <b>보어</b>."
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 3-1 · 수학여행 준비",
+   "title": "의문사 + to부정사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎒 핍과 모모가 수학여행 짐을 싸요</div><div class=\"panel\"><div class=\"pic\">🧳</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">I don't know <b class=\"v\">what to pack</b> for the trip.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Ask Mr. Bear! He knows <b class=\"v\">where to go</b> and <b class=\"v\">when to leave</b>.</span></div></div><div class=\"panel\"><div class=\"pic\">🗺️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Let me show you <b class=\"v\">how to pack</b> light. That means \"<b class=\"r\">how you should pack</b>\"!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Can we say \"<b class=\"r\">why to go</b>\" too?</span></div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No! Never use \"<b class=\"r\">why + to</b>\"!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! what·how·when·where + to부정사는 각각 어떤 뜻이고, 절로 바꾸면 어떤 조동사가 들어갈까?</span></summary><div><b>what</b>(무엇을), <b>how</b>(어떻게), <b>when</b>(언제), <b>where</b>(어디에) + to부정사로 쓰고, <b>의문사 + 주어 + should + 동사원형</b>으로 바꿔 쓸 수 있어요. 단, <b>why + to부정사</b>는 쓰지 않아요!</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>의문사 + to부정사</b> (문장에서 주어·목적어·보어 역할):<br><b>how</b> to(어떻게 ~할지) · <b>when</b> to(언제 ~할지) · <b>what</b> to(무엇을 ~할지) · <b>where</b> to(어디에(서) ~할지)<br><b>전환</b>: 의문사 + to부정사 = <b>의문사 + 주어 + should + 동사원형</b><br>I don't know <b>what to say</b>. = I don't know <b>what I should say</b>.<br>주의: <b>why + to부정사</b>는 쓰지 않는다! (why to go ❌)</div>",
+   "qs": [
+    {
+     "s": "(이 앱을 어떻게 사용할지 알려 줘.) Please tell me ____ this app.",
+     "o": [
+      "how to use",
+      "what to use",
+      "why to use"
+     ],
+     "a": 0,
+     "w": "'어떻게 ~할지' → <b>how to use</b>."
+    },
+    {
+     "s": "I don't know what I should wear. = I don't know ____.",
+     "o": [
+      "what to wear",
+      "to wear what",
+      "how to wear"
+     ],
+     "a": 0,
+     "w": "「의문사 + 주어 + should + 동사원형」 → <b>what to wear</b>."
+    }
+   ]
+  },
+  {
+   "tag": "5단계 · 3-2 · 시험 기간 카페",
+   "title": "명사 + to부정사 / -thing + 형용사 + to부정사",
+   "html": "<div class=\"comic\"><div class=\"scene\">📚 시험 공부를 하러 스터디 카페에 왔어요</div><div class=\"panel\"><div class=\"pic\">📖</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I have a lot of homework <b class=\"v\">to do</b> today.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Me too! Let's get <b class=\"v\">something to drink</b> first.</span></div></div><div class=\"panel\"><div class=\"pic\">🧊</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Welcome! Do you want <b class=\"r\">something cold to drink</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Yes, please! Wait—not 'cold something'?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! homework to do 와 something cold to drink 에서 to부정사와 형용사의 위치는?</span></summary><div>to부정사가 명사를 수식할 때는 <b>명사 뒤</b>에 와요. 특히 -thing, -one, -body 로 끝나는 대명사를 형용사와 to부정사가 함께 수식할 때는 <b>대명사 + 형용사 + to부정사</b> 순서로 써요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>형용사적 용법 (~할, ~하는)</b>: 명사·대명사 뒤에서 수식<br>① <b>명사 + to부정사</b>: a book to read(읽을 책), something to drink(마실 무언가)<br>② <b>-thing/-one/-body + 형용사 + to부정사</b>: something cold to drink(마실 차가운 무언가)</div>",
+   "qs": [
+    {
+     "s": "(나는 읽을 책이 한 권 있다.) I have ____.",
+     "o": [
+      "a book to read",
+      "to read a book"
+     ],
+     "a": 0,
+     "w": "to부정사가 명사를 수식할 때는 <b>명사 + to부정사</b> 순서예요: <b>a book to read</b>."
+    },
+    {
+     "s": "(마실 뜨거운 무언가 좀 줄래?) Can I have ____?",
+     "o": [
+      "hot something to drink",
+      "something hot to drink",
+      "something to drink hot"
+     ],
+     "a": 1,
+     "w": "-thing 대명사는 <b>대명사 + 형용사 + to부정사</b> 순서예요: <b>something hot to drink</b>."
+    }
+   ]
+  },
+  {
+   "tag": "6단계 · 3-2 · 동아리방 꾸미기",
+   "title": "명사 + to부정사 + 전치사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🪑 핍, 모모, 곰 아저씨가 새 동아리방을 정리해요</div><div class=\"panel\"><div class=\"pic\">✏️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">We need a chair <b class=\"r\">to sit on</b>.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">And I need a pen <b class=\"r\">to write with</b>!</span></div></div><div class=\"panel\"><div class=\"pic\">💬</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">You also have a good friend <b class=\"r\">to talk to</b> right here.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\">sit on, write with, talk to... Why do we need those words at the end?</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! a chair to sit 이 아니라 왜 a chair to sit on 일까?</span></summary><div>수식받는 명사를 동사 뒤로 옮겨 보면 알 수 있어요. sit a chair(❌)가 아니라 <b>sit on</b> a chair(⭕), write a pen(❌)이 아니라 <b>write with</b> a pen(⭕)이므로 전치사를 꼭 남겨야 해요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>명사 + to부정사 + 전치사</b>: 수식받는 명사가 전치사의 목적어일 때 전치사 필수!<br>• a chair to sit <b>on</b> (← sit on a chair) · a house to live <b>in</b> (← live in a house)<br>• a pen to write <b>with</b> (← write with a pen) · a friend to play <b>with</b> / talk <b>to</b><br>• a hotel to stay <b>in</b> (← stay in a hotel)</div>",
+   "qs": [
+    {
+     "s": "(그는 살 집을 샀다.) He bought a house ____.",
+     "o": [
+      "to live",
+      "to live in"
+     ],
+     "a": 1,
+     "w": "live in a house(집 안에서 살다)이므로 전치사 in이 필요해요: <b>to live in</b>."
+    },
+    {
+     "s": "(나는 함께 놀 친구가 필요하다.) I need a friend ____.",
+     "o": [
+      "to play",
+      "to play with"
+     ],
+     "a": 1,
+     "w": "play with a friend(친구와 놀다)이므로 전치사 with를 꼭 써요: <b>to play with</b>."
+    }
+   ]
+  },
+  {
+   "tag": "7단계 · 3-2 · 수학여행과 깜짝 소식",
+   "title": "부사적 용법: 목적 · 감정의 원인",
+   "html": "<div class=\"comic\"><div class=\"scene\">✈️ 수학여행 계획을 짜다 반가운 소식을 들었어요</div><div class=\"panel\"><div class=\"pic\">🏝️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I saved money <b class=\"v\">to visit</b> Jeju Island.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">You can also say <b class=\"v\">in order to</b> visit Jeju Island!</span></div></div><div class=\"panel\"><div class=\"pic\">🎉</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Guess what? Our club won first prize!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Really? I'm so happy <b class=\"r\">to hear</b> the news!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! to visit Jeju Island 와 happy to hear the news 는 해석이 어떻게 다를까?</span></summary><div>앞 문장은 동사(saved)를 꾸며 <b>~하기 위해(목적)</b>, 뒤 문장은 감정 형용사(happy)를 꾸며 <b>~해서(감정의 원인)</b>로 해석돼요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>부사적 용법 ① 목적 (~하기 위해)</b>: He went to America <b>to learn</b> English.<br>• 목적을 분명히 하려면 <b>in order to + 동사원형</b> 사용 가능<br><b>부사적 용법 ② 감정의 원인 (~해서)</b>: happy, sad, surprised, shocked, glad 등 뒤<br>• We were surprised <b>to hear</b> the news. (그 소식을 듣고 놀랐다)</div>",
+   "qs": [
+    {
+     "s": "(나는 그 쇼를 보기 위해 TV를 켰다.) I turned on the TV ____ the show.",
+     "o": [
+      "to watch",
+      "watching"
+     ],
+     "a": 0,
+     "w": "‘~하기 위해’(목적)는 부사적 용법 <b>to부정사</b>로 써요: <b>to watch</b>."
+    },
+    {
+     "s": "I'm glad to see you again. 에서 to see you again 의 해석은?",
+     "o": [
+      "너를 다시 만나기 위해",
+      "너를 다시 만나서"
+     ],
+     "a": 1,
+     "w": "감정 형용사 glad 뒤의 to부정사는 <b>감정의 원인(~해서)</b>: <b>너를 다시 만나서</b>."
+    }
+   ]
+  },
+  {
+   "tag": "8단계 · 3-2 · 선배 이야기와 수학 만점",
+   "title": "부사적 용법: 결과 · 판단의 근거",
+   "html": "<div class=\"comic\"><div class=\"scene\">🎤 동아리 선배와 시험 이야기를 나눠요</div><div class=\"panel\"><div class=\"pic\">🌟</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Our club's first member grew up <b class=\"v\">to be</b> a famous singer.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Wow! And my great-grandfather lived <b class=\"v\">to be</b> 100 years old!</span></div></div><div class=\"panel\"><div class=\"pic\">💯</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Momo got 100 on the math test!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">She must be smart <b class=\"r\">to get</b> a perfect score.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! grew up to be ~ 와 must be smart to get ~ 은 목적(~하기 위해)으로 해석하면 어색해요. 뜻이 뭘까?</span></summary><div>grew up to be 는 ‘자라서 ~가 되었다’라는 <b>결과</b>, must be smart to get 은 ‘만점을 받다니 똑똑한 게 틀림없다’라는 <b>판단의 근거</b>예요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>부사적 용법 ③ 결과 ((…해서) ~하다)</b>: grow up to be(자라서 ~가 되다), live to be(살아서 ~세가 되다)<br>• The girl grew up <b>to be</b> a famous singer.<br><b>부사적 용법 ④ 판단의 근거 (~하다니)</b>: must be, smart, silly, kind, careless 등 뒤<br>• You are silly <b>to believe</b> the rumor. (그 소문을 믿다니 너는 어리석구나)</div>",
+   "qs": [
+    {
+     "s": "He lived to be 90 years old. 의 알맞은 해석은?",
+     "o": [
+      "그는 90세가 되기 위해 살았다.",
+      "그는 90세까지 살았다."
+     ],
+     "a": 1,
+     "w": "live to be 는 <b>부사적 용법(결과)</b>으로 ‘~세까지 살다’라는 뜻이에요."
+    },
+    {
+     "s": "You are very kind to carry my bag. 에서 to carry my bag 의 뜻은?",
+     "o": [
+      "내 가방을 들어 주다니",
+      "내 가방을 들어 주기 위해"
+     ],
+     "a": 0,
+     "w": "성격·판단 형용사 kind 뒤에서 <b>판단의 근거(~하다니)</b>를 나타내요: <b>내 가방을 들어 주다니</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(나는 너와 함께 가기를 원한다.) 옳은 문장은?",
+   "o": [
+    "I want go with you.",
+    "I want to go with you."
+   ],
+   "a": 1,
+   "w": "want는 목적어로 to부정사를 취하므로 <b>I want to go with you.</b>가 맞아요.",
+   "id": "3-1-K1 want to go",
+   "c": "obj"
+  },
+  {
+   "s": "(나는 마실 무언가를 샀다.) 어법에 맞는 문장은?",
+   "o": [
+    "I bought something to drink.",
+    "I bought to drink something."
+   ],
+   "a": 0,
+   "w": "to부정사가 대명사 something을 수식할 때는 뒤에 써요: <b>I bought something to drink.</b>",
+   "id": "3-2-K1 something to drink",
+   "c": "adj"
+  },
+  {
+   "s": "(내 직업은 영어를 가르치는 것이다.) 옳은 문장은?",
+   "o": [
+    "My job is teach English.",
+    "My job is to teach English."
+   ],
+   "a": 1,
+   "w": "be동사(is) 뒤에서 주어를 설명하는 보어는 to부정사로 쓰므로 <b>My job is to teach English.</b>가 맞아요.",
+   "id": "3-1-K2 is to teach",
+   "c": "comp"
+  },
+  {
+   "s": "(그는 버스를 잡기 위해 달렸다.) 우리말에 맞는 문장은?",
+   "o": [
+    "He ran to catch the bus.",
+    "He caught the bus to run."
+   ],
+   "a": 0,
+   "w": "‘버스를 잡기 위해’(목적)가 to부정사로 와야 해요: <b>He ran to catch the bus.</b>",
+   "id": "3-2-K2 to catch",
+   "c": "purpose"
+  },
+  {
+   "s": "(무엇을 해야 할지 모르겠다.) 옳은 문장은?",
+   "o": [
+    "I don't know what to do.",
+    "I don't know to do what."
+   ],
+   "a": 0,
+   "w": "「의문사 + to부정사」 어순이므로 <b>I don't know what to do.</b>가 맞아요.",
+   "id": "3-1-K3 what to do",
+   "c": "wh"
+  },
+  {
+   "s": "I'm hungry. I need to buy something ____.",
+   "o": [
+    "to eat",
+    "to hear",
+    "to be",
+    "to see"
+   ],
+   "a": 0,
+   "w": "배가 고프므로 ‘먹을 무언가’(형용사적 용법) → <b>to eat</b>.",
+   "id": "3-2-A1 to eat",
+   "c": "adj"
+  },
+  {
+   "s": "It is hard [to get up early]. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 0,
+   "w": "It은 가주어이고 to get up early가 문장의 진짜 주어(진주어)이므로 <b>주어</b> 역할이에요.",
+   "id": "3-1-A1 to get up",
+   "c": "it"
+  },
+  {
+   "s": "Picasso lived ____ 92.",
+   "o": [
+    "to eat",
+    "to buy",
+    "to hear",
+    "to be"
+   ],
+   "a": 3,
+   "w": "live to be + 나이 = ‘~세까지 살다’(부사적 용법·결과) → <b>to be</b>.",
+   "id": "3-2-A2 to be",
+   "c": "result"
+  },
+  {
+   "s": "His dream is [to become a movie star]. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 2,
+   "w": "be동사(is) 뒤에서 주어(His dream)의 내용을 보충 설명하므로 <b>보어</b> 역할이에요.",
+   "id": "3-1-A2 to become",
+   "c": "comp"
+  },
+  {
+   "s": "He bought a ticket ____ the musical.",
+   "o": [
+    "to eat",
+    "to buy",
+    "to be",
+    "to see"
+   ],
+   "a": 3,
+   "w": "‘뮤지컬을 보기 위해’(부사적 용법·목적) → <b>to see</b>.",
+   "id": "3-2-A3 to see",
+   "c": "purpose"
+  },
+  {
+   "s": "We hope [to see him again]. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 1,
+   "w": "동사 hope 뒤에서 '~하는 것을'에 해당하므로 <b>목적어</b> 역할이에요.",
+   "id": "3-1-A3 to see",
+   "c": "obj"
+  },
+  {
+   "s": "We were shocked ____ the news.",
+   "o": [
+    "to eat",
+    "to buy",
+    "to hear",
+    "to be"
+   ],
+   "a": 2,
+   "w": "감정 형용사 shocked 뒤에서 ‘그 소식을 듣고’(감정의 원인) → <b>to hear</b>.",
+   "id": "3-2-A4 to hear",
+   "c": "emotion"
+  },
+  {
+   "s": "[To go there alone] is very dangerous. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 0,
+   "w": "동사 is 앞에서 '거기에 혼자 가는 것은'이라는 <b>주어</b> 역할을 해요.",
+   "id": "3-1-A4 To go there",
+   "c": "subj"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: I need a pen to write on.)",
+   "o": [
+    "I need a pen to write with.",
+    "I need a pen to write on.",
+    "I need a pen to write.",
+    "I need a pen write with."
+   ],
+   "a": 0,
+   "w": "펜으로 쓰다 = write with a pen이므로 전치사 with가 필요해요: <b>I need a pen to write with.</b>",
+   "id": "3-2-B1 write with",
+   "c": "prep"
+  },
+  {
+   "s": "To watch sci-fi movies is interesting. 과 뜻이 같은 문장은?",
+   "o": [
+    "It is interesting to watch sci-fi movies.",
+    "That is interesting to watch sci-fi movies.",
+    "It is interesting watch sci-fi movies.",
+    "It are interesting to watch sci-fi movies."
+   ],
+   "a": 0,
+   "w": "긴 to부정사 주어는 가주어 It으로 바꾸고 진주어를 뒤에 둬요 → <b>It is interesting to watch sci-fi movies.</b>",
+   "id": "3-1-B1 It is interesting",
+   "c": "it"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: Is there fun anything to do?)",
+   "o": [
+    "Is there fun anything to do?",
+    "Is there anything fun to do?",
+    "Is there anything to do fun?",
+    "Is there to do anything fun?"
+   ],
+   "a": 1,
+   "w": "-thing 대명사는 「대명사 + 형용사 + to부정사」 순서예요: <b>Is there anything fun to do?</b>",
+   "id": "3-2-B2 anything fun",
+   "c": "thing"
+  },
+  {
+   "s": "I can't decide what I should buy. 와 뜻이 같은 문장은?",
+   "o": [
+    "I can't decide what to buy.",
+    "I can't decide what buying.",
+    "I can't decide to buy what.",
+    "I can't decide what should buy."
+   ],
+   "a": 0,
+   "w": "「의문사 + 주어 + should + 동사원형」은 「의문사 + to부정사」로 바꿔요 → <b>I can't decide what to buy.</b>",
+   "id": "3-1-B3 what to buy",
+   "c": "should"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: We are looking for a bench to sit.)",
+   "o": [
+    "We are looking for a bench to sit.",
+    "We are looking for a bench to sit with.",
+    "We are looking for a bench to sit on.",
+    "We are looking for a bench sit on."
+   ],
+   "a": 2,
+   "w": "벤치 위에 앉다 = sit on a bench이므로 전치사 on을 붙여요: <b>We are looking for a bench to sit on.</b>",
+   "id": "3-2-B3 sit on",
+   "c": "prep"
+  },
+  {
+   "s": "Tom doesn't know how he should fix the car. 와 뜻이 같은 문장은?",
+   "o": [
+    "Tom doesn't know how fix the car.",
+    "Tom doesn't know how to fixing the car.",
+    "Tom doesn't know how to fix the car.",
+    "Tom doesn't know what to fix the car."
+   ],
+   "a": 2,
+   "w": "how he should fix → <b>how to fix</b>로 바꿔요 → <b>Tom doesn't know how to fix the car.</b>",
+   "id": "3-1-B4 how to fix",
+   "c": "should"
+  },
+  {
+   "s": "(우리는 그 콘서트에 가서 행복했다.) We were ____ to the concert.",
+   "o": [
+    "happy to go",
+    "to go happy",
+    "happy go",
+    "happily to go"
+   ],
+   "a": 0,
+   "w": "감정 형용사 happy + to부정사(감정의 원인) → <b>happy to go</b>.",
+   "id": "3-2-C1 happy to go",
+   "c": "emotion"
+  },
+  {
+   "s": "(우리는 어디에서 살지 선택할 필요가 있다.) We need to ____.",
+   "o": [
+    "choose to where live",
+    "choose where live",
+    "choose where to live",
+    "choose what to live"
+   ],
+   "a": 2,
+   "w": "'어디에서 살지'는 where + to부정사 → <b>choose where to live</b>.",
+   "id": "3-1-C2 choose where to live",
+   "c": "wh"
+  },
+  {
+   "s": "(너는 이야기할 누군가가 필요하다.) You need ____.",
+   "o": [
+    "someone to talk",
+    "someone to talk to",
+    "to talk someone",
+    "someone talk to"
+   ],
+   "a": 1,
+   "w": "talk to someone(누군가에게 말하다)이므로 전치사 to를 뒤에 써요: <b>someone to talk to</b>.",
+   "id": "3-2-C2 talk to",
+   "c": "prep"
+  },
+  {
+   "s": "(그는 수업에 빠지지 않기로 결심했다.) He ____ class.",
+   "o": [
+    "decided not to miss",
+    "decided to not miss",
+    "not decided to miss",
+    "decided don't to miss"
+   ],
+   "a": 0,
+   "w": "결심했다(decided) + to부정사의 부정(not to + 동사원형) → <b>decided not to miss</b>.",
+   "id": "3-1-C3 decided not to miss",
+   "c": "neg"
+  },
+  {
+   "s": "(그 소년은 자라서 훌륭한 축구 선수가 되었다.) The boy grew up ____.",
+   "o": [
+    "be a great soccer player",
+    "to be a great soccer player",
+    "for be a great soccer player",
+    "being a great soccer player"
+   ],
+   "a": 1,
+   "w": "grow up to be ~ = ‘자라서 ~가 되다’(부사적 용법·결과) → <b>to be a great soccer player</b>.",
+   "id": "3-2-C4 grew up to be",
+   "c": "result"
+  },
+  {
+   "s": "He showed me how I should do it. = He showed me ____ it.",
+   "o": [
+    "what to do",
+    "how to do",
+    "how do",
+    "to how do"
+   ],
+   "a": 1,
+   "w": "how I should do는 「의문사 + to부정사」인 <b>how to do</b>로 바꿔 쓸 수 있어요.",
+   "id": "3-1-M4 how to do",
+   "c": "should"
+  },
+  {
+   "s": "I was sad to hear the news. 에서 to hear the news 의 뜻은?",
+   "o": [
+    "그 소식을 듣기 위해",
+    "그 소식을 들어서"
+   ],
+   "a": 1,
+   "w": "감정 형용사 sad 뒤에서 슬픈 원인을 나타내요(감정의 원인) → <b>그 소식을 들어서</b>.",
+   "id": "3-2-M4 to hear the news",
+   "c": "emotion"
+  },
+  {
+   "s": "(새로운 곳을 방문하는 것은 재미있다.) To visit new places ____ fun.",
+   "o": [
+    "is",
+    "are",
+    "be"
+   ],
+   "a": 0,
+   "w": "places가 복수여도 주어는 to부정사(To visit ~)이므로 항상 단수 취급 → <b>is</b>.",
+   "id": "3-1-E1 To visit is",
+   "c": "subj"
+  },
+  {
+   "s": "You are very kind to help me. 에서 to help me 의 뜻은?",
+   "o": [
+    "나를 도와주다니",
+    "나를 도와주기 위해"
+   ],
+   "a": 0,
+   "w": "성격을 판단하는 형용사 kind 뒤에서 근거를 나타내요(판단의 근거) → <b>나를 도와주다니</b>.",
+   "id": "3-2-M5 to help me",
+   "c": "judge"
+  },
+  {
+   "s": "(그는 거기에 가지 않기로 결심했다.) He decided ____ there.",
+   "o": [
+    "to not go",
+    "not to go",
+    "doesn't to go"
+   ],
+   "a": 1,
+   "w": "to부정사의 부정은 to 바로 앞에 not을 붙여 <b>not to go</b>로 써요.",
+   "id": "3-1-E2 not to go",
+   "c": "neg"
+  },
+  {
+   "s": "(그들은 마실 차가운 무언가가 필요하다.) They need ____.",
+   "o": [
+    "something cold to drink",
+    "cold something to drink",
+    "something to drink cold",
+    "to drink cold something"
+   ],
+   "a": 0,
+   "w": "-thing 대명사는 「대명사 + 형용사 + to부정사」 순서로 써요 → <b>something cold to drink</b>.",
+   "id": "3-2-E1 something cold",
+   "c": "thing"
+  }
+ ],
+ "bank": [
+  {
+   "s": "To learn foreign languages ____ very useful.",
+   "o": [
+    "is",
+    "are",
+    "be"
+   ],
+   "a": 0,
+   "w": "languages가 복수여도 주어는 to부정사(To learn ~)이므로 단수 취급 → <b>is</b>.",
+   "id": "3-1-r01",
+   "c": "subj"
+  },
+  {
+   "s": "(규칙적으로 운동하는 것은 건강에 좋다.) ____ regularly is good for your health.",
+   "o": [
+    "To exercise",
+    "Exercise",
+    "Exercised"
+   ],
+   "a": 0,
+   "w": "문장의 주어('~하는 것은') 자리에는 to부정사를 써요 → <b>To exercise</b>.",
+   "id": "3-1-r02",
+   "c": "subj"
+  },
+  {
+   "s": "To make true friends ____ time and effort.",
+   "o": [
+    "take",
+    "takes",
+    "are taking"
+   ],
+   "a": 1,
+   "w": "to부정사 주어는 항상 단수 취급하므로 동사에 -s를 붙여요 → <b>takes</b>.",
+   "id": "3-1-r03",
+   "c": "subj"
+  },
+  {
+   "s": "(매일 일기를 쓰는 것은 쉽다.) ____ in a diary every day is easy.",
+   "o": [
+    "Write",
+    "To write",
+    "Writes"
+   ],
+   "a": 1,
+   "w": "주어('쓰는 것은') 역할을 하려면 동사원형 앞에 to를 붙여요 → <b>To write</b>.",
+   "id": "3-1-r04",
+   "c": "subj"
+  },
+  {
+   "s": "To solve these math problems ____ not simple.",
+   "o": [
+    "is",
+    "are",
+    "were"
+   ],
+   "a": 0,
+   "w": "problems가 복수여도 진짜 주어는 to부정사(To solve ~)이므로 단수 동사 <b>is</b>.",
+   "id": "3-1-r05",
+   "c": "subj"
+  },
+  {
+   "s": "[To keep a promise] is very important. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 0,
+   "w": "동사 is 앞에서 '약속을 지키는 것은'이라는 <b>주어</b> 역할을 해요.",
+   "id": "3-1-r06",
+   "c": "subj"
+  },
+  {
+   "s": "(밤늦게 혼자 걷는 것은 안전하지 않다.) ____ is not safe to walk alone late at night.",
+   "o": [
+    "It",
+    "That",
+    "There"
+   ],
+   "a": 0,
+   "w": "뒤의 진주어(to walk ~)를 대신하는 가주어는 <b>It</b>을 써요.",
+   "id": "3-1-r07",
+   "c": "it"
+  },
+  {
+   "s": "It is polite ____ \"thank you\" to others.",
+   "o": [
+    "say",
+    "to say",
+    "said"
+   ],
+   "a": 1,
+   "w": "가주어 It에 이어지는 진주어는 to부정사 형태로 써요 → <b>to say</b>.",
+   "id": "3-1-r08",
+   "c": "it"
+  },
+  {
+   "s": "To remember everyone's name is difficult. 와 뜻이 같은 문장은?",
+   "o": [
+    "It is difficult to remember everyone's name.",
+    "This is difficult to remember everyone's name.",
+    "It is difficult remember everyone's name."
+   ],
+   "a": 0,
+   "w": "긴 to부정사 주어를 뒤로 보내고 주어 자리에 가주어 <b>It</b>을 써요 → <b>It is difficult to remember everyone's name.</b>",
+   "id": "3-1-r09",
+   "c": "it"
+  },
+  {
+   "s": "It is healthy ____ breakfast every morning.",
+   "o": [
+    "eat",
+    "to eat",
+    "ate"
+   ],
+   "a": 1,
+   "w": "가주어 It + be동사 + 형용사 + 진주어 <b>to eat</b>.",
+   "id": "3-1-r10",
+   "c": "it"
+  },
+  {
+   "s": "It is important to save energy. 의 알맞은 해석은?",
+   "o": [
+    "에너지를 절약하는 것은 중요하다.",
+    "그것은 에너지를 절약하기 위해 중요하다.",
+    "에너지를 절약하는 것을 중요하다."
+   ],
+   "a": 0,
+   "w": "가주어 It은 '그것'으로 해석하지 않고 진주어를 주어로 해석해요 → <b>에너지를 절약하는 것은 중요하다.</b>",
+   "id": "3-1-r11",
+   "c": "it"
+  },
+  {
+   "s": "(새 단어를 복습하는 것은 도움이 된다.) ____ is helpful to review new words.",
+   "o": [
+    "This",
+    "It",
+    "There"
+   ],
+   "a": 1,
+   "w": "to부정사 진주어를 대신하는 가주어 자리는 항상 <b>It</b>.",
+   "id": "3-1-r12",
+   "c": "it"
+  },
+  {
+   "s": "It is exciting [to travel by train]. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 0,
+   "w": "It은 가주어이고 to travel by train이 진짜 주어이므로 <b>주어</b> 역할이에요.",
+   "id": "3-1-r13",
+   "c": "it"
+  },
+  {
+   "s": "She wants ____ a volunteer at the animal shelter.",
+   "o": [
+    "become",
+    "to become",
+    "becoming"
+   ],
+   "a": 1,
+   "w": "want는 목적어로 to부정사를 취해요 → <b>to become</b>.",
+   "id": "3-1-r14",
+   "c": "obj"
+  },
+  {
+   "s": "We decided ____ our classroom after school.",
+   "o": [
+    "to clean",
+    "clean",
+    "cleaning"
+   ],
+   "a": 0,
+   "w": "decide는 to부정사를 목적어로 써요 → <b>to clean</b>.",
+   "id": "3-1-r15",
+   "c": "obj"
+  },
+  {
+   "s": "He hopes ____ the basketball match tomorrow.",
+   "o": [
+    "win",
+    "winning",
+    "to win"
+   ],
+   "a": 2,
+   "w": "hope + to부정사('~하기를 바라다') → <b>to win</b>.",
+   "id": "3-1-r16",
+   "c": "obj"
+  },
+  {
+   "s": "They plan ____ a school festival next month.",
+   "o": [
+    "hold",
+    "to hold",
+    "holding"
+   ],
+   "a": 1,
+   "w": "plan은 목적어로 to부정사를 취해요 → <b>to hold</b>.",
+   "id": "3-1-r17",
+   "c": "obj"
+  },
+  {
+   "s": "You need ____ your umbrella today.",
+   "o": [
+    "to bring",
+    "bring",
+    "brought"
+   ],
+   "a": 0,
+   "w": "need 뒤에서 '~할 필요가 있다'는 뜻의 목적어는 to부정사로 써요 → <b>to bring</b>.",
+   "id": "3-1-r18",
+   "c": "obj"
+  },
+  {
+   "s": "Minho plans [to bake cookies] for his sister. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 1,
+   "w": "동사 plans 뒤에서 '쿠키를 굽는 것을'에 해당하므로 <b>목적어</b> 역할이에요.",
+   "id": "3-1-r19",
+   "c": "obj"
+  },
+  {
+   "s": "(나는 스페인어를 배우기를 원한다.) I want ____ Spanish.",
+   "o": [
+    "learn",
+    "learning",
+    "to learn"
+   ],
+   "a": 2,
+   "w": "want 뒤의 목적어('배우기를')는 to부정사로 써요 → <b>to learn</b>.",
+   "id": "3-1-r20",
+   "c": "obj"
+  },
+  {
+   "s": "(나는 그 비밀을 말하지 않기로 약속했다.) I promised ____ the secret.",
+   "o": [
+    "not to tell",
+    "to not tell",
+    "no to tell"
+   ],
+   "a": 0,
+   "w": "to부정사의 부정은 to 바로 앞에 not을 써요 → <b>not to tell</b>.",
+   "id": "3-1-r21",
+   "c": "neg"
+  },
+  {
+   "s": "(그녀는 패스트푸드를 먹지 않기로 결심했다.) She decided ____ fast food.",
+   "o": [
+    "to not eat",
+    "not to eat",
+    "don't to eat"
+   ],
+   "a": 1,
+   "w": "to부정사 부정은 「not + to + 동사원형」 어순 → <b>not to eat</b>.",
+   "id": "3-1-r22",
+   "c": "neg"
+  },
+  {
+   "s": "(우리는 그 버스를 놓치지 않기를 바란다.) We hope ____ the bus.",
+   "o": [
+    "not to miss",
+    "to not miss",
+    "not missing"
+   ],
+   "a": 0,
+   "w": "hope의 목적어 to부정사를 부정할 때는 to 앞에 not → <b>not to miss</b>.",
+   "id": "3-1-r23",
+   "c": "neg"
+  },
+  {
+   "s": "(그는 밤에 커피를 마시지 않으려고 계획한다.) He plans ____ coffee at night.",
+   "o": [
+    "to not drink",
+    "doesn't to drink",
+    "not to drink"
+   ],
+   "a": 2,
+   "w": "to부정사의 부정은 <b>not to drink</b>로 써요.",
+   "id": "3-1-r24",
+   "c": "neg"
+  },
+  {
+   "s": "(똑같은 실수를 하지 않는 것이 중요하다.) It is important ____ the same mistake.",
+   "o": [
+    "not to make",
+    "to not make",
+    "not make"
+   ],
+   "a": 0,
+   "w": "진주어 to부정사의 부정도 to 바로 앞에 not → <b>not to make</b>.",
+   "id": "3-1-r25",
+   "c": "neg"
+  },
+  {
+   "s": "(수업 중에 휴대폰을 보지 않기로 결심했다.) I decided ____ my phone in class.",
+   "o": [
+    "to not check",
+    "not to check",
+    "didn't to check"
+   ],
+   "a": 1,
+   "w": "to부정사 부정은 「not + to + 동사원형」 → <b>not to check</b>.",
+   "id": "3-1-r26",
+   "c": "neg"
+  },
+  {
+   "s": "My wish is ____ a famous scientist.",
+   "o": [
+    "become",
+    "to become",
+    "became"
+   ],
+   "a": 1,
+   "w": "be동사(is) 뒤에서 주어(My wish)를 설명하는 보어는 to부정사로 써요 → <b>to become</b>.",
+   "id": "3-1-r27",
+   "c": "comp"
+  },
+  {
+   "s": "His plan is ____ Jeju Island this summer.",
+   "o": [
+    "to visit",
+    "visit",
+    "visited"
+   ],
+   "a": 0,
+   "w": "주어(His plan) = '제주도를 방문하는 것'이므로 보어 자리에 <b>to visit</b>.",
+   "id": "3-1-r28",
+   "c": "comp"
+  },
+  {
+   "s": "Our goal is ____ ten books this year.",
+   "o": [
+    "read",
+    "reads",
+    "to read"
+   ],
+   "a": 2,
+   "w": "be동사 뒤 보어('열 권을 읽는 것이다') → <b>to read</b>.",
+   "id": "3-1-r29",
+   "c": "comp"
+  },
+  {
+   "s": "Her hobby is [to take nature photos]. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 2,
+   "w": "be동사(is) 뒤에서 주어(Her hobby)가 무엇인지 설명하므로 <b>보어</b> 역할이에요.",
+   "id": "3-1-r30",
+   "c": "comp"
+  },
+  {
+   "s": "(내 임무는 화분에 물을 주는 것이다.) My duty is ____ the plants.",
+   "o": [
+    "water",
+    "to water",
+    "watered"
+   ],
+   "a": 1,
+   "w": "be동사 뒤 보어('물을 주는 것이다') → <b>to water</b>.",
+   "id": "3-1-r31",
+   "c": "comp"
+  },
+  {
+   "s": "The best way is [to practice every day]. ([ ] 안의 to부정사 역할은?)",
+   "o": [
+    "주어",
+    "목적어",
+    "보어"
+   ],
+   "a": 2,
+   "w": "be동사(is) 뒤에서 주어(The best way)의 내용을 설명하므로 <b>보어</b> 역할이에요.",
+   "id": "3-1-r32",
+   "c": "comp"
+  },
+  {
+   "s": "(어디에 가방을 놓아야 할지 모르겠다.) I don't know ____ my bag.",
+   "o": [
+    "where to put",
+    "when to put",
+    "what to put"
+   ],
+   "a": 0,
+   "w": "'어디에 ~할지'는 where + to부정사 → <b>where to put</b>.",
+   "id": "3-1-r33",
+   "c": "wh"
+  },
+  {
+   "s": "(언제 출발해야 할지 알려 주세요.) Please tell me ____.",
+   "o": [
+    "where to leave",
+    "when to leave",
+    "what to leave"
+   ],
+   "a": 1,
+   "w": "'언제 ~할지'는 when + to부정사 → <b>when to leave</b>.",
+   "id": "3-1-r34",
+   "c": "wh"
+  },
+  {
+   "s": "(어떻게 이 문제를 풀지 가르쳐 줘.) Show me ____ this problem.",
+   "o": [
+    "how to solve",
+    "what to solve",
+    "when to solve"
+   ],
+   "a": 0,
+   "w": "'어떻게 ~할지'는 how + to부정사 → <b>how to solve</b>.",
+   "id": "3-1-r35",
+   "c": "wh"
+  },
+  {
+   "s": "(저녁으로 무엇을 요리할지 모르겠다.) I don't know ____ for dinner.",
+   "o": [
+    "how to cook",
+    "what to cook",
+    "where to cook"
+   ],
+   "a": 1,
+   "w": "'무엇을 ~할지'는 what + to부정사 → <b>what to cook</b>.",
+   "id": "3-1-r36",
+   "c": "wh"
+  },
+  {
+   "s": "다음 중 어법상 틀린 표현은?",
+   "o": [
+    "what to eat",
+    "how to swim",
+    "why to study",
+    "where to stay"
+   ],
+   "a": 2,
+   "w": "what·how·when·where는 to부정사와 함께 쓰지만, <b>why to study</b>처럼 「why + to부정사」는 쓰지 않아요.",
+   "id": "3-1-r37",
+   "c": "wh"
+  },
+  {
+   "s": "(그는 자전거 타는 법을 배웠다.) He learned ____ a bike.",
+   "o": [
+    "how to ride",
+    "to ride how",
+    "why to ride"
+   ],
+   "a": 0,
+   "w": "'어떻게 ~하는지(타는 법)'는 「의문사 + to부정사」 어순으로 <b>how to ride</b>.",
+   "id": "3-1-r38",
+   "c": "wh"
+  },
+  {
+   "s": "I don't know where I should go. = I don't know ____.",
+   "o": [
+    "where to go",
+    "what to go",
+    "where go"
+   ],
+   "a": 0,
+   "w": "where I should go → 「의문사 + to부정사」인 <b>where to go</b>.",
+   "id": "3-1-r39",
+   "c": "should"
+  },
+  {
+   "s": "She asked me when she should start. = She asked me ____.",
+   "o": [
+    "when start",
+    "when to start",
+    "how to start"
+   ],
+   "a": 1,
+   "w": "when she should start → <b>when to start</b>.",
+   "id": "3-1-r40",
+   "c": "should"
+  },
+  {
+   "s": "Tell me what I should bring. 와 뜻이 같은 문장은?",
+   "o": [
+    "Tell me what to bring.",
+    "Tell me what bringing.",
+    "Tell me to bring what."
+   ],
+   "a": 0,
+   "w": "what I should bring을 「의문사 + to부정사」로 바꾸면 <b>Tell me what to bring.</b>",
+   "id": "3-1-r41",
+   "c": "should"
+  },
+  {
+   "s": "We didn't know how we should get there. = We didn't know ____ there.",
+   "o": [
+    "how get",
+    "what to get",
+    "how to get"
+   ],
+   "a": 2,
+   "w": "how we should get → <b>how to get</b>.",
+   "id": "3-1-r42",
+   "c": "should"
+  },
+  {
+   "s": "I'm not sure what to write. 와 뜻이 같은 문장은?",
+   "o": [
+    "I'm not sure what I should write.",
+    "I'm not sure what should I write.",
+    "I'm not sure I what should write."
+   ],
+   "a": 0,
+   "w": "「의문사 + to부정사」는 「의문사 + 주어 + should + 동사원형」으로 바꿔요 → <b>I'm not sure what I should write.</b>",
+   "id": "3-1-r43",
+   "c": "should"
+  },
+  {
+   "s": "He told us where to sit. = He told us ____.",
+   "o": [
+    "where should we sit",
+    "where we should sit",
+    "where we sit should"
+   ],
+   "a": 1,
+   "w": "where to sit을 절로 바꾸면 「의문사 + 주어 + should + 동사원형」 어순 → <b>where we should sit</b>.",
+   "id": "3-1-r44",
+   "c": "should"
+  },
+  {
+   "s": "(나는 이번 주말에 끝낼 숙제가 많다.) I have a lot of homework ____ this weekend.",
+   "o": [
+    "to finish",
+    "finishing",
+    "finish"
+   ],
+   "a": 0,
+   "w": "명사 homework를 뒤에서 수식하는 형용사적 용법 → <b>to finish</b>.",
+   "id": "3-2-r01",
+   "c": "adj"
+  },
+  {
+   "s": "(그녀는 오늘 오후에 보낼 이메일이 세 통 있다.) She has three emails ____ this afternoon.",
+   "o": [
+    "sending",
+    "to send",
+    "send"
+   ],
+   "a": 1,
+   "w": "‘보낼 이메일’은 「명사 + to부정사」 → <b>to send</b>.",
+   "id": "3-2-r02",
+   "c": "adj"
+  },
+  {
+   "s": "(우리는 지금 그 영화를 볼 시간이 없다.) We don't have time ____ the movie now.",
+   "o": [
+    "to watch",
+    "watch",
+    "watched"
+   ],
+   "a": 0,
+   "w": "‘볼 시간’은 「명사 time + to부정사」 → <b>to watch</b>.",
+   "id": "3-2-r03",
+   "c": "adj"
+  },
+  {
+   "s": "(우리는 부산에서 방문할 장소가 많다.) We have many places ____ in Busan.",
+   "o": [
+    "visit",
+    "to visit",
+    "visiting"
+   ],
+   "a": 1,
+   "w": "‘방문할 장소’는 「명사 places + to부정사」 → <b>to visit</b>.",
+   "id": "3-2-r04",
+   "c": "adj"
+  },
+  {
+   "s": "(그는 오늘 밤에 공부할 단어가 많다.) He has many words ____ tonight.",
+   "o": [
+    "to study",
+    "studied",
+    "study"
+   ],
+   "a": 0,
+   "w": "‘공부할 단어’는 「명사 words + to부정사」 → <b>to study</b>.",
+   "id": "3-2-r05",
+   "c": "adj"
+  },
+  {
+   "s": "(우리는 아직 답할 질문이 몇 개 있다.) We still have some questions ____.",
+   "o": [
+    "answer",
+    "answering",
+    "to answer"
+   ],
+   "a": 2,
+   "w": "‘답할 질문’은 「명사 questions + to부정사」 → <b>to answer</b>.",
+   "id": "3-2-r06",
+   "c": "adj"
+  },
+  {
+   "s": "(나는 기차에서 읽을 잡지를 샀다.) I bought ____ on the train.",
+   "o": [
+    "a magazine to read",
+    "to read a magazine"
+   ],
+   "a": 0,
+   "w": "‘읽을 잡지’는 명사 뒤에 to부정사가 와요: <b>a magazine to read</b>.",
+   "id": "3-2-r07",
+   "c": "adj"
+  },
+  {
+   "s": "(나는 먹을 달콤한 무언가를 원한다.) I want ____.",
+   "o": [
+    "something sweet to eat",
+    "sweet something to eat",
+    "something to eat sweet"
+   ],
+   "a": 0,
+   "w": "-thing 대명사는 「대명사 + 형용사 + to부정사」 순서예요: <b>something sweet to eat</b>.",
+   "id": "3-2-r08",
+   "c": "thing"
+  },
+  {
+   "s": "(오늘 밤 TV에 볼 흥미로운 것이 있니?) Is there ____ on TV tonight?",
+   "o": [
+    "interesting anything to watch",
+    "anything interesting to watch",
+    "anything to watch interesting"
+   ],
+   "a": 1,
+   "w": "anything 뒤에서 형용사가 먼저, to부정사가 뒤에 와요: <b>anything interesting to watch</b>.",
+   "id": "3-2-r09",
+   "c": "thing"
+  },
+  {
+   "s": "(우리 동아리에는 도울 친절한 누군가가 필요하다.) Our club needs ____.",
+   "o": [
+    "kind someone to help",
+    "someone to help kind",
+    "someone kind to help"
+   ],
+   "a": 2,
+   "w": "-one 대명사도 「대명사 + 형용사 + to부정사」 순서예요: <b>someone kind to help</b>.",
+   "id": "3-2-r10",
+   "c": "thing"
+  },
+  {
+   "s": "(그는 나에게 읽을 새로운 무언가를 주었다.) He gave me ____.",
+   "o": [
+    "something new to read",
+    "new something to read",
+    "something to read new"
+   ],
+   "a": 0,
+   "w": "something은 형용사와 to부정사가 뒤에서 순서대로 수식해요: <b>something new to read</b>.",
+   "id": "3-2-r11",
+   "c": "thing"
+  },
+  {
+   "s": "(파티에 입을 특별한 무언가를 샀니?) Did you buy ____ for the party?",
+   "o": [
+    "special anything to wear",
+    "anything special to wear",
+    "anything to wear special"
+   ],
+   "a": 1,
+   "w": "anything + 형용사(special) + to부정사(to wear) → <b>anything special to wear</b>.",
+   "id": "3-2-r12",
+   "c": "thing"
+  },
+  {
+   "s": "(우리는 우리를 도울 힘센 누군가를 찾고 있다.) We are looking for ____ us.",
+   "o": [
+    "strong somebody to help",
+    "somebody to help strong",
+    "somebody strong to help"
+   ],
+   "a": 2,
+   "w": "-body 대명사도 「대명사 + 형용사 + to부정사」 순서예요: <b>somebody strong to help</b>.",
+   "id": "3-2-r13",
+   "c": "thing"
+  },
+  {
+   "s": "(메모할 종이 좀 줄래?) Could you give me some paper ____?",
+   "o": [
+    "to write",
+    "to write on",
+    "to write with"
+   ],
+   "a": 1,
+   "w": "종이 위에 쓰다 = write on paper이므로 전치사 on이 필요해요: <b>to write on</b>.",
+   "id": "3-2-r14",
+   "c": "prep"
+  },
+  {
+   "s": "(그 가족은 살 큰 아파트를 찾았다.) The family found a big apartment ____.",
+   "o": [
+    "to live in",
+    "to live",
+    "to live on"
+   ],
+   "a": 0,
+   "w": "live in an apartment(아파트에 살다)이므로 전치사 in을 붙여요: <b>to live in</b>.",
+   "id": "3-2-r15",
+   "c": "prep"
+  },
+  {
+   "s": "(나는 들을 좋은 음악이 필요하다.) I need some good music ____.",
+   "o": [
+    "to listen",
+    "to listen in",
+    "to listen to"
+   ],
+   "a": 2,
+   "w": "listen to music(음악을 듣다)이므로 전치사 to가 꼭 필요해요: <b>to listen to</b>.",
+   "id": "3-2-r16",
+   "c": "prep"
+  },
+  {
+   "s": "(나는 이야기할 친절한 선생님이 계신다.) I have a kind teacher ____.",
+   "o": [
+    "to talk",
+    "to talk to",
+    "to talk on"
+   ],
+   "a": 1,
+   "w": "talk to a teacher(선생님께 말하다)이므로 전치사 to를 붙여요: <b>to talk to</b>.",
+   "id": "3-2-r17",
+   "c": "prep"
+  },
+  {
+   "s": "(우리 강아지는 가지고 놀 장난감이 많다.) My dog has many toys ____.",
+   "o": [
+    "to play with",
+    "to play",
+    "to play on"
+   ],
+   "a": 0,
+   "w": "play with toys(장난감을 가지고 놀다)이므로 전치사 with가 필요해요: <b>to play with</b>.",
+   "id": "3-2-r18",
+   "c": "prep"
+  },
+  {
+   "s": "(우리는 머물 깨끗한 방을 예약했다.) We booked a clean room ____.",
+   "o": [
+    "to stay",
+    "to stay with",
+    "to stay in"
+   ],
+   "a": 2,
+   "w": "stay in a room(방에 머물다)이므로 전치사 in을 써요: <b>to stay in</b>.",
+   "id": "3-2-r19",
+   "c": "prep"
+  },
+  {
+   "s": "(그녀는 앉을 푹신한 소파를 샀다.) She bought a soft sofa ____.",
+   "o": [
+    "to sit",
+    "to sit on",
+    "to sit with"
+   ],
+   "a": 1,
+   "w": "sit on a sofa(소파 위에 앉다)이므로 전치사 on이 필요해요: <b>to sit on</b>.",
+   "id": "3-2-r20",
+   "c": "prep"
+  },
+  {
+   "s": "(나는 일찍 일어나기 위해 알람을 맞췄다.) I set my alarm ____ up early.",
+   "o": [
+    "to wake",
+    "wake",
+    "waking"
+   ],
+   "a": 0,
+   "w": "‘일어나기 위해’(목적)는 to + 동사원형 → <b>to wake</b>.",
+   "id": "3-2-r21",
+   "c": "purpose"
+  },
+  {
+   "s": "(그녀는 시험에 합격하기 위해 매일 공부했다.) She studied every day ____ the exam.",
+   "o": [
+    "pass",
+    "to pass",
+    "passed"
+   ],
+   "a": 1,
+   "w": "‘합격하기 위해’(목적)는 부사적 용법 to부정사 → <b>to pass</b>.",
+   "id": "3-2-r22",
+   "c": "purpose"
+  },
+  {
+   "s": "(그는 건강을 유지하기 위해 아침마다 조깅한다.) He jogs every morning ____ stay healthy.",
+   "o": [
+    "in order",
+    "in order to",
+    "order to"
+   ],
+   "a": 1,
+   "w": "목적의 의미를 분명히 나타낼 때 <b>in order to</b> + 동사원형을 써요.",
+   "id": "3-2-r23",
+   "c": "purpose"
+  },
+  {
+   "s": "(우리는 첫 기차를 타기 위해 일찍 출발했다.) We left early ____ catch the first train.",
+   "o": [
+    "in order to",
+    "for to",
+    "in order"
+   ],
+   "a": 0,
+   "w": "‘~하기 위해’를 강조할 때는 to 대신 <b>in order to</b>를 쓸 수 있어요.",
+   "id": "3-2-r24",
+   "c": "purpose"
+  },
+  {
+   "s": "(엄마는 신선한 과일을 사기 위해 시장에 가셨다.) Mom went to the market ____ fresh fruit.",
+   "o": [
+    "buy",
+    "buying",
+    "to buy"
+   ],
+   "a": 2,
+   "w": "‘사기 위해’(목적)는 to부정사로 나타내요 → <b>to buy</b>.",
+   "id": "3-2-r25",
+   "c": "purpose"
+  },
+  {
+   "s": "I went to the library to borrow a history book. 에서 to borrow 의 뜻은?",
+   "o": [
+    "빌리기 위해",
+    "빌려서",
+    "빌리다니"
+   ],
+   "a": 0,
+   "w": "도서관에 간 목적이므로 부사적 용법(목적) → <b>빌리기 위해</b>.",
+   "id": "3-2-r26",
+   "c": "purpose"
+  },
+  {
+   "s": "(그는 친구를 만나기 위해 역으로 걸어갔다.) He walked to the station ____ his friend.",
+   "o": [
+    "met",
+    "to meet",
+    "meet"
+   ],
+   "a": 1,
+   "w": "‘만나기 위해’(목적)는 부사적 용법 to부정사 → <b>to meet</b>.",
+   "id": "3-2-r27",
+   "c": "purpose"
+  },
+  {
+   "s": "(그녀는 상을 받아서 매우 기뻤다.) She was very glad ____ the prize.",
+   "o": [
+    "to win",
+    "win",
+    "won"
+   ],
+   "a": 0,
+   "w": "감정 형용사 glad 뒤에서 기쁜 원인을 나타내요(감정의 원인) → <b>to win</b>.",
+   "id": "3-2-r28",
+   "c": "emotion"
+  },
+  {
+   "s": "(우리는 그 경기에서 져서 슬펐다.) We were sad ____ the game.",
+   "o": [
+    "lose",
+    "to lose",
+    "lost"
+   ],
+   "a": 1,
+   "w": "감정 형용사 sad + to부정사(감정의 원인: ‘져서’) → <b>to lose</b>.",
+   "id": "3-2-r29",
+   "c": "emotion"
+  },
+  {
+   "s": "(너의 사고 소식을 들어서 유감이다.) I'm sorry ____ about your accident.",
+   "o": [
+    "hear",
+    "heard",
+    "to hear"
+   ],
+   "a": 2,
+   "w": "감정 형용사 sorry 뒤의 to부정사는 감정의 원인(‘들어서’) → <b>to hear</b>.",
+   "id": "3-2-r30",
+   "c": "emotion"
+  },
+  {
+   "s": "My brother was excited to join the basketball team. 에서 to join 의 뜻은?",
+   "o": [
+    "가입해서",
+    "가입하기 위해",
+    "가입하다니"
+   ],
+   "a": 0,
+   "w": "감정 형용사 excited 뒤에서 신난 원인을 나타내요 → <b>가입해서</b>.",
+   "id": "3-2-r31",
+   "c": "emotion"
+  },
+  {
+   "s": "(나는 4월에 눈을 보고 놀랐다.) I was surprised ____ snow in April.",
+   "o": [
+    "saw",
+    "to see",
+    "see"
+   ],
+   "a": 1,
+   "w": "감정 형용사 surprised + to부정사(감정의 원인: ‘보고’) → <b>to see</b>.",
+   "id": "3-2-r32",
+   "c": "emotion"
+  },
+  {
+   "s": "She was pleased to get a letter from her cousin. 에서 to get 의 뜻은?",
+   "o": [
+    "받기 위해",
+    "받아서",
+    "받다니"
+   ],
+   "a": 1,
+   "w": "감정 형용사 pleased(기쁜) 뒤에서 기쁜 원인을 나타내요 → <b>받아서</b>.",
+   "id": "3-2-r33",
+   "c": "emotion"
+  },
+  {
+   "s": "(내 여동생은 자라서 유명한 화가가 되었다.) My sister grew up ____ a famous painter.",
+   "o": [
+    "to be",
+    "be",
+    "was"
+   ],
+   "a": 0,
+   "w": "grow up to be ~ = ‘자라서 ~가 되다’(부사적 용법·결과) → <b>to be</b>.",
+   "id": "3-2-r34",
+   "c": "result"
+  },
+  {
+   "s": "(우리 할머니는 95세까지 사셨다.) My grandmother lived ____ 95 years old.",
+   "o": [
+    "be",
+    "to be",
+    "being"
+   ],
+   "a": 1,
+   "w": "live to be + 나이 = ‘~세까지 살다’(부사적 용법·결과) → <b>to be</b>.",
+   "id": "3-2-r35",
+   "c": "result"
+  },
+  {
+   "s": "The puppy grew up to be a big dog. 의 알맞은 해석은?",
+   "o": [
+    "그 강아지는 자라서 큰 개가 되었다.",
+    "그 강아지는 큰 개가 되기 위해 자랐다."
+   ],
+   "a": 0,
+   "w": "grow up to be 는 ‘자라서 ~가 되다’라는 <b>결과</b>를 나타내요.",
+   "id": "3-2-r36",
+   "c": "result"
+  },
+  {
+   "s": "(그 아기는 자라서 친절한 의사가 되었다.) The baby grew up ____ a kind doctor.",
+   "o": [
+    "became",
+    "becoming",
+    "to become"
+   ],
+   "a": 2,
+   "w": "grow up to become ~ = ‘자라서 ~가 되다’(부사적 용법·결과) → <b>to become</b>.",
+   "id": "3-2-r37",
+   "c": "result"
+  },
+  {
+   "s": "My uncle lived to be 88. 에서 to be 88 의 뜻은?",
+   "o": [
+    "88세가 되기 위해",
+    "88세가 되어서(88세까지)",
+    "88세라니"
+   ],
+   "a": 1,
+   "w": "live to be 는 ‘살아서 ~세가 되다’라는 부사적 용법(결과) → <b>88세가 되어서(88세까지)</b>.",
+   "id": "3-2-r38",
+   "c": "result"
+  },
+  {
+   "s": "(그 어려운 문제를 풀다니 그녀는 똑똑한 게 틀림없다.) She must be smart ____ the hard problem.",
+   "o": [
+    "to solve",
+    "solve",
+    "solved"
+   ],
+   "a": 0,
+   "w": "must be + 형용사 뒤에서 판단의 근거(‘풀다니’)를 나타내요 → <b>to solve</b>.",
+   "id": "3-2-r39",
+   "c": "judge"
+  },
+  {
+   "s": "(같은 실수를 또 하다니 나는 부주의했다.) I was careless ____ the same mistake again.",
+   "o": [
+    "make",
+    "to make",
+    "made"
+   ],
+   "a": 1,
+   "w": "판단을 나타내는 형용사 careless 뒤에서 ‘실수를 하다니’(판단의 근거) → <b>to make</b>.",
+   "id": "3-2-r40",
+   "c": "judge"
+  },
+  {
+   "s": "He must be rich to buy that big boat. 에서 to buy that big boat 의 뜻은?",
+   "o": [
+    "그 큰 배를 사다니",
+    "그 큰 배를 사기 위해",
+    "그 큰 배를 사서"
+   ],
+   "a": 0,
+   "w": "must be rich(부자임이 틀림없다)의 판단 근거를 나타내요 → <b>그 큰 배를 사다니</b>.",
+   "id": "3-2-r41",
+   "c": "judge"
+  },
+  {
+   "s": "You are foolish to leave your bag open. 에서 to leave your bag open 의 뜻은?",
+   "o": [
+    "가방을 열어 두기 위해",
+    "가방을 열어 두다니",
+    "가방을 열어 두어서"
+   ],
+   "a": 1,
+   "w": "foolish(어리석은)의 판단 근거를 나타내요 → <b>가방을 열어 두다니</b>.",
+   "id": "3-2-r42",
+   "c": "judge"
+  },
+  {
+   "s": "(나에게 길을 알려 주다니 그는 정말 친절하다.) He is so nice ____ me the way.",
+   "o": [
+    "show",
+    "showed",
+    "to show"
+   ],
+   "a": 2,
+   "w": "성격·판단 형용사 nice 뒤에서 ‘알려 주다니’(판단의 근거) → <b>to show</b>.",
+   "id": "3-2-r43",
+   "c": "judge"
+  },
+  {
+   "s": "She must be brave to walk home alone at night. 에서 to walk 의 뜻은?",
+   "o": [
+    "걷기 위해",
+    "걸어서",
+    "걷다니"
+   ],
+   "a": 2,
+   "w": "must be brave(용감한 게 틀림없다)의 판단 근거 → <b>걷다니</b>.",
+   "id": "3-2-r44",
+   "c": "judge"
+  }
+ ],
+ "summary": "<b>3-1</b> ⭐ <b>정리</b> · to부정사 명사적 용법: 주어(~하는 것은 · 단수 취급) / 가주어 It ~ 진주어 to부정사(It은 해석 X) · 목적어(want·hope·decide·plan + to부정사) · 부정(not to + 동사원형) · 보어(be동사 + to부정사) · 의문사 + to부정사(what·how·when·where, why ❌) = 의문사 + 주어 + should + 동사원형<br><br><b>3-2</b> ⭐ <b>정리</b> · 형용사적 용법(~할): 명사 + to부정사 / -thing·-one·-body + 형용사 + to부정사 / 명사 + to부정사 + 전치사(sit on, live in, write with, talk to) · 부사적 용법: 목적(~하기 위해, in order to) · 감정의 원인(~해서) · 결과(grow up/live to be) · 판단의 근거(~하다니)"
+}

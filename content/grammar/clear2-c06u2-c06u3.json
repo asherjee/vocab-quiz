@@ -1,0 +1,1603 @@
+{
+ "title": "중학영문법 클리어 2 · 6-2 + 6-3",
+ "source": "중학영문법클리어2.pdf (Google Drive) Chapter 6 Unit 2: 수동태의 여러 가지 형태 / 중학영문법클리어2.pdf (Google Drive) Chapter 6 Unit 3: 주의해야 할 수동태",
+ "concepts": {
+  "neg": "수동태 부정문: be동사 + not + p.p. (didn't ❌)",
+  "ynq": "수동태 의문문: Be동사 + 주어 + p.p. ~?",
+  "whq": "의문사가 있는 수동태 의문문: 의문사 + be동사 + 주어 + p.p. ~?",
+  "agree": "수동태 be동사 수·시제 일치 (is/are · was/were)",
+  "modal": "조동사가 있는 수동태: 조동사 + be + p.p. (be 빠뜨림 주의)",
+  "modalneg": "조동사 수동태 부정문: 조동사 + not + be + p.p.",
+  "verbphrase": "동사구의 수동태 (동사만 be+p.p., 뒤의 전치사·부사는 그대로)",
+  "verbphraseby": "동사구 + by 행위자 (전치사·부사를 빼지 않고 by와 연이어 쓰기)",
+  "intransitive": "수동태 불가 ① 목적어 없는 자동사 (appear, disappear, happen, arrive 등)",
+  "stative": "수동태 불가 ② 상태·소유 타동사 (have, resemble, become, fit 등)",
+  "prepwith": "be + p.p. + with (filled / satisfied / covered / pleased with)",
+  "prepinat": "be interested in (~에 관심) · be surprised at (~에 놀라다)",
+  "prepofabout": "be tired of (~에 싫증) · be worried about (~에 대해 걱정)"
+ },
+ "finalIntro": "두 단원 문제가 번갈아 나와요.<br><b>6-2</b> · 먼저 <b>\"부정문인지, 의문문인지, 조동사가 있는지\"</b>와 <b>주어의 수·시제</b>를 확인하세요. 답을 고르면 바로 해설이 나옵니다.<br><b>6-3</b> · <b>동사구의 전치사·부사 유지 여부, 수동태 불가 동사(자동사·상태/소유 타동사), by 이외의 전치사 짝</b>을 먼저 확인하세요. 답을 고르면 바로 해설이 나옵니다.",
+ "steps": [
+  {
+   "tag": "1단계 · 6-2 · 미술관 현장학습",
+   "title": "수동태의 부정문",
+   "html": "<div class=\"comic\"><div class=\"scene\">🖼️ 핍과 모모가 미술관 현장학습에 왔어요</div><div class=\"panel\"><div class=\"pic\">🎨</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Look! This painting <b class=\"v\">was not painted</b> by Picasso.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Really? I thought it was his work!</span></div></div><div class=\"panel\"><div class=\"pic\">🎟️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Also, these tickets <b class=\"r\">aren't sold</b> online. You can buy them here.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Good thing we came early!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! 수동태를 부정할 때 didn't painted 가 아니라 was not painted 라고 쓴 이유는?</span></summary><div>수동태에는 <b>be동사</b>가 들어 있으므로 be동사 부정문처럼 <b>be동사 바로 뒤에 not</b>을 붙여요. 뒤의 동사는 그대로 <b>과거분사(p.p.)</b>를 씁니다.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>수동태 부정문</b> = 주어 + <b>be동사 + not + p.p.</b><br>줄임말: isn't / aren't / wasn't / weren't + p.p. (didn't + p.p. ❌)<br>예: Rome <b>was not built</b> in a day. / These pictures <b>were not painted</b> by Picasso.</div>",
+   "qs": [
+    {
+     "s": "This bridge ____ built in 1990.",
+     "o": [
+      "was not",
+      "did not"
+     ],
+     "a": 0,
+     "w": "수동태 부정문은 <b>be동사 + not + p.p.</b> → <b>was not</b> built."
+    },
+    {
+     "s": "These posters ____ made by our club.",
+     "o": [
+      "weren't",
+      "wasn't"
+     ],
+     "a": 0,
+     "w": "주어 These posters가 복수이므로 복수 be동사 부정 → <b>weren't</b> made."
+    }
+   ]
+  },
+  {
+   "tag": "2단계 · 6-2 · 사진 동아리 전시회",
+   "title": "수동태의 의문문",
+   "html": "<div class=\"comic\"><div class=\"scene\">📷 핍과 모모가 사진 동아리 전시회를 구경해요</div><div class=\"panel\"><div class=\"pic\">📸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\"><b class=\"v\">Were</b> these photos <b class=\"v\">taken</b> by you, Pip?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Yes, they were! I took them in Busan.</span></div></div><div class=\"panel\"><div class=\"pic\">🖼️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Nice shot! <b class=\"r\">Was</b> this photo <b class=\"r\">edited</b> on a computer?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">No, it wasn't!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! Did these photos taken...? 이 아니라 Were these photos taken...? 으로 물은 이유는?</span></summary><div>수동태는 be동사 문장이므로 <b>be동사를 주어 앞으로</b> 빼면 의문문이 됩니다. 주어의 <b>수(단수/복수)와 시제</b>에 맞춰 Is/Are/Was/Were를 골라요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>수동태 의문문</b> = <b>Be동사 + 주어 + p.p. ~?</b><br>대답: Yes, 주어 + be동사. / No, 주어 + be동사 + not.<br>단수 주어 → Is / Was · 복수 주어 → Are / Were (Did + 주어 + p.p. ❌)</div>",
+   "qs": [
+    {
+     "s": "____ this novel written by a Korean writer?",
+     "o": [
+      "Was",
+      "Did"
+     ],
+     "a": 0,
+     "w": "과거분사 written이 쓰인 수동태 의문문 → <b>Was</b>."
+    },
+    {
+     "s": "____ the invitations sent yesterday?",
+     "o": [
+      "Was",
+      "Were"
+     ],
+     "a": 1,
+     "w": "주어 the invitations가 복수이므로 복수 과거 be동사 → <b>Were</b>."
+    }
+   ]
+  },
+  {
+   "tag": "3단계 · 6-2 · 과학 체험 교실",
+   "title": "의문사가 있는 수동태 의문문",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧪 곰 아저씨와 과학 체험 교실에서 이야기해요</div><div class=\"panel\"><div class=\"pic\">🧀</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span class=\"bubble\"><b class=\"v\">How is</b> cheese <b class=\"v\">made</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">It's made from milk. Let's check the steps together.</span></div></div><div class=\"panel\"><div class=\"pic\">🪟</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Wait—<b class=\"r\">why was</b> the lab window <b class=\"r\">opened</b>?</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">I opened it for fresh air.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! When, How, Why 같은 의문사가 들어가면 문장 어순은 어떻게 되나요?</span></summary><div><b>의문사</b>를 맨 앞에 두고, 그 뒤에 그대로 <b>be동사 + 주어 + p.p.</b> 순서로 이어 붙이면 됩니다.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>의문사가 있는 수동태 의문문</b> = <b>의문사 + be동사 + 주어 + p.p. ~?</b><br>예: <b>When were</b> these photos <b>taken</b> by Lucy?<br><b>How is</b> cheese <b>made</b>? / <b>Why was</b> the window <b>opened</b>?</div>",
+   "qs": [
+    {
+     "s": "When ____ this school built?",
+     "o": [
+      "did",
+      "was"
+     ],
+     "a": 1,
+     "w": "의문사 뒤에는 <b>be동사 + 주어 + p.p.</b> → When <b>was</b> this school built?"
+    },
+    {
+     "s": "(그 영화는 어디에서 촬영되었니?) ____",
+     "o": [
+      "Where was the movie filmed?",
+      "Where did the movie filmed?",
+      "Where the movie was filmed?"
+     ],
+     "a": 0,
+     "w": "어순은 <b>의문사(Where) + be동사(was) + 주어 + p.p.(filmed)</b> → <b>Where was the movie filmed?</b>"
+    }
+   ]
+  },
+  {
+   "tag": "4단계 · 6-2 · 학교 환경 캠페인",
+   "title": "조동사가 있는 수동태",
+   "html": "<div class=\"comic\"><div class=\"scene\">♻️ 핍, 모모, 곰 아저씨가 환경 캠페인을 준비해요</div><div class=\"panel\"><div class=\"pic\">🧴</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Plastic bottles <b class=\"v\">can be recycled</b>. Put them in this bin.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Got it! The rules <b class=\"v\">must be followed</b> by everyone.</span></div></div><div class=\"panel\"><div class=\"pic\">⚠️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And food waste <b class=\"r\">should not be thrown</b> in the recycling bin!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Right! Never drop <b class=\"v\">be</b> before the past participle.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/bear-thinking.webp\" alt=\"곰 아저씨\"><span>🔍 찾아봐! can recycled 나 should not thrown 이 틀린 이유는 무엇일까요?</span></summary><div>조동사 뒤에는 반드시 <b>동사원형</b>이 와야 하므로 수동태의 be동사를 원형 <b>be</b>로 꼭 써야 해요. 시험에서 <b>be를 빠뜨리는 실수</b>가 가장 많습니다!</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>조동사가 있는 수동태</b> = <b>조동사 + be + p.p.</b> (can / will / must / should / may)<br><b>조동사 수동태 부정문</b> = <b>조동사 + not + be + p.p.</b><br>시험 point: be 빠뜨림 주의! (can recycled ❌ → <b>can be recycled</b> ⭕)</div>",
+   "qs": [
+    {
+     "s": "This report ____ by Friday.",
+     "o": [
+      "must be finished",
+      "must finished"
+     ],
+     "a": 0,
+     "w": "조동사 수동태는 <b>조동사 + be + p.p.</b> → <b>must be finished</b>."
+    },
+    {
+     "s": "Cameras ____ inside the gallery.",
+     "o": [
+      "may not used",
+      "may not be used"
+     ],
+     "a": 1,
+     "w": "조동사 수동태 부정문은 <b>조동사 + not + be + p.p.</b> → <b>may not be used</b>."
+    }
+   ]
+  },
+  {
+   "tag": "5단계 · 6-3 · 동아리 회의",
+   "title": "동사구의 수동태",
+   "html": "<div class=\"comic\"><div class=\"scene\">📋 학교 동아리 축제 준비 회의 중이에요</div><div class=\"panel\"><div class=\"pic\">🗓️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Our club meeting <b class=\"v\">was put off</b> until Friday.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Really? Why? Is the teacher busy?</span></div></div><div class=\"panel\"><div class=\"pic\">🐶</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">The dogs at the shelter <b class=\"v\">are looked after</b> by volunteers.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">And Mr. Kim <b class=\"r\">is looked up to by</b> all the students!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! put off, look after, look up to 가 수동태로 바뀔 때 뒤의 off, after, up to 는 어떻게 됐을까?</span></summary><div><b>하나도 빠지지 않고 그대로 남았어요!</b> 동사구는 전체를 하나의 동사처럼 취급해 동사만 <b>be + p.p.</b>로 바꾸고, 뒤의 부사·전치사는 그대로 붙입니다. 행위자 <b>by + 목적격</b>이 바로 뒤따르면 <code>looked up to by</code>처럼 전치사가 연이어 올 수도 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>동사구의 수동태</b>: 동사만 <b>be + p.p.</b>로 바꾸고 뒤의 전치사·부사는 그대로 유지<br>• look up to → <b>be looked up to (by ~)</b> (~에게 존경받다)<br>• look after / take care of → <b>be looked after / be taken care of (by ~)</b> (~에게 돌보아지다)<br>• put off → <b>be put off</b> (미뤄지다) · laugh at → <b>be laughed at by</b> (~에게 놀림받다)<br>⚠️ <b>시험 포인트</b>: by 앞에서 전치사를 빼먹지 않도록 주의! (was taken care by ❌ → <b>was taken care of by</b> ⭕)</div>",
+   "qs": [
+    {
+     "s": "The sports day will ____ because of the rain.",
+     "o": [
+      "be put off",
+      "be put"
+     ],
+     "a": 0,
+     "w": "동사구 put off 의 <b>off</b>를 빼면 안 됩니다 → <b>be put off</b>."
+    },
+    {
+     "s": "The puppy was ____ my older brother.",
+     "o": [
+      "taken care by",
+      "taken care of by"
+     ],
+     "a": 1,
+     "w": "동사구 take care of 뒤에 행위자 by가 바로 이어집니다 → <b>taken care of by</b>."
+    }
+   ]
+  },
+  {
+   "tag": "6단계 · 6-3 · 과학실과 복도",
+   "title": "수동태 불가 ① 자동사",
+   "html": "<div class=\"comic\"><div class=\"scene\">🧪 쉬는 시간, 창밖을 보며 이야기를 나눠요</div><div class=\"panel\"><div class=\"pic\">🌈</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Look outside! A rainbow suddenly <b class=\"v\">appeared</b>!</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-surprised.webp\" alt=\"모모\"><span class=\"bubble\">Wait, shouldn't we say 'was appeared'?</span></div></div><div class=\"panel\"><div class=\"pic\">⚡</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">No! Accidents can <b class=\"v\">happen</b> anywhere, and we never say '<b class=\"r\">be happened</b>'.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Aha! Those verbs don't have an object, so no passive!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span>🔍 찾아봐! 우리말로 '나타났다', '일어날 수 있다'를 영어로 쓸 때 왜 was appeared, be happened 는 틀릴까?</span></summary><div>수동태는 능동태의 <b>목적어</b>가 주어로 나오는 문장입니다. <b>appear, happen, arrive</b> 같은 <b>자동사</b>는 목적어가 없기 때문에 수동태로 만들 수 없어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>수동태 불가 ① 목적어가 없는 자동사</b> (능동태로만 사용)<br>• <b>appear</b> (나타나다) · <b>disappear</b> (사라지다) · <b>happen</b> (일어나다)<br>• <b>seem</b> (~인 것 같다) · <b>arrive</b> (도착하다) · <b>consist</b> (구성되다)<br>예: A rainbow <b>appeared</b>. (was appeared ❌) / Accidents can <b>happen</b>. (can be happened ❌)</div>",
+   "qs": [
+    {
+     "s": "My eraser suddenly ____ from my desk.",
+     "o": [
+      "disappeared",
+      "was disappeared"
+     ],
+     "a": 0,
+     "w": "disappear는 목적어가 없는 자동사이므로 수동태 불가 → <b>disappeared</b>."
+    },
+    {
+     "s": "The train will ____ at the station at 7:00.",
+     "o": [
+      "be arrived",
+      "arrive"
+     ],
+     "a": 1,
+     "w": "arrive는 자동사이므로 수동태로 쓰지 않습니다 → <b>arrive</b>."
+    }
+   ]
+  },
+  {
+   "tag": "7단계 · 6-3 · 사진첩 구경",
+   "title": "수동태 불가 ② 상태·소유 타동사",
+   "html": "<div class=\"comic\"><div class=\"scene\">📷 점심시간에 사진첩과 카메라를 구경해요</div><div class=\"panel\"><div class=\"pic\">📸</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">I <b class=\"v\">have</b> a vintage camera from my dad.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/momo-thinking.webp\" alt=\"모모\"><span class=\"bubble\">It has an object, so can I say 'It <b class=\"r\">is had</b> by you'?</span></div></div><div class=\"panel\"><div class=\"pic\">👟</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Nope! Verbs like <b class=\"v\">have</b>, <b class=\"v\">resemble</b>, and <b class=\"v\">fit</b> aren't used in the passive.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Right! You <b class=\"v\">resemble</b> your mom, and those shoes <b class=\"v\">fit</b> you well.</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! have, resemble, fit 은 뒤에 목적어가 있는데도 왜 수동태로 쓰지 않을까?</span></summary><div>대상에 동작을 가하는 동사가 아니라 <b>소유나 상태</b>를 나타내는 타동사이기 때문이에요. '~을 가지고 있다 / 닮았다 / 잘 맞다'는 수동태로 바꾸지 않고 능동태로만 씁니다.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>수동태 불가 ② 상태·소유를 나타내는 타동사</b> (목적어가 있어도 수동태 불가)<br>• <b>have</b> (가지다) · <b>possess</b> (소유하다) · <b>resemble</b> (닮다)<br>• <b>become</b> (~이 되다) · <b>fit</b> (크기가 잘 맞다)<br>예: I <b>have</b> an old camera. (is had ❌) / Paul <b>resembles</b> his father. (is resembled ❌)</div>",
+   "qs": [
+    {
+     "s": "Jimin ____ his older sister a lot.",
+     "o": [
+      "resembles",
+      "is resembled by"
+     ],
+     "a": 0,
+     "w": "resemble(닮다)은 상태 타동사로 수동태 불가 → <b>resembles</b>."
+    },
+    {
+     "s": "This jacket ____ me perfectly.",
+     "o": [
+      "is fitted by",
+      "fits"
+     ],
+     "a": 1,
+     "w": "fit(잘 맞다)은 상태 타동사로 수동태로 쓰지 않습니다 → <b>fits</b>."
+    }
+   ]
+  },
+  {
+   "tag": "8단계 · 6-3 · 시험 뒤 여행 계획",
+   "title": "by 이외의 전치사를 쓰는 수동태",
+   "html": "<div class=\"comic\"><div class=\"scene\">🏔️ 중간고사가 끝나고 여행 이야기를 나눠요</div><div class=\"panel\"><div class=\"pic\">📝</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/momo-happy.webp\" alt=\"모모\"><span class=\"bubble\">Before the exam, I was <b class=\"r\">worried about</b> math and <b class=\"r\">tired of</b> studying.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-happy.webp\" alt=\"핍\"><span class=\"bubble\">Me too! Now I'm <b class=\"v\">satisfied with</b> my score!</span></div></div><div class=\"panel\"><div class=\"pic\">❄️</div><div class=\"line l\"><img class=\"who\" src=\"../content/grammar/chars/bear-happy.webp\" alt=\"곰 아저씨\"><span class=\"bubble\">Great job! Look—the mountain is <b class=\"v\">covered with</b> snow.</span></div><div class=\"line r\"><img class=\"who\" src=\"../content/grammar/chars/pip-surprised.webp\" alt=\"핍\"><span class=\"bubble\">Whoa! I'm <b class=\"r\">surprised at</b> the view and <b class=\"r\">interested in</b> hiking now!</span></div></div></div><details class=\"look\"><summary><img class=\"who\" src=\"../content/grammar/chars/pip-thinking.webp\" alt=\"핍\"><span>🔍 찾아봐! worried, tired, satisfied, covered, surprised, interested 뒤에 by 대신 어떤 전치사가 왔을까?</span></summary><div>수동태라고 항상 by를 쓰는 게 아니라, <b>감정이나 상태를 나타내는 수동태 표현</b>은 동사마다 짝이 되는 전치사(<b>with, of, about, in, at</b>)가 정해져 있어요.</div></details><div class=\"rule\">🔑 <b>비밀 규칙</b><br><b>by 이외의 전치사를 쓰는 수동태 표현 (필수 8개)</b><br>• <b>with</b>: be <b>filled with</b> (~으로 가득 차다) · be <b>satisfied with</b> (~에 만족하다) · be <b>covered with</b> (~으로 덮여 있다) · be <b>pleased with</b> (~에 기뻐하다)<br>• <b>of / about</b>: be <b>tired of</b> (~에 싫증이 나다) · be <b>worried about</b> (~에 대해 걱정하다)<br>• <b>in / at</b>: be <b>interested in</b> (~에 관심이 있다) · be <b>surprised at(by)</b> (~에 놀라다)</div>",
+   "qs": [
+    {
+     "s": "The classroom was filled ____ loud laughter.",
+     "o": [
+      "with",
+      "by"
+     ],
+     "a": 0,
+     "w": "~으로 가득 차다 = <b>be filled with</b>."
+    },
+    {
+     "s": "Minho is interested ____ making short videos.",
+     "o": [
+      "at",
+      "in"
+     ],
+     "a": 1,
+     "w": "~에 관심이 있다 = <b>be interested in</b>."
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "s": "(그 경기는 취소되지 않았다.) 옳은 문장을 고르세요.",
+   "o": [
+    "The game did not cancel.",
+    "The game was not canceled."
+   ],
+   "a": 1,
+   "w": "경기가 취소되는 대상이므로 수동태 부정문 <b>be동사 + not + p.p.</b> → <b>The game was not canceled.</b>",
+   "id": "6-2-K1 canceled",
+   "c": "neg"
+  },
+  {
+   "s": "(그는 친구들의 놀림을 받았다.) 옳은 문장은?",
+   "o": [
+    "He was laughed at his friends.",
+    "He was laughed at by his friends."
+   ],
+   "a": 1,
+   "w": "동사구 laugh at 의 수동태 뒤에 행위자 by가 이어져야 합니다 → <b>He was laughed at by his friends.</b>",
+   "id": "6-3-K1 laughed at by",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "(약속은 지켜져야만 한다.) 옳은 문장을 고르세요.",
+   "o": [
+    "Promises should kept.",
+    "Promises should be kept."
+   ],
+   "a": 1,
+   "w": "조동사가 있는 수동태는 <b>조동사 + be + p.p.</b>(be 빠뜨림 주의) → <b>Promises should be kept.</b>",
+   "id": "6-2-K2 promises",
+   "c": "modal"
+  },
+  {
+   "s": "(그 정원은 꽃으로 가득 차 있다.) 옳은 문장은?",
+   "o": [
+    "The garden is filled by flowers.",
+    "The garden is filled with flowers."
+   ],
+   "a": 1,
+   "w": "~으로 가득 차다는 by 대신 with를 씁니다 → <b>The garden is filled with flowers.</b>",
+   "id": "6-3-K2 filled with",
+   "c": "prepwith"
+  },
+  {
+   "s": "When ____ the cake baked?",
+   "o": [
+    "did",
+    "was"
+   ],
+   "a": 1,
+   "w": "과거분사 baked가 쓰인 수동태 의문문이므로 의문사 뒤에 be동사 → <b>was</b>.",
+   "id": "6-2-A1 cake",
+   "c": "whq"
+  },
+  {
+   "s": "Emily is interested ____ K-pop.",
+   "o": [
+    "of",
+    "with",
+    "in",
+    "at"
+   ],
+   "a": 2,
+   "w": "~에 흥미가(관심이) 있다 = <b>be interested in</b>.",
+   "id": "6-3-A1 interested in",
+   "c": "prepinat"
+  },
+  {
+   "s": "____ the movie ticket bought by him?",
+   "o": [
+    "Was",
+    "Were"
+   ],
+   "a": 0,
+   "w": "주어 the movie ticket이 단수이므로 단수 과거 be동사 → <b>Was</b>.",
+   "id": "6-2-A2 ticket",
+   "c": "agree"
+  },
+  {
+   "s": "I was surprised ____ his behavior.",
+   "o": [
+    "of",
+    "with",
+    "in",
+    "at"
+   ],
+   "a": 3,
+   "w": "~에 놀라다 = <b>be surprised at</b>.",
+   "id": "6-3-A2 surprised at",
+   "c": "prepinat"
+  },
+  {
+   "s": "The classroom ____ every day.",
+   "o": [
+    "should cleaned",
+    "should be cleaned"
+   ],
+   "a": 1,
+   "w": "조동사가 있는 수동태는 <b>조동사 + be + p.p.</b> → <b>should be cleaned</b>.",
+   "id": "6-2-A3 classroom",
+   "c": "modal"
+  },
+  {
+   "s": "I am tired ____ eating salad every day.",
+   "o": [
+    "of",
+    "with",
+    "in",
+    "at"
+   ],
+   "a": 0,
+   "w": "~에 싫증이 나다 = <b>be tired of</b>.",
+   "id": "6-3-A3 tired of",
+   "c": "prepofabout"
+  },
+  {
+   "s": "The essay ____ written by Paul.",
+   "o": [
+    "didn't",
+    "wasn't"
+   ],
+   "a": 1,
+   "w": "과거분사 written이 쓰인 수동태 부정문은 be동사 + not → <b>wasn't</b>.",
+   "id": "6-2-A4 essay",
+   "c": "neg"
+  },
+  {
+   "s": "They were pleased ____ his success.",
+   "o": [
+    "of",
+    "with",
+    "in",
+    "on"
+   ],
+   "a": 1,
+   "w": "~에 기뻐하다 = <b>be pleased with</b>.",
+   "id": "6-3-A4 pleased with",
+   "c": "prepwith"
+  },
+  {
+   "s": "수동태로 바꾼 문장: Did you write the report? → ____",
+   "o": [
+    "Was the report written by you?",
+    "Did the report written by you?",
+    "Were the report written by you?",
+    "Was the report wrote by you?"
+   ],
+   "a": 0,
+   "w": "단수 주어의 과거 수동태 의문문은 <b>Was + 주어 + p.p.(written)</b> → <b>Was the report written by you?</b>",
+   "id": "6-2-B2 report",
+   "c": "ynq"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: A rabbit was run over a car.)",
+   "o": [
+    "A rabbit was run over by a car.",
+    "A rabbit was run over a car.",
+    "A rabbit was run by a car.",
+    "A rabbit ran over by a car."
+   ],
+   "a": 0,
+   "w": "동사구 run over 뒤에 행위자 by가 필요합니다 → <b>A rabbit was run over by a car.</b>",
+   "id": "6-3-B1 run over by",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "수동태로 바꾼 문장(줄임말): People should not break the law. → ____",
+   "o": [
+    "The law shouldn't broken.",
+    "The law didn't be broken.",
+    "The law shouldn't be broken.",
+    "The law shouldn't be broke."
+   ],
+   "a": 2,
+   "w": "조동사 수동태 부정문은 <b>조동사 + not + be + p.p.(broken)</b> → <b>The law shouldn't be broken.</b>",
+   "id": "6-2-B3 law",
+   "c": "modalneg"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: He brought up by his grandmother.)",
+   "o": [
+    "He brought up by his grandmother.",
+    "He was brought up by his grandmother.",
+    "He was brought by his grandmother.",
+    "He was bring up by his grandmother."
+   ],
+   "a": 1,
+   "w": "할머니에 의해 길러졌다는 과거 수동태(be+p.p.)가 필요합니다 → <b>He was brought up by his grandmother.</b>",
+   "id": "6-3-B2 brought up",
+   "c": "verbphrase"
+  },
+  {
+   "s": "(그 도둑은 경찰에게 잡혔니?) ____",
+   "o": [
+    "Did the thief caught by the police?",
+    "Was the thief catch by the police?",
+    "Was the thief caught by the police?",
+    "Were the thief caught by the police?"
+   ],
+   "a": 2,
+   "w": "단수 주어의 과거 수동태 의문문은 <b>Was + 주어 + p.p.(caught)</b> → <b>Was the thief caught by the police?</b>",
+   "id": "6-2-C2 thief",
+   "c": "ynq"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: The singer was appeared on the stage.)",
+   "o": [
+    "The singer was appeared on the stage.",
+    "The singer is appeared on the stage.",
+    "The singer appeared on the stage.",
+    "The singer appeared by the stage."
+   ],
+   "a": 2,
+   "w": "appear는 목적어가 없는 자동사로 수동태 불가 → <b>The singer appeared on the stage.</b>",
+   "id": "6-3-B3 appeared",
+   "c": "intransitive"
+  },
+  {
+   "s": "(텔레비전은 언제 발명되었나요?) ____",
+   "o": [
+    "When did the television invented?",
+    "When was the television invented?",
+    "When the television was invented?",
+    "When was invented the television?"
+   ],
+   "a": 1,
+   "w": "의문사가 있는 수동태 의문문은 <b>의문사 + be동사 + 주어 + p.p.</b> → <b>When was the television invented?</b>",
+   "id": "6-2-C4 television",
+   "c": "whq"
+  },
+  {
+   "s": "어법에 맞게 고친 문장은? (원문: Many good things can be happened to us.)",
+   "o": [
+    "Many good things can be happened to us.",
+    "Many good things can happen to us.",
+    "Many good things can happened to us.",
+    "Many good things are happened to us."
+   ],
+   "a": 1,
+   "w": "happen은 자동사로 수동태 불가, 조동사 can 뒤에는 동사원형 → <b>Many good things can happen to us.</b>",
+   "id": "6-3-B4 can happen",
+   "c": "intransitive"
+  },
+  {
+   "s": "수동태로 바꾼 문장: Did Tom break the window? → ____ by Tom?",
+   "o": [
+    "Did the window broken",
+    "Was the window broke",
+    "Was the window broken",
+    "Were the window broken"
+   ],
+   "a": 2,
+   "w": "과거 수동태 의문문은 <b>Was + 주어 + p.p.(broken)</b> → <b>Was the window broken</b>.",
+   "id": "6-2-M2 windowq",
+   "c": "ynq"
+  },
+  {
+   "s": "(그녀는 수학 시험에 대해 걱정한다.) She ____ the math test.",
+   "o": [
+    "is worried about",
+    "is worried of",
+    "is worried in",
+    "was worried about"
+   ],
+   "a": 0,
+   "w": "현재시제 + ~에 대해 걱정하다(be worried about) → <b>is worried about</b>.",
+   "id": "6-3-C1 worried about",
+   "c": "prepofabout"
+  },
+  {
+   "s": "(치즈는 어떻게 만들어지니?) ____",
+   "o": [
+    "How does cheese made?",
+    "How cheese is made?",
+    "How is cheese made?",
+    "How is cheese make?"
+   ],
+   "a": 2,
+   "w": "의문사가 있는 수동태 의문문은 <b>의문사 + be동사 + 주어 + p.p.</b> → <b>How is cheese made?</b>",
+   "id": "6-2-E1 cheese",
+   "c": "whq"
+  },
+  {
+   "s": "(우리의 여행은 미뤄질 것이다.) Our trip ____.",
+   "o": [
+    "will put off",
+    "will be put",
+    "will be put off",
+    "will be putted off"
+   ],
+   "a": 2,
+   "w": "조동사 수동태(will be p.p.) + 동사구 put off(put의 과거분사는 put) → <b>will be put off</b>.",
+   "id": "6-3-C3 will be put off",
+   "c": "verbphrase"
+  },
+  {
+   "s": "The tickets ____ sold on the website.",
+   "o": [
+    "isn't",
+    "aren't",
+    "don't"
+   ],
+   "a": 1,
+   "w": "주어 The tickets가 복수인 수동태 부정문이므로 복수 be동사 → <b>aren't</b>.",
+   "id": "6-2-E2 tickets",
+   "c": "agree"
+  },
+  {
+   "s": "The cat ____ on the roof.",
+   "o": [
+    "appeared",
+    "was appeared"
+   ],
+   "a": 0,
+   "w": "appear는 목적어가 없는 자동사이므로 수동태 불가 → <b>appeared</b>.",
+   "id": "6-3-M2 appeared",
+   "c": "intransitive"
+  },
+  {
+   "s": "____ these photos taken by Lucy?",
+   "o": [
+    "Was",
+    "Were",
+    "Did"
+   ],
+   "a": 1,
+   "w": "주어 these photos가 복수인 과거 수동태 의문문이므로 복수 be동사 → <b>Were</b>.",
+   "id": "6-2-E3 photos",
+   "c": "agree"
+  },
+  {
+   "s": "I ____ my parents.",
+   "o": [
+    "don't resemble",
+    "am not resembled with"
+   ],
+   "a": 0,
+   "w": "resemble(닮다)은 상태 타동사로 수동태 불가 → <b>don't resemble</b>.",
+   "id": "6-3-M3 resemble",
+   "c": "stative"
+  },
+  {
+   "s": "This opportunity ____.",
+   "o": [
+    "should not missed",
+    "not should be missed",
+    "should not be missed",
+    "does not be missed"
+   ],
+   "a": 2,
+   "w": "조동사 수동태 부정문은 <b>조동사 + not + be + p.p.</b> → <b>should not be missed</b>.",
+   "id": "6-2-E4 opportunity",
+   "c": "modalneg"
+  },
+  {
+   "s": "(나는 오래된 카메라를 가지고 있다.) 어법에 맞는 문장은?",
+   "o": [
+    "I have an old camera.",
+    "An old camera is had by me.",
+    "An old camera was had by me."
+   ],
+   "a": 0,
+   "w": "have(가지다)는 소유를 나타내는 타동사로 수동태 불가 → <b>I have an old camera.</b>",
+   "id": "6-3-E1 have",
+   "c": "stative"
+  }
+ ],
+ "bank": [
+  {
+   "s": "This classroom ____ used on weekends.",
+   "o": [
+    "isn't",
+    "doesn't"
+   ],
+   "a": 0,
+   "w": "수동태 부정문은 <b>be동사 + not + p.p.</b> → <b>isn't</b> used.",
+   "id": "6-2-r01",
+   "c": "neg"
+  },
+  {
+   "s": "The letter ____ sent yesterday.",
+   "o": [
+    "didn't",
+    "wasn't"
+   ],
+   "a": 1,
+   "w": "과거분사 sent가 쓰인 수동태 부정문이므로 <b>wasn't</b>.",
+   "id": "6-2-r02",
+   "c": "neg"
+  },
+  {
+   "s": "These cookies ____ baked by my sister.",
+   "o": [
+    "weren't",
+    "didn't"
+   ],
+   "a": 0,
+   "w": "수동태 부정문은 didn't가 아니라 be동사 + not → <b>weren't</b>.",
+   "id": "6-2-r03",
+   "c": "neg"
+  },
+  {
+   "s": "My wallet ____ found in the gym.",
+   "o": [
+    "did not",
+    "was not"
+   ],
+   "a": 1,
+   "w": "수동태 부정문은 <b>be동사 + not + p.p.</b> → <b>was not</b> found.",
+   "id": "6-2-r04",
+   "c": "neg"
+  },
+  {
+   "s": "English ____ spoken in every country.",
+   "o": [
+    "doesn't",
+    "isn't"
+   ],
+   "a": 1,
+   "w": "과거분사 spoken 앞에는 be동사 부정 → <b>isn't</b>.",
+   "id": "6-2-r05",
+   "c": "neg"
+  },
+  {
+   "s": "The stadium ____ finished last month.",
+   "o": [
+    "wasn't",
+    "didn't"
+   ],
+   "a": 0,
+   "w": "수동태 부정문은 <b>wasn't + p.p.(finished)</b> → <b>wasn't</b>.",
+   "id": "6-2-r06",
+   "c": "neg"
+  },
+  {
+   "s": "The school trip ____ delayed because of the rain.",
+   "o": [
+    "did not",
+    "was not"
+   ],
+   "a": 1,
+   "w": "수학여행이 연기되는 대상이므로 수동태 부정문 → <b>was not</b> delayed.",
+   "id": "6-2-r07",
+   "c": "neg"
+  },
+  {
+   "s": "Those songs ____ written by our band.",
+   "o": [
+    "didn't",
+    "weren't"
+   ],
+   "a": 1,
+   "w": "복수 주어 Those songs의 과거 수동태 부정문 → <b>weren't</b> written.",
+   "id": "6-2-r08",
+   "c": "neg"
+  },
+  {
+   "s": "____ this poster designed by Mina?",
+   "o": [
+    "Was",
+    "Did"
+   ],
+   "a": 0,
+   "w": "과거분사 designed가 쓰인 수동태 의문문 → <b>Was</b>.",
+   "id": "6-2-r09",
+   "c": "ynq"
+  },
+  {
+   "s": "____ rice grown in this region?",
+   "o": [
+    "Does",
+    "Is"
+   ],
+   "a": 1,
+   "w": "현재 수동태 의문문은 <b>Be동사 + 주어 + p.p.</b> → <b>Is</b>.",
+   "id": "6-2-r10",
+   "c": "ynq"
+  },
+  {
+   "s": "____ the lost dog found near the park?",
+   "o": [
+    "Did",
+    "Was"
+   ],
+   "a": 1,
+   "w": "과거분사 found가 쓰인 수동태 의문문 → <b>Was</b>.",
+   "id": "6-2-r11",
+   "c": "ynq"
+  },
+  {
+   "s": "____ these uniforms made in Korea?",
+   "o": [
+    "Were",
+    "Did"
+   ],
+   "a": 0,
+   "w": "수동태 의문문은 Did가 아니라 be동사로 시작 → <b>Were</b>.",
+   "id": "6-2-r12",
+   "c": "ynq"
+  },
+  {
+   "s": "____ the package delivered this morning?",
+   "o": [
+    "Did",
+    "Was"
+   ],
+   "a": 1,
+   "w": "택배가 배달되었는지 묻는 수동태 의문문 → <b>Was</b>.",
+   "id": "6-2-r13",
+   "c": "ynq"
+  },
+  {
+   "s": "____ all the students invited to the festival?",
+   "o": [
+    "Were",
+    "Did"
+   ],
+   "a": 0,
+   "w": "학생들이 초대받았는지 묻는 수동태 의문문 → <b>Were</b>.",
+   "id": "6-2-r14",
+   "c": "ynq"
+  },
+  {
+   "s": "수동태 의문문으로 옳은 것은?",
+   "o": [
+    "Was the email sent by Jason?",
+    "Did the email sent by Jason?",
+    "Was the email send by Jason?"
+   ],
+   "a": 0,
+   "w": "수동태 의문문은 <b>Be동사 + 주어 + p.p.(sent)</b> → <b>Was the email sent by Jason?</b>",
+   "id": "6-2-r15",
+   "c": "ynq"
+  },
+  {
+   "s": "When ____ this temple built?",
+   "o": [
+    "did",
+    "was"
+   ],
+   "a": 1,
+   "w": "의문사가 있는 수동태 의문문은 <b>의문사 + be동사 + 주어 + p.p.</b> → <b>was</b>.",
+   "id": "6-2-r16",
+   "c": "whq"
+  },
+  {
+   "s": "Where ____ these apples grown?",
+   "o": [
+    "are",
+    "do"
+   ],
+   "a": 0,
+   "w": "현재 수동태 의문문이므로 의문사 뒤에 be동사 → <b>are</b>.",
+   "id": "6-2-r17",
+   "c": "whq"
+  },
+  {
+   "s": "How ____ paper made from trees?",
+   "o": [
+    "does",
+    "is"
+   ],
+   "a": 1,
+   "w": "수동태 의문문은 does가 아니라 be동사 → <b>is</b>.",
+   "id": "6-2-r18",
+   "c": "whq"
+  },
+  {
+   "s": "Why ____ the statue moved to the museum?",
+   "o": [
+    "was",
+    "did"
+   ],
+   "a": 0,
+   "w": "과거분사 moved가 쓰인 수동태 의문문 → <b>was</b>.",
+   "id": "6-2-r19",
+   "c": "whq"
+  },
+  {
+   "s": "When ____ the first smartphone invented?",
+   "o": [
+    "did",
+    "was"
+   ],
+   "a": 1,
+   "w": "과거 수동태 의문문은 <b>When + was + 주어 + p.p.</b> → <b>was</b>.",
+   "id": "6-2-r20",
+   "c": "whq"
+  },
+  {
+   "s": "(이 그림은 어디에서 발견되었니?) ____",
+   "o": [
+    "Where this painting was found?",
+    "Where was this painting found?",
+    "Where did this painting found?"
+   ],
+   "a": 1,
+   "w": "어순은 <b>의문사(Where) + be동사(was) + 주어 + p.p.(found)</b> → <b>Where was this painting found?</b>",
+   "id": "6-2-r21",
+   "c": "whq"
+  },
+  {
+   "s": "(이 주스는 어떻게 만들어지니?) ____",
+   "o": [
+    "How is this juice made?",
+    "How does this juice made?",
+    "How this juice is made?"
+   ],
+   "a": 0,
+   "w": "어순은 <b>의문사(How) + be동사(is) + 주어 + p.p.(made)</b> → <b>How is this juice made?</b>",
+   "id": "6-2-r22",
+   "c": "whq"
+  },
+  {
+   "s": "____ these chairs painted by the students?",
+   "o": [
+    "Was",
+    "Were"
+   ],
+   "a": 1,
+   "w": "주어 these chairs가 복수이므로 복수 과거 be동사 → <b>Were</b>.",
+   "id": "6-2-r23",
+   "c": "agree"
+  },
+  {
+   "s": "____ the broken desk fixed yesterday?",
+   "o": [
+    "Was",
+    "Were"
+   ],
+   "a": 0,
+   "w": "주어 the broken desk가 단수이므로 단수 과거 be동사 → <b>Was</b>.",
+   "id": "6-2-r24",
+   "c": "agree"
+  },
+  {
+   "s": "The windows ____ cleaned last week.",
+   "o": [
+    "wasn't",
+    "weren't"
+   ],
+   "a": 1,
+   "w": "주어 The windows가 복수이므로 복수 과거 be동사 → <b>weren't</b>.",
+   "id": "6-2-r25",
+   "c": "agree"
+  },
+  {
+   "s": "This snack ____ sold at our school store.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "주어 This snack이 단수이므로 단수 현재 be동사 → <b>isn't</b>.",
+   "id": "6-2-r26",
+   "c": "agree"
+  },
+  {
+   "s": "When ____ those bridges built?",
+   "o": [
+    "was",
+    "were"
+   ],
+   "a": 1,
+   "w": "주어 those bridges가 복수이므로 복수 과거 be동사 → <b>were</b>.",
+   "id": "6-2-r27",
+   "c": "agree"
+  },
+  {
+   "s": "____ fresh vegetables delivered here every morning?",
+   "o": [
+    "Is",
+    "Are"
+   ],
+   "a": 1,
+   "w": "주어 fresh vegetables가 복수이므로 복수 현재 be동사 → <b>Are</b>.",
+   "id": "6-2-r28",
+   "c": "agree"
+  },
+  {
+   "s": "The museum guide ____ written in English.",
+   "o": [
+    "isn't",
+    "aren't"
+   ],
+   "a": 0,
+   "w": "주어 The museum guide가 단수이므로 단수 현재 be동사 → <b>isn't</b>.",
+   "id": "6-2-r29",
+   "c": "agree"
+  },
+  {
+   "s": "The science project ____ by Monday.",
+   "o": [
+    "must be completed",
+    "must completed"
+   ],
+   "a": 0,
+   "w": "조동사 must 뒤에는 <b>be + p.p.</b> → <b>must be completed</b>.",
+   "id": "6-2-r30",
+   "c": "modal"
+  },
+  {
+   "s": "This math problem ____ easily.",
+   "o": [
+    "can solved",
+    "can be solved"
+   ],
+   "a": 1,
+   "w": "조동사 수동태는 <b>can + be + p.p.(solved)</b> → <b>can be solved</b>.",
+   "id": "6-2-r31",
+   "c": "modal"
+  },
+  {
+   "s": "Library books ____ on time.",
+   "o": [
+    "should be returned",
+    "should returned"
+   ],
+   "a": 0,
+   "w": "조동사 should 뒤에는 <b>be + p.p.</b> → <b>should be returned</b>.",
+   "id": "6-2-r32",
+   "c": "modal"
+  },
+  {
+   "s": "Wild animals ____ by everyone.",
+   "o": [
+    "must protected",
+    "must be protected",
+    "must be protect"
+   ],
+   "a": 1,
+   "w": "조동사 수동태는 <b>must + be + p.p.(protected)</b> → <b>must be protected</b>.",
+   "id": "6-2-r33",
+   "c": "modal"
+  },
+  {
+   "s": "The test results ____ tomorrow morning.",
+   "o": [
+    "will announced",
+    "will be announced"
+   ],
+   "a": 1,
+   "w": "미래 조동사 수동태는 <b>will + be + p.p.</b> → <b>will be announced</b>.",
+   "id": "6-2-r34",
+   "c": "modal"
+  },
+  {
+   "s": "Empty boxes ____ for art class.",
+   "o": [
+    "can be reused",
+    "can reused"
+   ],
+   "a": 0,
+   "w": "조동사 can이 있는 수동태는 <b>can + be + p.p.</b> → <b>can be reused</b>.",
+   "id": "6-2-r35",
+   "c": "modal"
+  },
+  {
+   "s": "Your seat belt ____ during the flight.",
+   "o": [
+    "should worn",
+    "should be worn",
+    "should be wear"
+   ],
+   "a": 1,
+   "w": "조동사 수동태는 <b>should + be + p.p.(worn)</b> → <b>should be worn</b>.",
+   "id": "6-2-r36",
+   "c": "modal"
+  },
+  {
+   "s": "The new gym ____ next month.",
+   "o": [
+    "will be opened",
+    "will opened"
+   ],
+   "a": 0,
+   "w": "조동사 will 뒤에는 <b>be + p.p.</b> → <b>will be opened</b>.",
+   "id": "6-2-r37",
+   "c": "modal"
+  },
+  {
+   "s": "Trash ____ in the park.",
+   "o": [
+    "should not be left",
+    "should not left"
+   ],
+   "a": 0,
+   "w": "조동사 수동태 부정문은 <b>조동사 + not + be + p.p.</b> → <b>should not be left</b>.",
+   "id": "6-2-r38",
+   "c": "modalneg"
+  },
+  {
+   "s": "This secret ____ with anyone.",
+   "o": [
+    "must not shared",
+    "must not be shared"
+   ],
+   "a": 1,
+   "w": "조동사 수동태 부정문은 <b>must not + be + p.p.</b> → <b>must not be shared</b>.",
+   "id": "6-2-r39",
+   "c": "modalneg"
+  },
+  {
+   "s": "Phones ____ during the exam.",
+   "o": [
+    "may not be used",
+    "may not used",
+    "not may be used"
+   ],
+   "a": 0,
+   "w": "조동사 수동태 부정문은 <b>may not + be + p.p.</b> → <b>may not be used</b>.",
+   "id": "6-2-r40",
+   "c": "modalneg"
+  },
+  {
+   "s": "The stars ____ on a cloudy night.",
+   "o": [
+    "can't seen",
+    "can't be seen"
+   ],
+   "a": 1,
+   "w": "조동사 can't 뒤에는 <b>be + p.p.(seen)</b> → <b>can't be seen</b>.",
+   "id": "6-2-r41",
+   "c": "modalneg"
+  },
+  {
+   "s": "Safety warnings ____ by anyone.",
+   "o": [
+    "shouldn't ignored",
+    "shouldn't be ignored"
+   ],
+   "a": 1,
+   "w": "조동사 수동태 부정문은 <b>shouldn't + be + p.p.</b> → <b>shouldn't be ignored</b>.",
+   "id": "6-2-r42",
+   "c": "modalneg"
+  },
+  {
+   "s": "That heavy box ____ by one person.",
+   "o": [
+    "cannot be lifted",
+    "cannot lifted",
+    "not can be lifted"
+   ],
+   "a": 0,
+   "w": "조동사 수동태 부정문은 <b>cannot + be + p.p.</b> → <b>cannot be lifted</b>.",
+   "id": "6-2-r43",
+   "c": "modalneg"
+  },
+  {
+   "s": "The old house ____ next week.",
+   "o": [
+    "won't be painted",
+    "won't painted"
+   ],
+   "a": 0,
+   "w": "미래 조동사 수동태 부정문은 <b>won't + be + p.p.</b> → <b>won't be painted</b>.",
+   "id": "6-2-r44",
+   "c": "modalneg"
+  },
+  {
+   "s": "The outdoor concert will ____ because of the heavy snow.",
+   "o": [
+    "be put off",
+    "be put",
+    "put off"
+   ],
+   "a": 0,
+   "w": "동사구 put off(미루다)는 off를 그대로 유지합니다 → <b>be put off</b>.",
+   "id": "6-3-r01",
+   "c": "verbphrase"
+  },
+  {
+   "s": "The baseball game ____ until next Tuesday.",
+   "o": [
+    "put off",
+    "was put off",
+    "was putted off"
+   ],
+   "a": 1,
+   "w": "경기가 미뤄졌다는 과거 수동태(put-put-put) → <b>was put off</b>.",
+   "id": "6-3-r02",
+   "c": "verbphrase"
+  },
+  {
+   "s": "The twins ____ well in that warm home.",
+   "o": [
+    "brought up",
+    "were brought up",
+    "were bring up"
+   ],
+   "a": 1,
+   "w": "bring up(기르다)의 과거 수동태 → <b>were brought up</b>.",
+   "id": "6-3-r03",
+   "c": "verbphrase"
+  },
+  {
+   "s": "The sick puppies ____ carefully at the animal clinic.",
+   "o": [
+    "are looked after",
+    "looked after",
+    "are looked"
+   ],
+   "a": 0,
+   "w": "look after(돌보다)의 수동태는 after를 빼지 않습니다 → <b>are looked after</b>.",
+   "id": "6-3-r04",
+   "c": "verbphrase"
+  },
+  {
+   "s": "The lights must ____ before you leave the classroom.",
+   "o": [
+    "turn off",
+    "be turned",
+    "be turned off"
+   ],
+   "a": 2,
+   "w": "동사구 turn off(끄다)의 조동사 수동태 → <b>be turned off</b>.",
+   "id": "6-3-r05",
+   "c": "verbphrase"
+  },
+  {
+   "s": "The classroom plants ____ every morning.",
+   "o": [
+    "take care of",
+    "are taken care of",
+    "are taken care"
+   ],
+   "a": 1,
+   "w": "take care of(돌보다)의 수동태는 of까지 유지합니다 → <b>are taken care of</b>.",
+   "id": "6-3-r06",
+   "c": "verbphrase"
+  },
+  {
+   "s": "That brave firefighter ____ all over the country.",
+   "o": [
+    "is looked up to",
+    "looks up to",
+    "is look up to"
+   ],
+   "a": 0,
+   "w": "look up to(존경하다)의 수동태는 up to를 그대로 씁니다 → <b>is looked up to</b>.",
+   "id": "6-3-r07",
+   "c": "verbphrase"
+  },
+  {
+   "s": "Minji's strange hat ____ some boys.",
+   "o": [
+    "was laughed at by",
+    "was laughed at",
+    "was laughed by"
+   ],
+   "a": 0,
+   "w": "동사구 laugh at 뒤에 행위자 by가 연이어 옵니다 → <b>was laughed at by</b>.",
+   "id": "6-3-r08",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "The stray kitten ____ our neighbors.",
+   "o": [
+    "was taken care by",
+    "was taken care of by",
+    "took care of by"
+   ],
+   "a": 1,
+   "w": "take care of 뒤에 by를 붙여 전치사가 연이어 나옵니다 → <b>was taken care of by</b>.",
+   "id": "6-3-r09",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "The dropped bag ____ a bus on the street.",
+   "o": [
+    "was run by",
+    "ran over by",
+    "was run over by"
+   ],
+   "a": 2,
+   "w": "동사구 run over 뒤에 행위자 by가 필요합니다 → <b>was run over by</b>.",
+   "id": "6-3-r10",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "The little boy ____ his older sister while Mom was out.",
+   "o": [
+    "was looked after by",
+    "was looked after",
+    "looked after by"
+   ],
+   "a": 0,
+   "w": "look after 뒤에 행위자 by를 붙여 씁니다 → <b>was looked after by</b>.",
+   "id": "6-3-r11",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "(박 박사님은 많은 젊은 과학자들에게 존경받는다.) Dr. Park ____ many young scientists.",
+   "o": [
+    "is looked up by",
+    "is looked up to by",
+    "looks up to by"
+   ],
+   "a": 1,
+   "w": "동사구 look up to 뒤에 행위자 by를 연이어 씁니다 → <b>is looked up to by</b>.",
+   "id": "6-3-r12",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "The famous pianist ____ his grandfather.",
+   "o": [
+    "was brought up by",
+    "was brought up",
+    "brought up by"
+   ],
+   "a": 0,
+   "w": "bring up(기르다) 뒤에 행위자 by를 붙입니다 → <b>was brought up by</b>.",
+   "id": "6-3-r13",
+   "c": "verbphraseby"
+  },
+  {
+   "s": "A bright star ____ in the night sky.",
+   "o": [
+    "was appeared",
+    "appeared"
+   ],
+   "a": 1,
+   "w": "appear(나타나다)는 자동사이므로 수동태 불가 → <b>appeared</b>.",
+   "id": "6-3-r14",
+   "c": "intransitive"
+  },
+  {
+   "s": "The dark clouds ____ after the wind blew.",
+   "o": [
+    "disappeared",
+    "were disappeared"
+   ],
+   "a": 0,
+   "w": "disappear(사라지다)는 자동사이므로 수동태 불가 → <b>disappeared</b>.",
+   "id": "6-3-r15",
+   "c": "intransitive"
+  },
+  {
+   "s": "A big earthquake ____ in that city last year.",
+   "o": [
+    "was happened",
+    "happened"
+   ],
+   "a": 1,
+   "w": "happen(일어나다)은 자동사이므로 수동태 불가 → <b>happened</b>.",
+   "id": "6-3-r16",
+   "c": "intransitive"
+  },
+  {
+   "s": "The package ____ at my house this morning.",
+   "o": [
+    "arrived",
+    "was arrived"
+   ],
+   "a": 0,
+   "w": "arrive(도착하다)는 자동사이므로 수동태 불가 → <b>arrived</b>.",
+   "id": "6-3-r17",
+   "c": "intransitive"
+  },
+  {
+   "s": "The new math problem ____ very difficult.",
+   "o": [
+    "is seemed",
+    "seems"
+   ],
+   "a": 1,
+   "w": "seem(~인 것 같다)은 자동사이므로 수동태 불가 → <b>seems</b>.",
+   "id": "6-3-r18",
+   "c": "intransitive"
+  },
+  {
+   "s": "Our science team ____ of five students.",
+   "o": [
+    "consists",
+    "is consisted"
+   ],
+   "a": 0,
+   "w": "consist of(~로 구성되다)는 자동사이므로 수동태 불가 → <b>consists</b>.",
+   "id": "6-3-r19",
+   "c": "intransitive"
+  },
+  {
+   "s": "(우리 삼촌은 작은 빵집을 가지고 있다.) 어법에 맞는 문장은?",
+   "o": [
+    "My uncle has a small bakery.",
+    "A small bakery is had by my uncle."
+   ],
+   "a": 0,
+   "w": "have(가지다)는 소유 타동사로 수동태로 쓰지 않습니다 → <b>My uncle has a small bakery.</b>",
+   "id": "6-3-r20",
+   "c": "stative"
+  },
+  {
+   "s": "Sora ____ her grandmother in many ways.",
+   "o": [
+    "is resembled by",
+    "resembles"
+   ],
+   "a": 1,
+   "w": "resemble(닮다)은 상태 타동사로 수동태 불가 → <b>resembles</b>.",
+   "id": "6-3-r21",
+   "c": "stative"
+  },
+  {
+   "s": "These new sneakers ____ me very well.",
+   "o": [
+    "fit",
+    "are fitted by"
+   ],
+   "a": 0,
+   "w": "fit(잘 맞다)은 상태 타동사로 수동태 불가 → <b>fit</b>.",
+   "id": "6-3-r22",
+   "c": "stative"
+  },
+  {
+   "s": "(지호는 훌륭한 의사가 되었다.) 어법에 맞는 문장은?",
+   "o": [
+    "A great doctor was become by Jiho.",
+    "Jiho became a great doctor."
+   ],
+   "a": 1,
+   "w": "become(~이 되다)은 상태 변화를 나타내며 수동태 불가 → <b>Jiho became a great doctor.</b>",
+   "id": "6-3-r23",
+   "c": "stative"
+  },
+  {
+   "s": "(그 박물관은 많은 오래된 그림들을 가지고 있다.) 어법에 맞는 문장은?",
+   "o": [
+    "The museum has many old paintings.",
+    "Many old paintings are had by the museum."
+   ],
+   "a": 0,
+   "w": "have(가지고 있다)는 소유를 나타내는 동사로 수동태로 쓰지 않습니다 → <b>The museum has many old paintings.</b>",
+   "id": "6-3-r24",
+   "c": "stative"
+  },
+  {
+   "s": "The stadium was filled ____ cheering fans.",
+   "o": [
+    "with",
+    "at",
+    "of"
+   ],
+   "a": 0,
+   "w": "~으로 가득 차다 = <b>be filled with</b>.",
+   "id": "6-3-r25",
+   "c": "prepwith"
+  },
+  {
+   "s": "Her backpack is always filled ____ comic books.",
+   "o": [
+    "at",
+    "with",
+    "by"
+   ],
+   "a": 1,
+   "w": "~으로 가득 차다 = <b>be filled with</b>.",
+   "id": "6-3-r26",
+   "c": "prepwith"
+  },
+  {
+   "s": "Are you satisfied ____ your new smartphone?",
+   "o": [
+    "of",
+    "in",
+    "with"
+   ],
+   "a": 2,
+   "w": "~에 만족하다 = <b>be satisfied with</b>.",
+   "id": "6-3-r27",
+   "c": "prepwith"
+  },
+  {
+   "s": "The coach was satisfied ____ our teamwork today.",
+   "o": [
+    "with",
+    "at",
+    "of"
+   ],
+   "a": 0,
+   "w": "~에 만족하다 = <b>be satisfied with</b>.",
+   "id": "6-3-r28",
+   "c": "prepwith"
+  },
+  {
+   "s": "The quiet street was covered ____ yellow leaves.",
+   "o": [
+    "of",
+    "with",
+    "at"
+   ],
+   "a": 1,
+   "w": "~으로 덮여 있다 = <b>be covered with</b>.",
+   "id": "6-3-r29",
+   "c": "prepwith"
+  },
+  {
+   "s": "The roof of the cabin is covered ____ thick ice.",
+   "o": [
+    "with",
+    "of",
+    "at"
+   ],
+   "a": 0,
+   "w": "~으로 덮여 있다 = <b>be covered with</b>.",
+   "id": "6-3-r30",
+   "c": "prepwith"
+  },
+  {
+   "s": "Mom was pleased ____ the birthday card I made.",
+   "o": [
+    "in",
+    "of",
+    "with"
+   ],
+   "a": 2,
+   "w": "~에 기뻐하다 = <b>be pleased with</b>.",
+   "id": "6-3-r31",
+   "c": "prepwith"
+  },
+  {
+   "s": "The teacher was pleased ____ our science project.",
+   "o": [
+    "of",
+    "with",
+    "in"
+   ],
+   "a": 1,
+   "w": "~에 기뻐하다 = <b>be pleased with</b>.",
+   "id": "6-3-r32",
+   "c": "prepwith"
+  },
+  {
+   "s": "My younger brother is interested ____ space science.",
+   "o": [
+    "in",
+    "with",
+    "of"
+   ],
+   "a": 0,
+   "w": "~에 관심이 있다 = <b>be interested in</b>.",
+   "id": "6-3-r33",
+   "c": "prepinat"
+  },
+  {
+   "s": "Many teenagers are interested ____ webtoons.",
+   "o": [
+    "at",
+    "in",
+    "with"
+   ],
+   "a": 1,
+   "w": "~에 관심이 있다 = <b>be interested in</b>.",
+   "id": "6-3-r34",
+   "c": "prepinat"
+  },
+  {
+   "s": "Yuna is very interested ____ Korean history.",
+   "o": [
+    "of",
+    "with",
+    "in"
+   ],
+   "a": 2,
+   "w": "~에 관심이 있다 = <b>be interested in</b>.",
+   "id": "6-3-r35",
+   "c": "prepinat"
+  },
+  {
+   "s": "Everyone was surprised ____ the sudden rain.",
+   "o": [
+    "at",
+    "with",
+    "of"
+   ],
+   "a": 0,
+   "w": "~에 놀라다 = <b>be surprised at</b>.",
+   "id": "6-3-r36",
+   "c": "prepinat"
+  },
+  {
+   "s": "I was surprised ____ his high jump record.",
+   "o": [
+    "in",
+    "at",
+    "of"
+   ],
+   "a": 1,
+   "w": "~에 놀라다 = <b>be surprised at</b>.",
+   "id": "6-3-r37",
+   "c": "prepinat"
+  },
+  {
+   "s": "We were surprised ____ the price of the concert ticket.",
+   "o": [
+    "with",
+    "in",
+    "at"
+   ],
+   "a": 2,
+   "w": "~에 놀라다 = <b>be surprised at</b>.",
+   "id": "6-3-r38",
+   "c": "prepinat"
+  },
+  {
+   "s": "I'm tired ____ waiting for the slow bus every morning.",
+   "o": [
+    "of",
+    "with",
+    "at"
+   ],
+   "a": 0,
+   "w": "~에 싫증이 나다 = <b>be tired of</b>.",
+   "id": "6-3-r39",
+   "c": "prepofabout"
+  },
+  {
+   "s": "He is tired ____ eating instant noodles for dinner.",
+   "o": [
+    "in",
+    "of",
+    "at"
+   ],
+   "a": 1,
+   "w": "~에 싫증이 나다 = <b>be tired of</b>.",
+   "id": "6-3-r40",
+   "c": "prepofabout"
+  },
+  {
+   "s": "She is tired ____ playing the same mobile game.",
+   "o": [
+    "with",
+    "in",
+    "of"
+   ],
+   "a": 2,
+   "w": "~에 싫증이 나다 = <b>be tired of</b>.",
+   "id": "6-3-r41",
+   "c": "prepofabout"
+  },
+  {
+   "s": "My parents are worried ____ my late bedtime.",
+   "o": [
+    "about",
+    "of",
+    "in"
+   ],
+   "a": 0,
+   "w": "~에 대해 걱정하다 = <b>be worried about</b>.",
+   "id": "6-3-r42",
+   "c": "prepofabout"
+  },
+  {
+   "s": "Don't be worried ____ the English speaking test.",
+   "o": [
+    "with",
+    "about",
+    "of"
+   ],
+   "a": 1,
+   "w": "~에 대해 걱정하다 = <b>be worried about</b>.",
+   "id": "6-3-r43",
+   "c": "prepofabout"
+  },
+  {
+   "s": "Hana was worried ____ her sick dog all night.",
+   "o": [
+    "at",
+    "in",
+    "about"
+   ],
+   "a": 2,
+   "w": "~에 대해 걱정하다 = <b>be worried about</b>.",
+   "id": "6-3-r44",
+   "c": "prepofabout"
+  }
+ ],
+ "summary": "<b>6-2</b> ⭐ <b>정리</b> · 수동태 부정문 <b>be + not + p.p.</b> · 수동태 의문문 <b>Be + 주어 + p.p. ~?</b> · 의문사 의문문 <b>의문사 + be + 주어 + p.p. ~?</b> · 조동사 수동태 <b>조동사 + (not) + be + p.p.</b> (be 빠뜨림 주의!)<br><br><b>6-3</b> ⭐ <b>정리</b> · 동사구 수동태는 동사만 be+p.p. (전치사·부사 유지, by와 연이어 쓰기) · 수동태 불가: 자동사(appear, disappear, happen, arrive, seem, consist) & 상태·소유 타동사(have, resemble, become, possess, fit) · with(filled·satisfied·covered·pleased) / of(tired) / about(worried) / in(interested) / at(surprised)"
+}
