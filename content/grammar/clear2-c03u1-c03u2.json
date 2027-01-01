@@ -282,31 +282,6 @@
    "c": "wh"
   },
   {
-   "s": "I'm hungry. I need to buy something ____.",
-   "o": [
-    "to eat",
-    "to hear",
-    "to be",
-    "to see"
-   ],
-   "a": 0,
-   "w": "배가 고프므로 ‘먹을 무언가’(형용사적 용법) → <b>to eat</b>.",
-   "id": "3-2-A1 to eat",
-   "c": "adj"
-  },
-  {
-   "s": "It is hard [to get up early]. ([ ] 안의 to부정사 역할은?)",
-   "o": [
-    "주어",
-    "목적어",
-    "보어"
-   ],
-   "a": 0,
-   "w": "It은 가주어이고 to get up early가 문장의 진짜 주어(진주어)이므로 <b>주어</b> 역할이에요.",
-   "id": "3-1-A1 to get up",
-   "c": "it"
-  },
-  {
    "s": "Picasso lived ____ 92.",
    "o": [
     "to eat",
@@ -320,41 +295,16 @@
    "c": "result"
   },
   {
-   "s": "His dream is [to become a movie star]. ([ ] 안의 to부정사 역할은?)",
+   "s": "It is hard [to get up early]. ([ ] 안의 to부정사 역할은?)",
    "o": [
     "주어",
     "목적어",
     "보어"
    ],
-   "a": 2,
-   "w": "be동사(is) 뒤에서 주어(His dream)의 내용을 보충 설명하므로 <b>보어</b> 역할이에요.",
-   "id": "3-1-A2 to become",
-   "c": "comp"
-  },
-  {
-   "s": "He bought a ticket ____ the musical.",
-   "o": [
-    "to eat",
-    "to buy",
-    "to be",
-    "to see"
-   ],
-   "a": 3,
-   "w": "‘뮤지컬을 보기 위해’(부사적 용법·목적) → <b>to see</b>.",
-   "id": "3-2-A3 to see",
-   "c": "purpose"
-  },
-  {
-   "s": "We hope [to see him again]. ([ ] 안의 to부정사 역할은?)",
-   "o": [
-    "주어",
-    "목적어",
-    "보어"
-   ],
-   "a": 1,
-   "w": "동사 hope 뒤에서 '~하는 것을'에 해당하므로 <b>목적어</b> 역할이에요.",
-   "id": "3-1-A3 to see",
-   "c": "obj"
+   "a": 0,
+   "w": "It은 가주어이고 to get up early가 문장의 진짜 주어(진주어)이므로 <b>주어</b> 역할이에요.",
+   "id": "3-1-A1 to get up",
+   "c": "it"
   },
   {
    "s": "We were shocked ____ the news.",
@@ -395,17 +345,17 @@
    "c": "prep"
   },
   {
-   "s": "To watch sci-fi movies is interesting. 과 뜻이 같은 문장은?",
+   "s": "I can't decide what I should buy. 와 뜻이 같은 문장은?",
    "o": [
-    "It is interesting to watch sci-fi movies.",
-    "That is interesting to watch sci-fi movies.",
-    "It is interesting watch sci-fi movies.",
-    "It are interesting to watch sci-fi movies."
+    "I can't decide what to buy.",
+    "I can't decide what buying.",
+    "I can't decide to buy what.",
+    "I can't decide what should buy."
    ],
    "a": 0,
-   "w": "긴 to부정사 주어는 가주어 It으로 바꾸고 진주어를 뒤에 둬요 → <b>It is interesting to watch sci-fi movies.</b>",
-   "id": "3-1-B1 It is interesting",
-   "c": "it"
+   "w": "「의문사 + 주어 + should + 동사원형」은 「의문사 + to부정사」로 바꿔요 → <b>I can't decide what to buy.</b>",
+   "id": "3-1-B3 what to buy",
+   "c": "should"
   },
   {
    "s": "어법에 맞게 고친 문장은? (원문: Is there fun anything to do?)",
@@ -421,16 +371,16 @@
    "c": "thing"
   },
   {
-   "s": "I can't decide what I should buy. 와 뜻이 같은 문장은?",
+   "s": "Tom doesn't know how he should fix the car. 와 뜻이 같은 문장은?",
    "o": [
-    "I can't decide what to buy.",
-    "I can't decide what buying.",
-    "I can't decide to buy what.",
-    "I can't decide what should buy."
+    "Tom doesn't know how fix the car.",
+    "Tom doesn't know how to fixing the car.",
+    "Tom doesn't know how to fix the car.",
+    "Tom doesn't know what to fix the car."
    ],
-   "a": 0,
-   "w": "「의문사 + 주어 + should + 동사원형」은 「의문사 + to부정사」로 바꿔요 → <b>I can't decide what to buy.</b>",
-   "id": "3-1-B3 what to buy",
+   "a": 2,
+   "w": "how he should fix → <b>how to fix</b>로 바꿔요 → <b>Tom doesn't know how to fix the car.</b>",
+   "id": "3-1-B4 how to fix",
    "c": "should"
   },
   {
@@ -447,58 +397,6 @@
    "c": "prep"
   },
   {
-   "s": "Tom doesn't know how he should fix the car. 와 뜻이 같은 문장은?",
-   "o": [
-    "Tom doesn't know how fix the car.",
-    "Tom doesn't know how to fixing the car.",
-    "Tom doesn't know how to fix the car.",
-    "Tom doesn't know what to fix the car."
-   ],
-   "a": 2,
-   "w": "how he should fix → <b>how to fix</b>로 바꿔요 → <b>Tom doesn't know how to fix the car.</b>",
-   "id": "3-1-B4 how to fix",
-   "c": "should"
-  },
-  {
-   "s": "(우리는 그 콘서트에 가서 행복했다.) We were ____ to the concert.",
-   "o": [
-    "happy to go",
-    "to go happy",
-    "happy go",
-    "happily to go"
-   ],
-   "a": 0,
-   "w": "감정 형용사 happy + to부정사(감정의 원인) → <b>happy to go</b>.",
-   "id": "3-2-C1 happy to go",
-   "c": "emotion"
-  },
-  {
-   "s": "(우리는 어디에서 살지 선택할 필요가 있다.) We need to ____.",
-   "o": [
-    "choose to where live",
-    "choose where live",
-    "choose where to live",
-    "choose what to live"
-   ],
-   "a": 2,
-   "w": "'어디에서 살지'는 where + to부정사 → <b>choose where to live</b>.",
-   "id": "3-1-C2 choose where to live",
-   "c": "wh"
-  },
-  {
-   "s": "(너는 이야기할 누군가가 필요하다.) You need ____.",
-   "o": [
-    "someone to talk",
-    "someone to talk to",
-    "to talk someone",
-    "someone talk to"
-   ],
-   "a": 1,
-   "w": "talk to someone(누군가에게 말하다)이므로 전치사 to를 뒤에 써요: <b>someone to talk to</b>.",
-   "id": "3-2-C2 talk to",
-   "c": "prep"
-  },
-  {
    "s": "(그는 수업에 빠지지 않기로 결심했다.) He ____ class.",
    "o": [
     "decided not to miss",
@@ -512,40 +410,16 @@
    "c": "neg"
   },
   {
-   "s": "(그 소년은 자라서 훌륭한 축구 선수가 되었다.) The boy grew up ____.",
+   "s": "(우리는 그 콘서트에 가서 행복했다.) We were ____ to the concert.",
    "o": [
-    "be a great soccer player",
-    "to be a great soccer player",
-    "for be a great soccer player",
-    "being a great soccer player"
+    "happy to go",
+    "to go happy",
+    "happy go",
+    "happily to go"
    ],
-   "a": 1,
-   "w": "grow up to be ~ = ‘자라서 ~가 되다’(부사적 용법·결과) → <b>to be a great soccer player</b>.",
-   "id": "3-2-C4 grew up to be",
-   "c": "result"
-  },
-  {
-   "s": "He showed me how I should do it. = He showed me ____ it.",
-   "o": [
-    "what to do",
-    "how to do",
-    "how do",
-    "to how do"
-   ],
-   "a": 1,
-   "w": "how I should do는 「의문사 + to부정사」인 <b>how to do</b>로 바꿔 쓸 수 있어요.",
-   "id": "3-1-M4 how to do",
-   "c": "should"
-  },
-  {
-   "s": "I was sad to hear the news. 에서 to hear the news 의 뜻은?",
-   "o": [
-    "그 소식을 듣기 위해",
-    "그 소식을 들어서"
-   ],
-   "a": 1,
-   "w": "감정 형용사 sad 뒤에서 슬픈 원인을 나타내요(감정의 원인) → <b>그 소식을 들어서</b>.",
-   "id": "3-2-M4 to hear the news",
+   "a": 0,
+   "w": "감정 형용사 happy + to부정사(감정의 원인) → <b>happy to go</b>.",
+   "id": "3-2-C1 happy to go",
    "c": "emotion"
   },
   {

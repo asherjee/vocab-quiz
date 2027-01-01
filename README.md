@@ -72,7 +72,7 @@ python3 build.py add --from ~/vocab/day36 --slug day36 --kid Joy \
 - 오늘의 문법 복습(`grammarReviewPart`, 라벨 "오늘의 문법 복습", kind `grammar_review`, **80%** 4/5/6): 어제까지 본 단원에서 하루 15문제(복습 단원 3개 이상이면 20문제, `grammarReviewSizeBig`) = 책 문제(final) 30%(5) + 새 예문(bank) 70%(10) (`RULES.grammarBookShare`, 2026-12-20). 최근 14일 틀린 개념 먼저(개념당 2, 절반까지) → 최근 단원 → 예전 단원 5문제. 페이지 `<kid>/grammar-review.html`(같은 `web/grammar.html` 템플릿, `review: true`). 서버가 그날 문제 id·수를 검증(`GBANK`).
 - PDF 에서 단원 내용 뽑기는 Codex CLI 에 맡기고(`codex_slot` 락) 결과를 확인해서 쓴다.
 - Joy 중학영문법 클리어 2 (2026-12-21): 같은 형식, **중학교 수준**. 챕터 11 → 1 (챕터 안은 Unit 1 부터), 목·일 공개(11-1 은 12/21). slug `clear2-cCCuU`, 스크립트 `tools/grammar_clear2_cCCuU.py`, 문제 id `"<챕터>-<유닛>-<섹션><번호> ..."`(K 개념 우선 확인, M 30초 완성 map, E 책 설명 예문). 추출 Codex(gpt-6.2-sol low), 단원 생성·보기 검사 agy(gemini-4-neon-high), Claude 검토. 스캔본에 연습문제 쪽이 없는 9-2, 3-3 은 실전 문제를 책 설명 예문으로 만들었다.
-- Joy 는 2027-01-03 공개분부터 **소단원 2개를 30문제 시험 하나로** 합친다(사용자 결정 2027-01-01, 소단원당 책 문제 15개를 번갈아, 통과 24/30). `python3 tools/grammar_pairs.py` 가 단원 JSON 으로 합친 JSON(`clear2-cAAuB-cCCuD.json`)과 rounds.json 회차를 다시 만든다. 목·일, 마지막은 2/14 의 1-4(짝이 없어 혼자 20문제).
+- Joy 는 2027-01-03 공개분부터 **소단원 2개를 20문제 시험 하나로** 합친다(사용자 결정 2027-01-01, 소단원당 책 문제 10개를 번갈아, 통과 16/20). `python3 tools/grammar_pairs.py` 가 단원 JSON 으로 합친 JSON(`clear2-cAAuB-cCCuD.json`)과 rounds.json 회차를 다시 만든다. 목·일, 마지막은 2/14 의 1-4(짝이 없어 혼자 20문제).
 
 ## 크레딧 규칙
 

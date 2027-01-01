@@ -337,51 +337,6 @@
    "c": "past"
   },
   {
-   "s": "You ____ swim here. The water is deep.",
-   "o": [
-    "must not",
-    "don't have to"
-   ],
-   "a": 0,
-   "w": "물이 깊어 위험하므로 금지(~해서는 안 된다)인 <b>must not</b>이 맞아요.",
-   "id": "2-2-A3 must not",
-   "c": "mustnot"
-  },
-  {
-   "s": "The sun ____ in the east.",
-   "o": [
-    "rises",
-    "rose"
-   ],
-   "a": 0,
-   "w": "태양이 동쪽에서 뜬다는 변함없는 진리는 현재시제 → <b>rises</b>.",
-   "id": "1-1-A3 rises",
-   "c": "truth"
-  },
-  {
-   "s": "(우리는 지금 표를 사는 게 좋겠다.) We ____ buy the tickets now.",
-   "o": [
-    "must not",
-    "had better",
-    "used to"
-   ],
-   "a": 1,
-   "w": "'~하는 게 좋겠다'(권고·충고) → <b>had better</b>.",
-   "id": "2-2-B1 had better",
-   "c": "hadbetter"
-  },
-  {
-   "s": "I'm going ____ lunch with Emily.",
-   "o": [
-    "have",
-    "to have"
-   ],
-   "a": 1,
-   "w": "미래 표현은 be going <b>to + 동사원형</b> → <b>to have</b>.",
-   "id": "1-1-A4 to have",
-   "c": "goingto"
-  },
-  {
    "s": "(내 남동생은 내 장난감을 망가뜨리곤 했다.) My brother ____ break my toys.",
    "o": [
     "should",
@@ -405,30 +360,6 @@
    "c": "will"
   },
   {
-   "s": "(우리는 야생동물을 보호해야 한다.) We ____ protect wild animals.",
-   "o": [
-    "should",
-    "had better",
-    "used to"
-   ],
-   "a": 0,
-   "w": "마땅히 해야 할 의무('~해야 한다') → <b>should</b>.",
-   "id": "2-2-B3 should",
-   "c": "should"
-  },
-  {
-   "s": "(나는 이틀 전에 그 식당에 자리를 예약했다.) I ____ a table at the restaurant two days ago.",
-   "o": [
-    "reserve",
-    "reserved",
-    "will reserve"
-   ],
-   "a": 1,
-   "w": "two days ago(이틀 전)는 과거 표현이므로 reserve의 과거형 → <b>reserved</b>.",
-   "id": "1-1-B1 reserved",
-   "c": "past"
-  },
-  {
    "s": "(너는 지금 Tom에게 전화하지 않는 게 좋겠다.) You ____ Tom now.",
    "o": [
     "had not better call",
@@ -442,17 +373,16 @@
    "c": "hadbetternot"
   },
   {
-   "s": "(내일 아침에는 화창할 것입니다.) It ____ sunny tomorrow morning.",
+   "s": "(나는 이틀 전에 그 식당에 자리를 예약했다.) I ____ a table at the restaurant two days ago.",
    "o": [
-    "will be",
-    "is",
-    "was",
-    "will"
+    "reserve",
+    "reserved",
+    "will reserve"
    ],
-   "a": 0,
-   "w": "tomorrow morning(내일 아침)은 미래이고 형용사 sunny 앞에 be동사가 필요해요 → <b>will be</b>.",
-   "id": "1-1-B2 will be",
-   "c": "will"
+   "a": 1,
+   "w": "two days ago(이틀 전)는 과거 표현이므로 reserve의 과거형 → <b>reserved</b>.",
+   "id": "1-1-B1 reserved",
+   "c": "past"
   },
   {
    "s": "(그녀는 그것에 대해 걱정할 필요가 없다.) She ____ about that.",
@@ -468,40 +398,16 @@
    "c": "donthave"
   },
   {
-   "s": "(그녀는 항상 선글라스를 낀다.) She always ____ sunglasses.",
+   "s": "(내일 아침에는 화창할 것입니다.) It ____ sunny tomorrow morning.",
    "o": [
-    "wear",
-    "wears",
-    "wore"
+    "will be",
+    "is",
+    "was",
+    "will"
    ],
-   "a": 1,
-   "w": "always(항상)는 반복 습관이므로 현재시제, 3인칭 단수 주어 → <b>wears</b>.",
-   "id": "1-1-B3 wears",
-   "c": "present"
-  },
-  {
-   "s": "(그는 가야 한다.) He must go. = He ____ go.",
-   "o": [
-    "have to",
-    "has to",
-    "had to"
-   ],
-   "a": 1,
-   "w": "must = have to이고, 주어 He가 3인칭 단수 현재이므로 <b>has to</b>예요.",
-   "id": "2-2-M1 has to",
-   "c": "mustob"
-  },
-  {
-   "s": "(나는 저녁으로 피자를 먹을 것이다.) 바르게 고친 문장은?",
-   "o": [
-    "I ate pizza for dinner.",
-    "I eat pizza for dinner.",
-    "I will eat pizza for dinner.",
-    "I will ate pizza for dinner."
-   ],
-   "a": 2,
-   "w": "미래의 일이므로 will + 동사원형 → <b>I will eat pizza for dinner.</b>",
-   "id": "1-1-C2 will eat",
+   "a": 0,
+   "w": "tomorrow morning(내일 아침)은 미래이고 형용사 sunny 앞에 be동사가 필요해요 → <b>will be</b>.",
+   "id": "1-1-B2 will be",
    "c": "will"
   },
   {
@@ -514,31 +420,6 @@
    "w": "'~할 필요가 없다'(불필요)는 <b>don't have to</b>예요.",
    "id": "2-2-M3 don't have to",
    "c": "donthave"
-  },
-  {
-   "s": "(Ted와 그의 친구들은 지난 주말에 놀이공원에 갔다.) 바르게 고친 문장은?",
-   "o": [
-    "Ted and his friends go to an amusement park last weekend.",
-    "Ted and his friends went to an amusement park last weekend.",
-    "Ted and his friends will go to an amusement park last weekend.",
-    "Ted and his friends goes to an amusement park last weekend."
-   ],
-   "a": 1,
-   "w": "last weekend(지난 주말)는 과거 표현이므로 go의 과거형 → <b>Ted and his friends went to an amusement park last weekend.</b>",
-   "id": "1-1-C3 went",
-   "c": "past"
-  },
-  {
-   "s": "(너는 그곳에 가지 않는 게 좋겠다.) You ____ go there.",
-   "o": [
-    "had not better",
-    "don't had better",
-    "had better not"
-   ],
-   "a": 2,
-   "w": "had better의 부정은 better 뒤에 not을 붙여 <b>had better not</b>이에요.",
-   "id": "2-2-M5 had better not",
-   "c": "hadbetternot"
   },
   {
    "s": "World War I ____ in 1918.",

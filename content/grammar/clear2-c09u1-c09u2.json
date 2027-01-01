@@ -291,15 +291,15 @@
    "c": "toinf"
   },
   {
-   "s": "The milk smelled ____.",
+   "s": "It ____ chicken.",
    "o": [
-    "bad",
-    "badly"
+    "tastes",
+    "tastes like"
    ],
-   "a": 0,
-   "w": "감각동사 smell 뒤에는 주어를 설명하는 형용사 보어가 와요 → <b>bad</b>.",
-   "id": "9-1-A1 smelled bad",
-   "c": "senseadj"
+   "a": 1,
+   "w": "chicken은 명사이므로 감각동사 뒤에 전치사 like를 붙여야 해요 → <b>tastes like</b>.",
+   "id": "9-1-A2 tastes like",
+   "c": "senselike"
   },
   {
    "s": "(그 비는 우리를 집에 머물게 했다.) The rain made us ____ home.",
@@ -314,15 +314,15 @@
    "c": "causative"
   },
   {
-   "s": "It ____ chicken.",
+   "s": "Paul didn't tell the truth ____ me.",
    "o": [
-    "tastes",
-    "tastes like"
+    "to",
+    "for"
    ],
-   "a": 1,
-   "w": "chicken은 명사이므로 감각동사 뒤에 전치사 like를 붙여야 해요 → <b>tastes like</b>.",
-   "id": "9-1-A2 tastes like",
-   "c": "senselike"
+   "a": 0,
+   "w": "tell은 3형식 전환 시 간접목적어 앞에 전치사 <b>to</b>를 써요.",
+   "id": "9-1-A4 tell to",
+   "c": "dativeto"
   },
   {
    "s": "(그 영화는 그를 울게 했다.) The movie ____ him cry.",
@@ -337,15 +337,16 @@
    "c": "causmean"
   },
   {
-   "s": "Please give ____.",
+   "s": "She cooked us spaghetti yesterday. → ____",
    "o": [
-    "me some water",
-    "some water me"
+    "She cooked spaghetti for us yesterday.",
+    "She cooked spaghetti to us yesterday.",
+    "She cooked us for spaghetti yesterday."
    ],
    "a": 0,
-   "w": "수여동사 4형식은 '간접목적어(~에게) + 직접목적어(~을)' 순서예요 → <b>me some water</b>.",
-   "id": "9-1-A3 give me",
-   "c": "dative"
+   "w": "cook은 3형식으로 바꿀 때 직접목적어 뒤에 <b>for</b> + 간접목적어를 써요 → <b>She cooked spaghetti for us yesterday.</b>",
+   "id": "9-1-B1 cooked for",
+   "c": "dativefor"
   },
   {
    "s": "(선생님은 우리에게 그 문제를 풀게 했다.) The teacher ____ us solve the problem.",
@@ -360,53 +361,6 @@
    "c": "causmean"
   },
   {
-   "s": "Paul didn't tell the truth ____ me.",
-   "o": [
-    "to",
-    "for"
-   ],
-   "a": 0,
-   "w": "tell은 3형식 전환 시 간접목적어 앞에 전치사 <b>to</b>를 써요.",
-   "id": "9-1-A4 tell to",
-   "c": "dativeto"
-  },
-  {
-   "s": "Mom made me ____ English.",
-   "o": [
-    "to study",
-    "study",
-    "studying"
-   ],
-   "a": 1,
-   "w": "사역동사 make 뒤의 목적격보어는 동사원형 → <b>study</b>. (to부정사 불가)",
-   "id": "9-2-E8 made study",
-   "c": "causative"
-  },
-  {
-   "s": "She cooked us spaghetti yesterday. → ____",
-   "o": [
-    "She cooked spaghetti for us yesterday.",
-    "She cooked spaghetti to us yesterday.",
-    "She cooked us for spaghetti yesterday."
-   ],
-   "a": 0,
-   "w": "cook은 3형식으로 바꿀 때 직접목적어 뒤에 <b>for</b> + 간접목적어를 써요 → <b>She cooked spaghetti for us yesterday.</b>",
-   "id": "9-1-B1 cooked for",
-   "c": "dativefor"
-  },
-  {
-   "s": "(나는 누군가가 노래하는 것을 들었다.) I heard someone ____.",
-   "o": [
-    "to sing",
-    "sing",
-    "sang"
-   ],
-   "a": 1,
-   "w": "지각동사 hear + 목적어 + 동사원형(또는 -ing) → <b>sing</b>. (to부정사·과거형 불가)",
-   "id": "9-2-E9 heard sing",
-   "c": "percbase"
-  },
-  {
    "s": "Dave lent me his English textbook. → ____",
    "o": [
     "Dave lent his English textbook for me.",
@@ -419,40 +373,16 @@
    "c": "dativeto"
   },
   {
-   "s": "(우리는 그가 축구하는 것을 보았다.) We saw him ____ football.",
+   "s": "(나는 누군가가 노래하는 것을 들었다.) I heard someone ____.",
    "o": [
-    "play",
-    "to play",
-    "played"
+    "to sing",
+    "sing",
+    "sang"
    ],
-   "a": 0,
-   "w": "지각동사 see + 목적어 + 동사원형 → <b>play</b>. (to부정사 불가)",
-   "id": "9-2-E10 saw play",
+   "a": 1,
+   "w": "지각동사 hear + 목적어 + 동사원형(또는 -ing) → <b>sing</b>. (to부정사·과거형 불가)",
+   "id": "9-2-E9 heard sing",
    "c": "percbase"
-  },
-  {
-   "s": "The teacher told us an interesting story. → ____",
-   "o": [
-    "The teacher told an interesting story to us.",
-    "The teacher told an interesting story for us.",
-    "The teacher told to us an interesting story."
-   ],
-   "a": 0,
-   "w": "tell은 3형식으로 바꿀 때 직접목적어 뒤에 <b>to</b> + 간접목적어를 써요 → <b>The teacher told an interesting story to us.</b>",
-   "id": "9-1-B3 told to",
-   "c": "dativeto"
-  },
-  {
-   "s": "(그는 그녀가 무대에서 춤추고 있는 것을 지켜보았다.) He watched her ____ on the stage.",
-   "o": [
-    "to dance",
-    "danced",
-    "dancing"
-   ],
-   "a": 2,
-   "w": "지각동사 watch 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>dancing</b>.",
-   "id": "9-2-E11 watched dancing",
-   "c": "percing"
   },
   {
    "s": "(나는 춥다고 느껴서 코트를 입었다.) I put on the coat as I ____.",
@@ -468,16 +398,16 @@
    "c": "senseverb"
   },
   {
-   "s": "(나는 누군가가 나에게 손을 흔들고 있는 것을 보았다.) I saw someone ____ to me.",
+   "s": "(우리는 그가 축구하는 것을 보았다.) We saw him ____ football.",
    "o": [
-    "to wave",
-    "waving",
-    "waved"
+    "play",
+    "to play",
+    "played"
    ],
-   "a": 1,
-   "w": "지각동사 see 뒤에 진행 강조 시 현재분사 <b>waving</b>을 써요. (to부정사 불가)",
-   "id": "9-2-E12 saw waving",
-   "c": "percing"
+   "a": 0,
+   "w": "지각동사 see + 목적어 + 동사원형 → <b>play</b>. (to부정사 불가)",
+   "id": "9-2-E10 saw play",
+   "c": "percbase"
   },
   {
    "s": "(그 노래는 나에게 슬프게 들린다.) The song ____ to me.",
@@ -493,16 +423,16 @@
    "c": "senseverb"
   },
   {
-   "s": "(우리는 민수를 반장으로 뽑았다.) ____",
+   "s": "(그는 그녀가 무대에서 춤추고 있는 것을 지켜보았다.) He watched her ____ on the stage.",
    "o": [
-    "We elected Minsu class president.",
-    "We elected class president Minsu.",
-    "We elected Minsu to class president."
+    "to dance",
+    "danced",
+    "dancing"
    ],
-   "a": 0,
-   "w": "elect + 목적어(Minsu) + 명사 목적격보어(class president) → <b>We elected Minsu class president.</b>",
-   "id": "9-2-E13 elect noun",
-   "c": "noun"
+   "a": 2,
+   "w": "지각동사 watch 뒤에 진행 중인 동작을 강조할 때 현재분사(-ing)를 써요 → <b>dancing</b>.",
+   "id": "9-2-E11 watched dancing",
+   "c": "percing"
   },
   {
    "s": "(그는 산타클로스처럼 보인다.) He ____ Santa Claus.",
@@ -517,63 +447,15 @@
    "c": "senselike"
   },
   {
-   "s": "(나는 그 과학 문제가 쉽다는 것을 알았다.) I found the science problem ____.",
+   "s": "(나는 누군가가 나에게 손을 흔들고 있는 것을 보았다.) I saw someone ____ to me.",
    "o": [
-    "easily",
-    "easy",
-    "to easy"
+    "to wave",
+    "waving",
+    "waved"
    ],
    "a": 1,
-   "w": "find + 목적어 + 형용사(목적격보어). 부사(easily)가 아닌 형용사 <b>easy</b>를 써요.",
-   "id": "9-2-E14 find easy",
-   "c": "adj"
-  },
-  {
-   "s": "(그 수프는 좋은 냄새가 난다.) The soup ____ good.",
-   "o": [
-    "smells",
-    "sounds",
-    "feels"
-   ],
-   "a": 0,
-   "w": "'~한 냄새가 나다'는 감각동사 smell을 써요 (3인칭 단수 → <b>smells</b>).",
-   "id": "9-1-E1 smells good",
-   "c": "senseverb"
-  },
-  {
-   "s": "(의사는 나에게 물을 많이 마시라고 조언했다.) The doctor advised me ____ a lot of water.",
-   "o": [
-    "drink",
-    "drinking",
-    "to drink"
-   ],
-   "a": 2,
-   "w": "advise + 목적어 + to부정사 → <b>to drink</b>.",
-   "id": "9-2-E16 advise to",
-   "c": "toinf"
-  },
-  {
-   "s": "(그 케이크는 크리스마스트리처럼 보인다.) The cake ____ a Christmas tree.",
-   "o": [
-    "looks",
-    "looks like",
-    "look like"
-   ],
-   "a": 1,
-   "w": "a Christmas tree는 명사이므로 감각동사 뒤에 전치사 like를 붙여 <b>looks like</b>라고 써요.",
-   "id": "9-1-E2 looks like tree",
-   "c": "senselike"
-  },
-  {
-   "s": "(나는 밖에서 비가 내리고 있는 소리를 들었다.) ____",
-   "o": [
-    "I heard the rain falling outside.",
-    "I heard the rain to fall outside.",
-    "I heard the rain fell outside."
-   ],
-   "a": 0,
-   "w": "지각동사 hear 뒤에 진행 중인 동작 강조 시 현재분사(-ing) → <b>I heard the rain falling outside.</b>",
-   "id": "9-2-E20 hear falling",
+   "w": "지각동사 see 뒤에 진행 강조 시 현재분사 <b>waving</b>을 써요. (to부정사 불가)",
+   "id": "9-2-E12 saw waving",
    "c": "percing"
   }
  ],

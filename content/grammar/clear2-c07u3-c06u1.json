@@ -260,28 +260,6 @@
    "c": "emph"
   },
   {
-   "s": "A frog was caught by a boy. (was caught의 알맞은 해석은?)",
-   "o": [
-    "잡았다",
-    "잡혔다"
-   ],
-   "a": 1,
-   "w": "was caught는 과거 수동태(be + p.p.)이므로 <b>잡혔다</b>.",
-   "id": "6-1-K2 was caught",
-   "c": "voice"
-  },
-  {
-   "s": "I wrote a letter to ____.",
-   "o": [
-    "me",
-    "myself"
-   ],
-   "a": 1,
-   "w": "주어(I)와 전치사 to의 목적어가 같은 대상이므로 <b>myself</b>.",
-   "id": "7-3-A1 letter to myself",
-   "c": "obj"
-  },
-  {
    "s": "These cookies ____ yesterday.",
    "o": [
     "baked",
@@ -304,28 +282,6 @@
    "c": "other"
   },
   {
-   "s": "The photo ____ by a famous photographer.",
-   "o": [
-    "took",
-    "was taken"
-   ],
-   "a": 1,
-   "w": "주어 The photo(단수)는 사진작가에 의해 찍힌 대상이므로 과거 수동태 <b>was taken</b>.",
-   "id": "6-1-A2 was taken",
-   "c": "past"
-  },
-  {
-   "s": "Help ____ to these cookies.",
-   "o": [
-    "you",
-    "yourself"
-   ],
-   "a": 1,
-   "w": "관용 표현 help oneself to(~을 마음껏 먹다) → 명령문 주어 you에 맞춰 <b>yourself</b>.",
-   "id": "7-3-A3 help yourself",
-   "c": "enjoy"
-  },
-  {
    "s": "The 34th Olympic Games ____ in Los Angeles.",
    "o": [
     "will held",
@@ -337,15 +293,15 @@
    "c": "future"
   },
   {
-   "s": "I was just talking to ____.",
+   "s": "Help ____ to these cookies.",
    "o": [
-    "me",
-    "myself"
+    "you",
+    "yourself"
    ],
    "a": 1,
-   "w": "관용 표현 talk to oneself(혼잣말하다) → 주어 I에 맞춰 <b>myself</b>.",
-   "id": "7-3-A4 talking to myself",
-   "c": "bytalk"
+   "w": "관용 표현 help oneself to(~을 마음껏 먹다) → 명령문 주어 you에 맞춰 <b>yourself</b>.",
+   "id": "7-3-A3 help yourself",
+   "c": "enjoy"
   },
   {
    "s": "수동태로 바꾼 문장은? (일반인 행위자 생략) People use the Internet almost every day. → ____",
@@ -361,15 +317,15 @@
    "c": "omitby"
   },
   {
-   "s": "We should protect ____ from the virus.",
+   "s": "I was just talking to ____.",
    "o": [
-    "ourselves",
-    "yourselves"
+    "me",
+    "myself"
    ],
-   "a": 0,
-   "w": "주어가 We(우리)이므로 복수 1인칭 재귀대명사 <b>ourselves</b>.",
-   "id": "7-3-A5 protect ourselves",
-   "c": "form"
+   "a": 1,
+   "w": "관용 표현 talk to oneself(혼잣말하다) → 주어 I에 맞춰 <b>myself</b>.",
+   "id": "7-3-A4 talking to myself",
+   "c": "bytalk"
   },
   {
    "s": "수동태로 바꾼 문장은? Big animals eat small animals. → ____",
@@ -385,15 +341,15 @@
    "c": "present"
   },
   {
-   "s": "[yourself 생략 가능 여부] You yourself should apologize to her. → ____",
+   "s": "We should protect ____ from the virus.",
    "o": [
-    "생략 가능 (O)",
-    "생략 불가 (×)"
+    "ourselves",
+    "yourselves"
    ],
    "a": 0,
-   "w": "주어 You를 강조하는 강조 용법이므로 <b>생략 가능 (O)</b>.",
-   "id": "7-3-B1 You yourself",
-   "c": "omit"
+   "w": "주어가 We(우리)이므로 복수 1인칭 재귀대명사 <b>ourselves</b>.",
+   "id": "7-3-A5 protect ourselves",
+   "c": "form"
   },
   {
    "s": "수동태로 바꾼 문장은? He will translate this book. → ____",
@@ -409,14 +365,14 @@
    "c": "byagent"
   },
   {
-   "s": "[himself 생략 가능 여부] He hurt himself while playing football. → ____",
+   "s": "[yourself 생략 가능 여부] You yourself should apologize to her. → ____",
    "o": [
     "생략 가능 (O)",
     "생략 불가 (×)"
    ],
-   "a": 1,
-   "w": "동사 hurt의 목적어로 쓰인 재귀대명사이므로 <b>생략 불가 (×)</b>.",
-   "id": "7-3-B2 hurt himself",
+   "a": 0,
+   "w": "주어 You를 강조하는 강조 용법이므로 <b>생략 가능 (O)</b>.",
+   "id": "7-3-B1 You yourself",
    "c": "omit"
   },
   {
@@ -433,41 +389,15 @@
    "c": "pp"
   },
   {
-   "s": "[yourself 생략 가능 여부] Please come in and make yourself at home. → ____",
+   "s": "[himself 생략 가능 여부] He hurt himself while playing football. → ____",
    "o": [
     "생략 가능 (O)",
     "생략 불가 (×)"
    ],
    "a": 1,
-   "w": "관용 표현(make oneself at home)에서 동사 make의 목적어이므로 <b>생략 불가 (×)</b>.",
-   "id": "7-3-B3 make yourself",
+   "w": "동사 hurt의 목적어로 쓰인 재귀대명사이므로 <b>생략 불가 (×)</b>.",
+   "id": "7-3-B2 hurt himself",
    "c": "omit"
-  },
-  {
-   "s": "(그의 새 앨범이 다음 달에 출시될 것이다.) His new album ____ next month. [release]",
-   "o": [
-    "will release",
-    "will released",
-    "was released",
-    "will be released"
-   ],
-   "a": 3,
-   "w": "next month(미래) + 수동태(will be + p.p.) → <b>will be released</b>.",
-   "id": "6-1-C2 will be released",
-   "c": "future"
-  },
-  {
-   "s": "(너는 혼자서 그곳에 가면 안 된다.) You shouldn't go there ____.",
-   "o": [
-    "by yourself",
-    "by you",
-    "to yourself",
-    "at yourself"
-   ],
-   "a": 0,
-   "w": "'혼자서'는 by oneself → 주어 You(단수)에 맞춰 <b>by yourself</b>.",
-   "id": "7-3-C1 by yourself",
-   "c": "bytalk"
   },
   {
    "s": "(그 노래는 전 세계에서 많은 사람들에 의해 불려진다.) The song ____ many people around the world. [sing]",
@@ -483,43 +413,17 @@
    "c": "pp"
   },
   {
-   "s": "(그는 난로를 만져서 데었다.) He touched the stove and ____.",
+   "s": "(너는 혼자서 그곳에 가면 안 된다.) You shouldn't go there ____.",
    "o": [
-    "burned himself",
-    "burned him",
-    "burned hisself",
-    "burn himself"
+    "by yourself",
+    "by you",
+    "to yourself",
+    "at yourself"
    ],
    "a": 0,
-   "w": "'데다'는 burn oneself, 과거시제 touched와 나란히 <b>burned himself</b>. (hisself ❌)",
-   "id": "7-3-C2 burned himself",
-   "c": "verbs"
-  },
-  {
-   "s": "Someone stole my wallet. → My wallet ____ someone.",
-   "o": [
-    "stole by",
-    "was stole by",
-    "was stolen by",
-    "were stolen by"
-   ],
-   "a": 2,
-   "w": "과거 수동태 + steal의 불규칙 p.p.(stolen) + by → <b>was stolen by</b>.",
-   "id": "6-1-M1 was stolen by",
-   "c": "pp"
-  },
-  {
-   "s": "(그 아이들은 놀이공원에서 즐거운 시간을 보냈다.) The children ____ at the amusement park.",
-   "o": [
-    "enjoyed themselves",
-    "enjoyed themself",
-    "enjoyed theirselves",
-    "enjoyed them"
-   ],
-   "a": 0,
-   "w": "'즐거운 시간을 보내다'는 enjoy oneself → 복수 주어 The children에 맞춰 <b>enjoyed themselves</b>.",
-   "id": "7-3-C3 enjoyed themselves",
-   "c": "enjoy"
+   "w": "'혼자서'는 by oneself → 주어 You(단수)에 맞춰 <b>by yourself</b>.",
+   "id": "7-3-C1 by yourself",
+   "c": "bytalk"
   },
   {
    "s": "[현재, love] The song ____ by many people.",
@@ -535,15 +439,17 @@
    "c": "present"
   },
   {
-   "s": "Kate ____ fixed the camera.",
+   "s": "(그는 난로를 만져서 데었다.) He touched the stove and ____.",
    "o": [
-    "itself",
-    "herself"
+    "burned himself",
+    "burned him",
+    "burned hisself",
+    "burn himself"
    ],
-   "a": 1,
-   "w": "주어 Kate(여성 단수)를 강조하므로 <b>herself</b>.",
-   "id": "7-3-M2 Kate herself",
-   "c": "emph"
+   "a": 0,
+   "w": "'데다'는 burn oneself, 과거시제 touched와 나란히 <b>burned himself</b>. (hisself ❌)",
+   "id": "7-3-C2 burned himself",
+   "c": "verbs"
   },
   {
    "s": "수동태로 바꾼 문장은? She drew the picture. → ____",
@@ -557,30 +463,6 @@
    "w": "drew(과거) → was drawn(draw의 p.p.) + 목적격 by her → <b>The picture was drawn by her.</b>",
    "id": "6-1-E1 by her",
    "c": "byagent"
-  },
-  {
-   "s": "(그 남자는 혼자 산다.) The man lives by ____.",
-   "o": [
-    "him",
-    "himself"
-   ],
-   "a": 1,
-   "w": "'혼자서'는 by oneself → 주어 The man에 맞춰 <b>himself</b>.",
-   "id": "7-3-M3 lives by himself",
-   "c": "bytalk"
-  },
-  {
-   "s": "(영어는 전 세계에서 사용된다. — 일반인 행위자 생략) English ____ all over the world.",
-   "o": [
-    "speaks",
-    "is spoke",
-    "is spoken",
-    "are spoken"
-   ],
-   "a": 2,
-   "w": "일반인 행위자(by people)는 생략하고, 단수 주어 + speak의 p.p.(spoken) → <b>is spoken</b>.",
-   "id": "6-1-E2 is spoken",
-   "c": "omitby"
   }
  ],
  "bank": [

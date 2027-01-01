@@ -276,15 +276,15 @@
    "c": "have"
   },
   {
-   "s": "They ____ the house two years ago.",
+   "s": "We have ____ each other for a long time.",
    "o": [
-    "built",
-    "have built"
+    "knew",
+    "known"
    ],
-   "a": 0,
-   "w": "two years ago(2년 전)는 특정 과거 시점이므로 과거시제 <b>built</b>를 써요.",
-   "id": "1-3-A1 two years ago",
-   "c": "pasttime"
+   "a": 1,
+   "w": "현재완료는 have + 과거분사(p.p.)이므로 know의 과거분사 <b>known</b>이 와야 해요.",
+   "id": "1-3-A2 known",
+   "c": "pp"
   },
   {
    "s": "I ____ you.",
@@ -298,15 +298,15 @@
    "c": "stative"
   },
   {
-   "s": "We have ____ each other for a long time.",
+   "s": "She ____ played the piano since 2020.",
    "o": [
-    "knew",
-    "known"
+    "have",
+    "has"
    ],
    "a": 1,
-   "w": "현재완료는 have + 과거분사(p.p.)이므로 know의 과거분사 <b>known</b>이 와야 해요.",
-   "id": "1-3-A2 known",
-   "c": "pp"
+   "w": "주어가 3인칭 단수(She)이므로 <b>has</b>를 써요.",
+   "id": "1-3-A3 has",
+   "c": "havehas"
   },
   {
    "s": "The students ____ a math test now.",
@@ -320,28 +320,6 @@
    "c": "presprog"
   },
   {
-   "s": "She ____ played the piano since 2020.",
-   "o": [
-    "have",
-    "has"
-   ],
-   "a": 1,
-   "w": "주어가 3인칭 단수(She)이므로 <b>has</b>를 써요.",
-   "id": "1-3-A3 has",
-   "c": "havehas"
-  },
-  {
-   "s": "He ____ his email every morning.",
-   "o": [
-    "checks",
-    "is checking"
-   ],
-   "a": 0,
-   "w": "every morning처럼 반복되는 습관은 현재시제 <b>checks</b>를 써요.",
-   "id": "1-2-A3 checks",
-   "c": "habit"
-  },
-  {
    "s": "When ____ to Jeju-do?",
    "o": [
     "did you go",
@@ -353,39 +331,15 @@
    "c": "when"
   },
   {
-   "s": "My little sister ____ spiders.",
+   "s": "He ____ his email every morning.",
    "o": [
-    "hates",
-    "is hating"
+    "checks",
+    "is checking"
    ],
    "a": 0,
-   "w": "hate는 감정을 나타내는 상태동사이므로 진행형 대신 현재시제 <b>hates</b>를 써요.",
-   "id": "1-2-A4 hates",
-   "c": "stative"
-  },
-  {
-   "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「Alex used this iPad for three years. He is still using it.」",
-   "o": [
-    "Alex have used this iPad for three years. He is still using it.",
-    "Alex has use this iPad for three years. He is still using it.",
-    "Alex has used this iPad for three years. He is still using it.",
-    "고칠 필요 없음 (옳은 문장)"
-   ],
-   "a": 2,
-   "w": "3년 전부터 지금까지 계속(still) 쓰고 있으므로 3인칭 단수 현재완료 <b>has used</b>로 고쳐야 해요.",
-   "id": "1-3-B2 still using",
-   "c": "meaning"
-  },
-  {
-   "s": "Jenny ____ her homework when I called.",
-   "o": [
-    "does",
-    "was doing"
-   ],
-   "a": 1,
-   "w": "when I called(과거의 특정 시점)에 진행 중이던 동작이므로 과거진행형 <b>was doing</b>이 맞아요.",
-   "id": "1-2-A5 was doing",
-   "c": "pastprog"
+   "w": "every morning처럼 반복되는 습관은 현재시제 <b>checks</b>를 써요.",
+   "id": "1-2-A3 checks",
+   "c": "habit"
   },
   {
    "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「Did you ever played chess?」",
@@ -401,6 +355,30 @@
    "c": "ques"
   },
   {
+   "s": "My little sister ____ spiders.",
+   "o": [
+    "hates",
+    "is hating"
+   ],
+   "a": 0,
+   "w": "hate는 감정을 나타내는 상태동사이므로 진행형 대신 현재시제 <b>hates</b>를 써요.",
+   "id": "1-2-A4 hates",
+   "c": "stative"
+  },
+  {
+   "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「She has eaten never Thai food before.」",
+   "o": [
+    "She have never eaten Thai food before.",
+    "She has never eaten Thai food before.",
+    "She has never ate Thai food before.",
+    "고칠 필요 없음 (옳은 문장)"
+   ],
+   "a": 1,
+   "w": "현재완료 부정문에서 never는 have/has와 p.p. 사이에 오므로 <b>She has never eaten</b>이 맞아요.",
+   "id": "1-3-B5 has never eaten",
+   "c": "neg"
+  },
+  {
    "s": "어법에 맞게 고친 문장은? (원문: I am having three sisters.) ____",
    "o": [
     "I have three sisters.",
@@ -414,16 +392,16 @@
    "c": "have"
   },
   {
-   "s": "다음 문장을 어법에 맞게 바르게 고친 것은? 「She has eaten never Thai food before.」",
+   "s": "(그녀는 어제 이후로 나에게 전화하지 않고 있다.) She ____ me since yesterday.",
    "o": [
-    "She have never eaten Thai food before.",
-    "She has never eaten Thai food before.",
-    "She has never ate Thai food before.",
-    "고칠 필요 없음 (옳은 문장)"
+    "didn't call",
+    "have not called",
+    "not has called",
+    "has not called"
    ],
-   "a": 1,
-   "w": "현재완료 부정문에서 never는 have/has와 p.p. 사이에 오므로 <b>She has never eaten</b>이 맞아요.",
-   "id": "1-3-B5 has never eaten",
+   "a": 3,
+   "w": "since yesterday(어제 이후로 쭉)이므로 3인칭 단수 현재완료 부정문 <b>has not called</b>를 써요.",
+   "id": "1-3-C3 has not called",
    "c": "neg"
   },
   {
@@ -440,82 +418,6 @@
    "c": "presprog"
   },
   {
-   "s": "(그 작가는 3년 동안 그 소설을 써 왔다.) The author ____ the novel for three years.",
-   "o": [
-    "wrote",
-    "have written",
-    "has written",
-    "has wrote"
-   ],
-   "a": 2,
-   "w": "3년 전부터 지금까지 써 왔으므로 현재완료이고, 주어가 3인칭 단수(The author)라 <b>has written</b>을 써요.",
-   "id": "1-3-C2 has written",
-   "c": "pp"
-  },
-  {
-   "s": "어법에 맞게 고친 문장은? (원문: We are understanding your situation.) ____",
-   "o": [
-    "We are understanding your situation.",
-    "We were understanding your situation.",
-    "We understand your situation.",
-    "We understands your situation."
-   ],
-   "a": 2,
-   "w": "understand는 인식 상태동사로 진행형을 쓰지 않으므로 <b>We understand your situation.</b>으로 고쳐요.",
-   "id": "1-2-B3 understand",
-   "c": "stative"
-  },
-  {
-   "s": "(그녀는 어제 이후로 나에게 전화하지 않고 있다.) She ____ me since yesterday.",
-   "o": [
-    "didn't call",
-    "have not called",
-    "not has called",
-    "has not called"
-   ],
-   "a": 3,
-   "w": "since yesterday(어제 이후로 쭉)이므로 3인칭 단수 현재완료 부정문 <b>has not called</b>를 써요.",
-   "id": "1-3-C3 has not called",
-   "c": "neg"
-  },
-  {
-   "s": "어법에 맞게 고친 문장은? (원문: It is snowing a lot in winter.) ____",
-   "o": [
-    "It is snowing a lot in winter.",
-    "It snow a lot in winter.",
-    "It snows a lot in winter.",
-    "It was snowing a lot in winter."
-   ],
-   "a": 2,
-   "w": "겨울마다 반복되는 일반적인 사실(in winter)은 현재시제로 쓰므로 <b>It snows a lot in winter.</b>가 맞아요.",
-   "id": "1-2-B4 snows",
-   "c": "habit"
-  },
-  {
-   "s": "I ____ tennis for three years. I still play every weekend.",
-   "o": [
-    "played",
-    "have played"
-   ],
-   "a": 1,
-   "w": "3년 전부터 지금까지 계속(still) 치고 있으므로 현재완료 <b>have played</b>를 써요.",
-   "id": "1-3-M2 for an hour",
-   "c": "meaning"
-  },
-  {
-   "s": "(우리는 지금 야구 경기장에 가고 있다.) We ____ to the baseball stadium now.",
-   "o": [
-    "are going",
-    "is going",
-    "were going",
-    "go"
-   ],
-   "a": 0,
-   "w": "복수 주어 We와 now(지금 진행 중)에 맞춰 현재진행형 <b>are going</b>을 써요.",
-   "id": "1-2-C1 are going",
-   "c": "presprog"
-  },
-  {
    "s": "A: Have you seen her lately?  B: Yes, I ____.",
    "o": [
     "did",
@@ -529,39 +431,17 @@
    "c": "ques"
   },
   {
-   "s": "I ____ my bike every day.",
+   "s": "어법에 맞게 고친 문장은? (원문: It is snowing a lot in winter.) ____",
    "o": [
-    "ride",
-    "am riding"
-   ],
-   "a": 0,
-   "w": "every day처럼 매일 반복되는 습관은 현재시제 <b>ride</b>를 써요.",
-   "id": "1-2-M1 ride",
-   "c": "habit"
-  },
-  {
-   "s": "(두 달 동안 비가 오지 않고 있다.) It ____ rained for two months.",
-   "o": [
-    "haven't",
-    "didn't",
-    "hasn't",
-    "isn't"
+    "It is snowing a lot in winter.",
+    "It snow a lot in winter.",
+    "It snows a lot in winter.",
+    "It was snowing a lot in winter."
    ],
    "a": 2,
-   "w": "주어가 It(3인칭 단수)이고 현재완료 부정문이므로 has not의 줄임말 <b>hasn't</b>를 써요.",
-   "id": "1-3-E2 hasn't rained",
-   "c": "neg"
-  },
-  {
-   "s": "We ____ a plan.",
-   "o": [
-    "have",
-    "are having"
-   ],
-   "a": 0,
-   "w": "계획을 '가지고 있다'는 소유 상태이므로 진행형 대신 <b>have</b>를 써요.",
-   "id": "1-2-M3 have",
-   "c": "have"
+   "w": "겨울마다 반복되는 일반적인 사실(in winter)은 현재시제로 쓰므로 <b>It snows a lot in winter.</b>가 맞아요.",
+   "id": "1-2-B4 snows",
+   "c": "habit"
   },
   {
    "s": "다음 중 어법상 옳은 문장은?",

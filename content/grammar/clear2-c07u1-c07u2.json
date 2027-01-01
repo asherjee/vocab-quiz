@@ -344,28 +344,6 @@
    "c": "some"
   },
   {
-   "s": "One of the twins is a girl, and ____ is a boy.",
-   "o": [
-    "another",
-    "the other"
-   ],
-   "a": 1,
-   "w": "쌍둥이(둘) 중 한 명은 one, 나머지 한 명은 <b>the other</b>입니다.",
-   "id": "7-1-A4 the other",
-   "c": "two"
-  },
-  {
-   "s": "All the people in this town ____ shocked by the accident.",
-   "o": [
-    "was",
-    "were"
-   ],
-   "a": 1,
-   "w": "all 뒤에 복수명사(people)가 왔으므로 복수동사 <b>were</b>.",
-   "id": "7-2-A3 were",
-   "c": "allpl"
-  },
-  {
    "s": "There are three rooms in my house. One is my parents', ____ is my brother's, and the other is mine.",
    "o": [
     "other",
@@ -377,15 +355,15 @@
    "c": "three"
   },
   {
-   "s": "I have a cat and a dog. ____ of them are cute.",
+   "s": "All the people in this town ____ shocked by the accident.",
    "o": [
-    "Both",
-    "Each"
+    "was",
+    "were"
    ],
-   "a": 0,
-   "w": "둘(cat and dog)을 가리키고 복수동사(are)가 왔으므로 <b>Both</b>.",
-   "id": "7-2-A4 Both",
-   "c": "both"
+   "a": 1,
+   "w": "all 뒤에 복수명사(people)가 왔으므로 복수동사 <b>were</b>.",
+   "id": "7-2-A3 were",
+   "c": "allpl"
   },
   {
    "s": "(이 색은 마음에 안 들어요. 다른 것 하나를 보여 주실래요?) I don't like this color. Can you show me ____?",
@@ -401,42 +379,16 @@
    "c": "another"
   },
   {
-   "s": "____ the windows are open.",
+   "s": "I don't have ____ plans for this weekend.",
    "o": [
-    "All",
-    "Each",
-    "Some",
-    "Any"
+    "some",
+    "any",
+    "each"
    ],
-   "a": 0,
-   "w": "「all + the + 복수명사」로 복수동사(are)와 어울리는 <b>All</b>.",
-   "id": "7-2-B1 All",
-   "c": "allpl"
-  },
-  {
-   "s": "Some like action movies, and ____ like horror movies.",
-   "o": [
-    "one",
-    "another",
-    "others",
-    "the other"
-   ],
-   "a": 2,
-   "w": "Some ~, <b>others</b> ... = 몇몇은 ~, 다른 몇몇은 ... (복수 동사 like와 호응)",
-   "id": "7-1-B4 others",
-   "c": "others"
-  },
-  {
-   "s": "____ person has a different opinion.",
-   "o": [
-    "Each",
-    "All",
-    "Both"
-   ],
-   "a": 0,
-   "w": "단수명사(person)와 단수동사(has) 앞에 와서 ‘각각의’를 뜻하는 <b>Each</b>.",
-   "id": "7-2-B2 Each",
-   "c": "each"
+   "a": 1,
+   "w": "부정문(don't have)에서 ‘약간의, 어떤’을 뜻할 때는 <b>any</b>.",
+   "id": "7-2-B3 any",
+   "c": "any"
   },
   {
    "s": "(그 감독은 작년에 또 다른 영화를 만들었다.) 알맞은 문장은?",
@@ -452,79 +404,6 @@
    "c": "another"
   },
   {
-   "s": "I don't have ____ plans for this weekend.",
-   "o": [
-    "some",
-    "any",
-    "each"
-   ],
-   "a": 1,
-   "w": "부정문(don't have)에서 ‘약간의, 어떤’을 뜻할 때는 <b>any</b>.",
-   "id": "7-2-B3 any",
-   "c": "any"
-  },
-  {
-   "s": "(나는 많은 책을 가지고 있다. 몇 권은 만화책이고, 나머지는 모두 소설이다.) 알맞은 문장은?",
-   "o": [
-    "I have many books. Some are comic books, and others are novels.",
-    "I have many books. Some are comic books, and the other are novels.",
-    "I have many books. Some are comic books, and the others are novels.",
-    "I have many books. Some are comic books, and the others is novel."
-   ],
-   "a": 2,
-   "w": "정해진 책들 중 '나머지 모두'는 복수 <b>the others</b>를 쓰고 복수 동사 are를 맞춥니다.",
-   "id": "7-1-C3 the others",
-   "c": "theothers"
-  },
-  {
-   "s": "I bought ____ new clothes for the trip.",
-   "o": [
-    "some",
-    "any",
-    "each"
-   ],
-   "a": 0,
-   "w": "긍정문에서 복수명사(clothes) 앞에 ‘약간의’를 뜻할 때는 <b>some</b>.",
-   "id": "7-2-B4 some",
-   "c": "some"
-  },
-  {
-   "s": "My glasses are broken. I need new ____.",
-   "o": [
-    "one",
-    "ones"
-   ],
-   "a": 1,
-   "w": "glasses는 복수형이므로 같은 종류의 새 안경은 <b>ones</b>로 받습니다.",
-   "id": "7-1-M1 ones",
-   "c": "ones"
-  },
-  {
-   "s": "(우리 둘 다 라면을 좋아한다.) ____",
-   "o": [
-    "Both of us like instant noodles.",
-    "Both us like instant noodles.",
-    "Both of us likes instant noodles.",
-    "Each of us like instant noodles."
-   ],
-   "a": 0,
-   "w": "대명사 us 앞에는 of를 생략할 수 없고 both는 복수 취급하므로 <b>Both of us like instant noodles.</b>",
-   "id": "7-2-C1 Both of us",
-   "c": "ofpron"
-  },
-  {
-   "s": "I lost my phone, but I found ____ under my bed.",
-   "o": [
-    "it",
-    "one",
-    "them"
-   ],
-   "a": 0,
-   "w": "잃어버렸던 바로 그 휴대폰(단수)을 찾은 것이므로 <b>it</b>을 씁니다.",
-   "id": "7-1-E1 it",
-   "c": "it"
-  },
-  {
    "s": "(가게의 모든 과일은 신선하다.) ____",
    "o": [
     "All the fruit in the store are fresh.",
@@ -538,16 +417,17 @@
    "c": "allsg"
   },
   {
-   "s": "There are three flavors. One is vanilla, ____ is chocolate, and the other is strawberry.",
+   "s": "(나는 많은 책을 가지고 있다. 몇 권은 만화책이고, 나머지는 모두 소설이다.) 알맞은 문장은?",
    "o": [
-    "another",
-    "other",
-    "the other"
+    "I have many books. Some are comic books, and others are novels.",
+    "I have many books. Some are comic books, and the other are novels.",
+    "I have many books. Some are comic books, and the others are novels.",
+    "I have many books. Some are comic books, and the others is novel."
    ],
-   "a": 0,
-   "w": "셋 중 하나는 one, 또 다른 하나는 <b>another</b>, 마지막 남은 하나는 the other입니다.",
-   "id": "7-1-E3 another",
-   "c": "three"
+   "a": 2,
+   "w": "정해진 책들 중 '나머지 모두'는 복수 <b>the others</b>를 쓰고 복수 동사 are를 맞춥니다.",
+   "id": "7-1-C3 the others",
+   "c": "theothers"
   },
   {
    "s": "All the food ____ delicious.",

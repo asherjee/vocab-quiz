@@ -300,29 +300,6 @@
    "c": "make"
   },
   {
-   "s": "I want to eat ____ chicken.",
-   "o": [
-    "frying",
-    "fried"
-   ],
-   "a": 1,
-   "w": "닭고기가 튀겨진(수동) 것이므로 과거분사 <b>fried</b>를 써요.",
-   "id": "5-1-A1 fried",
-   "c": "pastpre"
-  },
-  {
-   "s": "Because she had a headache, she took some medicine. → ____ a headache, she took some medicine.",
-   "o": [
-    "Had",
-    "Having",
-    "Have"
-   ],
-   "a": 1,
-   "w": "접속사 Because와 주어 she를 생략하고, had를 현재분사 <b>Having</b>으로 바꿔요.",
-   "id": "5-2-A2 having headache",
-   "c": "make"
-  },
-  {
    "s": "Do you know the ____ girl?",
    "o": [
     "crying",
@@ -357,54 +334,6 @@
    "c": "emoed"
   },
   {
-   "s": "(뉴욕에 머무는 동안 우리는 많은 곳을 방문했다.) ____, we visited a lot of places.",
-   "o": [
-    "Before spending money",
-    "After having dinner",
-    "Staying in New York",
-    "Studying hard for the test"
-   ],
-   "a": 2,
-   "w": "많은 곳을 방문했다는 내용과 자연스럽게 이어지는 것은 <b>Staying in New York</b>(뉴욕에 머무는 동안)이에요.",
-   "id": "5-2-B1 New York",
-   "c": "time"
-  },
-  {
-   "s": "It's important to have a ____ job.",
-   "o": [
-    "satisfying",
-    "satisfied"
-   ],
-   "a": 0,
-   "w": "직업(job)이 만족감을 주는 대상이므로 현재분사 <b>satisfying</b>을 써요.",
-   "id": "5-1-A4 satisfying",
-   "c": "emoing"
-  },
-  {
-   "s": "____, she got a good grade.",
-   "o": [
-    "Before spending money",
-    "After having dinner",
-    "Staying in New York",
-    "Studying hard for the test"
-   ],
-   "a": 3,
-   "w": "좋은 성적을 받은 이유를 나타내는 <b>Studying hard for the test</b>(시험공부를 열심히 해서)가 알맞아요.",
-   "id": "5-2-B2 studying hard",
-   "c": "reason"
-  },
-  {
-   "s": "The ring ____ under the bed was mine.",
-   "o": [
-    "finding",
-    "found"
-   ],
-   "a": 1,
-   "w": "반지가 침대 밑에서 발견된(수동) 것이므로 과거분사 <b>found</b>를 써요.",
-   "id": "5-1-A5 found",
-   "c": "pastpost"
-  },
-  {
    "s": "____, I washed the dishes.",
    "o": [
     "Before spending money",
@@ -418,15 +347,14 @@
    "c": "keepconj"
   },
   {
-   "s": "I bought a bag ____ in Italy.",
+   "s": "The ring ____ under the bed was mine.",
    "o": [
-    "making",
-    "made",
-    "make"
+    "finding",
+    "found"
    ],
    "a": 1,
-   "w": "가방이 이탈리아에서 만들어진(수동) 것이므로 과거분사 <b>made</b>를 써요.",
-   "id": "5-1-B2 made",
+   "w": "반지가 침대 밑에서 발견된(수동) 것이므로 과거분사 <b>found</b>를 써요.",
+   "id": "5-1-A5 found",
    "c": "pastpost"
   },
   {
@@ -443,16 +371,16 @@
    "c": "keepconj"
   },
   {
-   "s": "She was ____ to hear the news.",
+   "s": "I bought a bag ____ in Italy.",
    "o": [
-    "shock",
-    "shocking",
-    "shocked"
+    "making",
+    "made",
+    "make"
    ],
-   "a": 2,
-   "w": "주어(She)가 소식을 듣고 충격을 받은 것이므로 과거분사 <b>shocked</b>를 써요.",
-   "id": "5-1-B3 shocked",
-   "c": "emoed"
+   "a": 1,
+   "w": "가방이 이탈리아에서 만들어진(수동) 것이므로 과거분사 <b>made</b>를 써요.",
+   "id": "5-1-B2 made",
+   "c": "pastpost"
   },
   {
    "s": "After washing her hands, she started cooking. → After ____, she started cooking.",
@@ -468,16 +396,16 @@
    "c": "toadverb"
   },
   {
-   "s": "He likes the picture ____ by his daughter.",
+   "s": "She was ____ to hear the news.",
    "o": [
-    "drawing",
-    "drew",
-    "drawn"
+    "shock",
+    "shocking",
+    "shocked"
    ],
    "a": 2,
-   "w": "그림이 딸에 의해 그려진(수동) 것이므로 draw의 과거분사 <b>drawn</b>을 써요.",
-   "id": "5-1-B4 drawn",
-   "c": "pastpost"
+   "w": "주어(She)가 소식을 듣고 충격을 받은 것이므로 과거분사 <b>shocked</b>를 써요.",
+   "id": "5-1-B3 shocked",
+   "c": "emoed"
   },
   {
    "s": "Being rich, he can buy the expensive car. → Because ____, he can buy the expensive car.",
@@ -493,41 +421,16 @@
    "c": "toadverb"
   },
   {
-   "s": "The cat ____ on the sofa is so cute.",
+   "s": "다음 중 \"sleeping\"이 동명사(명사의 용도·목적)로 쓰인 것은?",
    "o": [
-    "sleeping",
-    "slept",
-    "sleep"
+    "a sleeping cat",
+    "a sleeping bag",
+    "a sleeping dog"
    ],
-   "a": 0,
-   "w": "고양이가 소파에서 직접 자고 있는(능동·진행) 상태이므로 현재분사 <b>sleeping</b>을 써요.",
-   "id": "5-1-B5 sleeping",
-   "c": "prespost"
-  },
-  {
-   "s": "Playing the piano, he sang a song. → As ____, he sang a song.",
-   "o": [
-    "he is playing the piano",
-    "he plays the piano",
-    "he was playing the piano",
-    "he playing the piano"
-   ],
-   "a": 2,
-   "w": "주절 주어 he와 과거 시제(sang), 동시 진행 동작에 맞춰 <b>he was playing the piano</b>로 바꿔요.",
-   "id": "5-2-C3 as clause",
-   "c": "toadverb"
-  },
-  {
-   "s": "singing birds → ____ 새들",
-   "o": [
-    "노래를 부르고 있는",
-    "노래가 불린",
-    "노래를 끝마친"
-   ],
-   "a": 0,
-   "w": "현재분사 <b>singing</b>은 능동·진행(~하고 있는)의 뜻이므로 <b>노래를 부르고 있는</b> 새들이에요.",
-   "id": "5-1-M1 singing",
-   "c": "prespre"
+   "a": 1,
+   "w": "<b>a sleeping bag</b>(침낭)은 잠자기 위한 가방(= a bag for sleeping)으로 용도를 나타내는 동명사예요. 나머지는 명사를 수식하는 현재분사예요.",
+   "id": "5-1-E1 sleeping",
+   "c": "vsgerund"
   },
   {
    "s": "(산책을 하다가, 나는 하늘의 무지개를 보았다.) While I was taking a walk, I saw a rainbow in the sky. 를 분사구문으로 바르게 바꾼 것은?",
@@ -543,15 +446,15 @@
    "c": "prog"
   },
   {
-   "s": "다음 중 \"sleeping\"이 동명사(명사의 용도·목적)로 쓰인 것은?",
+   "s": "다음 중 \"running\"이 동명사(보어, ~하는 것)로 쓰인 문장은?",
    "o": [
-    "a sleeping cat",
-    "a sleeping bag",
-    "a sleeping dog"
+    "He is running.",
+    "Look at the running boy.",
+    "His hobby is running."
    ],
-   "a": 1,
-   "w": "<b>a sleeping bag</b>(침낭)은 잠자기 위한 가방(= a bag for sleeping)으로 용도를 나타내는 동명사예요. 나머지는 명사를 수식하는 현재분사예요.",
-   "id": "5-1-E1 sleeping",
+   "a": 2,
+   "w": "<b>His hobby is running.</b>(그의 취미는 달리기이다)의 running은 \"~하는 것\"을 뜻하는 동명사 보어예요. 나머지는 진행형·명사 수식의 현재분사예요.",
+   "id": "5-1-E2 running",
    "c": "vsgerund"
   },
   {
@@ -565,31 +468,6 @@
    "w": "걸어오는 동작과 함께 일어나므로 동시 동작 <b>나에게 미소 지으면서</b>가 알맞아요.",
    "id": "5-2-E2 smiling",
    "c": "simul"
-  },
-  {
-   "s": "다음 중 \"running\"이 동명사(보어, ~하는 것)로 쓰인 문장은?",
-   "o": [
-    "He is running.",
-    "Look at the running boy.",
-    "His hobby is running."
-   ],
-   "a": 2,
-   "w": "<b>His hobby is running.</b>(그의 취미는 달리기이다)의 running은 \"~하는 것\"을 뜻하는 동명사 보어예요. 나머지는 진행형·명사 수식의 현재분사예요.",
-   "id": "5-1-E2 running",
-   "c": "vsgerund"
-  },
-  {
-   "s": "Since I was busy, I forgot to call him. 을 분사구문으로 바르게 바꾼 것은?",
-   "o": [
-    "Was busy, I forgot to call him.",
-    "Be busy, I forgot to call him.",
-    "Being busy, I forgot to call him.",
-    "Busy being, I forgot to call him."
-   ],
-   "a": 2,
-   "w": "부사절 동사가 be동사(was)이고 주절과 시제가 같으므로 <b>Being busy, I forgot to call him.</b>이 맞아요.",
-   "id": "5-2-E3 being busy",
-   "c": "being"
   }
  ],
  "bank": [

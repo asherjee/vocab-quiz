@@ -1,7 +1,7 @@
-"""Joy 중학영문법 클리어 2: 소단원 두 개를 30문제 시험 하나로 합친다 (사용자 결정 2027-01-01, 1/3 공개분부터).
+"""Joy 중학영문법 클리어 2: 소단원 두 개를 20문제 시험 하나로 합친다 (사용자 결정 2027-01-01, 1/3 공개분부터).
 
 원본 단원 JSON(content/grammar/clear2-cCCuU.json)은 그대로 두고 합친 JSON 과 rounds.json 회차를 다시 만든다.
-- 설명: 두 소단원의 단계를 이어 붙인다. 실전: 소단원당 책 문제 15개를 번갈아. 복습용 새 예문(bank)은 전부.
+- 설명: 두 소단원의 단계를 이어 붙인다. 실전: 소단원당 책 문제 10개를 번갈아. 복습용 새 예문(bank)은 전부.
 - 짝이 없는 마지막 소단원(1-4)은 원래 회차(20문제) 그대로 마지막 날에 혼자 연다.
 다시 실행해도 같은 결과: python3 tools/grammar_pairs.py
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 GRAMMAR = CONTENT / "grammar"
 START = date(2027, 1, 3)  # 일요일. 이후 목·일
-PER_UNIT = 15
+PER_UNIT = 10
 UNITS = ["c10u1", "c10u2", "c09u1", "c09u2", "c08u1", "c08u2", "c07u1", "c07u2", "c07u3", "c06u1", "c06u2", "c06u3",
          "c05u1", "c05u2", "c04u1", "c04u2", "c03u1", "c03u2", "c03u3", "c02u1", "c02u2", "c01u1", "c01u2", "c01u3", "c01u4"]
 TOPICS = {  # 회차 제목 (원래 소단원 제목)

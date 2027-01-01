@@ -310,50 +310,6 @@
    "c": "multcomp"
   },
   {
-   "s": "Sally is the ____ in our family.",
-   "o": [
-    "younger",
-    "youngest"
-   ],
-   "a": 1,
-   "w": "<b>the</b>와 범위 표현 <b>in our family</b>가 함께 쓰였으므로 최상급 <b>youngest</b>가 맞아요.",
-   "id": "8-1-A2 youngest",
-   "c": "super"
-  },
-  {
-   "s": "The situation is getting ____ and worse.",
-   "o": [
-    "bad",
-    "worse"
-   ],
-   "a": 1,
-   "w": "「비교급 + and + 비교급」이므로 bad의 비교급 <b>worse</b> and worse.",
-   "id": "8-2-A2 worse",
-   "c": "compand"
-  },
-  {
-   "s": "I can swim as ____ as Peter.",
-   "o": [
-    "well",
-    "better"
-   ],
-   "a": 0,
-   "w": "<b>as ~ as</b> 사이에는 원급을 쓰므로 better의 원급인 부사 <b>well</b>이 맞아요.",
-   "id": "8-1-A3 as well as",
-   "c": "asas"
-  },
-  {
-   "s": "The less you walk, the ____ your muscles become.",
-   "o": [
-    "weaker",
-    "weakest"
-   ],
-   "a": 0,
-   "w": "「The + 비교급 ~, the + 비교급 …」 구문이므로 최상급이 아닌 비교급 <b>weaker</b>.",
-   "id": "8-2-A3 weaker",
-   "c": "thethe"
-  },
-  {
    "s": "Dogs can hear ____ better than humans.",
    "o": [
     "very",
@@ -365,15 +321,15 @@
    "c": "emph"
   },
   {
-   "s": "Lotte World Tower is one of the ____ buildings in the world.",
+   "s": "The less you walk, the ____ your muscles become.",
    "o": [
-    "most tall",
-    "tallest"
+    "weaker",
+    "weakest"
    ],
-   "a": 1,
-   "w": "「one of the + 최상급 + 복수명사」이므로 <b>tallest</b>.",
-   "id": "8-2-A4 tallest",
-   "c": "oneof"
+   "a": 0,
+   "w": "「The + 비교급 ~, the + 비교급 …」 구문이므로 최상급이 아닌 비교급 <b>weaker</b>.",
+   "id": "8-2-A3 weaker",
+   "c": "thethe"
   },
   {
    "s": "I'm ____ in science than English.",
@@ -400,32 +356,6 @@
    "c": "thethe"
   },
   {
-   "s": "바르게 고친 문장을 고르세요. (원문: The white carpet is softer as the black one.)",
-   "o": [
-    "The white carpet is softer than the black one.",
-    "The white carpet is softer as the black one.",
-    "The white carpet is more softer than the black one.",
-    "The white carpet is soft than the black one."
-   ],
-   "a": 0,
-   "w": "비교급 softer 뒤에는 as가 아니라 <b>than</b>을 써야 하므로 <b>softer than</b>이 맞아요.",
-   "id": "8-1-B1 softer than",
-   "c": "comp"
-  },
-  {
-   "s": "어법에 맞게 고쳐 쓰면? (원문: Chris is one of the best player on our basketball team.) ____",
-   "o": [
-    "Chris is one of the better player on our basketball team.",
-    "Chris is one of the best players on our basketball team.",
-    "Chris is one of best players on our basketball team.",
-    "Chris is one of the most good players on our basketball team."
-   ],
-   "a": 1,
-   "w": "「one of the + 최상급 + 복수명사」이므로 player → <b>players</b>.",
-   "id": "8-2-B2 best players",
-   "c": "oneofpl"
-  },
-  {
    "s": "바르게 고친 문장을 고르세요. (원문: Today's situation is bad than yesterday's.)",
    "o": [
     "Today's situation is badder than yesterday's.",
@@ -439,17 +369,17 @@
    "c": "irreg"
   },
   {
-   "s": "어법에 맞게 고쳐 쓰면? (원문: This car is as ten times expensive as my car.) ____",
+   "s": "어법에 맞게 고쳐 쓰면? (원문: Chris is one of the best player on our basketball team.) ____",
    "o": [
-    "This car is ten times as expensive as my car.",
-    "This car is ten as expensive as my car.",
-    "This car is ten times more expensive as my car.",
-    "This car is as expensive ten times as my car."
+    "Chris is one of the better player on our basketball team.",
+    "Chris is one of the best players on our basketball team.",
+    "Chris is one of best players on our basketball team.",
+    "Chris is one of the most good players on our basketball team."
    ],
-   "a": 0,
-   "w": "배수사는 as 앞에 와야 해요 → 「배수사 + as + 원급 + as」: <b>This car is ten times as expensive as my car.</b>",
-   "id": "8-2-B3 ten times as",
-   "c": "multas"
+   "a": 1,
+   "w": "「one of the + 최상급 + 복수명사」이므로 player → <b>players</b>.",
+   "id": "8-2-B2 best players",
+   "c": "oneofpl"
   },
   {
    "s": "바르게 고친 문장을 고르세요. (원문: Julia can run very faster than I can.)",
@@ -504,32 +434,6 @@
    "c": "moreand"
   },
   {
-   "s": "(태양은 달보다 훨씬 더 밝다.) The sun is ____ the moon.",
-   "o": [
-    "very brighter than",
-    "much brighter than",
-    "much bright than",
-    "more brighter than"
-   ],
-   "a": 1,
-   "w": "‘훨씬 더 ~한’은 <b>much + 비교급 + than</b>으로 쓰므로 <b>much brighter than</b>이 맞아요.",
-   "id": "8-1-C2 much brighter than",
-   "c": "emph"
-  },
-  {
-   "s": "(같은 뜻이 되도록) Your room is four times as large as mine. = Your room is ____ than mine.",
-   "o": [
-    "four times larger",
-    "four times large",
-    "four larger",
-    "larger four times"
-   ],
-   "a": 0,
-   "w": "「배수사 + as + 원급 + as」 = 「배수사 + 비교급 + than」 → <b>four times larger</b> than mine.",
-   "id": "8-2-M1 four times larger",
-   "c": "multcomp"
-  },
-  {
    "s": "(나는 너보다 더 적은 돈을 썼어.) I spent ____ you.",
    "o": [
     "littler money than",
@@ -553,30 +457,6 @@
    "a": 2,
    "w": "「one of the + 최상급 + 복수명사」 → 최상급 longest + 복수명사 caves → <b>longest caves</b>.",
    "id": "8-2-M3 longest caves",
-   "c": "oneofpl"
-  },
-  {
-   "s": "(치즈케이크는 그 식당에서 가장 인기 있는 디저트이다.) Cheesecake is ____ in the restaurant.",
-   "o": [
-    "the popularest dessert",
-    "most popular dessert",
-    "the more popular dessert",
-    "the most popular dessert"
-   ],
-   "a": 3,
-   "w": "popular는 긴 단어이고 최상급 앞에는 <b>the</b>를 붙이므로 <b>the most popular dessert</b>가 맞아요.",
-   "id": "8-1-C4 the most popular dessert",
-   "c": "more"
-  },
-  {
-   "s": "Justin is one of the most popular ____ in the world.",
-   "o": [
-    "singer",
-    "singers"
-   ],
-   "a": 1,
-   "w": "「one of the + 최상급 + 복수명사」이므로 단수(singer)가 아니라 복수명사 <b>singers</b>.",
-   "id": "8-2-E1 singers",
    "c": "oneofpl"
   }
  ],

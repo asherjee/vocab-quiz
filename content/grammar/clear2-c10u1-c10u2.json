@@ -272,15 +272,15 @@
    "c": "neither"
   },
   {
-   "s": "I set the table ____ Dad was cooking pasta.",
+   "s": "Emily couldn't call you ____ she was very busy.",
    "o": [
-    "while",
-    "unless"
+    "until",
+    "because"
    ],
-   "a": 0,
-   "w": "'아빠가 파스타를 요리하는 동안'이라는 동시 상황의 시간이므로 <b>while</b>.",
-   "id": "10-1-A1 while",
-   "c": "time"
+   "a": 1,
+   "w": "전화하지 못한 이유('매우 바빴기 때문에')를 나타내므로 <b>because</b>.",
+   "id": "10-1-A2 because",
+   "c": "reason"
   },
   {
    "s": "Put on your coat, ____ you'll be cold.",
@@ -294,15 +294,15 @@
    "c": "impor"
   },
   {
-   "s": "Emily couldn't call you ____ she was very busy.",
+   "s": "It was so hot ____ I couldn't do anything.",
    "o": [
-    "until",
-    "because"
+    "as",
+    "that"
    ],
    "a": 1,
-   "w": "전화하지 못한 이유('매우 바빴기 때문에')를 나타내므로 <b>because</b>.",
-   "id": "10-1-A2 because",
-   "c": "reason"
+   "w": "<b>so + 형용사 + that</b>(매우 ~해서 …하다) 구문이므로 <b>that</b>.",
+   "id": "10-1-A3 so that",
+   "c": "sothat"
   },
   {
    "s": "I have been to ____ Spain and France.",
@@ -316,28 +316,6 @@
    "c": "both"
   },
   {
-   "s": "It was so hot ____ I couldn't do anything.",
-   "o": [
-    "as",
-    "that"
-   ],
-   "a": 1,
-   "w": "<b>so + 형용사 + that</b>(매우 ~해서 …하다) 구문이므로 <b>that</b>.",
-   "id": "10-1-A3 so that",
-   "c": "sothat"
-  },
-  {
-   "s": "Either Jack ____ you have to clean the window.",
-   "o": [
-    "or",
-    "nor"
-   ],
-   "a": 0,
-   "w": "<b>either</b>는 <b>or</b>와 짝을 이뤄요(either A or B). nor는 neither의 짝이에요.",
-   "id": "10-2-A3 either",
-   "c": "either"
-  },
-  {
    "s": "Steve got good grades ____ he didn't study hard.",
    "o": [
     "if",
@@ -349,15 +327,15 @@
    "c": "though"
   },
   {
-   "s": "Neither Sally nor her brother ____ baseball.",
+   "s": "Either Jack ____ you have to clean the window.",
    "o": [
-    "like",
-    "likes"
+    "or",
+    "nor"
    ],
-   "a": 1,
-   "w": "neither A nor B가 주어면 동사를 B(<b>her brother</b>, 3인칭 단수)에 일치시켜 <b>likes</b>를 써요.",
-   "id": "10-2-A4 likes",
-   "c": "agree"
+   "a": 0,
+   "w": "<b>either</b>는 <b>or</b>와 짝을 이뤄요(either A or B). nor는 neither의 짝이에요.",
+   "id": "10-2-A3 either",
+   "c": "either"
   },
   {
    "s": "(밑줄을 어법에 맞게 고친 문장은?) If you <u>will call</u> her, she will be pleased.",
@@ -373,6 +351,29 @@
    "c": "tense"
   },
   {
+   "s": "Neither Sally nor her brother ____ baseball.",
+   "o": [
+    "like",
+    "likes"
+   ],
+   "a": 1,
+   "w": "neither A nor B가 주어면 동사를 B(<b>her brother</b>, 3인칭 단수)에 일치시켜 <b>likes</b>를 써요.",
+   "id": "10-2-A4 likes",
+   "c": "agree"
+  },
+  {
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) Jack didn't come <u>because of</u> he was sick.",
+   "o": [
+    "Jack didn't come because of his sick.",
+    "Jack didn't come because he was sick.",
+    "Jack didn't come because of was sick."
+   ],
+   "a": 1,
+   "w": "뒤에 주어+동사(he was sick)가 오므로 전치사구 because of 대신 접속사 <b>because</b>를 써요.",
+   "id": "10-1-B2 because",
+   "c": "becauseof"
+  },
+  {
    "s": "Jenny is good at not only running but also swimming. → Jenny is good at swimming ____ running.",
    "o": [
     "as well as",
@@ -386,16 +387,17 @@
    "c": "notonly"
   },
   {
-   "s": "(밑줄을 어법에 맞게 고친 문장은?) Jack didn't come <u>because of</u> he was sick.",
+   "s": "(밑줄을 어법에 맞게 고친 문장은?) Unless you <u>don't leave</u> now, you'll be late for the meeting.",
    "o": [
-    "Jack didn't come because of his sick.",
-    "Jack didn't come because he was sick.",
-    "Jack didn't come because of was sick."
+    "Unless you didn't leave now, you'll be late for the meeting.",
+    "Unless you not leave now, you'll be late for the meeting.",
+    "Unless you leave now, you'll be late for the meeting.",
+    "Unless you will leave now, you'll be late for the meeting."
    ],
-   "a": 1,
-   "w": "뒤에 주어+동사(he was sick)가 오므로 전치사구 because of 대신 접속사 <b>because</b>를 써요.",
-   "id": "10-1-B2 because",
-   "c": "becauseof"
+   "a": 2,
+   "w": "unless에는 이미 부정(not)이 포함되어 있으므로 not을 빼고 <b>Unless you leave now, you'll be late for the meeting.</b>",
+   "id": "10-1-B3 unless",
+   "c": "unless"
   },
   {
    "s": "Go straight, and you'll find the restroom. → ____ straight, you'll find the restroom.",
@@ -411,16 +413,16 @@
    "c": "impif"
   },
   {
-   "s": "(밑줄을 어법에 맞게 고친 문장은?) Unless you <u>don't leave</u> now, you'll be late for the meeting.",
+   "s": "(네가 바쁘지 않으면 쇼핑하러 가자.) ____, let's go shopping.",
    "o": [
-    "Unless you didn't leave now, you'll be late for the meeting.",
-    "Unless you not leave now, you'll be late for the meeting.",
-    "Unless you leave now, you'll be late for the meeting.",
-    "Unless you will leave now, you'll be late for the meeting."
+    "Unless you aren't busy, let's go shopping.",
+    "Unless you busy, let's go shopping.",
+    "Unless you are busy, let's go shopping.",
+    "When you are busy, let's go shopping."
    ],
    "a": 2,
-   "w": "unless에는 이미 부정(not)이 포함되어 있으므로 not을 빼고 <b>Unless you leave now, you'll be late for the meeting.</b>",
-   "id": "10-1-B3 unless",
+   "w": "'~하지 않으면'은 <b>Unless</b>(not 중복 금지) + 주어·be동사(you are busy) → <b>Unless you are busy, let's go shopping.</b>",
+   "id": "10-1-C4 unless",
    "c": "unless"
   },
   {
@@ -437,95 +439,16 @@
    "c": "impif"
   },
   {
-   "s": "(밑줄을 어법에 맞게 고친 문장은?) She'll study abroad after she <u>will graduate</u> from high school.",
+   "s": "All flights were canceled ____ the hurricane.",
    "o": [
-    "She'll study abroad after she graduate from high school.",
-    "She'll study abroad after she graduates from high school.",
-    "She studies abroad after she will graduate from high school.",
-    "She'll study abroad after she graduating from high school."
+    "because",
+    "because of",
+    "so"
    ],
    "a": 1,
-   "w": "시간 부사절(after절)에서는 미래 대신 현재시제를 쓰고 주어가 3인칭 단수(she)이므로 <b>graduates</b>.",
-   "id": "10-1-B4 after present",
-   "c": "tense"
-  },
-  {
-   "s": "(나는 행복하지도 슬프지도 않았다.) ____",
-   "o": [
-    "I felt neither happy nor sad.",
-    "I felt neither happy or sad.",
-    "I felt either happy nor sad.",
-    "I didn't feel neither happy nor sad."
-   ],
-   "a": 0,
-   "w": "과거시제 felt에 'A도 B도 아닌'의 <b>neither A nor B</b>를 써요(이중 부정 금지). → <b>I felt neither happy nor sad.</b>",
-   "id": "10-2-C1 neither",
-   "c": "neither"
-  },
-  {
-   "s": "(비밀번호를 잊어버려서 나는 그 파일을 열 수 없었다.) I couldn't open the file ____ the password.",
-   "o": [
-    "I couldn't open the file since I forget the password.",
-    "I couldn't open the file since I forgot the password.",
-    "I couldn't open the file although I forgot the password.",
-    "I couldn't open the file since forgot the password."
-   ],
-   "a": 1,
-   "w": "이유 접속사 <b>since</b>(~때문에)와 과거시제(I forgot)를 써서 <b>I couldn't open the file since I forgot the password.</b>",
-   "id": "10-1-C2 since",
-   "c": "reason"
-  },
-  {
-   "s": "(언니와 나는 둘 다 뮤지컬 보는 것을 즐긴다.) ____",
-   "o": [
-    "Both my sister and I enjoys watching musicals.",
-    "Both my sister and I enjoy watching musicals.",
-    "Both my sister or I enjoy watching musicals.",
-    "Either my sister and I enjoy watching musicals."
-   ],
-   "a": 1,
-   "w": "<b>Both A and B</b>는 항상 복수 동사를 써요. → <b>Both my sister and I enjoy watching musicals.</b>",
-   "id": "10-2-C2 both",
-   "c": "both"
-  },
-  {
-   "s": "(비록 나는 피곤했지만 잠을 잘 수 없었다.) ____, I couldn't sleep.",
-   "o": [
-    "Although I tired, I couldn't sleep.",
-    "Although I am tired, I couldn't sleep.",
-    "Although I was tired, I couldn't sleep.",
-    "Since I was tired, I couldn't sleep."
-   ],
-   "a": 2,
-   "w": "양보 접속사 <b>Although</b> 뒤에 주어+be동사 과거형(I was tired)을 써서 <b>Although I was tired, I couldn't sleep.</b>",
-   "id": "10-1-C3 although",
-   "c": "though"
-  },
-  {
-   "s": "(너는 점심으로 햄버거나 샌드위치 중 하나를 먹을 수 있다.) ____",
-   "o": [
-    "You can have either a hamburger nor a sandwich for lunch.",
-    "You can have neither a hamburger or a sandwich for lunch.",
-    "You can have either a hamburger or a sandwich for lunch.",
-    "You can have both a hamburger or a sandwich for lunch."
-   ],
-   "a": 2,
-   "w": "'둘 중 하나'는 <b>either A or B</b>로 써요. → <b>You can have either a hamburger or a sandwich for lunch.</b>",
-   "id": "10-2-C3 either",
-   "c": "either"
-  },
-  {
-   "s": "(네가 바쁘지 않으면 쇼핑하러 가자.) ____, let's go shopping.",
-   "o": [
-    "Unless you aren't busy, let's go shopping.",
-    "Unless you busy, let's go shopping.",
-    "Unless you are busy, let's go shopping.",
-    "When you are busy, let's go shopping."
-   ],
-   "a": 2,
-   "w": "'~하지 않으면'은 <b>Unless</b>(not 중복 금지) + 주어·be동사(you are busy) → <b>Unless you are busy, let's go shopping.</b>",
-   "id": "10-1-C4 unless",
-   "c": "unless"
+   "w": "뒤에 the hurricane(명사구)이 오므로 접속사 because가 아니라 전치사구 <b>because of</b>.",
+   "id": "10-1-E1 because of",
+   "c": "becauseof"
   },
   {
    "s": "(너뿐만 아니라 Chris도 연극부에 가입하고 싶어 한다.) ____",
@@ -539,51 +462,6 @@
    "w": "<b>Not only A but also B</b>는 B(<b>Chris</b>, 3인칭 단수)에 수 일치 → <b>Not only you but also Chris wants to join the drama club.</b>",
    "id": "10-2-C4 not only",
    "c": "notonly"
-  },
-  {
-   "s": "He is ____ short that he can't ride the roller coaster.",
-   "o": [
-    "so",
-    "as"
-   ],
-   "a": 0,
-   "w": "<b>so + 형용사 + that</b>(너무 ~해서 …하다) 구문이므로 <b>so</b>.",
-   "id": "10-1-M3 so that",
-   "c": "sothat"
-  },
-  {
-   "s": "Go to bed early, ____ you'll be tired tomorrow.",
-   "o": [
-    "and",
-    "or"
-   ],
-   "a": 1,
-   "w": "일찍 자지 않으면 내일 피곤할 것이므로 '그러지 않으면' 뜻의 <b>or</b>가 맞아요.",
-   "id": "10-2-M2 or",
-   "c": "impor"
-  },
-  {
-   "s": "All flights were canceled ____ the hurricane.",
-   "o": [
-    "because",
-    "because of",
-    "so"
-   ],
-   "a": 1,
-   "w": "뒤에 the hurricane(명사구)이 오므로 접속사 because가 아니라 전치사구 <b>because of</b>.",
-   "id": "10-1-E1 because of",
-   "c": "becauseof"
-  },
-  {
-   "s": "Either you or I ____ wrong.",
-   "o": [
-    "am",
-    "are"
-   ],
-   "a": 0,
-   "w": "<b>Either A or B</b>가 주어면 동사를 B(<b>I</b>)에 일치시켜 <b>am</b>을 써요.",
-   "id": "10-2-M4 either am",
-   "c": "agree"
   }
  ],
  "bank": [

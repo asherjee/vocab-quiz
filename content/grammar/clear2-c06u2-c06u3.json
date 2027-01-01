@@ -301,30 +301,6 @@
    "c": "agree"
   },
   {
-   "s": "I was surprised ____ his behavior.",
-   "o": [
-    "of",
-    "with",
-    "in",
-    "at"
-   ],
-   "a": 3,
-   "w": "~에 놀라다 = <b>be surprised at</b>.",
-   "id": "6-3-A2 surprised at",
-   "c": "prepinat"
-  },
-  {
-   "s": "The classroom ____ every day.",
-   "o": [
-    "should cleaned",
-    "should be cleaned"
-   ],
-   "a": 1,
-   "w": "조동사가 있는 수동태는 <b>조동사 + be + p.p.</b> → <b>should be cleaned</b>.",
-   "id": "6-2-A3 classroom",
-   "c": "modal"
-  },
-  {
    "s": "I am tired ____ eating salad every day.",
    "o": [
     "of",
@@ -336,30 +312,6 @@
    "w": "~에 싫증이 나다 = <b>be tired of</b>.",
    "id": "6-3-A3 tired of",
    "c": "prepofabout"
-  },
-  {
-   "s": "The essay ____ written by Paul.",
-   "o": [
-    "didn't",
-    "wasn't"
-   ],
-   "a": 1,
-   "w": "과거분사 written이 쓰인 수동태 부정문은 be동사 + not → <b>wasn't</b>.",
-   "id": "6-2-A4 essay",
-   "c": "neg"
-  },
-  {
-   "s": "They were pleased ____ his success.",
-   "o": [
-    "of",
-    "with",
-    "in",
-    "on"
-   ],
-   "a": 1,
-   "w": "~에 기뻐하다 = <b>be pleased with</b>.",
-   "id": "6-3-A4 pleased with",
-   "c": "prepwith"
   },
   {
    "s": "수동태로 바꾼 문장: Did you write the report? → ____",
@@ -375,17 +327,17 @@
    "c": "ynq"
   },
   {
-   "s": "어법에 맞게 고친 문장은? (원문: A rabbit was run over a car.)",
+   "s": "어법에 맞게 고친 문장은? (원문: He brought up by his grandmother.)",
    "o": [
-    "A rabbit was run over by a car.",
-    "A rabbit was run over a car.",
-    "A rabbit was run by a car.",
-    "A rabbit ran over by a car."
+    "He brought up by his grandmother.",
+    "He was brought up by his grandmother.",
+    "He was brought by his grandmother.",
+    "He was bring up by his grandmother."
    ],
-   "a": 0,
-   "w": "동사구 run over 뒤에 행위자 by가 필요합니다 → <b>A rabbit was run over by a car.</b>",
-   "id": "6-3-B1 run over by",
-   "c": "verbphraseby"
+   "a": 1,
+   "w": "할머니에 의해 길러졌다는 과거 수동태(be+p.p.)가 필요합니다 → <b>He was brought up by his grandmother.</b>",
+   "id": "6-3-B2 brought up",
+   "c": "verbphrase"
   },
   {
    "s": "수동태로 바꾼 문장(줄임말): People should not break the law. → ____",
@@ -401,17 +353,17 @@
    "c": "modalneg"
   },
   {
-   "s": "어법에 맞게 고친 문장은? (원문: He brought up by his grandmother.)",
+   "s": "어법에 맞게 고친 문장은? (원문: The singer was appeared on the stage.)",
    "o": [
-    "He brought up by his grandmother.",
-    "He was brought up by his grandmother.",
-    "He was brought by his grandmother.",
-    "He was bring up by his grandmother."
+    "The singer was appeared on the stage.",
+    "The singer is appeared on the stage.",
+    "The singer appeared on the stage.",
+    "The singer appeared by the stage."
    ],
-   "a": 1,
-   "w": "할머니에 의해 길러졌다는 과거 수동태(be+p.p.)가 필요합니다 → <b>He was brought up by his grandmother.</b>",
-   "id": "6-3-B2 brought up",
-   "c": "verbphrase"
+   "a": 2,
+   "w": "appear는 목적어가 없는 자동사로 수동태 불가 → <b>The singer appeared on the stage.</b>",
+   "id": "6-3-B3 appeared",
+   "c": "intransitive"
   },
   {
    "s": "(그 도둑은 경찰에게 잡혔니?) ____",
@@ -427,32 +379,6 @@
    "c": "ynq"
   },
   {
-   "s": "어법에 맞게 고친 문장은? (원문: The singer was appeared on the stage.)",
-   "o": [
-    "The singer was appeared on the stage.",
-    "The singer is appeared on the stage.",
-    "The singer appeared on the stage.",
-    "The singer appeared by the stage."
-   ],
-   "a": 2,
-   "w": "appear는 목적어가 없는 자동사로 수동태 불가 → <b>The singer appeared on the stage.</b>",
-   "id": "6-3-B3 appeared",
-   "c": "intransitive"
-  },
-  {
-   "s": "(텔레비전은 언제 발명되었나요?) ____",
-   "o": [
-    "When did the television invented?",
-    "When was the television invented?",
-    "When the television was invented?",
-    "When was invented the television?"
-   ],
-   "a": 1,
-   "w": "의문사가 있는 수동태 의문문은 <b>의문사 + be동사 + 주어 + p.p.</b> → <b>When was the television invented?</b>",
-   "id": "6-2-C4 television",
-   "c": "whq"
-  },
-  {
    "s": "어법에 맞게 고친 문장은? (원문: Many good things can be happened to us.)",
    "o": [
     "Many good things can be happened to us.",
@@ -466,42 +392,16 @@
    "c": "intransitive"
   },
   {
-   "s": "수동태로 바꾼 문장: Did Tom break the window? → ____ by Tom?",
+   "s": "(텔레비전은 언제 발명되었나요?) ____",
    "o": [
-    "Did the window broken",
-    "Was the window broke",
-    "Was the window broken",
-    "Were the window broken"
+    "When did the television invented?",
+    "When was the television invented?",
+    "When the television was invented?",
+    "When was invented the television?"
    ],
-   "a": 2,
-   "w": "과거 수동태 의문문은 <b>Was + 주어 + p.p.(broken)</b> → <b>Was the window broken</b>.",
-   "id": "6-2-M2 windowq",
-   "c": "ynq"
-  },
-  {
-   "s": "(그녀는 수학 시험에 대해 걱정한다.) She ____ the math test.",
-   "o": [
-    "is worried about",
-    "is worried of",
-    "is worried in",
-    "was worried about"
-   ],
-   "a": 0,
-   "w": "현재시제 + ~에 대해 걱정하다(be worried about) → <b>is worried about</b>.",
-   "id": "6-3-C1 worried about",
-   "c": "prepofabout"
-  },
-  {
-   "s": "(치즈는 어떻게 만들어지니?) ____",
-   "o": [
-    "How does cheese made?",
-    "How cheese is made?",
-    "How is cheese made?",
-    "How is cheese make?"
-   ],
-   "a": 2,
-   "w": "의문사가 있는 수동태 의문문은 <b>의문사 + be동사 + 주어 + p.p.</b> → <b>How is cheese made?</b>",
-   "id": "6-2-E1 cheese",
+   "a": 1,
+   "w": "의문사가 있는 수동태 의문문은 <b>의문사 + be동사 + 주어 + p.p.</b> → <b>When was the television invented?</b>",
+   "id": "6-2-C4 television",
    "c": "whq"
   },
   {
@@ -527,29 +427,6 @@
    "a": 1,
    "w": "주어 The tickets가 복수인 수동태 부정문이므로 복수 be동사 → <b>aren't</b>.",
    "id": "6-2-E2 tickets",
-   "c": "agree"
-  },
-  {
-   "s": "The cat ____ on the roof.",
-   "o": [
-    "appeared",
-    "was appeared"
-   ],
-   "a": 0,
-   "w": "appear는 목적어가 없는 자동사이므로 수동태 불가 → <b>appeared</b>.",
-   "id": "6-3-M2 appeared",
-   "c": "intransitive"
-  },
-  {
-   "s": "____ these photos taken by Lucy?",
-   "o": [
-    "Was",
-    "Were",
-    "Did"
-   ],
-   "a": 1,
-   "w": "주어 these photos가 복수인 과거 수동태 의문문이므로 복수 be동사 → <b>Were</b>.",
-   "id": "6-2-E3 photos",
    "c": "agree"
   },
   {

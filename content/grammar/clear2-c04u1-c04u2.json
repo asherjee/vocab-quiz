@@ -308,85 +308,16 @@
    "c": "pobj"
   },
   {
-   "s": "My mom enjoys ____ cookies.",
+   "s": "Suddenly, Olivia began ____.",
    "o": [
-    "baking",
-    "to bake"
-   ],
-   "a": 0,
-   "w": "enjoy는 동명사만 목적어로 취해요 → <b>baking</b>.",
-   "id": "4-2-A1 enjoy",
-   "c": "gerund"
-  },
-  {
-   "s": "Her job is [counseling students at school]. (동명사의 역할은?)",
-   "o": [
-    "주어",
-    "목적어",
-    "보어"
+    "crying만 가능",
+    "to cry만 가능",
+    "crying, to cry 둘 다 가능"
    ],
    "a": 2,
-   "w": "be동사 뒤에서 주어(Her job)의 내용을 보충 설명하므로 <b>보어</b>예요.",
-   "id": "4-1-A4 counseling",
-   "c": "comp"
-  },
-  {
-   "s": "Daniel decided ____ his job.",
-   "o": [
-    "quitting",
-    "to quit"
-   ],
-   "a": 1,
-   "w": "decide는 to부정사만 목적어로 취해요 → <b>to quit</b>.",
-   "id": "4-2-A2 decide",
-   "c": "toinf"
-  },
-  {
-   "s": "[Drinking too much soda] is bad for your teeth. (동명사의 역할은?)",
-   "o": [
-    "주어",
-    "목적어",
-    "보어"
-   ],
-   "a": 0,
-   "w": "동사 is 앞에서 '~하는 것은'을 나타내므로 <b>주어</b>예요.",
-   "id": "4-1-A5 Drinking",
-   "c": "subj"
-  },
-  {
-   "s": "I finished ____ my room.",
-   "o": [
-    "cleaning",
-    "to clean"
-   ],
-   "a": 0,
-   "w": "finish는 동명사만 목적어로 취해요 → <b>cleaning</b>.",
-   "id": "4-2-A3 finish",
-   "c": "gerund"
-  },
-  {
-   "s": "어법상 틀린 부분을 바르게 고친 문장은? 「Thank you for invite me to your party.」",
-   "o": [
-    "Thank you for inviting me to your party.",
-    "Thank you for to invite me to your party.",
-    "Thank you for invited me to your party.",
-    "Thank you of inviting me to your party."
-   ],
-   "a": 0,
-   "w": "전치사 for 뒤에는 동명사가 와야 해요 → <b>for inviting</b>.",
-   "id": "4-1-B1 for inviting",
-   "c": "pobj"
-  },
-  {
-   "s": "We agreed ____ again on Friday.",
-   "o": [
-    "meeting",
-    "to meet"
-   ],
-   "a": 1,
-   "w": "agree는 to부정사만 목적어로 취해요 → <b>to meet</b>.",
-   "id": "4-2-A4 agree",
-   "c": "toinf"
+   "w": "begin은 의미 차이 없이 동명사·to부정사 둘 다 목적어로 쓸 수 있어요 → <b>crying, to cry 둘 다 가능</b>.",
+   "id": "4-2-B2 begin",
+   "c": "both"
   },
   {
    "s": "어법상 틀린 부분을 바르게 고친 문장은? 「Riding roller coasters are really exciting.」",
@@ -402,15 +333,15 @@
    "c": "subjverb"
   },
   {
-   "s": "Suddenly, Olivia began ____.",
+   "s": "They continued ____ board games.",
    "o": [
-    "crying만 가능",
-    "to cry만 가능",
-    "crying, to cry 둘 다 가능"
+    "playing, to play 둘 다 가능",
+    "playing만 가능",
+    "to play만 가능"
    ],
-   "a": 2,
-   "w": "begin은 의미 차이 없이 동명사·to부정사 둘 다 목적어로 쓸 수 있어요 → <b>crying, to cry 둘 다 가능</b>.",
-   "id": "4-2-B2 begin",
+   "a": 0,
+   "w": "continue는 의미 차이 없이 동명사·to부정사 둘 다 목적어로 쓸 수 있어요 → <b>playing, to play 둘 다 가능</b>.",
+   "id": "4-2-B4 continue",
    "c": "both"
   },
   {
@@ -427,16 +358,16 @@
    "c": "toing"
   },
   {
-   "s": "They continued ____ board games.",
+   "s": "Do you remember ____ in this river last summer?",
    "o": [
-    "playing, to play 둘 다 가능",
-    "playing만 가능",
-    "to play만 가능"
+    "to swim",
+    "swimming",
+    "swim"
    ],
-   "a": 0,
-   "w": "continue는 의미 차이 없이 동명사·to부정사 둘 다 목적어로 쓸 수 있어요 → <b>playing, to play 둘 다 가능</b>.",
-   "id": "4-2-B4 continue",
-   "c": "both"
+   "a": 1,
+   "w": "last summer(과거)에 수영했던 일을 기억하는 것이므로 remember + -ing → <b>swimming</b>.",
+   "id": "4-2-B5 remember",
+   "c": "remember"
   },
   {
    "s": "(그는 컴퓨터를 고치는 데 두 시간을 보냈다.) He ____ his computer.",
@@ -450,31 +381,6 @@
    "w": "과거 시제 + spend + 시간 + -ing → <b>spent two hours fixing</b>.",
    "id": "4-1-C1 spend fixing",
    "c": "busyworth"
-  },
-  {
-   "s": "Do you remember ____ in this river last summer?",
-   "o": [
-    "to swim",
-    "swimming",
-    "swim"
-   ],
-   "a": 1,
-   "w": "last summer(과거)에 수영했던 일을 기억하는 것이므로 remember + -ing → <b>swimming</b>.",
-   "id": "4-2-B5 remember",
-   "c": "remember"
-  },
-  {
-   "s": "(나는 새로운 사람들을 만나는 데 익숙하다.) I ____ new people.",
-   "o": [
-    "am used to meet",
-    "am used to meeting",
-    "used to meeting",
-    "am used meeting"
-   ],
-   "a": 1,
-   "w": "be used to -ing(~하는 데 익숙하다) → <b>am used to meeting</b>.",
-   "id": "4-1-C2 be used to",
-   "c": "toing"
   },
   {
    "s": "(그녀는 꽃에 물 주는 것을 잊어버렸다.) She ____ the flowers.",
@@ -525,29 +431,6 @@
    "w": "과거 시제 + keep -ing(계속 ~하다) → <b>kept knocking</b>.",
    "id": "4-1-C4 keep knocking",
    "c": "keepfeel"
-  },
-  {
-   "s": "(나는 어렸을 때 파리에 살았던 것을 기억한다.) I ____ in Paris when I was young.",
-   "o": [
-    "remember to live",
-    "remember living",
-    "remember live"
-   ],
-   "a": 1,
-   "w": "과거에 살았던 일을 기억하다 → remember + -ing: <b>remember living</b>.",
-   "id": "4-2-C3 remember",
-   "c": "remember"
-  },
-  {
-   "s": "Making sandwiches ____ easy.",
-   "o": [
-    "is",
-    "are"
-   ],
-   "a": 0,
-   "w": "동명사 주어(Making sandwiches)는 단수 취급 → <b>is</b>.",
-   "id": "4-1-M1 Making is",
-   "c": "subjverb"
   },
   {
    "s": "(나는 패스트푸드 먹는 것을 중단했다.) I ____ fast food.",

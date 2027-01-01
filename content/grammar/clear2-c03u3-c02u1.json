@@ -321,15 +321,15 @@
    "c": "tooto"
   },
   {
-   "s": "I <u>can</u> speak Chinese. (밑줄 친 조동사의 의미는?)",
+   "s": "It <u>will</u> rain a lot tomorrow. (밑줄 친 조동사의 의미는?)",
    "o": [
-    "능력",
-    "허가"
+    "요청",
+    "예정"
    ],
-   "a": 0,
-   "w": "중국어를 말할 수 있다는 <b>능력</b>을 나타내요.",
-   "id": "2-1-A1 can speak",
-   "c": "ability"
+   "a": 1,
+   "w": "내일 비가 많이 올 것이라는 미래 <b>예정</b>을 나타내요.",
+   "id": "2-1-A2 will rain",
+   "c": "future"
   },
   {
    "s": "I'm too busy to call him back.과 같은 뜻이 되도록 빈칸을 채우면? → I'm so busy that I ____ call him back.",
@@ -344,15 +344,15 @@
    "c": "toosothat"
   },
   {
-   "s": "It <u>will</u> rain a lot tomorrow. (밑줄 친 조동사의 의미는?)",
+   "s": "After the class is over, you <u>may</u> go home. (밑줄 친 조동사의 의미는?)",
    "o": [
-    "요청",
-    "예정"
+    "허가",
+    "추측"
    ],
-   "a": 1,
-   "w": "내일 비가 많이 올 것이라는 미래 <b>예정</b>을 나타내요.",
-   "id": "2-1-A2 will rain",
-   "c": "future"
+   "a": 0,
+   "w": "수업이 끝나면 집에 가도 좋다는 <b>허가</b>(~해도 좋다)예요.",
+   "id": "2-1-A3 may go",
+   "c": "perm"
   },
   {
    "s": "I was too busy to wash the dishes.를 같은 뜻의 문장으로 바르게 바꾼 것은?",
@@ -368,14 +368,16 @@
    "c": "toosothat"
   },
   {
-   "s": "After the class is over, you <u>may</u> go home. (밑줄 친 조동사의 의미는?)",
+   "s": "(내가 너의 태블릿 PC를 사용해도 되니?) ____ your tablet PC?",
    "o": [
-    "허가",
-    "추측"
+    "May I use",
+    "May I using",
+    "Will I use",
+    "May I to use"
    ],
    "a": 0,
-   "w": "수업이 끝나면 집에 가도 좋다는 <b>허가</b>(~해도 좋다)예요.",
-   "id": "2-1-A3 may go",
+   "w": "허가를 구하는 의문문은 May I + 동사원형 → <b>May I use</b>.",
+   "id": "2-1-C1 May I use",
    "c": "perm"
   },
   {
@@ -391,78 +393,6 @@
    "c": "enoughorder"
   },
   {
-   "s": "<u>Could</u> you take me to the subway station? (밑줄 친 조동사의 의미는?)",
-   "o": [
-    "능력",
-    "요청"
-   ],
-   "a": 1,
-   "w": "Could you ~?는 can보다 정중한 <b>요청</b>(~해 주시겠어요?)이에요.",
-   "id": "2-1-A4 Could you",
-   "c": "request"
-  },
-  {
-   "s": "He is rich enough to buy the car.와 같은 뜻이 되도록 빈칸을 채우면? → He is so rich that he ____ buy the car.",
-   "o": [
-    "can",
-    "can't",
-    "couldn't"
-   ],
-   "a": 0,
-   "w": "현재시제 「형용사 + enough + to부정사」는 「so ~ that + 주어 + <b>can</b>」으로 바꿉니다.",
-   "id": "3-3-E8 so rich can",
-   "c": "enoughsothat"
-  },
-  {
-   "s": "(그는 지금 집에 없을지도 모른다.) He ____ be home now.",
-   "o": [
-    "won't",
-    "may not"
-   ],
-   "a": 1,
-   "w": "불확실한 추측의 부정(~이 아닐지도 모른다)은 <b>may not</b>이에요.",
-   "id": "2-1-B3 may not",
-   "c": "guess"
-  },
-  {
-   "s": "It is dangerous ____ children to swim in this river.",
-   "o": [
-    "for",
-    "of",
-    "with"
-   ],
-   "a": 0,
-   "w": "dangerous(위험한)는 사람의 성격이 아닌 일반 형용사이므로 <b>for</b>를 씁니다.",
-   "id": "3-3-E9 dangerous for",
-   "c": "forsubj"
-  },
-  {
-   "s": "(내가 너의 태블릿 PC를 사용해도 되니?) ____ your tablet PC?",
-   "o": [
-    "May I use",
-    "May I using",
-    "Will I use",
-    "May I to use"
-   ],
-   "a": 0,
-   "w": "허가를 구하는 의문문은 May I + 동사원형 → <b>May I use</b>.",
-   "id": "2-1-C1 May I use",
-   "c": "perm"
-  },
-  {
-   "s": "It is warm enough for us to go swimming.을 that절로 바르게 전환한 것은?",
-   "o": [
-    "It is so warm that it can go swimming.",
-    "It is so warm that us can go swimming.",
-    "It is so warm that we can go swimming.",
-    "It is so warm that we can't go swimming."
-   ],
-   "a": 2,
-   "w": "의미상 주어 for us가 that절의 주어(<b>we</b>)가 되어 <b>It is so warm that we can go swimming.</b>",
-   "id": "3-3-E10 so warm that we",
-   "c": "enoughsothat"
-  },
-  {
    "s": "(나는 그의 이름을 잊지 않을 것이다.) I ____ his name.",
    "o": [
     "won't forgets",
@@ -476,15 +406,16 @@
    "c": "future"
   },
   {
-   "s": "Jack is ____ to carry it alone.",
+   "s": "He is rich enough to buy the car.와 같은 뜻이 되도록 빈칸을 채우면? → He is so rich that he ____ buy the car.",
    "o": [
-    "strong enough",
-    "enough strong"
+    "can",
+    "can't",
+    "couldn't"
    ],
    "a": 0,
-   "w": "시험 point! enough는 수식하는 형용사 뒤에 위치해야 하므로 <b>strong enough</b>.",
-   "id": "3-3-E11 strong enough",
-   "c": "enoughorder"
+   "w": "현재시제 「형용사 + enough + to부정사」는 「so ~ that + 주어 + <b>can</b>」으로 바꿉니다.",
+   "id": "3-3-E8 so rich can",
+   "c": "enoughsothat"
   },
   {
    "s": "(나는 그 문제를 쉽게 풀 수 있었다.) I ____ the problem easily.",
@@ -500,16 +431,17 @@
    "c": "pastable"
   },
   {
-   "s": "It was very kind ____ her to show me the way.",
+   "s": "It is warm enough for us to go swimming.을 that절로 바르게 전환한 것은?",
    "o": [
-    "for",
-    "of",
-    "to"
+    "It is so warm that it can go swimming.",
+    "It is so warm that us can go swimming.",
+    "It is so warm that we can go swimming.",
+    "It is so warm that we can't go swimming."
    ],
-   "a": 1,
-   "w": "kind(친절한)는 사람의 성격을 나타내는 형용사이므로 <b>of</b>를 씁니다.",
-   "id": "3-3-E12 kind of",
-   "c": "ofsubj"
+   "a": 2,
+   "w": "의미상 주어 for us가 that절의 주어(<b>we</b>)가 되어 <b>It is so warm that we can go swimming.</b>",
+   "id": "3-3-E10 so warm that we",
+   "c": "enoughsothat"
   },
   {
    "s": "(너는 그 일을 끝낼 수 있을 것이다.) You will ____ finish the work.",
@@ -523,66 +455,15 @@
    "c": "willable"
   },
   {
-   "s": "(그녀가 그의 조언을 따른 것은 현명했다.) It was wise ____ to follow his advice.",
+   "s": "Jack is ____ to carry it alone.",
    "o": [
-    "of she",
-    "of her",
-    "for her",
-    "of hers"
-   ],
-   "a": 1,
-   "w": "wise는 사람의 성향 형용사이고 of 뒤에는 목적격이 와야 하므로 <b>of her</b>.",
-   "id": "3-3-E14 wise of her",
-   "c": "objcase"
-  },
-  {
-   "s": "(제가 여기에 앉아도 될까요?) ____ I sit here? (= Can I sit here?)",
-   "o": [
-    "Will",
-    "May",
-    "Would"
-   ],
-   "a": 1,
-   "w": "허가(~해도 될까요?)를 구할 때 Can I ~?와 바꿔 쓸 수 있는 말은 <b>May</b>예요.",
-   "id": "2-1-M5 May I",
-   "c": "perm"
-  },
-  {
-   "s": "(그는 너무 피곤해서 숙제를 끝낼 수 없었다.) He was ____ to finish his homework.",
-   "o": [
-    "too tired",
-    "tired enough",
-    "so tired"
+    "strong enough",
+    "enough strong"
    ],
    "a": 0,
-   "w": "'너무 피곤해서 ~할 수 없었다'는 부정 의미이므로 <b>too tired</b> to finish.",
-   "id": "3-3-E16 too tired",
-   "c": "tooto"
-  },
-  {
-   "s": "(나는 내일 병원에 갈 것이다.) I ____ see a doctor tomorrow.",
-   "o": [
-    "may",
-    "can",
-    "will"
-   ],
-   "a": 2,
-   "w": "내일 ~할 것이라는 미래 예정은 <b>will</b>로 나타내요.",
-   "id": "2-1-M6 will",
-   "c": "future"
-  },
-  {
-   "s": "She was smart enough to solve the puzzle.를 that절로 바르게 전환한 것은?",
-   "o": [
-    "She was so smart that she can solve the puzzle.",
-    "She was so smart that she could solve the puzzle.",
-    "She was so smart that she couldn't solve the puzzle.",
-    "She was too smart that she could solve the puzzle."
-   ],
-   "a": 1,
-   "w": "과거시제(was)의 enough to 구문은 「so ~ that + 주어 + <b>could</b>」로 전환합니다.",
-   "id": "3-3-E20 enough to could",
-   "c": "enoughsothat"
+   "w": "시험 point! enough는 수식하는 형용사 뒤에 위치해야 하므로 <b>strong enough</b>.",
+   "id": "3-3-E11 strong enough",
+   "c": "enoughorder"
   },
   {
    "s": "(그는 자전거를 탈 수 있다.) He can ____ a bike.",
